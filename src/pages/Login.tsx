@@ -6,16 +6,20 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Lock, LogIn, Github, Mail } from 'lucide-react';
+import { Lock, LogIn, Github, Mail, UserPlus, Check, ArrowRight } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { InputOTP, InputOTPGroup, InputOTPSlot } from '@/components/ui/input-otp';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [showMfaDialog, setShowMfaDialog] = useState(false);
   const [mfaCode, setMfaCode] = useState('');
+  const [activeTab, setActiveTab] = useState('signin');
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -40,13 +44,55 @@ const Login = () => {
     }, 1500);
   };
 
-  const handleMfaSubmit = () => {
-    if (mfaCode) {
-      setShowMfaDialog(false);
+  const handleSignup = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    
+    // Basic validation
+    if (!email || !password || !confirmPassword) {
       toast({
-        title: "Login successful",
-        description: "Welcome back to your dashboard!",
+        title: "Signup failed",
+        description: "Please fill in all fields.",
+        variant: "destructive",
       });
+      setIsLoading(false);
+      return;
+    }
+    
+    if (password !== confirmPassword) {
+      toast({
+        title: "Passwords don't match",
+        description: "Please ensure both passwords match.",
+        variant: "destructive",
+      });
+      setIsLoading(false);
+      return;
+    }
+    
+    // Simulate API call
+    setTimeout(() => {
+      // Simulate MFA setup for new users
+      setShowMfaDialog(true);
+      setIsLoading(false);
+    }, 1500);
+  };
+
+  const handleMfaSubmit = () => {
+    if (mfaCode.length === 6) {
+      setShowMfaDialog(false);
+      
+      if (activeTab === 'signup') {
+        toast({
+          title: "Account created successfully",
+          description: "Welcome to your dashboard!",
+        });
+      } else {
+        toast({
+          title: "Login successful",
+          description: "Welcome back to your dashboard!",
+        });
+      }
+      
       navigate('/dashboard');
     } else {
       toast({
@@ -83,10 +129,22 @@ const Login = () => {
 
         <Card>
           <CardHeader>
-            <CardTitle>Sign In</CardTitle>
-            <CardDescription>
-              Enter your email and password or use a social provider
-            </CardDescription>
+            <Tabs defaultValue="signin" value={activeTab} onValueChange={setActiveTab} className="w-full">
+              <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="signin">Sign In</TabsTrigger>
+                <TabsTrigger value="signup">Sign Up</TabsTrigger>
+              </TabsList>
+              <TabsContent value="signin">
+                <CardDescription>
+                  Enter your credentials or use a social provider
+                </CardDescription>
+              </TabsContent>
+              <TabsContent value="signup">
+                <CardDescription>
+                  Create a new account to access your projects
+                </CardDescription>
+              </TabsContent>
+            </Tabs>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-2 gap-4">
@@ -148,84 +206,160 @@ const Login = () => {
               </div>
             </div>
 
-            <form onSubmit={handleLogin}>
-              <div className="space-y-4">
-                <div className="space-y-2">
-                  <Label htmlFor="email">Email</Label>
-                  <Input 
-                    id="email" 
-                    type="email" 
-                    placeholder="you@example.com" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                </div>
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <Label htmlFor="password">Password</Label>
-                    <a 
-                      href="#" 
-                      className="text-xs text-primary hover:underline"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        toast({
-                          title: "Password Reset",
-                          description: "If this were a real app, we'd send you a reset link.",
-                        });
-                      }}
-                    >
-                      Forgot password?
-                    </a>
+            <TabsContent value="signin" className="mt-0 space-y-4">
+              <form onSubmit={handleLogin}>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input 
+                      id="email" 
+                      type="email" 
+                      placeholder="you@example.com" 
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
                   </div>
-                  <Input 
-                    id="password" 
-                    type="password" 
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                  />
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                      <Label htmlFor="password">Password</Label>
+                      <a 
+                        href="#" 
+                        className="text-xs text-primary hover:underline"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          toast({
+                            title: "Password Reset",
+                            description: "If this were a real app, we'd send you a reset link.",
+                          });
+                        }}
+                      >
+                        Forgot password?
+                      </a>
+                    </div>
+                    <Input 
+                      id="password" 
+                      type="password" 
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <Button 
+                    type="submit" 
+                    className="w-full" 
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <span className="flex items-center gap-2">
+                        <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                        </svg>
+                        Signing in...
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-2">
+                        <LogIn className="h-4 w-4" />
+                        Sign In
+                      </span>
+                    )}
+                  </Button>
                 </div>
-                <Button 
-                  type="submit" 
-                  className="w-full" 
-                  disabled={isLoading}
-                >
-                  {isLoading ? (
-                    <span className="flex items-center gap-2">
-                      <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                      </svg>
-                      Signing in...
-                    </span>
-                  ) : (
-                    <span className="flex items-center gap-2">
-                      <Mail className="h-4 w-4" />
-                      Sign In with Email
-                    </span>
-                  )}
-                </Button>
-              </div>
-            </form>
+              </form>
+            </TabsContent>
+
+            <TabsContent value="signup" className="mt-0 space-y-4">
+              <form onSubmit={handleSignup}>
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-email">Email</Label>
+                    <Input 
+                      id="signup-email" 
+                      type="email" 
+                      placeholder="you@example.com" 
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="signup-password">Password</Label>
+                    <Input 
+                      id="signup-password" 
+                      type="password" 
+                      placeholder="Create a password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="confirm-password">Confirm Password</Label>
+                    <Input 
+                      id="confirm-password" 
+                      type="password" 
+                      placeholder="Confirm your password"
+                      value={confirmPassword}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <Button 
+                    type="submit" 
+                    className="w-full" 
+                    disabled={isLoading}
+                  >
+                    {isLoading ? (
+                      <span className="flex items-center gap-2">
+                        <svg className="h-4 w-4 animate-spin" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                        </svg>
+                        Creating account...
+                      </span>
+                    ) : (
+                      <span className="flex items-center gap-2">
+                        <UserPlus className="h-4 w-4" />
+                        Sign Up
+                      </span>
+                    )}
+                  </Button>
+                </div>
+              </form>
+            </TabsContent>
           </CardContent>
         </Card>
 
         <div className="text-center">
           <p className="text-sm text-muted-foreground">
-            Don't have an account?{" "}
+            By continuing, you agree to our{" "}
             <a 
               href="#" 
               className="text-primary hover:underline"
               onClick={(e) => {
                 e.preventDefault();
                 toast({
-                  title: "Account Request",
-                  description: "Please contact our team to get an account set up.",
+                  title: "Terms & Conditions",
+                  description: "Our terms and conditions would be shown here.",
                 });
               }}
             >
-              Contact us to get access
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a 
+              href="#" 
+              className="text-primary hover:underline"
+              onClick={(e) => {
+                e.preventDefault();
+                toast({
+                  title: "Privacy Policy",
+                  description: "Our privacy policy would be shown here.",
+                });
+              }}
+            >
+              Privacy Policy
             </a>
           </p>
         </div>
@@ -241,30 +375,53 @@ const Login = () => {
       <Dialog open={showMfaDialog} onOpenChange={setShowMfaDialog}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Two-Factor Authentication</DialogTitle>
+            <DialogTitle>
+              {activeTab === 'signup' ? 'Set Up Two-Factor Authentication' : 'Two-Factor Authentication'}
+            </DialogTitle>
             <DialogDescription>
-              Please enter the verification code sent to your device.
+              {activeTab === 'signup' 
+                ? 'Secure your new account by setting up 2FA. Enter the code sent to your device.'
+                : 'Please enter the verification code sent to your device.'}
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="mfa-code">Verification Code</Label>
-              <Input
-                id="mfa-code"
-                placeholder="Enter 6-digit code"
-                value={mfaCode}
-                onChange={(e) => setMfaCode(e.target.value)}
+          <div className="grid gap-6 py-4">
+            <div className="space-y-4">
+              <Label>Enter verification code</Label>
+              <InputOTP 
+                value={mfaCode} 
+                onChange={setMfaCode}
                 maxLength={6}
-              />
+              >
+                <InputOTPGroup>
+                  <InputOTPSlot index={0} />
+                  <InputOTPSlot index={1} />
+                  <InputOTPSlot index={2} />
+                  <InputOTPSlot index={3} />
+                  <InputOTPSlot index={4} />
+                  <InputOTPSlot index={5} />
+                </InputOTPGroup>
+              </InputOTP>
+              
+              <p className="text-sm text-muted-foreground">
+                {activeTab === 'signup' 
+                  ? 'In a real app, you would scan a QR code or receive a message with this code.'
+                  : 'In a real app, this code would be sent to your phone or authentication app.'}
+              </p>
             </div>
-          </div>
-          <div className="flex justify-end gap-3">
-            <Button variant="outline" onClick={() => setShowMfaDialog(false)}>
-              Cancel
-            </Button>
-            <Button onClick={handleMfaSubmit}>
-              Verify
-            </Button>
+            
+            <div className="flex flex-col gap-2">
+              <Button 
+                onClick={handleMfaSubmit}
+                className="w-full"
+                disabled={mfaCode.length !== 6}
+              >
+                <div className="flex items-center gap-2">
+                  {mfaCode.length === 6 ? <Check className="h-4 w-4" /> : null}
+                  {activeTab === 'signup' ? 'Complete Sign Up' : 'Verify'} 
+                  <ArrowRight className="h-4 w-4 ml-1" />
+                </div>
+              </Button>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
