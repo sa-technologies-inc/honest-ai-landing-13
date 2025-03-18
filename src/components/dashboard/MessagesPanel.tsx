@@ -126,7 +126,7 @@ const MessagesPanel = () => {
               >
                 <div className={`flex max-w-[80%] ${message.sender === 'client' ? 'flex-row-reverse' : 'flex-row'}`}>
                   {message.sender === 'agency' && (
-                    <Avatar className={`h-8 w-8 ${message.sender === 'agency' ? 'mr-2' : 'ml-2'}`}>
+                    <Avatar className={`h-8 w-8 ${message.sender === 'client' ? 'ml-2' : 'mr-2'}`}>
                       <AvatarImage src={message.avatar} alt="Avatar" />
                       <AvatarFallback>PM</AvatarFallback>
                     </Avatar>
