@@ -1,5 +1,6 @@
 
 import { ArrowDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
   return (
@@ -41,6 +42,12 @@ const Hero = () => {
             >
               Government Solutions
             </a>
+            <Link 
+              to="/login" 
+              className="animate-fade-in inline-flex h-12 items-center justify-center rounded-full bg-white border border-gray-200 px-8 text-base font-medium text-gray-800 shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-y-[-2px]"
+            >
+              Client Login
+            </Link>
           </div>
         </div>
         
