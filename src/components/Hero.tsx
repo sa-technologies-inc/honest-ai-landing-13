@@ -20,8 +20,12 @@ const Hero = () => {
             AI Agents that actually <span className="text-primary">deliver</span> what you need
           </h1>
           
-          <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+          <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto">
             No false promises. No marketing hype. Just honest AI solutions built to your specifications in 4 weeks, guaranteed.
+          </p>
+          
+          <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
+            For businesses <span className="text-primary font-medium">and</span> government agencies with enterprise-grade security requirements.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -32,10 +36,10 @@ const Hero = () => {
               See Pricing
             </a>
             <a 
-              href="#process" 
+              href="#government" 
               className="animate-fade-in inline-flex h-12 items-center justify-center rounded-full bg-secondary px-8 text-base font-medium text-secondary-foreground shadow-sm transition-all duration-300 hover:bg-secondary/80"
             >
-              How It Works
+              Government Solutions
             </a>
           </div>
         </div>

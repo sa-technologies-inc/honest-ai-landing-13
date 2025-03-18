@@ -3,6 +3,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Features from '@/components/Features';
 import Process from '@/components/Process';
+import GovernmentSolutions from '@/components/GovernmentSolutions';
 import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import CTA from '@/components/CTA';
@@ -15,6 +16,7 @@ const Index = () => {
       <Hero />
       <Features />
       <Process />
+      <GovernmentSolutions />
       <Pricing />
       <Testimonials />
       <CTA />
