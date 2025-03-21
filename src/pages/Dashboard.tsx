@@ -54,6 +54,16 @@ const Dashboard = () => {
                   
                   <SidebarMenuItem>
                     <SidebarMenuButton
+                      tooltip="Teams"
+                      onClick={() => navigate('/teams')}
+                    >
+                      <Users />
+                      <span>Teams</span>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                  
+                  <SidebarMenuItem>
+                    <SidebarMenuButton
                       isActive={activePanel === 'messages'}
                       tooltip="Messages"
                       onClick={() => setActivePanel('messages')}
