@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -8,10 +7,12 @@ import { Separator } from '@/components/ui/separator';
 import { Send, PaperclipIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
+type MessageSender = 'client' | 'agency';
+
 type Message = {
   id: number;
   content: string;
-  sender: 'client' | 'agency';
+  sender: MessageSender;
   timestamp: string;
   read: boolean;
   avatar?: string;
@@ -67,7 +68,7 @@ const MessagesPanel = () => {
     const newMsg: Message = {
       id: messages.length + 1,
       content: newMessage.trim(),
-      sender: 'client',
+      sender: 'client' as MessageSender,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       read: false,
     };
@@ -75,7 +76,6 @@ const MessagesPanel = () => {
     setMessages([...messages, newMsg]);
     setNewMessage('');
 
-    // Simulate response after a delay
     setTimeout(() => {
       const response: Message = {
         id: messages.length + 2,
