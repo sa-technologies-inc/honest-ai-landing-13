@@ -8,12 +8,10 @@ import { Separator } from '@/components/ui/separator';
 import { Send, PaperclipIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-type MessageSender = 'client' | 'agency';
-
 type Message = {
   id: number;
   content: string;
-  sender: MessageSender;
+  sender: 'client' | 'agency';
   timestamp: string;
   read: boolean;
   avatar?: string;
