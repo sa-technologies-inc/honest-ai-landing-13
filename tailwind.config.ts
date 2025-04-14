@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -29,28 +30,28 @@ export default {
           foreground: "hsl(var(--primary-foreground))",
         },
         secondary: {
-          DEFAULT: "#1C1C1C",
-          foreground: "#FFFFFF",
+          DEFAULT: "#f4f4f5",
+          foreground: "#09090b",
         },
         destructive: {
           DEFAULT: "hsl(var(--destructive))",
           foreground: "hsl(var(--destructive-foreground))",
         },
         muted: {
-          DEFAULT: "#2A2A2A",
-          foreground: "#A1A1A1",
+          DEFAULT: "#f4f4f5",
+          foreground: "#71717a",
         },
         accent: {
-          DEFAULT: "#FF6154",
-          foreground: "#FFFFFF",
+          DEFAULT: "#f4f4f5",
+          foreground: "#09090b",
         },
         popover: {
           DEFAULT: "hsl(var(--popover))",
           foreground: "hsl(var(--popover-foreground))",
         },
         card: {
-          DEFAULT: "#1C1C1C",
-          foreground: "#FFFFFF",
+          DEFAULT: "#ffffff",
+          foreground: "#09090b",
         },
       },
       fontFamily: {
@@ -115,3 +116,4 @@ export default {
   },
   plugins: [require("tailwindcss-animate")],
 } satisfies Config;
+
