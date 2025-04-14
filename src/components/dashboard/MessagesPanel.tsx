@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -68,7 +69,7 @@ const MessagesPanel = () => {
     const newMsg: Message = {
       id: messages.length + 1,
       content: newMessage.trim(),
-      sender: 'client' as MessageSender,
+      sender: 'client',
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       read: false,
     };
