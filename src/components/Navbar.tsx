@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { Menu, X, CheckCircle, Shield, Clock, MessageSquare } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Navbar = () => {
@@ -38,20 +38,16 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
-              <CheckCircle className="h-4 w-4 mr-1" />
+            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">
               Services
             </a>
-            <a href="#process" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
-              <Clock className="h-4 w-4 mr-1" />
+            <a href="#process" className="text-sm font-medium hover:text-primary transition-colors">
               Our Process
             </a>
-            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
-              <Shield className="h-4 w-4 mr-1" />
+            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">
               Pricing
             </a>
-            <a href="#testimonials" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
-              <MessageSquare className="h-4 w-4 mr-1" />
+            <a href="#testimonials" className="text-sm font-medium hover:text-primary transition-colors">
               Testimonials
             </a>
             <a 
@@ -85,34 +81,30 @@ const Navbar = () => {
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
             <a 
               href="#services" 
-              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
+              className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <CheckCircle className="h-5 w-5 mr-2" />
               Services
             </a>
             <a 
               href="#process" 
-              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
+              className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <Clock className="h-5 w-5 mr-2" />
               Our Process
             </a>
             <a 
               href="#pricing" 
-              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
+              className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <Shield className="h-5 w-5 mr-2" />
               Pricing
             </a>
             <a 
               href="#testimonials" 
-              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
+              className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              <MessageSquare className="h-5 w-5 mr-2" />
               Testimonials
             </a>
             <a 
