@@ -27,15 +27,6 @@ const Hero = () => {
           <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
             No bloated timelines. No inflated budgets. Just practical, transparent AI consulting services with measurable outcomes.
           </p>
-          
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a 
-              href="#contact" 
-              className="animate-fade-in inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-y-[-2px]"
-            >
-              Get Started
-            </a>
-          </div>
         </div>
         
         {/* Key Benefits */}
@@ -62,8 +53,8 @@ const Hero = () => {
           </div>
         </div>
         
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 animate-bounce">
+        {/* Scroll Indicator - Fixed positioning to avoid overlap */}
+        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce">
           <a href="#services" aria-label="Scroll down">
             <ArrowDown className="h-8 w-8 text-muted-foreground/50" />
           </a>

@@ -42,10 +42,10 @@ const Contact = () => {
               Contact Us
             </span>
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-              Ready to Build Your AI Solution?
+              Ready to Build Your AI Solution in 4 Weeks?
             </h2>
-            <p className="text-lg text-muted-foreground">
-              Fill out the form below and our team will get back to you within 24 hours.
+            <p className="text-lg text-muted-foreground mb-6">
+              Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
             </p>
           </div>
           

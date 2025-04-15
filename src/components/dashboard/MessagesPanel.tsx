@@ -1,194 +1,256 @@
-import { useState } from 'react';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import React, { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Separator } from '@/components/ui/separator';
-import { Send, PaperclipIcon } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-
-type MessageSender = 'client' | 'agency';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Send, Paperclip, MoreVertical, Phone, Video } from 'lucide-react';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 
 type Message = {
-  id: number;
+  id: string;
   content: string;
-  sender: MessageSender;
-  timestamp: string;
+  sender: 'agency' | 'client';
+  timestamp: Date;
   read: boolean;
+};
+
+type Contact = {
+  id: string;
+  name: string;
   avatar?: string;
+  status: 'online' | 'offline' | 'away';
+  lastSeen?: Date;
+  unreadCount: number;
+};
+
+const initialMessages: Message[] = [
+  {
+    id: '1',
+    content: 'Hi there! I was looking at your AI consulting services and had a few questions about the 4-week delivery timeline.',
+    sender: 'client',
+    timestamp: new Date(2023, 5, 10, 14, 23),
+    read: true,
+  },
+  {
+    id: '2',
+    content: 'Hello! Thanks for reaching out. I'd be happy to discuss our 4-week delivery process. What specific questions do you have?',
+    sender: 'agency',
+    timestamp: new Date(2023, 5, 10, 14, 25),
+    read: true,
+  },
+  {
+    id: '3',
+    content: 'I'm wondering if that includes the integration with our existing systems? We have a custom CRM that we'd need the AI solution to work with.',
+    sender: 'client',
+    timestamp: new Date(2023, 5, 10, 14, 28),
+    read: true,
+  },
+  {
+    id: '4',
+    content: 'Yes, the 4-week timeline includes integration with your existing systems. We'll need some API documentation for your CRM, but our team has experience with most major platforms and custom solutions.',
+    sender: 'agency',
+    timestamp: new Date(2023, 5, 10, 14, 30),
+    read: true,
+  },
+  {
+    id: '5',
+    content: 'That sounds promising. What about training? Do we need to provide our own data for the AI model?',
+    sender: 'client',
+    timestamp: new Date(2023, 5, 10, 14, 35),
+    read: true,
+  },
+];
+
+const currentContact: Contact = {
+  id: '1',
+  name: 'Sarah Johnson',
+  avatar: '/avatars/client-1.png',
+  status: 'online',
+  unreadCount: 0,
 };
 
 const MessagesPanel = () => {
+  const [messages, setMessages] = useState<Message[]>(initialMessages);
   const [newMessage, setNewMessage] = useState('');
-  const { toast } = useToast();
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: 1,
-      content: "Hello! How's the HR Assistant Bot coming along?",
-      sender: 'agency',
-      timestamp: '10:30 AM',
-      read: true,
-      avatar: '/placeholder.svg',
-    },
-    {
-      id: 2,
-      content: "We're making good progress. The core functionality is working well, and we're now refining the responses.",
-      sender: 'client',
-      timestamp: '10:45 AM',
-      read: true,
-    },
-    {
-      id: 3,
-      content: "Great! When do you think we can see a demo?",
-      sender: 'agency',
-      timestamp: '11:00 AM',
-      read: true,
-      avatar: '/placeholder.svg',
-    },
-    {
-      id: 4,
-      content: "I've scheduled a demo for next Tuesday at 2 PM. You'll receive a calendar invite shortly.",
-      sender: 'client',
-      timestamp: '11:15 AM',
-      read: true,
-    },
-    {
-      id: 5,
-      content: "Perfect! Looking forward to it. Do you need any additional information from our side?",
-      sender: 'agency',
-      timestamp: '11:30 AM',
-      read: true,
-      avatar: '/placeholder.svg',
-    },
-  ]);
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    scrollToBottom();
+  }, [messages]);
 
   const handleSendMessage = () => {
-    if (!newMessage.trim()) return;
+    if (newMessage.trim() === '') return;
 
-    const newMsg: Message = {
-      id: messages.length + 1,
-      content: newMessage.trim(),
-      sender: 'client',
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    const message: Message = {
+      id: Date.now().toString(),
+      content: newMessage,
+      sender: 'agency',
+      timestamp: new Date(),
       read: false,
     };
 
-    setMessages([...messages, newMsg]);
+    setMessages([...messages, message]);
     setNewMessage('');
-
-    setTimeout(() => {
-      const response: Message = {
-        id: messages.length + 2,
-        content: "Thanks for your message! I'll review this and get back to you soon.",
-        sender: 'agency',
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        read: false,
-        avatar: '/placeholder.svg',
-      };
-      setMessages(prev => [...prev, response]);
-    }, 3000);
+    inputRef.current?.focus();
   };
 
-  const handleAttachment = () => {
-    toast({
-      title: "Attachment",
-      description: "File upload functionality would be implemented in a production environment.",
-    });
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSendMessage();
+    }
+  };
+
+  const formatTime = (date: Date) => {
+    return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  };
+
+  const formatDate = (date: Date) => {
+    const today = new Date();
+    const yesterday = new Date(today);
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    if (date.toDateString() === today.toDateString()) {
+      return 'Today';
+    } else if (date.toDateString() === yesterday.toDateString()) {
+      return 'Yesterday';
+    } else {
+      return date.toLocaleDateString();
+    }
+  };
+
+  const senderClassName = (sender: string): string => {
+    if (sender === "agency") return "sender-agency";
+    if (sender === "client") return "sender-client";
+    return "";
   };
 
   return (
-    <div className="flex h-[calc(100vh-8rem)] flex-col">
-      <div>
-        <h2 className="text-2xl font-bold tracking-tight">Messages</h2>
-        <p className="text-muted-foreground">
-          Chat with your project manager and team
-        </p>
-      </div>
-
-      <Card className="mt-4 flex flex-1 flex-col overflow-hidden">
-        <div className="flex items-center border-b p-4">
-          <Avatar className="h-10 w-10 mr-3">
-            <AvatarImage src="/placeholder.svg" alt="Project Manager" />
-            <AvatarFallback>PM</AvatarFallback>
+    <div className="flex flex-col h-full border rounded-lg overflow-hidden bg-card">
+      {/* Header */}
+      <div className="flex items-center justify-between p-4 border-b">
+        <div className="flex items-center gap-3">
+          <Avatar>
+            <AvatarImage src={currentContact.avatar} />
+            <AvatarFallback>{currentContact.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div>
-            <p className="font-medium">Jane Smith</p>
-            <p className="text-xs text-muted-foreground">Project Manager • Online</p>
+            <h3 className="font-medium">{currentContact.name}</h3>
+            <div className="flex items-center gap-1.5">
+              <div className={`w-2 h-2 rounded-full ${
+                currentContact.status === 'online' ? 'bg-green-500' : 
+                currentContact.status === 'away' ? 'bg-yellow-500' : 'bg-gray-400'
+              }`}></div>
+              <span className="text-xs text-muted-foreground capitalize">{currentContact.status}</span>
+            </div>
           </div>
         </div>
-
-        <CardContent className="flex-1 overflow-auto p-4">
-          <div className="flex flex-col space-y-4">
-            {messages.map((message) => (
-              <div 
-                key={message.id} 
-                className={`flex ${message.sender === "agency" ? "justify-end" : "justify-start"} mb-4`}
-              >
-                <div className={`flex max-w-[80%] ${message.sender === "agency" ? "flex-row-reverse" : "flex-row"}`}>
-                  {message.sender === "agency" && (
-                    <Avatar className={`h-8 w-8 ${message.sender === "client" ? "ml-2" : "mr-2"}`}>
-                      <AvatarImage src={message.avatar} alt="Avatar" />
-                      <AvatarFallback>PM</AvatarFallback>
-                    </Avatar>
-                  )}
-                  
-                  <div 
-                    className={`rounded-lg p-3 ${
-                      message.sender === "client" 
-                        ? 'bg-primary text-primary-foreground' 
-                        : 'bg-secondary text-secondary-foreground'
-                    }`}
-                  >
-                    <p>{message.content}</p>
-                    <p className={`text-right text-xs ${
-                      message.sender === "client" 
-                        ? 'text-primary-foreground/80' 
-                        : 'text-secondary-foreground/80'
+        <div className="flex items-center gap-2">
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Phone className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Call</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Video className="h-4 w-4" />
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>Video Call</TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <MoreVertical className="h-4 w-4" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem>View Profile</DropdownMenuItem>
+              <DropdownMenuItem>Search in Conversation</DropdownMenuItem>
+              <DropdownMenuItem>Mute Notifications</DropdownMenuItem>
+              <DropdownMenuItem className="text-destructive">Block Contact</DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      </div>
+      
+      {/* Messages */}
+      <ScrollArea className="flex-1 p-4">
+        <div className="space-y-4">
+          {messages.map((message, index) => {
+            const showDate = index === 0 || 
+              formatDate(message.timestamp) !== formatDate(messages[index - 1].timestamp);
+            
+            return (
+              <React.Fragment key={message.id}>
+                {showDate && (
+                  <div className="flex justify-center my-4">
+                    <span className="text-xs bg-muted px-2 py-1 rounded-md text-muted-foreground">
+                      {formatDate(message.timestamp)}
+                    </span>
+                  </div>
+                )}
+                <div className={`flex ${message.sender === 'agency' ? 'justify-end' : 'justify-start'}`}>
+                  <div className={`max-w-[80%] ${senderClassName(message.sender)}`}>
+                    <div className={`p-3 rounded-lg ${
+                      message.sender === 'agency' 
+                        ? 'bg-primary text-primary-foreground rounded-br-none' 
+                        : 'bg-muted rounded-bl-none'
                     }`}>
-                      {message.timestamp}
-                    </p>
+                      <p className="text-sm">{message.content}</p>
+                    </div>
+                    <div className={`flex items-center mt-1 text-xs text-muted-foreground ${
+                      message.sender === 'agency' ? 'justify-end' : 'justify-start'
+                    }`}>
+                      <span>{formatTime(message.timestamp)}</span>
+                      {message.sender === 'agency' && (
+                        <span className="ml-1">{message.read ? '✓✓' : '✓'}</span>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
-          </div>
-        </CardContent>
-
-        <div className="border-t p-3">
-          <div className="flex gap-2">
-            <Button 
-              variant="outline" 
-              size="icon" 
-              className="shrink-0"
-              onClick={handleAttachment}
-            >
-              <PaperclipIcon className="h-5 w-5" />
-              <span className="sr-only">Attach file</span>
-            </Button>
-            
-            <Input 
-              placeholder="Type your message..." 
-              value={newMessage}
-              onChange={(e) => setNewMessage(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') {
-                  handleSendMessage();
-                }
-              }}
-              className="flex-1"
-            />
-            
-            <Button 
-              className="shrink-0" 
-              onClick={handleSendMessage}
-              disabled={!newMessage.trim()}
-            >
-              <Send className="h-4 w-4 mr-2" />
-              Send
-            </Button>
-          </div>
+              </React.Fragment>
+            );
+          })}
+          <div ref={messagesEndRef} />
         </div>
-      </Card>
+      </ScrollArea>
+      
+      {/* Input */}
+      <div className="p-4 border-t">
+        <div className="flex items-center gap-2">
+          <Button variant="ghost" size="icon">
+            <Paperclip className="h-4 w-4" />
+          </Button>
+          <Input
+            ref={inputRef}
+            placeholder="Type a message..."
+            value={newMessage}
+            onChange={(e) => setNewMessage(e.target.value)}
+            onKeyDown={handleKeyPress}
+            className="flex-1"
+          />
+          <Button size="icon" onClick={handleSendMessage} disabled={!newMessage.trim()}>
+            <Send className="h-4 w-4" />
+          </Button>
+        </div>
+      </div>
     </div>
   );
 };

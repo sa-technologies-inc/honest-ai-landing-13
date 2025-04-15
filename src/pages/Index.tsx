@@ -7,7 +7,6 @@ import Pricing from '@/components/Pricing';
 import Testimonials from '@/components/Testimonials';
 import GovernmentSolutions from '@/components/GovernmentSolutions';
 import Contact from '@/components/Contact';
-import CallToAction from '@/components/CallToAction';
 import Footer from '@/components/Footer';
 
 const Index = () => {
@@ -20,7 +19,6 @@ const Index = () => {
       <Pricing />
       <GovernmentSolutions />
       <Testimonials />
-      <CallToAction />
       <Contact />
       <Footer />
     </main>
