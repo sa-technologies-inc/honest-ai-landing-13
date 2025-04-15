@@ -1,29 +1,32 @@
 
-import { CheckCircle, Circle } from 'lucide-react';
+import { Search, PenTool, Code, RocketLaunch, CheckCircle } from 'lucide-react';
 
 const ProcessStep = ({ 
   number, 
   title, 
   description, 
-  isActive = false 
+  icon
 }: { 
   number: number, 
   title: string, 
   description: string, 
-  isActive?: boolean 
+  icon: React.ReactNode
 }) => (
   <div className="relative">
     {number < 4 && (
       <div className="absolute left-9 top-9 h-full w-px bg-border" />
     )}
     <div className="flex items-start gap-4 group">
-      <div className={`relative z-10 flex h-18 w-18 shrink-0 items-center justify-center rounded-full border-2 ${isActive ? 'border-primary bg-primary/10' : 'border-border bg-background'} transition-all duration-300`}>
-        <span className={`text-xl font-display font-semibold ${isActive ? 'text-primary' : 'text-muted-foreground'}`}>
+      <div className="relative z-10 flex h-18 w-18 shrink-0 items-center justify-center rounded-full border-2 border-primary bg-primary/10 transition-all duration-300">
+        <span className="text-xl font-display font-semibold text-primary">
           {number}
         </span>
       </div>
       <div>
-        <h3 className="text-xl font-semibold mb-2">{title}</h3>
+        <div className="flex items-center gap-2 mb-2">
+          {icon}
+          <h3 className="text-xl font-semibold">{title}</h3>
+        </div>
         <p className="text-muted-foreground">{description}</p>
       </div>
     </div>
@@ -33,20 +36,24 @@ const ProcessStep = ({
 const Process = () => {
   const steps = [
     {
-      title: "Consultation",
-      description: "We start with a deep dive into your business needs to understand exactly what you're trying to achieve with AI."
+      title: "AI Consultation & Use Case Discovery",
+      description: "We start with a strategic consultation to define your goals, scope, and target outcomes. Perfect for companies running a proof of concept or exploring AI for the first time.",
+      icon: <Search className="h-5 w-5 text-primary" />
     },
     {
-      title: "Custom Design",
-      description: "Based on your requirements, we design a tailored AI agent that integrates perfectly with your existing workflow."
+      title: "Custom AI Design & Integration Planning",
+      description: "We architect the solution to match your systems and requirements—whether you need CRM integration, document processing automation, or intelligent decision support.",
+      icon: <PenTool className="h-5 w-5 text-primary" />
     },
     {
-      title: "Development",
-      description: "Our team builds your solution with regular check-ins to ensure we're on the right track and making adjustments as needed."
+      title: "AI Agent Development",
+      description: "Our team builds your custom AI agent with milestone-based check-ins, clear deliverables, and continuous feedback loops to ensure alignment with your objectives.",
+      icon: <Code className="h-5 w-5 text-primary" />
     },
     {
-      title: "Delivery & Support",
-      description: "After thorough testing, we deliver your AI agent within 4 weeks and provide training and ongoing support."
+      title: "Delivery, Launch & Support",
+      description: "Within 4 weeks, your AI agent is delivered, tested, and deployed. We also provide full documentation, training, and up to 90 days of support depending on your plan.",
+      icon: <RocketLaunch className="h-5 w-5 text-primary" />
     }
   ];
 
@@ -55,13 +62,13 @@ const Process = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto text-center mb-16">
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
-            The Process
+            Our Process
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            How We Build in 4 Weeks
+            4-Stage AI Development Process
           </h2>
           <p className="text-lg text-muted-foreground">
-            Our streamlined development process delivers functional AI agents in a fraction of the time without sacrificing quality.
+            We've streamlined our AI consulting services into a repeatable 4-step delivery model to ensure clarity, predictability, and fast results.
           </p>
         </div>
 
@@ -72,7 +79,7 @@ const Process = () => {
               number={index + 1}
               title={step.title}
               description={step.description}
-              isActive={index === 0} // Make the first one active, you can change this based on your needs
+              icon={step.icon}
             />
           ))}
         </div>

@@ -1,7 +1,8 @@
 
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, CheckCircle, Shield, Clock, MessageSquare } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -37,16 +38,20 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#features" className="text-sm font-medium hover:text-primary transition-colors">
-              Features
+            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
+              <CheckCircle className="h-4 w-4 mr-1" />
+              Services
             </a>
-            <a href="#process" className="text-sm font-medium hover:text-primary transition-colors">
-              How it Works
+            <a href="#process" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
+              <Clock className="h-4 w-4 mr-1" />
+              Our Process
             </a>
-            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">
+            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
+              <Shield className="h-4 w-4 mr-1" />
               Pricing
             </a>
-            <a href="#testimonials" className="text-sm font-medium hover:text-primary transition-colors">
+            <a href="#testimonials" className="text-sm font-medium hover:text-primary transition-colors flex items-center">
+              <MessageSquare className="h-4 w-4 mr-1" />
               Testimonials
             </a>
             <a 
@@ -55,6 +60,12 @@ const Navbar = () => {
             >
               Get Started
             </a>
+            <Link 
+              to="/login" 
+              className="inline-flex h-10 items-center justify-center rounded-full bg-secondary px-6 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-secondary/80"
+            >
+              Client Login
+            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -73,31 +84,35 @@ const Navbar = () => {
         <div className="glass fixed inset-0 top-16 z-40 animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
             <a 
-              href="#features" 
-              className="text-lg font-medium hover:text-primary transition-colors"
+              href="#services" 
+              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Features
+              <CheckCircle className="h-5 w-5 mr-2" />
+              Services
             </a>
             <a 
               href="#process" 
-              className="text-lg font-medium hover:text-primary transition-colors"
+              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              How it Works
+              <Clock className="h-5 w-5 mr-2" />
+              Our Process
             </a>
             <a 
               href="#pricing" 
-              className="text-lg font-medium hover:text-primary transition-colors"
+              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
+              <Shield className="h-5 w-5 mr-2" />
               Pricing
             </a>
             <a 
               href="#testimonials" 
-              className="text-lg font-medium hover:text-primary transition-colors"
+              className="text-lg font-medium hover:text-primary transition-colors flex items-center"
               onClick={() => setIsMobileMenuOpen(false)}
             >
+              <MessageSquare className="h-5 w-5 mr-2" />
               Testimonials
             </a>
             <a 
@@ -107,6 +122,13 @@ const Navbar = () => {
             >
               Get Started
             </a>
+            <Link 
+              to="/login"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-secondary px-8 text-base font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-secondary/80"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Client Login
+            </Link>
           </nav>
         </div>
       )}

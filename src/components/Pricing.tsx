@@ -1,5 +1,5 @@
 
-import { Check } from 'lucide-react';
+import { Check, CheckCircle } from 'lucide-react';
 
 const PricingCard = ({ 
   title, 
@@ -53,45 +53,41 @@ const PricingCard = ({
 const Pricing = () => {
   const pricingPlans = [
     {
-      title: "Starter",
+      title: "Starter Plan",
       price: "$8,999",
-      description: "For small businesses looking to implement their first AI agent.",
+      description: "Designed for small businesses testing their first AI chatbot or automation use case.",
       features: [
-        "Custom AI agent development",
-        "4-week delivery timeline",
-        "Basic integration with 1 platform",
+        "1 platform integration",
         "2 core functionalities",
-        "30 days of support post-launch",
-        "Documentation and training"
+        "4-week delivery timeline",
+        "30 days of post-launch support",
+        "Basic documentation and training"
       ],
       isPopular: false
     },
     {
-      title: "Professional",
+      title: "Professional Plan",
       price: "$14,999",
-      description: "Our most popular plan for growing businesses with complex needs.",
+      description: "Ideal for mid-sized businesses with more complex workflows and integrations.",
       features: [
-        "Advanced AI agent development",
-        "4-week accelerated delivery",
         "Integration with up to 3 platforms",
-        "Up to 5 custom functionalities",
+        "Up to 5 core functionalities",
+        "4-week accelerated delivery",
         "90 days of priority support",
         "Comprehensive documentation",
-        "Team training sessions"
+        "Team onboarding and training"
       ],
       isPopular: true
     },
     {
-      title: "Enterprise",
+      title: "Enterprise Plan",
       price: "Custom",
-      description: "For organizations with unique requirements and complex integrations.",
+      description: "Best for large enterprises or government agencies with high compliance requirements.",
       features: [
-        "Enterprise-grade AI solution",
-        "Customized timeline",
-        "Unlimited platform integrations",
+        "Unlimited integrations",
         "Custom functionality development",
-        "Dedicated support manager",
-        "SLA guarantees",
+        "Dedicated project manager",
+        "Service-level agreements (SLAs)",
         "Regular performance reviews",
         "White-labeled solution available"
       ],
@@ -107,10 +103,10 @@ const Pricing = () => {
             Pricing
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Transparent Pricing, No Surprises
+            Transparent AI Pricing with No Hidden Fees
           </h2>
           <p className="text-lg text-muted-foreground">
-            Choose the plan that fits your business needs. All plans include our 4-week delivery guarantee.
+            Every plan includes full-cycle development: consultation, design, coding, testing, and onboarding.
           </p>
         </div>
 
@@ -129,7 +125,7 @@ const Pricing = () => {
 
         <div className="mt-16 max-w-3xl mx-auto text-center">
           <p className="text-muted-foreground">
-            All prices include consultation, design, development, testing, and initial support. Need something different? Contact us for a custom quote.
+            All prices include full-cycle development: consultation, design, coding, testing, and onboarding. Need something different? Contact us for a custom quote.
           </p>
         </div>
       </div>

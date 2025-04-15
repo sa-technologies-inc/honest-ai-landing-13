@@ -12,6 +12,12 @@ interface Testimonial {
 const Testimonials = () => {
   const testimonials: Testimonial[] = [
     {
+      quote: "What sets Honest AI apart is their clarity and transparency. They're the only AI consulting company we've worked with that hit every milestone—and the results speak for themselves.",
+      author: "Aisha Patel",
+      position: "VP of Innovation",
+      company: "Global Retail Inc."
+    },
+    {
       quote: "We've worked with several AI vendors before, but honestAI was the first to actually deliver what they promised in the timeframe they committed to. Their agent simplified our customer service workflow and reduced response times by 65%.",
       author: "Sarah Johnson",
       position: "Director of Operations",
@@ -22,12 +28,6 @@ const Testimonials = () => {
       author: "Michael Chen",
       position: "CTO",
       company: "InsureNow Group"
-    },
-    {
-      quote: "What sets honestAI apart is their commitment to transparency. They're not selling magic - they're building practical AI solutions that solve real business problems. Our agent has exceeded our expectations in every way.",
-      author: "Aisha Patel",
-      position: "VP of Innovation",
-      company: "Global Retail Inc."
     },
   ];
 
@@ -52,7 +52,7 @@ const Testimonials = () => {
             What Our Clients Say
           </h2>
           <p className="text-lg text-muted-foreground">
-            Real feedback from businesses using our AI agents in production.
+            Real feedback from businesses using our AI solutions in production.
           </p>
         </div>
 

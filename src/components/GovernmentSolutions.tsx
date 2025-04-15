@@ -1,5 +1,5 @@
 
-import { ShieldCheck, Database, Users, Lock } from 'lucide-react';
+import { ShieldCheck, Database, Users, Lock, CheckCircle } from 'lucide-react';
 
 const SolutionCard = ({ 
   icon, 
@@ -23,23 +23,23 @@ const GovernmentSolutions = () => {
   const solutions = [
     {
       icon: <ShieldCheck className="h-6 w-6" />,
-      title: "Compliance & Security",
-      description: "FedRAMP and CMMC-compliant AI systems that meet strict government security requirements while delivering innovative capabilities."
+      title: "FedRAMP-Compliant AI Systems",
+      description: "We develop cloud-ready AI applications aligned with FedRAMP requirements for federal-level deployment and maximum security."
     },
     {
       icon: <Database className="h-6 w-6" />,
-      title: "Data Processing Automation",
-      description: "Dramatically reduce manual data processing with AI agents that can analyze documents, extract insights, and automate workflows."
+      title: "AI for Data Processing Automation",
+      description: "Use AI to extract, sort, and process large volumes of structured and unstructured data, reducing time and improving accuracy."
     },
     {
       icon: <Users className="h-6 w-6" />,
-      title: "Citizen Service Agents",
-      description: "Improve constituent services with AI agents that can handle inquiries, provide information, and guide citizens through processes."
+      title: "Citizen-Facing AI Chatbots",
+      description: "Deploy AI chatbots to improve citizen experiences, reduce service backlogs, and automate public inquiries efficiently."
     },
     {
       icon: <Lock className="h-6 w-6" />,
-      title: "Secure Operations",
-      description: "Custom AI solutions with rigorous security controls designed specifically for sensitive government operations."
+      title: "End-to-End AI Risk Management",
+      description: "Our solutions include model monitoring, performance auditing, and built-in safeguards for long-term compliance and security."
     }
   ];
 
@@ -51,10 +51,10 @@ const GovernmentSolutions = () => {
             Government Solutions
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Trusted AI for Public Sector
+            AI Solutions That Meet the Highest Security Standards
           </h2>
           <p className="text-lg text-muted-foreground">
-            Secure, compliant, and effective AI solutions designed specifically for government agencies and public sector organizations.
+            We specialize in secure, scalable, and compliant AI solutions for government agencies and public sector organizations.
           </p>
         </div>
 
@@ -73,16 +73,31 @@ const GovernmentSolutions = () => {
           <h3 className="text-2xl font-semibold mb-4 text-center">Government Certifications</h3>
           <div className="flex flex-wrap justify-center gap-8 items-center">
             <div className="flex flex-col items-center">
-              <div className="text-4xl font-bold text-primary mb-2">FedRAMP</div>
-              <p className="text-sm text-muted-foreground text-center">Compliant Solutions</p>
-            </div>
-            <div className="flex flex-col items-center">
               <div className="text-4xl font-bold text-primary mb-2">CMMC</div>
               <p className="text-sm text-muted-foreground text-center">Level 3 Certified</p>
             </div>
             <div className="flex flex-col items-center">
+              <div className="text-4xl font-bold text-primary mb-2">FedRAMP</div>
+              <p className="text-sm text-muted-foreground text-center">Compliant Solutions</p>
+            </div>
+            <div className="flex flex-col items-center">
               <div className="text-4xl font-bold text-primary mb-2">NIST</div>
               <p className="text-sm text-muted-foreground text-center">800-53 Standards</p>
+            </div>
+          </div>
+
+          <div className="mt-8 space-y-3">
+            <div className="flex items-start gap-3">
+              <CheckCircle className="h-6 w-6 text-primary mt-0.5 shrink-0" />
+              <p className="text-muted-foreground">All products developed according to federal security guidelines</p>
+            </div>
+            <div className="flex items-start gap-3">
+              <CheckCircle className="h-6 w-6 text-primary mt-0.5 shrink-0" />
+              <p className="text-muted-foreground">Rigorous audit trails and security documentation provided</p>
+            </div>
+            <div className="flex items-start gap-3">
+              <CheckCircle className="h-6 w-6 text-primary mt-0.5 shrink-0" />
+              <p className="text-muted-foreground">Expertise in handling sensitive government data and systems</p>
             </div>
           </div>
         </div>
