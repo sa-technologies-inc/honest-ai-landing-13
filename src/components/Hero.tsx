@@ -53,8 +53,8 @@ const Hero = () => {
           </div>
         </div>
         
-        {/* Scroll Indicator - Fixed positioning to avoid overlap */}
-        <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 animate-bounce">
+        {/* Scroll Indicator - Fixed positioning and moved to the very bottom of the viewport */}
+        <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 animate-bounce">
           <a href="#services" aria-label="Scroll down">
             <ArrowDown className="h-8 w-8 text-muted-foreground/50" />
           </a>
