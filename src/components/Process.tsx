@@ -1,5 +1,5 @@
 
-import { Search, PenTool, Code, RocketLaunch, CheckCircle } from 'lucide-react';
+import { Search, PenTool, Code, Rocket, CheckCircle } from 'lucide-react';
 
 const ProcessStep = ({ 
   number, 
@@ -53,7 +53,7 @@ const Process = () => {
     {
       title: "Delivery, Launch & Support",
       description: "Within 4 weeks, your AI agent is delivered, tested, and deployed. We also provide full documentation, training, and up to 90 days of support depending on your plan.",
-      icon: <RocketLaunch className="h-5 w-5 text-primary" />
+      icon: <Rocket className="h-5 w-5 text-primary" />
     }
   ];
 

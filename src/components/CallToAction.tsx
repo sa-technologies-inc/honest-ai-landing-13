@@ -1,6 +1,6 @@
 
 import { Button } from '@/components/ui/button';
-import { RocketLaunch } from 'lucide-react';
+import { Rocket } from 'lucide-react';
 
 const CallToAction = () => {
   return (
@@ -18,7 +18,7 @@ const CallToAction = () => {
               href="#contact" 
               className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-y-[-2px]"
             >
-              <RocketLaunch className="mr-2 h-5 w-5" />
+              <Rocket className="mr-2 h-5 w-5" />
               Get Started Now
             </a>
           </div>
