@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -123,11 +122,11 @@ const MessagesPanel = () => {
             {messages.map((message) => (
               <div 
                 key={message.id} 
-                className={`flex ${message.sender === 'client' ? 'justify-end' : 'justify-start'}`}
+                className={`flex ${message.sender === "agency" ? "justify-end" : "justify-start"} mb-4`}
               >
-                <div className={`flex max-w-[80%] ${message.sender === 'client' ? 'flex-row-reverse' : 'flex-row'}`}>
-                  {message.sender === 'agency' && (
-                    <Avatar className={`h-8 w-8 ${message.sender === 'client' ? 'ml-2' : 'mr-2'}`}>
+                <div className={`flex max-w-[80%] ${message.sender === "agency" ? "flex-row-reverse" : "flex-row"}`}>
+                  {message.sender === "agency" && (
+                    <Avatar className={`h-8 w-8 ${message.sender === "client" ? "ml-2" : "mr-2"}`}>
                       <AvatarImage src={message.avatar} alt="Avatar" />
                       <AvatarFallback>PM</AvatarFallback>
                     </Avatar>
@@ -135,14 +134,14 @@ const MessagesPanel = () => {
                   
                   <div 
                     className={`rounded-lg p-3 ${
-                      message.sender === 'client' 
+                      message.sender === "client" 
                         ? 'bg-primary text-primary-foreground' 
                         : 'bg-secondary text-secondary-foreground'
                     }`}
                   >
                     <p>{message.content}</p>
                     <p className={`text-right text-xs ${
-                      message.sender === 'client' 
+                      message.sender === "client" 
                         ? 'text-primary-foreground/80' 
                         : 'text-secondary-foreground/80'
                     }`}>

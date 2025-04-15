@@ -44,6 +44,9 @@ const Navbar = () => {
             <a href="#process" className="text-sm font-medium hover:text-primary transition-colors">
               Our Process
             </a>
+            <a href="#government" className="text-sm font-medium hover:text-primary transition-colors">
+              Government Solutions
+            </a>
             <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">
               Pricing
             </a>
@@ -56,12 +59,6 @@ const Navbar = () => {
             >
               Get Started
             </a>
-            <Link 
-              to="/login" 
-              className="inline-flex h-10 items-center justify-center rounded-full bg-secondary px-6 text-sm font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-secondary/80"
-            >
-              Client Login
-            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -94,6 +91,13 @@ const Navbar = () => {
               Our Process
             </a>
             <a 
+              href="#government" 
+              className="text-lg font-medium hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Government Solutions
+            </a>
+            <a 
               href="#pricing" 
               className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
@@ -114,13 +118,6 @@ const Navbar = () => {
             >
               Get Started
             </a>
-            <Link 
-              to="/login"
-              className="inline-flex h-12 items-center justify-center rounded-full bg-secondary px-8 text-base font-medium text-secondary-foreground shadow-sm transition-colors hover:bg-secondary/80"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Client Login
-            </Link>
           </nav>
         </div>
       )}

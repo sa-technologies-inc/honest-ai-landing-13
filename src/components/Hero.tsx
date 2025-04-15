@@ -1,6 +1,5 @@
 
 import { ArrowDown, Clock, Shield, MessageSquare, FileCheck } from 'lucide-react';
-import { Link } from 'react-router-dom';
 
 const Hero = () => {
   return (
@@ -31,23 +30,11 @@ const Hero = () => {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a 
-              href="#services" 
+              href="#contact" 
               className="animate-fade-in inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-y-[-2px]"
             >
-              Our Services
+              Get Started
             </a>
-            <a 
-              href="#government" 
-              className="animate-fade-in inline-flex h-12 items-center justify-center rounded-full bg-secondary px-8 text-base font-medium text-secondary-foreground shadow-sm transition-all duration-300 hover:bg-secondary/80"
-            >
-              Government Solutions
-            </a>
-            <Link 
-              to="/login" 
-              className="animate-fade-in inline-flex h-12 items-center justify-center rounded-full bg-white border border-gray-200 px-8 text-base font-medium text-gray-800 shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-y-[-2px]"
-            >
-              Client Login
-            </Link>
           </div>
         </div>
         
@@ -70,8 +57,8 @@ const Hero = () => {
           </div>
           <div className="bg-white/80 backdrop-blur-sm p-4 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in" style={{ animationDelay: "300ms" }}>
             <MessageSquare className="h-6 w-6 text-primary mb-2" />
-            <h3 className="font-medium mb-1">Clear Communication</h3>
-            <p className="text-sm text-muted-foreground">No jargon or hype</p>
+            <h3 className="font-medium mb-1">No-BS Approach</h3>
+            <p className="text-sm text-muted-foreground">Clear communication & feedback</p>
           </div>
         </div>
         
