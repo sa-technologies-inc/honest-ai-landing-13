@@ -18,9 +18,6 @@ const ProcessStep = ({
   onClick: () => void
 }) => (
   <div className="relative">
-    {number < 4 && (
-      <div className={`absolute left-9 top-9 h-full w-px ${isActive ? 'bg-white/40' : 'bg-white/20'}`} />
-    )}
     <div 
       className={`flex items-start gap-4 group cursor-pointer transition-all duration-300 ${isActive ? 'scale-105' : ''}`}
       onClick={onClick}
@@ -126,10 +123,9 @@ const Process = () => {
           <div className="relative bg-blue-800/50 backdrop-blur-sm rounded-2xl p-8 border border-white/10 shadow-lg overflow-hidden transition-all duration-300 hover:border-white/30">
             <h3 className="text-2xl font-semibold mb-6 text-center text-white">Transparency Guarantee</h3>
             
-            <div className="space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40 cursor-pointer"
-                onClick={() => window.open('#pricing', '_self')}
+                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
                 <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
                 <div>
@@ -139,8 +135,7 @@ const Process = () => {
               </div>
               
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40 cursor-pointer"
-                onClick={() => window.open('#process', '_self')}
+                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
                 <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
                 <div>
@@ -150,7 +145,7 @@ const Process = () => {
               </div>
               
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40 cursor-pointer"
+                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
                 <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
                 <div>
@@ -160,8 +155,7 @@ const Process = () => {
               </div>
               
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40 cursor-pointer"
-                onClick={() => window.open('#contact', '_self')}
+                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
                 <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
                 <div>

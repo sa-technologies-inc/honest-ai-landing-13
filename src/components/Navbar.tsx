@@ -39,7 +39,7 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">
-              Services
+              Why Choose Us
             </a>
             <a href="#process" className="text-sm font-medium hover:text-primary transition-colors">
               Our Process
@@ -81,7 +81,7 @@ const Navbar = () => {
               className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
-              Services
+              Why Choose Us
             </a>
             <a 
               href="#process" 

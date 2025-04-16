@@ -17,7 +17,7 @@ const Hero = () => {
           </span>
           
           <h1 className="animate-slide-down text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 text-balance">
-            AI Consulting Services That <span className="text-primary">Deliver</span> Real Results
+            <span className="text-primary">AI Consulting Services</span> That Deliver Real Results
           </h1>
           
           <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto">
@@ -54,7 +54,7 @@ const Hero = () => {
         </div>
         
         {/* Scroll Indicator - Fixed positioning and moved to the very bottom of the viewport */}
-        <div className="absolute bottom-16 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <div className="absolute left-1/2 transform -translate-x-1/2 animate-bounce" style={{ bottom: "5rem" }}>
           <a href="#services" aria-label="Scroll down">
             <ArrowDown className="h-8 w-8 text-muted-foreground/50" />
           </a>
