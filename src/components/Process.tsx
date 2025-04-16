@@ -121,47 +121,35 @@ const Process = () => {
 
         <div className="mt-16 max-w-xl mx-auto">
           <div className="relative bg-blue-800/50 backdrop-blur-sm rounded-2xl p-8 border border-white/10 shadow-lg overflow-hidden transition-all duration-300 hover:border-white/30">
-            <h3 className="text-2xl font-semibold mb-6 text-center text-white">Transparency Guarantee</h3>
+            <h3 className="text-2xl font-semibold mb-6 text-center text-white">Transparency Guaranteed</h3>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
+                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
-                <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-medium text-white">No hidden costs or surprise fees</p>
-                  <p className="text-sm text-white/80 mt-1">Fixed pricing with all deliverables clearly defined up front</p>
-                </div>
+                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
+                <p className="font-medium text-white text-sm">No hidden costs or surprise fees</p>
               </div>
               
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
+                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
-                <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-medium text-white">Weekly progress updates</p>
-                  <p className="text-sm text-white/80 mt-1">Showing exactly what's been accomplished and what's next</p>
-                </div>
+                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
+                <p className="font-medium text-white text-sm">Weekly progress updates</p>
               </div>
               
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
+                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
-                <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-medium text-white">Clear, jargon-free communication</p>
-                  <p className="text-sm text-white/80 mt-1">We explain complex concepts in simple terms you can understand</p>
-                </div>
+                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
+                <p className="font-medium text-white text-sm">Clear, jargon-free communication</p>
               </div>
               
               <div 
-                className="flex items-start gap-3 p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
+                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
               >
-                <CheckCircle className="h-6 w-6 text-white mt-0.5 shrink-0" />
-                <div>
-                  <p className="font-medium text-white">Money-back guarantee</p>
-                  <p className="text-sm text-white/80 mt-1">If we don't deliver within the promised timeframe</p>
-                </div>
+                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
+                <p className="font-medium text-white text-sm">Money-back guarantee</p>
               </div>
             </div>
           </div>

@@ -1,5 +1,5 @@
 
-import { ShieldCheck, Database, Users, Lock, CheckCircle } from 'lucide-react';
+import { ShieldCheck, Database, Users, Lock } from 'lucide-react';
 
 const SolutionCard = ({ 
   icon, 
@@ -67,39 +67,6 @@ const GovernmentSolutions = () => {
               description={solution.description}
             />
           ))}
-        </div>
-        
-        <div className="mt-16 max-w-3xl mx-auto bg-background rounded-2xl p-8 border border-border shadow-sm">
-          <h3 className="text-2xl font-semibold mb-4 text-center">Government Certifications</h3>
-          <div className="flex flex-wrap justify-center gap-8 items-center">
-            <div className="flex flex-col items-center">
-              <div className="text-4xl font-bold text-primary mb-2">CMMC</div>
-              <p className="text-sm text-muted-foreground text-center">Level 3 Certified</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="text-4xl font-bold text-primary mb-2">FedRAMP</div>
-              <p className="text-sm text-muted-foreground text-center">Compliant Solutions</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="text-4xl font-bold text-primary mb-2">NIST</div>
-              <p className="text-sm text-muted-foreground text-center">800-53 Standards</p>
-            </div>
-          </div>
-
-          <div className="mt-8 space-y-3">
-            <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-primary mt-0.5 shrink-0" />
-              <p className="text-muted-foreground">All products developed according to federal security guidelines</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-primary mt-0.5 shrink-0" />
-              <p className="text-muted-foreground">Rigorous audit trails and security documentation provided</p>
-            </div>
-            <div className="flex items-start gap-3">
-              <CheckCircle className="h-6 w-6 text-primary mt-0.5 shrink-0" />
-              <p className="text-muted-foreground">Expertise in handling sensitive government data and systems</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

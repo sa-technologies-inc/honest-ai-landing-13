@@ -61,7 +61,9 @@ const Pricing = () => {
         "2 core functionalities",
         "4-week delivery timeline",
         "30 days of post-launch support",
-        "Basic documentation and training"
+        "Basic documentation and training",
+        "Email support",
+        "Quarterly performance review"
       ],
       isPopular: false
     },
@@ -75,7 +77,8 @@ const Pricing = () => {
         "4-week accelerated delivery",
         "90 days of priority support",
         "Comprehensive documentation",
-        "Team onboarding and training"
+        "Team onboarding and training",
+        "Regular performance reports"
       ],
       isPopular: true
     },
@@ -89,7 +92,8 @@ const Pricing = () => {
         "Dedicated project manager",
         "Service-level agreements (SLAs)",
         "Regular performance reviews",
-        "White-labeled solution available"
+        "White-labeled solution available",
+        "Security compliance documentation"
       ],
       isPopular: false
     }
@@ -121,12 +125,6 @@ const Pricing = () => {
               isPopular={plan.isPopular}
             />
           ))}
-        </div>
-
-        <div className="mt-16 max-w-3xl mx-auto text-center">
-          <p className="text-muted-foreground">
-            All prices include full-cycle development: consultation, design, coding, testing, and onboarding. Need something different? Contact us for a custom quote.
-          </p>
         </div>
       </div>
     </section>

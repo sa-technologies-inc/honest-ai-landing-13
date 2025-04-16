@@ -21,13 +21,13 @@ const Testimonials = () => {
       quote: "We've worked with several AI vendors before, but honestAI was the first to actually deliver what they promised in the timeframe they committed to. Their agent simplified our customer service workflow and reduced response times by 65%.",
       author: "Sarah Johnson",
       position: "Director of Operations",
-      company: "TechSmart Solutions"
+      company: "Technology Company"
     },
     {
       quote: "The 4-week timeline seemed impossible, but the team delivered a fully functional AI agent that has transformed how we process insurance claims. Their honest approach to AI development was refreshing.",
       author: "Michael Chen",
       position: "CTO",
-      company: "InsureNow Group"
+      company: "Insurance Company"
     },
   ];
 
