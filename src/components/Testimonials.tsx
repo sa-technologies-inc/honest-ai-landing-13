@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { ChevronLeft, ChevronRight, Quote } from 'lucide-react';
 
@@ -12,7 +11,7 @@ interface Testimonial {
 const Testimonials = () => {
   const testimonials: Testimonial[] = [
     {
-      quote: "What sets Honest AI apart is their clarity and transparency. They're the only AI consulting company we've worked with that hit every milestone—and the results speak for themselves.",
+      quote: "What sets Honest AI apart is their clarity and transparency. They're the only AI agent development company we've worked with that hit every milestone—and the results speak for themselves.",
       author: "Aisha Patel",
       position: "VP of Innovation",
       company: "Global Retail Inc."

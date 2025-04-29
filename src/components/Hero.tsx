@@ -17,7 +17,7 @@ const Hero = () => {
           </span>
           
           <h1 className="animate-slide-down text-4xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight mb-6 text-balance">
-            <span className="text-primary">AI Consulting Services</span> That Deliver Results
+            <span className="text-primary">AI Agent Services</span> That Deliver Results
           </h1>
           
           <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto">
@@ -25,7 +25,7 @@ const Hero = () => {
           </p>
           
           <p className="animate-fade-in text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-            No bloated timelines. No inflated budgets. Just practical, transparent AI consulting services with measurable outcomes.
+            No bloated timelines. No inflated budgets. Just practical, transparent AI agent services with measurable outcomes.
           </p>
         </div>
         

@@ -8,6 +8,7 @@ import Testimonials from '@/components/Testimonials';
 import GovernmentSolutions from '@/components/GovernmentSolutions';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import DownloadLogo from '@/components/DownloadLogo';
 
 const Index = () => {
   return (
@@ -19,6 +20,7 @@ const Index = () => {
       <Pricing />
       <GovernmentSolutions />
       <Testimonials />
+      <DownloadLogo />
       <Contact />
       <Footer />
     </main>
