@@ -1,16 +1,33 @@
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Calendar, ArrowLeft } from 'lucide-react';
+import { Calendar, ArrowLeft, Share, Clock, Bookmark, BookmarkCheck } from 'lucide-react';
+import { AspectRatio } from '@/components/ui/aspect-ratio';
+import { Card, CardContent } from '@/components/ui/card';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel';
 
 // Blog data
 const blogPosts = {
   "custom-ai-solutions-4-week-mvp": {
     title: "How Custom AI Solutions Are Transforming Business Operations: A 4-Week MVP Journey from Concept to Reality",
     date: "April 25, 2025",
+    author: "Honest AI Team",
+    readTime: "8 min read",
     coverImage: "https://images.unsplash.com/photo-1677442135167-fbacb02ae72d?q=80&w=1932&auto=format&fit=crop",
+    relatedImages: [
+      "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1740&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1740&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1740&auto=format&fit=crop"
+    ],
+    tags: ["Artificial Intelligence", "MVP Development", "Business Operations", "Digital Transformation"],
     content: [
       {
         type: "heading",
@@ -304,6 +321,63 @@ const blogPosts = {
 const BlogPost = () => {
   const { slug } = useParams();
   const post = slug ? blogPosts[slug] : null;
+  const [isBookmarked, setIsBookmarked] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  
+  // Track scroll position for table of contents highlighting
+  useEffect(() => {
+    const handleScroll = () => {
+      const headings = document.querySelectorAll('h2, h3');
+      if (headings.length === 0) return;
+      
+      // Find the current section in view
+      let current = "";
+      headings.forEach((heading) => {
+        const top = heading.getBoundingClientRect().top;
+        if (top < 200) {
+          current = heading.id;
+        }
+      });
+      
+      setActiveSection(current);
+    };
+    
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  // Generate table of contents from headings
+  const generateTableOfContents = (content) => {
+    const toc = [];
+    content.forEach((item) => {
+      if (item.type === "heading") {
+        const id = item.text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        toc.push({
+          id,
+          text: item.text,
+          level: item.level || 2
+        });
+      }
+    });
+    return toc;
+  };
+
+  const handleBookmark = () => {
+    setIsBookmarked(!isBookmarked);
+  };
+
+  const handleShare = () => {
+    if (navigator.share) {
+      navigator.share({
+        title: post?.title,
+        url: window.location.href,
+      }).catch(console.error);
+    } else {
+      // Fallback - copy to clipboard
+      navigator.clipboard.writeText(window.location.href);
+      alert("Link copied to clipboard!");
+    }
+  };
 
   if (!post) {
     return (
@@ -317,34 +391,40 @@ const BlogPost = () => {
     );
   }
 
+  const toc = generateTableOfContents(post.content);
+
   const renderContent = (content) => {
     return content.map((item, index) => {
       switch (item.type) {
         case 'heading':
+          const headingId = item.text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
           return item.level === 3 ? (
-            <h3 key={index} className="text-xl font-bold mt-8 mb-3">{item.text}</h3>
+            <h3 id={headingId} key={index} className="text-xl font-bold mt-8 mb-3 scroll-mt-28">{item.text}</h3>
           ) : (
-            <h2 key={index} className="text-2xl md:text-3xl font-bold mt-10 mb-4">{item.text}</h2>
+            <h2 id={headingId} key={index} className="text-2xl md:text-3xl font-bold mt-10 mb-4 scroll-mt-28">{item.text}</h2>
           );
         case 'paragraph':
           return <p key={index} className="my-4 text-lg leading-relaxed text-muted-foreground">{item.text}</p>;
         case 'list':
           return (
-            <ul key={index} className="my-4 list-disc pl-6 space-y-2">
+            <ul key={index} className="my-5 list-disc pl-6 space-y-2">
               {item.items.map((listItem, i) => (
-                <li key={i} className="text-lg leading-relaxed text-muted-foreground">{listItem}</li>
+                <li key={i} className="text-lg leading-relaxed text-muted-foreground">
+                  <span className="text-foreground font-medium">{listItem.split(':')[0]}</span>
+                  {listItem.includes(':') ? `: ${listItem.split(':').slice(1).join(':')}` : listItem}
+                </li>
               ))}
             </ul>
           );
         case 'cta':
           return (
-            <div key={index} className="my-8 p-6 bg-primary/10 rounded-lg text-center">
-              <p className="text-xl font-medium mb-4">{item.text}</p>
+            <div key={index} className="my-10 p-8 bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg text-center shadow-lg">
+              <p className="text-2xl font-medium mb-6">{item.text}</p>
               <a
                 href="#contact"
-                className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 py-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+                className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 py-6 text-base font-medium text-primary-foreground shadow-md transition-all hover:scale-105 hover:bg-primary/90 hover:shadow-lg"
               >
-                Contact Us
+                Contact Us Today
               </a>
             </div>
           );
@@ -359,33 +439,151 @@ const BlogPost = () => {
       <Navbar />
 
       <div 
-        className="relative w-full h-[60vh] bg-cover bg-center flex items-center"
+        className="relative w-full h-[70vh] bg-cover bg-center flex items-center"
         style={{ backgroundImage: `url(${post.coverImage})` }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
         <div className="container mx-auto px-4 relative z-10">
-          <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white max-w-3xl">{post.title}</h1>
-          <div className="flex items-center text-white/80 mt-6">
-            <Calendar className="h-5 w-5 mr-2" />
-            <span className="text-lg">{post.date}</span>
+          <div className="max-w-3xl">
+            <div className="flex items-center space-x-2 text-white/80 mb-4">
+              {post.tags.map((tag, index) => (
+                <span key={index} className="px-3 py-1 text-xs rounded-full bg-white/10 backdrop-blur-sm">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white max-w-3xl leading-tight">{post.title}</h1>
+            <div className="flex flex-wrap items-center text-white/90 mt-6 gap-4">
+              <div className="flex items-center">
+                <Calendar className="h-5 w-5 mr-2" />
+                <span className="text-lg">{post.date}</span>
+              </div>
+              <div className="flex items-center">
+                <Clock className="h-5 w-5 mr-2" />
+                <span className="text-lg">{post.readTime}</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
-      <main className="flex-grow py-16">
+      <main className="flex-grow py-16 bg-background">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto">
-            <Link 
-              to="/blogs" 
-              className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors"
-            >
-              <ArrowLeft className="h-4 w-4 mr-2" />
-              Back to blogs
-            </Link>
+          <div className="lg:flex lg:gap-12">
+            {/* Left sidebar - Table of Contents */}
+            <div className="hidden lg:block w-64 sticky top-28 self-start max-h-[calc(100vh-8rem)] overflow-auto">
+              <div className="bg-muted/30 p-6 rounded-lg shadow-sm">
+                <h4 className="text-lg font-bold mb-4">Table of Contents</h4>
+                <nav>
+                  <ul className="space-y-2">
+                    {toc.map((heading) => (
+                      <li key={heading.id} className="my-1">
+                        <a 
+                          href={`#${heading.id}`}
+                          className={`block py-1 pl-${heading.level === 3 ? '4' : '0'} border-l-2 transition-colors hover:text-primary ${
+                            activeSection === heading.id 
+                              ? 'border-primary text-primary font-medium'
+                              : 'border-transparent text-muted-foreground'
+                          }`}
+                        >
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              </div>
+            </div>
+            
+            {/* Main content */}
+            <div className="flex-1">
+              <div className="max-w-3xl mx-auto">
+                <Link 
+                  to="/blogs" 
+                  className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors"
+                >
+                  <ArrowLeft className="h-4 w-4 mr-2" />
+                  Back to blogs
+                </Link>
 
-            <article className="prose prose-lg max-w-none">
-              {renderContent(post.content)}
-            </article>
+                {/* Author info */}
+                <div className="flex items-center justify-between mb-8 pb-6 border-b border-border">
+                  <div className="flex items-center">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                      <span className="font-bold text-primary">HA</span>
+                    </div>
+                    <div>
+                      <p className="font-medium">{post.author}</p>
+                      <p className="text-sm text-muted-foreground">AI Solutions Specialist</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <button 
+                      onClick={handleBookmark} 
+                      className="p-2 rounded-full hover:bg-muted transition-colors"
+                      aria-label={isBookmarked ? "Remove bookmark" : "Bookmark this article"}
+                    >
+                      {isBookmarked ? <BookmarkCheck className="h-5 w-5" /> : <Bookmark className="h-5 w-5" />}
+                    </button>
+                    <button 
+                      onClick={handleShare}
+                      className="p-2 rounded-full hover:bg-muted transition-colors"
+                      aria-label="Share this article"
+                    >
+                      <Share className="h-5 w-5" />
+                    </button>
+                  </div>
+                </div>
+
+                <article className="prose prose-lg max-w-none">
+                  {renderContent(post.content)}
+                </article>
+
+                {/* Related Images Carousel */}
+                {post.relatedImages && post.relatedImages.length > 0 && (
+                  <div className="my-12">
+                    <h3 className="text-2xl font-bold mb-6">Related Visuals</h3>
+                    <Carousel className="w-full">
+                      <CarouselContent>
+                        {post.relatedImages.map((img, idx) => (
+                          <CarouselItem key={idx}>
+                            <div className="p-1">
+                              <Card>
+                                <CardContent className="p-0">
+                                  <AspectRatio ratio={16/9}>
+                                    <img 
+                                      src={img} 
+                                      alt={`AI Solutions visual ${idx + 1}`}
+                                      className="rounded-md object-cover w-full h-full"
+                                    />
+                                  </AspectRatio>
+                                </CardContent>
+                              </Card>
+                            </div>
+                          </CarouselItem>
+                        ))}
+                      </CarouselContent>
+                      <CarouselPrevious className="md:-left-8" />
+                      <CarouselNext className="md:-right-8" />
+                    </Carousel>
+                  </div>
+                )}
+                
+                {/* Tags */}
+                <div className="mt-12">
+                  <h3 className="text-lg font-medium mb-4">Tags:</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {post.tags.map((tag, index) => (
+                      <Link key={index} to={`/blogs/tag/${tag.toLowerCase().replace(/\s+/g, '-')}`}>
+                        <div className="px-4 py-2 bg-muted rounded-full text-sm hover:bg-muted/70 transition-colors">
+                          {tag}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </main>
