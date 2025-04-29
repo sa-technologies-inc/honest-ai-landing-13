@@ -15,11 +15,6 @@ const blogPosts = {
     readTime: '5 min read',
     category: 'AI Development',
     image: '/placeholder.svg',
-    author: {
-      name: 'Alex Rodriguez',
-      avatar: '/placeholder.svg',
-      bio: 'Alex has 10+ years of experience in developing AI solutions for enterprises and startups. He specializes in rapid prototyping and production-ready AI systems.'
-    },
     content: [
       {
         type: "heading",
@@ -302,18 +297,6 @@ const blogPosts = {
         type: "paragraph",
         text: "Want to explore what a 4-week MVP sprint could look like for your team?"
       }
-    ],
-    relatedPosts: [
-      {
-        slug: 'enterprise-ai-security',
-        title: 'Enterprise-Grade Security for AI Applications',
-        image: '/placeholder.svg'
-      },
-      {
-        slug: 'ai-in-government',
-        title: 'How Government Agencies Are Using AI to Improve Public Services',
-        image: '/placeholder.svg'
-      }
     ]
   }
 };
@@ -385,19 +368,6 @@ const BlogPost = () => {
               />
             </div>
             
-            {/* Author */}
-            <div className="flex items-center gap-4 p-4 border border-border rounded-lg mb-8 bg-card/50">
-              <img 
-                src={post.author.avatar} 
-                alt={post.author.name} 
-                className="w-16 h-16 rounded-full object-cover" 
-              />
-              <div>
-                <p className="font-medium">{post.author.name}</p>
-                <p className="text-sm">{post.author.bio}</p>
-              </div>
-            </div>
-            
             {/* Social Sharing */}
             <div className="flex justify-end gap-2 mb-8">
               <Button variant="outline" size="sm" className="gap-1">
@@ -438,34 +408,9 @@ const BlogPost = () => {
               <h3 className="text-xl font-semibold mb-3">Ready to build your AI solution in 4 weeks?</h3>
               <p className="mb-4">Contact us today to discuss how our rapid development approach can help you achieve your AI goals quickly and effectively.</p>
               <Button asChild>
-                <a href="#contact">Get Started</a>
+                <a href="/#contact">Get Started</a>
               </Button>
             </div>
-            
-            {/* Related Posts */}
-            {post.relatedPosts && post.relatedPosts.length > 0 && (
-              <div className="mt-12">
-                <h3 className="text-xl font-semibold mb-6">Related Articles</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {post.relatedPosts.map((relatedPost) => (
-                    <a 
-                      key={relatedPost.slug} 
-                      href={`/blogs/${relatedPost.slug}`}
-                      className="group flex gap-4 items-center p-4 rounded-lg border border-border hover:border-primary/20 transition-all hover:bg-card"
-                    >
-                      <img 
-                        src={relatedPost.image} 
-                        alt={relatedPost.title} 
-                        className="w-16 h-16 rounded object-cover"
-                      />
-                      <h4 className="font-medium group-hover:text-primary transition-colors">
-                        {relatedPost.title}
-                      </h4>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            )}
             
             {/* Navigation */}
             <div className="mt-12 flex justify-between">
