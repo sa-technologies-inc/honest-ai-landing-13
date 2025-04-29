@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -79,16 +80,7 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
           <p className="text-muted-foreground line-clamp-3 mb-4">
             {post.description}
           </p>
-          <div className="flex items-center gap-3">
-            <img 
-              src={post.author.avatar} 
-              alt={post.author.name} 
-              className="w-8 h-8 rounded-full object-cover" 
-            />
-            <div>
-              <p className="text-sm font-medium">{post.author.name}</p>
-            </div>
-          </div>
+          {/* Author section removed */}
         </div>
       </div>
     </Link>
