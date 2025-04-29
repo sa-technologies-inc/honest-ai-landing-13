@@ -1,61 +1,68 @@
 
-import React, { useState, useEffect } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Calendar, ArrowLeft, Share, Clock, Bookmark, BookmarkCheck } from 'lucide-react';
-import { AspectRatio } from '@/components/ui/aspect-ratio';
-import { Card, CardContent } from '@/components/ui/card';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
+import { CalendarIcon, ClockIcon, BookmarkIcon, ShareIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useEffect } from 'react';
 
-// Blog data
+// Blog post content
 const blogPosts = {
-  "custom-ai-solutions-4-week-mvp": {
-    title: "How Custom AI Solutions Are Transforming Business Operations: A 4-Week MVP Journey from Concept to Reality",
-    date: "April 25, 2025",
-    author: "Honest AI Team",
-    readTime: "8 min read",
-    coverImage: "https://images.unsplash.com/photo-1677442135167-fbacb02ae72d?q=80&w=1932&auto=format&fit=crop",
-    relatedImages: [
-      "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1740&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1740&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1740&auto=format&fit=crop"
-    ],
-    tags: ["Artificial Intelligence", "MVP Development", "Business Operations", "Digital Transformation"],
+  'custom-ai-solutions-4-week-mvp': {
+    title: 'Custom AI Solutions: How to Build a Working MVP in Just 4 Weeks',
+    description: 'Learn how our agile approach to AI development delivers functional AI solutions in a fraction of the time of traditional consulting engagements.',
+    date: 'April 25, 2025',
+    readTime: '5 min read',
+    category: 'AI Development',
+    image: '/placeholder.svg',
+    author: {
+      name: 'Alex Rodriguez',
+      title: 'Lead AI Engineer',
+      avatar: '/placeholder.svg',
+      bio: 'Alex has 10+ years of experience in developing AI solutions for enterprises and startups. He specializes in rapid prototyping and production-ready AI systems.'
+    },
     content: [
       {
         type: "heading",
-        text: "Introduction: AI That Moves Fast — and Works"
+        text: "Introduction"
       },
       {
         type: "paragraph",
-        text: "The world doesn't need more hype about artificial intelligence. It needs working, tangible, value-delivering solutions. For many business leaders, the promise of AI is clear: automation, smarter decisions, better customer experiences. But the path from concept to actual impact often feels fuzzy, complex, and out of reach."
+        text: "In the rapidly evolving landscape of artificial intelligence, businesses need solutions that can be implemented quickly to stay competitive. Yet many AI projects take months or even years to move from concept to deployment, often resulting in solutions that are outdated before they ever reach production."
       },
       {
         type: "paragraph",
-        text: "That's why more organizations are turning to AI MVPs — fast, focused experiments designed to prove value in just weeks, not months. This blog explores a field-tested, replicable 4-week journey to bring a custom AI idea to life. These insights are inspired by strategic frameworks developed at Honest AI (Powered by SAT Labs), where creating a functional MVP or PoC within 4 weeks is a core execution strategy."
+        text: "At HonestAI, we've developed a methodology that allows us to deliver custom AI solutions in just 4 weeks. This isn't about cutting corners or delivering half-baked products—it's about focusing on what matters most: creating functional AI systems that solve real business problems efficiently."
       },
       {
         type: "heading",
-        text: "Why MVPs Are the Smartest Way to Build Custom AI"
+        text: "Why Traditional AI Development Takes So Long"
       },
       {
         type: "paragraph",
-        text: "AI projects are infamous for their failure rates. Long timelines, unclear ROI, and misalignment between technical teams and business stakeholders often stall progress. A full-scale rollout without proof-of-value is a high-risk gamble."
+        text: "Before diving into our approach, it's worth understanding why AI projects typically take so long to complete:"
+      },
+      {
+        type: "list",
+        items: [
+          "Scope creep and unclear requirements",
+          "Overemphasis on theoretical perfection over practical utility",
+          "Complex approval processes and bureaucratic overhead",
+          "Too much focus on infrastructure instead of business logic",
+          "Data quality issues discovered late in the process"
+        ]
+      },
+      {
+        type: "heading",
+        text: "Our 4-Week Development Model"
       },
       {
         type: "paragraph",
-        text: "Enter the MVP: the leanest, fastest way to validate whether your AI idea has legs."
+        text: "Our approach breaks down the development process into four distinct weeks, each with a specific focus:"
       },
       {
-        type: "paragraph",
-        text: "An AI MVP allows teams to:"
+        type: "subheading",
+        text: "Week 1: Discovery & Definition"
       },
       {
         type: "list",
@@ -63,256 +70,118 @@ const blogPosts = {
           "Test specific hypotheses (\"Can we automate this process?\")",
           "Explore model feasibility with real or synthetic data",
           "Engage business users early for feedback",
-          "Build confidence across the organization"
+          "Define clear success metrics and evaluation criteria",
+          "Establish the minimum feature set for a valuable MVP"
         ]
       },
       {
-        type: "paragraph",
-        text: "And importantly, it keeps scope realistic. It isn't about building a polished product—it's about building something useful enough to answer: Should we invest more in this?"
-      },
-      {
-        type: "paragraph",
-        text: "At Honest AI (Powered by SAT Labs), we specialize in creating AI MVPs and PoCs in just 4 weeks that are fully functional and deliver tangible outcomes."
-      },
-      {
-        type: "heading",
-        text: "The 4-Week Journey: From Concept to Custom AI MVP"
-      },
-      {
-        type: "heading",
-        text: "Week 1: Discovery & Opportunity Shaping",
-        level: 3
-      },
-      {
-        type: "paragraph",
-        text: "The first step is always about asking better questions."
-      },
-      {
-        type: "paragraph",
-        text: "Which problems are costing time, money, or customer trust? Where does your team struggle with repetitive or decision-heavy work? What data already exists that could power an intelligent solution?"
-      },
-      {
-        type: "paragraph",
-        text: "This week involves:"
+        type: "subheading",
+        text: "Week 2: Prototype Development"
       },
       {
         type: "list",
         items: [
-          "Stakeholder workshops to identify AI-worthy opportunities",
-          "Data landscape audit: what do we have, what do we need?",
-          "Defining a clear success metric (e.g., \"Reduce support ticket triage time by 40%\")"
+          "Build a working prototype using rapid development tools",
+          "Focus on core functionality rather than perfect UI/UX",
+          "Integrate with existing systems via simple APIs",
+          "Implement basic error handling and monitoring",
+          "Daily check-ins with stakeholders to ensure alignment"
         ]
       },
       {
-        type: "paragraph",
-        text: "At Honest AI, week one starts with \"opportunity shaping\" — turning a vague desire for automation into a testable problem statement. By the end of the week, teams should have:"
+        type: "subheading",
+        text: "Week 3: Testing & Refinement"
       },
       {
         type: "list",
         items: [
-          "A prioritized use case",
-          "A problem-solution hypothesis",
-          "A data feasibility snapshot",
-          "A simple PoC charter"
+          "Test with real-world data and scenarios",
+          "Refine model performance and accuracy",
+          "Address critical bugs and usability issues",
+          "Document system architecture and components",
+          "Prepare deployment strategy and requirements"
+        ]
+      },
+      {
+        type: "subheading",
+        text: "Week 4: Deployment & Handover"
+      },
+      {
+        type: "list",
+        items: [
+          "Deploy solution to production environment",
+          "Conduct user training and knowledge transfer",
+          "Set up monitoring and alerting systems",
+          "Document future enhancement opportunities",
+          "Establish ongoing support and maintenance plan"
         ]
       },
       {
         type: "heading",
-        text: "Week 2: Solution Design & Technical Blueprint",
-        level: 3
+        text: "Key Success Factors"
       },
       {
         type: "paragraph",
-        text: "With the problem well-defined, it's time to design a lean, intelligent system that can test the hypothesis."
-      },
-      {
-        type: "paragraph",
-        text: "This includes:"
+        text: "Several factors make our 4-week approach possible and successful:"
       },
       {
         type: "list",
         items: [
-          "Choosing the right model approach (NLP, classification, retrieval-augmented generation, etc.)",
-          "Mapping data pipelines and input/output formats",
-          "Sketching the user interaction layer, if any (e.g., a chatbot or dashboard)"
+          "Pre-built components and accelerators for common AI tasks",
+          "Small, experienced teams with decision-making authority",
+          "Daily communication and rapid feedback loops",
+          "Focus on business value rather than technological elegance",
+          "Acceptance of the 80/20 rule—delivering the vital 80% of functionality in 20% of the time"
         ]
-      },
-      {
-        type: "paragraph",
-        text: "At Honest AI, this phase often leverages modular frameworks to speed up design: plug-and-play components for language models, annotation, and vector search. The blueprint is reviewed by both technical and business stakeholders, so that feasibility and usability are aligned early."
       },
       {
         type: "heading",
-        text: "Week 3: Build, Test & Tune",
-        level: 3
+        text: "Real-World Example: Document Processing Automation"
       },
       {
         type: "paragraph",
-        text: "Now it's time to build the MVP in earnest."
-      },
-      {
-        type: "paragraph",
-        text: "This sprint is tightly focused. Developers and data scientists collaborate to:"
+        text: "To illustrate our approach, consider a recent project for a financial services client who needed to automate their document processing workflow:"
       },
       {
         type: "list",
         items: [
-          "Preprocess and ingest sample or synthetic data",
-          "Fine-tune or connect pre-trained models",
-          "Build workflows or interfaces to simulate real usage"
+          "Week 1: We identified the document types to support (invoices, receipts, contracts), determined the key data points to extract, and set accuracy targets.",
+          "Week 2: We built a prototype using pre-trained document understanding models, customized for their specific document formats.",
+          "Week 3: We tested with 200+ real documents, refined the extraction rules, and improved accuracy from 82% to 94%.",
+          "Week 4: We deployed the solution to their cloud environment, integrated with their document management system via API, and trained their team."
         ]
       },
       {
         type: "paragraph",
-        text: "By mid-week, internal testing begins: does the AI work as expected? Does it handle edge cases reasonably? Is the output usable?"
-      },
-      {
-        type: "paragraph",
-        text: "Week three at Honest AI often includes rapid iteration loops. Test, adjust, improve — sometimes multiple times a day. Feedback is gathered from potential users to fine-tune prompts, outputs, or UX elements."
+        text: "The result? A document processing solution that reduced manual data entry by 85% and improved data accuracy by 30%, deployed and delivering value in just four weeks."
       },
       {
         type: "heading",
-        text: "Week 4: Demo, Debrief & Decide",
-        level: 3
+        text: "Conclusion"
       },
       {
         type: "paragraph",
-        text: "The final week is about surfacing insights and guiding decisions."
+        text: "Building custom AI solutions doesn't have to be a lengthy, expensive process. By focusing on business outcomes, embracing iterative development, and leveraging proven components, we can deliver working AI solutions in just 4 weeks."
       },
       {
         type: "paragraph",
-        text: "A live demo is conducted with stakeholders. The MVP is evaluated against its original success metric. Teams discuss:"
-      },
-      {
-        type: "list",
-        items: [
-          "What worked better than expected?",
-          "What were the limitations?",
-          "Should we scale, iterate, or pivot?"
-        ]
+        text: "While this approach may not be suitable for every AI challenge, particularly those requiring novel research or extremely high reliability (like medical diagnosis or autonomous vehicles), it works remarkably well for the majority of business applications."
       },
       {
         type: "paragraph",
-        text: "Debrief sessions are just as important as the demo. At Honest AI, this is where the real value crystallizes: not just in the MVP's performance, but in how clearly it informs next steps."
+        text: "Ready to see how a 4-week AI project could transform your business? Contact us today to discuss your specific needs and how our approach can help you achieve rapid results."
+      }
+    ],
+    relatedPosts: [
+      {
+        slug: 'enterprise-ai-security',
+        title: 'Enterprise-Grade Security for AI Applications',
+        image: '/placeholder.svg'
       },
       {
-        type: "paragraph",
-        text: "Sometimes the MVP is scaled. Sometimes it's refined. And sometimes it shows that a different problem is more worth solving. All outcomes are useful—because they bring clarity."
-      },
-      {
-        type: "heading",
-        text: "What Makes a Great AI MVP (and What Doesn't)"
-      },
-      {
-        type: "paragraph",
-        text: "Not all MVPs are created equal. Based on patterns observed across various Honest AI sprints, here's what separates successful AI MVPs from those that stall:"
-      },
-      {
-        type: "paragraph",
-        text: "What works:"
-      },
-      {
-        type: "list",
-        items: [
-          "A narrow, clearly defined problem",
-          "Realistic expectations about output",
-          "Direct access to relevant data",
-          "Engagement from end users early on",
-          "A team aligned on learning, not just shipping"
-        ]
-      },
-      {
-        type: "paragraph",
-        text: "What doesn't:"
-      },
-      {
-        type: "list",
-        items: [
-          "Vague goals like \"automate everything\"",
-          "Trying to replicate enterprise-scale AI from the start",
-          "Skipping over data quality issues",
-          "Designing without any user input"
-        ]
-      },
-      {
-        type: "paragraph",
-        text: "Our principle at Honest AI is simple: Achieve operational efficiency, maximize cost savings, and build a scalable future with every AI initiative you start."
-      },
-      {
-        type: "heading",
-        text: "What Happens After the MVP?"
-      },
-      {
-        type: "paragraph",
-        text: "This journey doesn't end in week four."
-      },
-      {
-        type: "paragraph",
-        text: "A successful MVP opens the door to deeper adoption:"
-      },
-      {
-        type: "list",
-        items: [
-          "Connecting to live data streams",
-          "Expanding use cases",
-          "Adding monitoring and human-in-the-loop feedback",
-          "Refining model performance"
-        ]
-      },
-      {
-        type: "paragraph",
-        text: "At Honest AI (Powered by SAT Labs), MVPs are used as launchpads. The focus isn't just on proof-of-concept, but on creating reusable foundations: datasets, workflows, design patterns that make future AI efforts faster and better."
-      },
-      {
-        type: "paragraph",
-        text: "Even when an MVP isn't immediately production-ready, it generates learnings that inform the next move — and brings AI one step closer to everyday impact."
-      },
-      {
-        type: "heading",
-        text: "Expanding the Horizon: AI MVP Use Cases and Beyond"
-      },
-      {
-        type: "paragraph",
-        text: "What types of AI use cases are best suited for MVPs?"
-      },
-      {
-        type: "list",
-        items: [
-          "Document Automation AI",
-          "AI Chatbot Development",
-          "Predictive Maintenance",
-          "Fraud Detection and Risk Scoring",
-          "Conversational AI for internal operations",
-          "Knowledge Retrieval Systems"
-        ]
-      },
-      {
-        type: "paragraph",
-        text: "And this is just the beginning — the potential to leverage AI MVPs spans across industries, from healthcare to logistics, education to finance."
-      },
-      {
-        type: "heading",
-        text: "A Smarter Way to Scale AI: Final Thoughts"
-      },
-      {
-        type: "paragraph",
-        text: "AI doesn't have to start with multi-million dollar projects or endless pilots."
-      },
-      {
-        type: "paragraph",
-        text: "Sometimes, it's about proving that an intelligent system can save 40% operational hours. Or that a chatbot can resolve 60% of employee queries autonomously. Or that document processing can be 10x faster and more accurate."
-      },
-      {
-        type: "paragraph",
-        text: "By focusing on fast, focused MVPs, organizations can drive efficiency, unlock savings, and build readiness for broader AI adoption."
-      },
-      {
-        type: "paragraph",
-        text: "When powered by principled strategies like those followed at Honest AI (Powered by SAT Labs), AI becomes a foundation for transformation, not just innovation."
-      },
-      {
-        type: "cta",
-        text: "Want to explore what a 4-week MVP sprint could look like for your team?"
+        slug: 'ai-in-government',
+        title: 'How Government Agencies Are Using AI to Improve Public Services',
+        image: '/placeholder.svg'
       }
     ]
   }
@@ -320,274 +189,167 @@ const blogPosts = {
 
 const BlogPost = () => {
   const { slug } = useParams();
-  const post = slug ? blogPosts[slug] : null;
-  const [isBookmarked, setIsBookmarked] = useState(false);
-  const [activeSection, setActiveSection] = useState("");
+  const post = slug ? blogPosts[slug as keyof typeof blogPosts] : null;
   
-  // Track scroll position for table of contents highlighting
   useEffect(() => {
-    const handleScroll = () => {
-      const headings = document.querySelectorAll('h2, h3');
-      if (headings.length === 0) return;
-      
-      // Find the current section in view
-      let current = "";
-      headings.forEach((heading) => {
-        const top = heading.getBoundingClientRect().top;
-        if (top < 200) {
-          current = heading.id;
-        }
-      });
-      
-      setActiveSection(current);
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Generate table of contents from headings
-  const generateTableOfContents = (content) => {
-    const toc = [];
-    content.forEach((item) => {
-      if (item.type === "heading") {
-        const id = item.text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        toc.push({
-          id,
-          text: item.text,
-          level: item.level || 2
-        });
-      }
-    });
-    return toc;
-  };
-
-  const handleBookmark = () => {
-    setIsBookmarked(!isBookmarked);
-  };
-
-  const handleShare = () => {
-    if (navigator.share) {
-      navigator.share({
-        title: post?.title,
-        url: window.location.href,
-      }).catch(console.error);
-    } else {
-      // Fallback - copy to clipboard
-      navigator.clipboard.writeText(window.location.href);
-      alert("Link copied to clipboard!");
-    }
-  };
+    // Scroll to top when the page loads
+    window.scrollTo(0, 0);
+  }, [slug]);
 
   if (!post) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center">
-        <h1 className="text-3xl font-bold mb-4">Blog Post Not Found</h1>
-        <p className="mb-8">The blog post you're looking for doesn't exist.</p>
-        <Link to="/blogs" className="text-primary hover:underline">
-          Return to Blogs
-        </Link>
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        <div className="flex-grow container mx-auto px-6 py-32 flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-3xl font-bold mb-4">Blog Post Not Found</h1>
+            <p className="mb-8 text-muted-foreground">The blog post you're looking for doesn't exist or has been moved.</p>
+            <Button asChild>
+              <a href="/blogs">Back to Blogs</a>
+            </Button>
+          </div>
+        </div>
+        <Footer />
       </div>
     );
   }
 
-  const toc = generateTableOfContents(post.content);
-
-  const renderContent = (content) => {
-    return content.map((item, index) => {
-      switch (item.type) {
-        case 'heading':
-          const headingId = item.text.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          return item.level === 3 ? (
-            <h3 id={headingId} key={index} className="text-xl font-bold mt-8 mb-3 scroll-mt-28">{item.text}</h3>
-          ) : (
-            <h2 id={headingId} key={index} className="text-2xl md:text-3xl font-bold mt-10 mb-4 scroll-mt-28">{item.text}</h2>
-          );
-        case 'paragraph':
-          return <p key={index} className="my-4 text-lg leading-relaxed text-muted-foreground">{item.text}</p>;
-        case 'list':
-          return (
-            <ul key={index} className="my-5 list-disc pl-6 space-y-2">
-              {item.items.map((listItem, i) => (
-                <li key={i} className="text-lg leading-relaxed text-muted-foreground">
-                  <span className="text-foreground font-medium">{listItem.split(':')[0]}</span>
-                  {listItem.includes(':') ? `: ${listItem.split(':').slice(1).join(':')}` : listItem}
-                </li>
-              ))}
-            </ul>
-          );
-        case 'cta':
-          return (
-            <div key={index} className="my-10 p-8 bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg text-center shadow-lg">
-              <p className="text-2xl font-medium mb-6">{item.text}</p>
-              <a
-                href="#contact"
-                className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 py-6 text-base font-medium text-primary-foreground shadow-md transition-all hover:scale-105 hover:bg-primary/90 hover:shadow-lg"
-              >
-                Contact Us Today
-              </a>
-            </div>
-          );
-        default:
-          return null;
-      }
-    });
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
       <Navbar />
-
-      <div 
-        className="relative w-full h-[70vh] bg-cover bg-center flex items-center"
-        style={{ backgroundImage: `url(${post.coverImage})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 to-transparent"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="max-w-3xl">
-            <div className="flex items-center space-x-2 text-white/80 mb-4">
-              {post.tags.map((tag, index) => (
-                <span key={index} className="px-3 py-1 text-xs rounded-full bg-white/10 backdrop-blur-sm">
-                  {tag}
-                </span>
-              ))}
+      
+      <main className="flex-grow pt-32 pb-16">
+        <article className="container mx-auto px-6">
+          <div className="max-w-3xl mx-auto">
+            {/* Category */}
+            <div className="mb-4">
+              <span className="inline-block py-1 px-3 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
+                {post.category}
+              </span>
             </div>
-            <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white max-w-3xl leading-tight">{post.title}</h1>
-            <div className="flex flex-wrap items-center text-white/90 mt-6 gap-4">
-              <div className="flex items-center">
-                <Calendar className="h-5 w-5 mr-2" />
-                <span className="text-lg">{post.date}</span>
+            
+            {/* Title */}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
+              {post.title}
+            </h1>
+            
+            {/* Meta */}
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 text-sm text-muted-foreground">
+              <div className="flex items-center gap-1">
+                <CalendarIcon className="h-4 w-4" />
+                <span>{post.date}</span>
               </div>
-              <div className="flex items-center">
-                <Clock className="h-5 w-5 mr-2" />
-                <span className="text-lg">{post.readTime}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <main className="flex-grow py-16 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="lg:flex lg:gap-12">
-            {/* Left sidebar - Table of Contents */}
-            <div className="hidden lg:block w-64 sticky top-28 self-start max-h-[calc(100vh-8rem)] overflow-auto">
-              <div className="bg-muted/30 p-6 rounded-lg shadow-sm">
-                <h4 className="text-lg font-bold mb-4">Table of Contents</h4>
-                <nav>
-                  <ul className="space-y-2">
-                    {toc.map((heading) => (
-                      <li key={heading.id} className="my-1">
-                        <a 
-                          href={`#${heading.id}`}
-                          className={`block py-1 pl-${heading.level === 3 ? '4' : '0'} border-l-2 transition-colors hover:text-primary ${
-                            activeSection === heading.id 
-                              ? 'border-primary text-primary font-medium'
-                              : 'border-transparent text-muted-foreground'
-                          }`}
-                        >
-                          {heading.text}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </nav>
+              <div className="flex items-center gap-1">
+                <ClockIcon className="h-4 w-4" />
+                <span>{post.readTime}</span>
               </div>
             </div>
             
-            {/* Main content */}
-            <div className="flex-1">
-              <div className="max-w-3xl mx-auto">
-                <Link 
-                  to="/blogs" 
-                  className="inline-flex items-center text-primary hover:text-primary/80 mb-8 transition-colors"
-                >
-                  <ArrowLeft className="h-4 w-4 mr-2" />
-                  Back to blogs
-                </Link>
-
-                {/* Author info */}
-                <div className="flex items-center justify-between mb-8 pb-6 border-b border-border">
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
-                      <span className="font-bold text-primary">HA</span>
-                    </div>
-                    <div>
-                      <p className="font-medium">{post.author}</p>
-                      <p className="text-sm text-muted-foreground">AI Solutions Specialist</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <button 
-                      onClick={handleBookmark} 
-                      className="p-2 rounded-full hover:bg-muted transition-colors"
-                      aria-label={isBookmarked ? "Remove bookmark" : "Bookmark this article"}
-                    >
-                      {isBookmarked ? <BookmarkCheck className="h-5 w-5" /> : <Bookmark className="h-5 w-5" />}
-                    </button>
-                    <button 
-                      onClick={handleShare}
-                      className="p-2 rounded-full hover:bg-muted transition-colors"
-                      aria-label="Share this article"
-                    >
-                      <Share className="h-5 w-5" />
-                    </button>
-                  </div>
-                </div>
-
-                <article className="prose prose-lg max-w-none">
-                  {renderContent(post.content)}
-                </article>
-
-                {/* Related Images Carousel */}
-                {post.relatedImages && post.relatedImages.length > 0 && (
-                  <div className="my-12">
-                    <h3 className="text-2xl font-bold mb-6">Related Visuals</h3>
-                    <Carousel className="w-full">
-                      <CarouselContent>
-                        {post.relatedImages.map((img, idx) => (
-                          <CarouselItem key={idx}>
-                            <div className="p-1">
-                              <Card>
-                                <CardContent className="p-0">
-                                  <AspectRatio ratio={16/9}>
-                                    <img 
-                                      src={img} 
-                                      alt={`AI Solutions visual ${idx + 1}`}
-                                      className="rounded-md object-cover w-full h-full"
-                                    />
-                                  </AspectRatio>
-                                </CardContent>
-                              </Card>
-                            </div>
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                      <CarouselPrevious className="md:-left-8" />
-                      <CarouselNext className="md:-right-8" />
-                    </Carousel>
-                  </div>
-                )}
-                
-                {/* Tags */}
-                <div className="mt-12">
-                  <h3 className="text-lg font-medium mb-4">Tags:</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {post.tags.map((tag, index) => (
-                      <Link key={index} to={`/blogs/tag/${tag.toLowerCase().replace(/\s+/g, '-')}`}>
-                        <div className="px-4 py-2 bg-muted rounded-full text-sm hover:bg-muted/70 transition-colors">
-                          {tag}
-                        </div>
-                      </Link>
-                    ))}
-                  </div>
-                </div>
+            {/* Featured Image */}
+            <div className="mb-8 rounded-lg overflow-hidden">
+              <img 
+                src={post.image} 
+                alt={post.title} 
+                className="w-full h-64 md:h-96 object-cover" 
+              />
+            </div>
+            
+            {/* Author */}
+            <div className="flex items-center gap-4 p-4 border border-border rounded-lg mb-8 bg-card/50">
+              <img 
+                src={post.author.avatar} 
+                alt={post.author.name} 
+                className="w-16 h-16 rounded-full object-cover" 
+              />
+              <div>
+                <p className="font-medium">{post.author.name}</p>
+                <p className="text-sm text-muted-foreground mb-1">{post.author.title}</p>
+                <p className="text-sm">{post.author.bio}</p>
               </div>
             </div>
+            
+            {/* Social Sharing */}
+            <div className="flex justify-end gap-2 mb-8">
+              <Button variant="outline" size="sm" className="gap-1">
+                <BookmarkIcon className="h-4 w-4" /> Save
+              </Button>
+              <Button variant="outline" size="sm" className="gap-1">
+                <ShareIcon className="h-4 w-4" /> Share
+              </Button>
+            </div>
+            
+            {/* Content */}
+            <div className="prose prose-lg max-w-none">
+              {post.content.map((block, index) => {
+                if (block.type === "heading") {
+                  return <h2 key={index} className="text-2xl font-bold mt-8 mb-4">{block.text}</h2>;
+                }
+                if (block.type === "subheading") {
+                  return <h3 key={index} className="text-xl font-semibold mt-6 mb-3">{block.text}</h3>;
+                }
+                if (block.type === "paragraph") {
+                  return <p key={index} className="mb-4">{block.text}</p>;
+                }
+                if (block.type === "list") {
+                  return (
+                    <ul key={index} className="list-disc pl-6 mb-6 space-y-2">
+                      {block.items.map((item, itemIndex) => (
+                        <li key={itemIndex}>{item}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+                return null;
+              })}
+            </div>
+            
+            {/* CTA */}
+            <div className="mt-12 mb-8 p-6 bg-primary/10 rounded-lg border border-primary/20">
+              <h3 className="text-xl font-semibold mb-3">Ready to build your AI solution in 4 weeks?</h3>
+              <p className="mb-4">Contact us today to discuss how our rapid development approach can help you achieve your AI goals quickly and effectively.</p>
+              <Button asChild>
+                <a href="#contact">Get Started</a>
+              </Button>
+            </div>
+            
+            {/* Related Posts */}
+            {post.relatedPosts && post.relatedPosts.length > 0 && (
+              <div className="mt-12">
+                <h3 className="text-xl font-semibold mb-6">Related Articles</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {post.relatedPosts.map((relatedPost) => (
+                    <a 
+                      key={relatedPost.slug} 
+                      href={`/blogs/${relatedPost.slug}`}
+                      className="group flex gap-4 items-center p-4 rounded-lg border border-border hover:border-primary/20 transition-all hover:bg-card"
+                    >
+                      <img 
+                        src={relatedPost.image} 
+                        alt={relatedPost.title} 
+                        className="w-16 h-16 rounded object-cover"
+                      />
+                      <h4 className="font-medium group-hover:text-primary transition-colors">
+                        {relatedPost.title}
+                      </h4>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {/* Navigation */}
+            <div className="mt-12 flex justify-between">
+              <Button variant="outline" asChild className="gap-2">
+                <a href="/blogs">
+                  <ChevronLeft className="h-4 w-4" />
+                  Back to Blogs
+                </a>
+              </Button>
+            </div>
           </div>
-        </div>
+        </article>
       </main>
-
+      
       <Footer />
     </div>
   );
