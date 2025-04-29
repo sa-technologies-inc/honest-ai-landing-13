@@ -1,8 +1,7 @@
-
 import { useParams } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { CalendarIcon, ClockIcon, BookmarkIcon, ShareIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CalendarIcon, ClockIcon, BookmarkIcon, ShareIcon, ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useEffect } from 'react';
 
@@ -17,7 +16,6 @@ const blogPosts = {
     image: '/placeholder.svg',
     author: {
       name: 'Alex Rodriguez',
-      title: 'Lead AI Engineer',
       avatar: '/placeholder.svg',
       bio: 'Alex has 10+ years of experience in developing AI solutions for enterprises and startups. He specializes in rapid prototyping and production-ready AI systems.'
     },
@@ -263,7 +261,6 @@ const BlogPost = () => {
               />
               <div>
                 <p className="font-medium">{post.author.name}</p>
-                <p className="text-sm text-muted-foreground mb-1">{post.author.title}</p>
                 <p className="text-sm">{post.author.bio}</p>
               </div>
             </div>

@@ -6,19 +6,16 @@ const testimonials = [
   {
     quote: "They're the only AI agent development company that actually delivered what they promised, on time and on budget.",
     author: "Sarah Johnson",
-    position: "CTO, FinanceTech Inc.",
     image: "/placeholder.svg"
   },
   {
     quote: "The AI solution they built has saved our support team over 30 hours per week and improved our customer satisfaction scores by 22%.",
     author: "Michael Chen",
-    position: "Head of Customer Success, CloudServe",
     image: "/placeholder.svg"
   },
   {
     quote: "Their 4-week delivery timeline seemed impossible, but they actually hit it, and the quality was outstanding.",
     author: "David Rodriguez",
-    position: "Product Manager, RetailNow",
     image: "/placeholder.svg"
   },
 ];
@@ -98,7 +95,6 @@ const Testimonials = () => {
                     />
                     <div>
                       <h4 className="font-semibold">{testimonial.author}</h4>
-                      <p className="text-sm text-muted-foreground">{testimonial.position}</p>
                     </div>
                   </div>
                 </div>
@@ -127,7 +123,6 @@ const Testimonials = () => {
                 />
                 <div>
                   <h4 className="font-semibold">{testimonials[activeIndex].author}</h4>
-                  <p className="text-sm text-muted-foreground">{testimonials[activeIndex].position}</p>
                 </div>
               </div>
             </div>

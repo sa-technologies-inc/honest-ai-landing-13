@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -17,7 +16,6 @@ const blogPosts = [
     image: '/placeholder.svg',
     author: {
       name: 'Alex Rodriguez',
-      title: 'Lead AI Engineer',
       avatar: '/placeholder.svg'
     }
   },
@@ -31,7 +29,6 @@ const blogPosts = [
     image: '/placeholder.svg',
     author: {
       name: 'Sarah Chen',
-      title: 'Security Architect',
       avatar: '/placeholder.svg'
     }
   },
@@ -45,7 +42,6 @@ const blogPosts = [
     image: '/placeholder.svg',
     author: {
       name: 'Michael Washington',
-      title: 'Government Solutions Specialist',
       avatar: '/placeholder.svg'
     }
   }
@@ -91,7 +87,6 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
             />
             <div>
               <p className="text-sm font-medium">{post.author.name}</p>
-              <p className="text-xs text-muted-foreground">{post.author.title}</p>
             </div>
           </div>
         </div>
