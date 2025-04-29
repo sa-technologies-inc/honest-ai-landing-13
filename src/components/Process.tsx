@@ -101,7 +101,7 @@ const Process = () => {
             4-Stage AI Development Process
           </h2>
           <p className="text-lg text-white/80">
-            We've streamlined our AI consulting services into a repeatable 4-step delivery model to ensure clarity, predictability, and fast results.
+            We've streamlined our AI agent services into a repeatable 4-step delivery model to ensure clarity, predictability, and fast results.
           </p>
         </div>
 
