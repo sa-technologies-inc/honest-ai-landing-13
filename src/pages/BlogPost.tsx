@@ -43,7 +43,7 @@ const blogPosts = {
       {
         type: "list",
         items: [
-          "Test specific hypotheses ("Can we automate this process?")",
+          "Test specific hypotheses (\"Can we automate this process?\")",
           "Explore model feasibility with real or synthetic data",
           "Engage business users early for feedback",
           "Build confidence across the organization"
@@ -83,12 +83,12 @@ const blogPosts = {
         items: [
           "Stakeholder workshops to identify AI-worthy opportunities",
           "Data landscape audit: what do we have, what do we need?",
-          "Defining a clear success metric (e.g., "Reduce support ticket triage time by 40%")"
+          "Defining a clear success metric (e.g., \"Reduce support ticket triage time by 40%\")"
         ]
       },
       {
         type: "paragraph",
-        text: "At Honest AI, week one starts with "opportunity shaping" — turning a vague desire for automation into a testable problem statement. By the end of the week, teams should have:"
+        text: "At Honest AI, week one starts with \"opportunity shaping\" — turning a vague desire for automation into a testable problem statement. By the end of the week, teams should have:"
       },
       {
         type: "list",
@@ -211,7 +211,7 @@ const blogPosts = {
       {
         type: "list",
         items: [
-          "Vague goals like "automate everything"",
+          "Vague goals like \"automate everything\"",
           "Trying to replicate enterprise-scale AI from the start",
           "Skipping over data quality issues",
           "Designing without any user input"
