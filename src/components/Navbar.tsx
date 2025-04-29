@@ -71,17 +71,16 @@ const Navbar = () => {
                   <NavigationMenuContent>
                     <ul className="grid gap-3 p-4 w-48">
                       <li className="row-span-1">
-                        <NavigationMenuLink asChild>
-                          <Link
-                            to="/blogs"
-                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                          >
-                            <div className="text-sm font-medium leading-none">Blogs</div>
-                            <p className="line-clamp-2 text-xs text-muted-foreground">
-                              Read our latest insights on AI technology
-                            </p>
-                          </Link>
-                        </NavigationMenuLink>
+                        <Link
+                          to="/blogs"
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                        >
+                          <div className="text-sm font-medium leading-none">Blogs</div>
+                          <p className="line-clamp-2 text-xs text-muted-foreground">
+                            Read our latest insights on AI technology
+                          </p>
+                        </Link>
                       </li>
                     </ul>
                   </NavigationMenuContent>
