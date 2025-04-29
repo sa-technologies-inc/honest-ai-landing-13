@@ -1,157 +1,81 @@
 
-import { useState } from 'react';
-import { Search, PenTool, Code, Rocket, CheckCircle } from 'lucide-react';
-
-const ProcessStep = ({ 
-  number, 
-  title, 
-  description, 
-  icon,
-  isActive,
-  onClick
-}: { 
-  number: number, 
-  title: string, 
-  description: string, 
-  icon: React.ReactNode,
-  isActive: boolean,
-  onClick: () => void
-}) => (
-  <div className="relative">
-    <div 
-      className={`flex items-start gap-4 group cursor-pointer transition-all duration-300 ${isActive ? 'scale-105' : ''}`}
-      onClick={onClick}
-    >
-      <div className={`relative z-10 flex h-18 w-18 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-300 ${isActive ? 'bg-white border-white text-primary' : 'border-white/60 bg-blue-600/30 text-white'}`}>
-        <span className="text-xl font-display font-semibold">
-          {number}
-        </span>
-      </div>
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <div className={`transition-all duration-300 text-white ${isActive ? 'scale-110' : ''}`}>
-            {icon}
-          </div>
-          <h3 className={`text-xl font-semibold transition-all duration-300 text-white ${isActive ? 'text-white' : ''}`}>{title}</h3>
-        </div>
-        <p className="text-white/80">{description}</p>
-        
-        {isActive && (
-          <div className="mt-4 bg-white/10 p-4 rounded-lg animate-fade-in">
-            <h4 className="font-medium mb-2 text-white">Key Deliverable:</h4>
-            {number === 1 && (
-              <p className="text-sm text-white/90">Comprehensive project scope document and technical requirements specification.</p>
-            )}
-            {number === 2 && (
-              <p className="text-sm text-white/90">Detailed system architecture diagram and integration flow documentation.</p>
-            )}
-            {number === 3 && (
-              <p className="text-sm text-white/90">Working AI agent with source code and technical implementation guide.</p>
-            )}
-            {number === 4 && (
-              <p className="text-sm text-white/90">Deployed solution with administrator access and training materials.</p>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-);
+import { CalendarCheck, Search, Code, BarChart3 } from 'lucide-react';
 
 const Process = () => {
-  const [activeStep, setActiveStep] = useState(1);
-  
-  const steps = [
-    {
-      title: "AI Consultation & Use Case Discovery",
-      description: "We start with a strategic consultation to define your goals, scope, and target outcomes. Perfect for companies running a proof of concept or exploring AI for the first time.",
-      icon: <Search className="h-5 w-5" />
-    },
-    {
-      title: "Custom AI Design & Integration Planning",
-      description: "We architect the solution to match your systems and requirements—whether you need CRM integration, document processing automation, or intelligent decision support.",
-      icon: <PenTool className="h-5 w-5" />
-    },
-    {
-      title: "AI Agent Development",
-      description: "Our team builds your custom AI agent with milestone-based check-ins, clear deliverables, and continuous feedback loops to ensure alignment with your objectives.",
-      icon: <Code className="h-5 w-5" />
-    },
-    {
-      title: "Delivery, Launch & Support",
-      description: "Within 4 weeks, your AI agent is delivered, tested, and deployed. We also provide full documentation, training, and up to 90 days of support depending on your plan.",
-      icon: <Rocket className="h-5 w-5" />
-    }
-  ];
-
   return (
-    <section id="process" className="py-24 bg-primary relative overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-20 left-1/4 w-96 h-96 bg-blue-300 rounded-full filter blur-3xl opacity-10"></div>
-        <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-blue-200 rounded-full filter blur-3xl opacity-10"></div>
-      </div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="max-w-2xl mx-auto text-center mb-16">
-          <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-white">
-            Our Process
+    <section id="process" className="py-20 bg-muted/50">
+      <div className="container mx-auto px-6">
+        <div className="max-w-3xl mx-auto text-center mb-16">
+          <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
+            Our Method
           </span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-white">
-            4-Stage AI Development Process
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
+            The 4-Step <span className="text-primary">AI Agent Development</span> Process
           </h2>
-          <p className="text-lg text-white/80">
+          <p className="text-lg text-muted-foreground">
             We've streamlined our AI agent services into a repeatable 4-step delivery model to ensure clarity, predictability, and fast results.
           </p>
         </div>
 
-        <div className="max-w-3xl mx-auto space-y-12 py-8">
-          {steps.map((step, index) => (
-            <ProcessStep
-              key={index}
-              number={index + 1}
-              title={step.title}
-              description={step.description}
-              icon={step.icon}
-              isActive={activeStep === index + 1}
-              onClick={() => setActiveStep(index + 1)}
-            />
-          ))}
-        </div>
-
-        <div className="mt-16 max-w-xl mx-auto">
-          <div className="relative bg-blue-800/50 backdrop-blur-sm rounded-2xl p-8 border border-white/10 shadow-lg overflow-hidden transition-all duration-300 hover:border-white/30">
-            <h3 className="text-2xl font-semibold mb-6 text-center text-white">Transparency Guaranteed</h3>
-            
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div 
-                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
-              >
-                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
-                <p className="font-medium text-white text-sm">No hidden costs or surprise fees</p>
-              </div>
-              
-              <div 
-                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
-              >
-                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
-                <p className="font-medium text-white text-sm">Weekly progress updates</p>
-              </div>
-              
-              <div 
-                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
-              >
-                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
-                <p className="font-medium text-white text-sm">Clear, jargon-free communication</p>
-              </div>
-              
-              <div 
-                className="flex flex-col items-center text-center p-3 rounded-lg transition-all duration-300 hover:bg-blue-700/40"
-              >
-                <CheckCircle className="h-6 w-6 text-white mb-2 shrink-0" />
-                <p className="font-medium text-white text-sm">Money-back guarantee</p>
-              </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+          {/* Step 1 */}
+          <div className="bg-background rounded-lg p-6 shadow-sm border border-border relative">
+            <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-medium">
+              1
             </div>
+            <Search className="h-10 w-10 text-primary mb-4" />
+            <h3 className="text-xl font-semibold mb-3">Discovery</h3>
+            <p className="text-muted-foreground mb-4">
+              We identify your AI needs, requirements and specific use cases to ensure our solution delivers the right value.
+            </p>
+            <p className="text-sm text-muted-foreground font-medium">
+              <span className="text-foreground">Duration:</span> Week 1
+            </p>
+          </div>
+
+          {/* Step 2 */}
+          <div className="bg-background rounded-lg p-6 shadow-sm border border-border relative">
+            <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-medium">
+              2
+            </div>
+            <Code className="h-10 w-10 text-primary mb-4" />
+            <h3 className="text-xl font-semibold mb-3">Development</h3>
+            <p className="text-muted-foreground mb-4">
+              Our expert AI developers build a customized solution aligned with your business goals and technical requirements.
+            </p>
+            <p className="text-sm text-muted-foreground font-medium">
+              <span className="text-foreground">Duration:</span> Weeks 2-3
+            </p>
+          </div>
+
+          {/* Step 3 */}
+          <div className="bg-background rounded-lg p-6 shadow-sm border border-border relative">
+            <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-medium">
+              3
+            </div>
+            <BarChart3 className="h-10 w-10 text-primary mb-4" />
+            <h3 className="text-xl font-semibold mb-3">Testing</h3>
+            <p className="text-muted-foreground mb-4">
+              We rigorously test the AI solution in real-world scenarios to validate performance, accuracy and security.
+            </p>
+            <p className="text-sm text-muted-foreground font-medium">
+              <span className="text-foreground">Duration:</span> Week 4
+            </p>
+          </div>
+
+          {/* Step 4 */}
+          <div className="bg-background rounded-lg p-6 shadow-sm border border-border relative">
+            <div className="absolute -top-4 -left-4 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center font-medium">
+              4
+            </div>
+            <CalendarCheck className="h-10 w-10 text-primary mb-4" />
+            <h3 className="text-xl font-semibold mb-3">Delivery</h3>
+            <p className="text-muted-foreground mb-4">
+              We deliver a production-ready AI solution with documentation and recommendations for future improvements.
+            </p>
+            <p className="text-sm text-muted-foreground font-medium">
+              <span className="text-foreground">Duration:</span> End of Week 4
+            </p>
           </div>
         </div>
       </div>
