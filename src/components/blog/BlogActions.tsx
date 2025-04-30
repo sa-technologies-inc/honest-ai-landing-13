@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { BookmarkIcon, ShareIcon, Linkedin, Mail, Whatsapp } from 'lucide-react';
+import { BookmarkIcon, ShareIcon, Linkedin, Mail, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { toast } from 'sonner';
@@ -62,7 +62,7 @@ export const BlogActions = () => {
               className="gap-2 w-full justify-start"
               onClick={() => handleShare('whatsapp')}
             >
-              <Whatsapp className="h-4 w-4 text-green-500" />
+              <MessageCircle className="h-4 w-4 text-green-500" />
               WhatsApp
             </Button>
             <Button
