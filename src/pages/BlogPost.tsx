@@ -1,5 +1,5 @@
 
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { CalendarIcon, ClockIcon, BookmarkIcon, ShareIcon, ChevronLeft } from 'lucide-react';
@@ -14,7 +14,7 @@ const blogPosts = {
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/placeholder.svg',
+    image: '/lovable-uploads/c8371c5d-d4c6-4016-87fe-48c05aec5340.png',
     content: [
       {
         type: "heading",
@@ -319,7 +319,7 @@ const BlogPost = () => {
             <h1 className="text-3xl font-bold mb-4">Blog Post Not Found</h1>
             <p className="mb-8 text-muted-foreground">The blog post you're looking for doesn't exist or has been moved.</p>
             <Button asChild>
-              <a href="/blogs">Back to Blogs</a>
+              <Link to="/blogs">Back to Blogs</Link>
             </Button>
           </div>
         </div>
@@ -333,6 +333,18 @@ const BlogPost = () => {
       <Navbar />
       
       <main className="flex-grow pt-32 pb-16">
+        {/* Back to Blogs Button at the top */}
+        <div className="container mx-auto px-6 mb-8">
+          <div className="max-w-3xl mx-auto">
+            <Button variant="outline" asChild className="gap-2 mb-6">
+              <Link to="/blogs">
+                <ChevronLeft className="h-4 w-4" />
+                Back to Blogs
+              </Link>
+            </Button>
+          </div>
+        </div>
+        
         <article className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
             {/* Category */}
@@ -415,10 +427,10 @@ const BlogPost = () => {
             {/* Navigation */}
             <div className="mt-12 flex justify-between">
               <Button variant="outline" asChild className="gap-2">
-                <a href="/blogs">
+                <Link to="/blogs">
                   <ChevronLeft className="h-4 w-4" />
                   Back to Blogs
-                </a>
+                </Link>
               </Button>
             </div>
           </div>

@@ -9,7 +9,7 @@ import { CalendarIcon, ClockIcon } from 'lucide-react';
 const blogPosts = [
   {
     slug: 'custom-ai-solutions-4-week-mvp',
-    title: 'Custom AI Solutions: How to Build a Working MVP in Just 4 Weeks',
+    title: 'How Custom AI Solutions Are Transforming Business Operations: build a working MVP in just 4 Weeks',
     description: 'Learn how our agile approach to AI development delivers functional AI solutions in a fraction of the time of traditional consulting engagements.',
     date: 'April 25, 2025',
     readTime: '5 min read',
