@@ -1,10 +1,16 @@
-
-import { useParams, Link } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { CalendarIcon, ClockIcon, BookmarkIcon, ShareIcon, ChevronLeft } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { useEffect } from 'react';
+import { BlogHeader } from '@/components/blog/BlogHeader';
+import { BlogContentRenderer } from '@/components/blog/BlogContentRenderer';
+import { BlogCTA } from '@/components/blog/BlogCTA';
+import { BlogActions } from '@/components/blog/BlogActions';
+import { BlogNavigation } from '@/components/blog/BlogNavigation';
+import { BlogNotFound } from '@/components/blog/BlogNotFound';
 
 // Blog post content
 const blogPosts = {
@@ -311,21 +317,7 @@ const BlogPost = () => {
   }, [slug]);
 
   if (!post) {
-    return (
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <div className="flex-grow container mx-auto px-6 py-32 flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold mb-4">Blog Post Not Found</h1>
-            <p className="mb-8 text-muted-foreground">The blog post you're looking for doesn't exist or has been moved.</p>
-            <Button asChild>
-              <Link to="/blogs">Back to Blogs</Link>
-            </Button>
-          </div>
-        </div>
-        <Footer />
-      </div>
-    );
+    return <BlogNotFound />;
   }
 
   return (
@@ -347,92 +339,21 @@ const BlogPost = () => {
         
         <article className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
-            {/* Category */}
-            <div className="mb-4">
-              <span className="inline-block py-1 px-3 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
-                {post.category}
-              </span>
-            </div>
+            <BlogHeader 
+              title={post.title}
+              category={post.category}
+              date={post.date}
+              readTime={post.readTime}
+              image={post.image}
+            />
             
-            {/* Title */}
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
-              {post.title}
-            </h1>
+            <BlogActions />
             
-            {/* Meta */}
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-8 text-sm text-muted-foreground">
-              <div className="flex items-center gap-1">
-                <CalendarIcon className="h-4 w-4" />
-                <span>{post.date}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                <ClockIcon className="h-4 w-4" />
-                <span>{post.readTime}</span>
-              </div>
-            </div>
+            <BlogContentRenderer content={post.content} />
             
-            {/* Featured Image */}
-            <div className="mb-8 rounded-lg overflow-hidden">
-              <img 
-                src={post.image} 
-                alt={post.title} 
-                className="w-full h-64 md:h-96 object-cover" 
-              />
-            </div>
+            <BlogCTA />
             
-            {/* Social Sharing */}
-            <div className="flex justify-end gap-2 mb-8">
-              <Button variant="outline" size="sm" className="gap-1">
-                <BookmarkIcon className="h-4 w-4" /> Save
-              </Button>
-              <Button variant="outline" size="sm" className="gap-1">
-                <ShareIcon className="h-4 w-4" /> Share
-              </Button>
-            </div>
-            
-            {/* Content */}
-            <div className="prose prose-lg max-w-none">
-              {post.content.map((block, index) => {
-                if (block.type === "heading") {
-                  return <h2 key={index} className="text-2xl font-bold mt-8 mb-4">{block.text}</h2>;
-                }
-                if (block.type === "subheading") {
-                  return <h3 key={index} className="text-xl font-semibold mt-6 mb-3">{block.text}</h3>;
-                }
-                if (block.type === "paragraph") {
-                  return <p key={index} className="mb-4">{block.text}</p>;
-                }
-                if (block.type === "list") {
-                  return (
-                    <ul key={index} className="list-disc pl-6 mb-6 space-y-2">
-                      {block.items.map((item, itemIndex) => (
-                        <li key={itemIndex}>{item}</li>
-                      ))}
-                    </ul>
-                  );
-                }
-                return null;
-              })}
-            </div>
-            
-            {/* CTA */}
-            <div className="mt-12 mb-8 p-6 bg-primary/10 rounded-lg border border-primary/20">
-              <h3 className="text-xl font-semibold mb-3">Ready to build your AI solution in 4 weeks?</h3>
-              <p className="mb-4">Contact us today to discuss how our rapid development approach can help you achieve your AI goals quickly and effectively.</p>
-              <Button asChild>
-                <a href="/#contact">Get Started</a>
-              </Button>
-            </div>
-            
-            {/* Navigation */}
-            <div className="mt-12 flex justify-between">
-              <Button variant="outline" asChild className="gap-2">
-                <Link to="/blogs">
-                  <ChevronLeft className="h-4 w-4" />
-                  Back to Blogs
-                </Link>
-              </Button>
-            </div>
+            <BlogNavigation />
           </div>
         </article>
       </main>
