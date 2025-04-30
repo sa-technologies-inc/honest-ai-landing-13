@@ -23,6 +23,11 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     setImageError(false);
   }, [post.image]);
   
+  // Use uploaded image specifically for the AI consulting blog post
+  const imageUrl = post.slug === 'choosing-right-ai-consulting-services' 
+    ? '/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png' 
+    : post.image;
+  
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
       <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md">
@@ -41,22 +46,11 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
           )}
           
           <img 
-            src={post.image} 
+            src={imageUrl} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
-            onError={(e) => {
-              console.error("Blog card image failed to load:", post.image);
-              // Fall back to the latest uploaded image as a last resort
-              const imgElement = e.target as HTMLImageElement;
-              if (!imgElement.src.includes('3407dfe8-f7a8-41f8-99b2-194c42edb757') && 
-                  post.slug === 'choosing-right-ai-consulting-services') {
-                console.log("Trying fallback image for blog card...");
-                imgElement.src = '/lovable-uploads/3407dfe8-f7a8-41f8-99b2-194c42edb757.png';
-              } else {
-                setImageError(true);
-              }
-            }}
+            onError={() => setImageError(true)}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">
             {post.category}

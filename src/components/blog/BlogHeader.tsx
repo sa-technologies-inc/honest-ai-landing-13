@@ -64,23 +64,16 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          src={image} 
+          src="/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png" 
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", image);
+            console.log("Image loaded successfully!");
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.error("Image failed to load:", image);
-            // Fall back to the latest uploaded image as a last resort
-            const imgElement = e.target as HTMLImageElement;
-            if (!imgElement.src.includes('3407dfe8-f7a8-41f8-99b2-194c42edb757')) {
-              console.log("Trying fallback image...");
-              imgElement.src = '/lovable-uploads/3407dfe8-f7a8-41f8-99b2-194c42edb757.png';
-            } else {
-              setImageError(true);
-            }
+            console.error("Image failed to load");
+            setImageError(true);
           }}
         />
       </div>
