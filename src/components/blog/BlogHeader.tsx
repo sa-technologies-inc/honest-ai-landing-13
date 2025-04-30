@@ -1,6 +1,7 @@
 
 import { CalendarIcon, ClockIcon } from 'lucide-react';
 import { useState } from 'react';
+import { Skeleton } from "@/components/ui/skeleton";
 
 interface BlogHeaderProps {
   title: string;
@@ -14,8 +15,8 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
-  // Use a fallback image when the primary image fails to load
-  const fallbackImage = "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b";
+  // Use the uploaded image as both primary and fallback
+  const uploadedImage = "/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png";
   
   return (
     <>
@@ -45,24 +46,22 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
       
       {/* Featured Image */}
       <div className="mb-8 rounded-lg overflow-hidden bg-muted">
-        {/* Loading Indicator */}
+        {/* Loading Skeleton */}
         {!imageLoaded && !imageError && (
-          <div className="flex items-center justify-center h-64 md:h-96">
-            <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-          </div>
+          <Skeleton className="w-full h-64 md:h-96" />
         )}
         
         {/* The Image */}
         <img 
-          src={imageError ? fallbackImage : image}
+          src={imageError ? uploadedImage : uploadedImage}
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", imageError ? fallbackImage : image);
+            console.log("Image loaded successfully:", uploadedImage);
             setImageLoaded(true);
           }}
           onError={() => {
-            console.log("Image failed to load, using fallback:", image);
+            console.log("Image failed to load, using fallback");
             setImageError(true);
             setImageLoaded(true);
           }}

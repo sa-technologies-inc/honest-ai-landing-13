@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { CalendarIcon, ClockIcon } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
+import { Skeleton } from "@/components/ui/skeleton";
 
 // Convert blog data from object to array for easier rendering
 const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
@@ -17,25 +18,24 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
-  // Use a fallback image when the primary image fails to load
-  const fallbackImage = "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b";
+  // Use the uploaded image as both primary and fallback
+  const uploadedImage = "/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png";
   
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
       <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md">
         <div className="relative h-48 overflow-hidden">
+          {/* Loading Skeleton */}
           {!imageLoaded && !imageError && (
-            <div className="absolute inset-0 flex items-center justify-center bg-muted">
-              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
-            </div>
+            <Skeleton className="absolute inset-0" />
           )}
           <img 
-            src={imageError ? fallbackImage : post.image} 
+            src={imageError ? uploadedImage : uploadedImage} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
             onError={() => {
-              console.log("Blog card image failed to load, using fallback:", post.image);
+              console.log("Blog card image failed to load, using fallback");
               setImageError(true);
               setImageLoaded(true);
             }}
