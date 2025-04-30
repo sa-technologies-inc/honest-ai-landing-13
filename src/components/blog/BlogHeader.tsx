@@ -13,40 +13,10 @@ interface BlogHeaderProps {
 export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeaderProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
-  const [retryCount, setRetryCount] = useState(0);
-  const maxRetries = 3;
   
-  // Force image reload on component mount
-  useEffect(() => {
-    // Clear any cached version of the image
-    const timestamp = new Date().getTime();
-    const img = new Image();
-    img.src = `${image}?t=${timestamp}`;
-    
-    return () => {
-      img.onload = null;
-      img.onerror = null;
-    };
-  }, []);
-
-  // Attempt to retry loading the image if it fails
-  useEffect(() => {
-    if (imageError && retryCount < maxRetries) {
-      const timer = setTimeout(() => {
-        console.log(`Retrying image load (${retryCount + 1}/${maxRetries}):`, image);
-        setImageError(false);
-        setRetryCount(prevCount => prevCount + 1);
-      }, 1000);
-      return () => clearTimeout(timer);
-    }
-  }, [imageError, retryCount, image]);
-
-  // Use a hardcoded path for this specific blog post as a fallback
-  const shouldUseHardcodedImage = imageError && image.includes('8eebdb5c-597c-49b8-8212-3501cc089f9c');
-  const displayImage = shouldUseHardcodedImage ? 
-    '/lovable-uploads/custom-ai-solutions.png' : 
-    imageError ? '/placeholder.svg' : image;
-
+  // Use the uploaded image directly
+  const blogImage = '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png';
+  
   return (
     <>
       {/* Category */}
@@ -84,20 +54,17 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          key={`${displayImage}-${retryCount}`} // Force re-render on retry
-          src={displayImage}
+          src={blogImage}
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", displayImage);
+            console.log("Image loaded successfully:", blogImage);
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.log("Image failed to load:", displayImage);
-            if (retryCount >= maxRetries) {
-              setImageError(true);
-              setImageLoaded(true);
-            }
+            console.log("Image failed to load:", blogImage);
+            setImageError(true);
+            setImageLoaded(true);
           }}
         />
       </div>

@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -13,7 +14,7 @@ const blogPosts = [
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/custom-ai-solutions.png', // Updated image path
+    image: '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png',
     author: {
       name: 'Alex Rodriguez',
       avatar: '/placeholder.svg'
@@ -62,11 +63,11 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
             </div>
           )}
           <img 
-            src={imageError ? '/placeholder.svg' : post.image} 
+            src={post.image} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
-            onError={(e) => {
+            onError={() => {
               console.log("Blog card image failed to load:", post.image);
               setImageError(true);
               setImageLoaded(true);
