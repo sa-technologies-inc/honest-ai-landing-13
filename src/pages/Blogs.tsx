@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -14,7 +13,7 @@ const blogPosts = [
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/8b64adbb-8cd6-47bb-b19e-c39140c8cdd5.png',
+    image: '/lovable-uploads/8eebdb5c-597c-49b8-8212-3501cc089f9c.png',
     author: {
       name: 'Alex Rodriguez',
       avatar: '/placeholder.svg'
@@ -50,18 +49,27 @@ const blogPosts = [
 
 // Blog post card component
 const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+  
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
       <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md">
         <div className="relative h-48 overflow-hidden">
+          {!imageLoaded && !imageError && (
+            <div className="absolute inset-0 flex items-center justify-center bg-muted">
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin"></div>
+            </div>
+          )}
           <img 
-            src={post.image} 
+            src={imageError ? '/placeholder.svg' : post.image} 
             alt={post.title} 
-            className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" 
+            className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+            onLoad={() => setImageLoaded(true)}
             onError={(e) => {
-              const target = e.target as HTMLImageElement;
-              target.onerror = null; 
-              target.src = '/placeholder.svg';
+              console.log("Blog card image failed to load:", post.image);
+              setImageError(true);
+              setImageLoaded(true);
             }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">

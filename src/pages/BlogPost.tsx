@@ -21,7 +21,7 @@ const blogPosts = {
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/8b64adbb-8cd6-47bb-b19e-c39140c8cdd5.png',
+    image: '/lovable-uploads/8eebdb5c-597c-49b8-8212-3501cc089f9c.png',
     content: [
       {
         type: "heading",
