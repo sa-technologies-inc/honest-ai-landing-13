@@ -1,8 +1,9 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { CalendarIcon, ClockIcon } from 'lucide-react';
+import { CalendarIcon, ClockIcon, ImageOff } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -25,15 +26,23 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
           {!imageLoaded && !imageError && (
             <Skeleton className="absolute inset-0" />
           )}
+          
+          {/* Error State */}
+          {imageError && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground bg-muted/50">
+              <ImageOff className="h-8 w-8 mb-1" />
+              <span className="text-xs">Image unavailable</span>
+            </div>
+          )}
+          
           <img 
             src={post.image} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
             onError={() => {
-              console.log("Blog card image failed to load");
+              console.log("Blog card image failed to load:", post.image);
               setImageError(true);
-              setImageLoaded(true);
             }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">

@@ -1,5 +1,5 @@
 
-import { CalendarIcon, ClockIcon } from 'lucide-react';
+import { CalendarIcon, ClockIcon, ImageOff } from 'lucide-react';
 import { useState } from 'react';
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -48,6 +48,14 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
           <Skeleton className="w-full h-64 md:h-96" />
         )}
         
+        {/* Error State */}
+        {imageError && (
+          <div className="w-full h-64 md:h-96 flex flex-col items-center justify-center text-muted-foreground bg-muted/50">
+            <ImageOff className="h-12 w-12 mb-2" />
+            <p>Image could not be loaded</p>
+          </div>
+        )}
+        
         {/* The Image */}
         <img 
           src={image} 
@@ -58,9 +66,8 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
             setImageLoaded(true);
           }}
           onError={() => {
-            console.log("Image failed to load, using fallback");
+            console.log("Image failed to load:", image);
             setImageError(true);
-            setImageLoaded(true);
           }}
         />
       </div>
