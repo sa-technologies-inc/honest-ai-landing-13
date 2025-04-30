@@ -1,3 +1,4 @@
+
 import { useParams } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
@@ -20,7 +21,7 @@ const blogPosts = {
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/c8371c5d-d4c6-4016-87fe-48c05aec5340.png',
+    image: '/lovable-uploads/361fdbcf-2d53-4fcd-83e3-904d5b4bb534.png',
     content: [
       {
         type: "heading",
