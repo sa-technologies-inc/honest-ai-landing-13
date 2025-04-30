@@ -13,7 +13,7 @@ const blogPosts = [
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/8eebdb5c-597c-49b8-8212-3501cc089f9c.png',
+    image: '/lovable-uploads/custom-ai-solutions.png', // Updated image path
     author: {
       name: 'Alex Rodriguez',
       avatar: '/placeholder.svg'

@@ -15,6 +15,19 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageError, setImageError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const maxRetries = 3;
+  
+  // Force image reload on component mount
+  useEffect(() => {
+    // Clear any cached version of the image
+    const timestamp = new Date().getTime();
+    const img = new Image();
+    img.src = `${image}?t=${timestamp}`;
+    
+    return () => {
+      img.onload = null;
+      img.onerror = null;
+    };
+  }, []);
 
   // Attempt to retry loading the image if it fails
   useEffect(() => {
@@ -27,6 +40,12 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
       return () => clearTimeout(timer);
     }
   }, [imageError, retryCount, image]);
+
+  // Use a hardcoded path for this specific blog post as a fallback
+  const shouldUseHardcodedImage = imageError && image.includes('8eebdb5c-597c-49b8-8212-3501cc089f9c');
+  const displayImage = shouldUseHardcodedImage ? 
+    '/lovable-uploads/custom-ai-solutions.png' : 
+    imageError ? '/placeholder.svg' : image;
 
   return (
     <>
@@ -65,16 +84,16 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          key={`${image}-${retryCount}`} // Force re-render on retry
-          src={imageError ? '/placeholder.svg' : image} 
+          key={`${displayImage}-${retryCount}`} // Force re-render on retry
+          src={displayImage}
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", image);
+            console.log("Image loaded successfully:", displayImage);
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.log("Image failed to load:", image);
+            console.log("Image failed to load:", displayImage);
             if (retryCount >= maxRetries) {
               setImageError(true);
               setImageLoaded(true);
