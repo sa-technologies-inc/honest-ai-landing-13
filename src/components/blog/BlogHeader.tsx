@@ -64,7 +64,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          src="/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png" 
+          src="/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png" 
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {

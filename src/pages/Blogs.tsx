@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -25,7 +26,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   
   // Use uploaded image specifically for the AI consulting blog post
   const imageUrl = post.slug === 'choosing-right-ai-consulting-services' 
-    ? '/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png' 
+    ? '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png' 
     : post.image;
   
   return (
