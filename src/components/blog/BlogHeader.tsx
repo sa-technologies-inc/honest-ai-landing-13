@@ -1,6 +1,6 @@
 
 import { CalendarIcon, ClockIcon, ImageOff } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton";
 
 interface BlogHeaderProps {
@@ -14,6 +14,12 @@ interface BlogHeaderProps {
 export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeaderProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  
+  // Reset state when image changes
+  useEffect(() => {
+    setImageLoaded(false);
+    setImageError(false);
+  }, [image]);
   
   return (
     <>
@@ -65,8 +71,9 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
             console.log("Image loaded successfully:", image);
             setImageLoaded(true);
           }}
-          onError={() => {
+          onError={(e) => {
             console.log("Image failed to load:", image);
+            // Try with a fallback URL if needed
             setImageError(true);
           }}
         />

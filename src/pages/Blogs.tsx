@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -17,6 +17,12 @@ const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
 const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  
+  // Reset state when post changes
+  useEffect(() => {
+    setImageLoaded(false);
+    setImageError(false);
+  }, [post.image]);
   
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
@@ -40,7 +46,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
-            onError={() => {
+            onError={(e) => {
               console.log("Blog card image failed to load:", post.image);
               setImageError(true);
             }}
