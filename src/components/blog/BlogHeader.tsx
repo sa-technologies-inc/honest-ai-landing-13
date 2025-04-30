@@ -72,9 +72,15 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.log("Image failed to load:", image);
-            // Try with a fallback URL if needed
-            setImageError(true);
+            console.error("Image failed to load:", image);
+            // Fall back to the latest uploaded image as a last resort
+            const imgElement = e.target as HTMLImageElement;
+            if (!imgElement.src.includes('3407dfe8-f7a8-41f8-99b2-194c42edb757')) {
+              console.log("Trying fallback image...");
+              imgElement.src = '/lovable-uploads/3407dfe8-f7a8-41f8-99b2-194c42edb757.png';
+            } else {
+              setImageError(true);
+            }
           }}
         />
       </div>
