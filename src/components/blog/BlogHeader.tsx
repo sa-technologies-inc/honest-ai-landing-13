@@ -1,6 +1,6 @@
 
 import { CalendarIcon, ClockIcon } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 
 interface BlogHeaderProps {
   title: string;
@@ -14,8 +14,10 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
-  // Use the uploaded image directly
-  const blogImage = '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png';
+  // For the specific blog post, ensure we use the new image
+  const blogImage = image === '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png' 
+    ? '/lovable-uploads/0ee0b1c4-b00c-44da-9818-8c2a8d0ea8d9.png'
+    : image;
   
   return (
     <>
