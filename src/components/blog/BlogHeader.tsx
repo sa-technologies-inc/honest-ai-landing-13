@@ -15,9 +15,6 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
-  // Use the uploaded image as both primary and fallback
-  const uploadedImage = "/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png";
-  
   return (
     <>
       {/* Category */}
@@ -53,11 +50,11 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          src={imageError ? uploadedImage : uploadedImage}
+          src={image} 
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", uploadedImage);
+            console.log("Image loaded successfully:", image);
             setImageLoaded(true);
           }}
           onError={() => {

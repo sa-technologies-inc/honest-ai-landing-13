@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -18,9 +17,6 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
-  // Use the uploaded image as both primary and fallback
-  const uploadedImage = "/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png";
-  
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
       <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md">
@@ -30,12 +26,12 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             <Skeleton className="absolute inset-0" />
           )}
           <img 
-            src={imageError ? uploadedImage : uploadedImage} 
+            src={post.image} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
             onError={() => {
-              console.log("Blog card image failed to load, using fallback");
+              console.log("Blog card image failed to load");
               setImageError(true);
               setImageLoaded(true);
             }}

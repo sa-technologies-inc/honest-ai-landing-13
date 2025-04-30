@@ -297,7 +297,7 @@ export const blogPosts = {
     date: 'April 28, 2025',
     readTime: '6 min read',
     category: 'AI Consulting',
-    image: '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png',
+    image: '/lovable-uploads/a9119196-94f3-437e-b655-91f7115e276f.png',
     content: [
       {
         type: "heading",
