@@ -1,3 +1,4 @@
+
 // Blog post content database
 export const blogPosts = {
   'custom-ai-solutions-4-week-mvp': {
@@ -6,7 +7,7 @@ export const blogPosts = {
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png',
+    image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b',
     content: [
       {
         type: "heading",

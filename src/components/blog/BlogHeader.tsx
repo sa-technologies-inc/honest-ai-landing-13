@@ -14,6 +14,9 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
+  // Use a fallback image when the primary image fails to load
+  const fallbackImage = "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b";
+  
   return (
     <>
       {/* Category */}
@@ -51,15 +54,15 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          src={image}
+          src={imageError ? fallbackImage : image}
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", image);
+            console.log("Image loaded successfully:", imageError ? fallbackImage : image);
             setImageLoaded(true);
           }}
-          onError={(e) => {
-            console.log("Image failed to load:", image);
+          onError={() => {
+            console.log("Image failed to load, using fallback:", image);
             setImageError(true);
             setImageLoaded(true);
           }}

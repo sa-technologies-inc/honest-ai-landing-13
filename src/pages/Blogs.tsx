@@ -4,54 +4,21 @@ import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { CalendarIcon, ClockIcon } from 'lucide-react';
+import { blogPosts } from '../data/blogData';
 
-// Sample blog data
-const blogPosts = [
-  {
-    slug: 'custom-ai-solutions-4-week-mvp',
-    title: 'How Custom AI Solutions Are Transforming Business Operations: build a working MVP in just 4 Weeks',
-    description: 'Learn how our agile approach to AI development delivers functional AI solutions in a fraction of the time of traditional consulting engagements.',
-    date: 'April 25, 2025',
-    readTime: '5 min read',
-    category: 'AI Development',
-    image: '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png',
-    author: {
-      name: 'Alex Rodriguez',
-      avatar: '/placeholder.svg'
-    }
-  },
-  {
-    slug: 'enterprise-ai-security',
-    title: 'Enterprise-Grade Security for AI Applications',
-    description: 'Discover the security protocols and best practices we implement to ensure your AI solutions meet the highest standards of data protection.',
-    date: 'April 20, 2025',
-    readTime: '8 min read',
-    category: 'AI Security',
-    image: '/placeholder.svg',
-    author: {
-      name: 'Sarah Chen',
-      avatar: '/placeholder.svg'
-    }
-  },
-  {
-    slug: 'ai-in-government',
-    title: 'How Government Agencies Are Using AI to Improve Public Services',
-    description: 'Case studies showcasing how federal and local government agencies are implementing AI to enhance efficiency and service delivery.',
-    date: 'April 15, 2025',
-    readTime: '6 min read',
-    category: 'Government AI',
-    image: '/placeholder.svg',
-    author: {
-      name: 'Michael Washington',
-      avatar: '/placeholder.svg'
-    }
-  }
-];
+// Convert blog data from object to array for easier rendering
+const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
+  slug,
+  ...post
+}));
 
 // Blog post card component
-const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
+const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  
+  // Use a fallback image when the primary image fails to load
+  const fallbackImage = "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b";
   
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
@@ -63,12 +30,12 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
             </div>
           )}
           <img 
-            src={post.image} 
+            src={imageError ? fallbackImage : post.image} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => setImageLoaded(true)}
             onError={() => {
-              console.log("Blog card image failed to load:", post.image);
+              console.log("Blog card image failed to load, using fallback:", post.image);
               setImageError(true);
               setImageLoaded(true);
             }}
@@ -94,7 +61,6 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
           <p className="text-muted-foreground line-clamp-3 mb-4">
             {post.description}
           </p>
-          {/* Author section removed */}
         </div>
       </div>
     </Link>
@@ -104,7 +70,7 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
 const Blogs = () => {
   const [searchQuery, setSearchQuery] = useState('');
   
-  const filteredPosts = blogPosts.filter(post => 
+  const filteredPosts = blogPostsArray.filter(post => 
     post.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
     post.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -150,7 +116,7 @@ const Blogs = () => {
           {/* Blog Grid */}
           {filteredPosts.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {filteredPosts.map((post, index) => (
+              {filteredPosts.map((post) => (
                 <BlogCard key={post.slug} post={post} />
               ))}
             </div>
