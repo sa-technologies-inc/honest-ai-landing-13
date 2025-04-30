@@ -14,7 +14,7 @@ const blogPosts = [
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/361fdbcf-2d53-4fcd-83e3-904d5b4bb534.png',
+    image: '/lovable-uploads/8b64adbb-8cd6-47bb-b19e-c39140c8cdd5.png',
     author: {
       name: 'Alex Rodriguez',
       avatar: '/placeholder.svg'
@@ -58,6 +58,11 @@ const BlogCard = ({ post }: { post: typeof blogPosts[0] }) => {
             src={post.image} 
             alt={post.title} 
             className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" 
+            onError={(e) => {
+              const target = e.target as HTMLImageElement;
+              target.onerror = null; 
+              target.src = '/placeholder.svg';
+            }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">
             {post.category}

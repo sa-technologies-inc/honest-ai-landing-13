@@ -1,5 +1,6 @@
 
 import { CalendarIcon, ClockIcon } from 'lucide-react';
+import { useState } from 'react';
 
 interface BlogHeaderProps {
   title: string;
@@ -10,6 +11,8 @@ interface BlogHeaderProps {
 }
 
 export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeaderProps) => {
+  const [imageError, setImageError] = useState(false);
+
   return (
     <>
       {/* Category */}
@@ -39,9 +42,13 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
       {/* Featured Image */}
       <div className="mb-8 rounded-lg overflow-hidden">
         <img 
-          src={image} 
+          src={imageError ? '/placeholder.svg' : image} 
           alt={title} 
           className="w-full h-64 md:h-96 object-cover" 
+          onError={(e) => {
+            setImageError(true);
+            console.log("Image failed to load:", image);
+          }}
         />
       </div>
     </>
