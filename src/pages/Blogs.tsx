@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -13,7 +14,7 @@ const blogPosts = [
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/0ee0b1c4-b00c-44da-9818-8c2a8d0ea8d9.png',
+    image: '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png',
     author: {
       name: 'Alex Rodriguez',
       avatar: '/placeholder.svg'

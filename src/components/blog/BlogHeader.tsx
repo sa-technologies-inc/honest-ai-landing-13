@@ -14,11 +14,6 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   
-  // For the specific blog post, ensure we use the new image
-  const blogImage = image === '/lovable-uploads/233f6c36-bdc5-4708-bb2c-f3aa2211bc70.png' 
-    ? '/lovable-uploads/0ee0b1c4-b00c-44da-9818-8c2a8d0ea8d9.png'
-    : image;
-  
   return (
     <>
       {/* Category */}
@@ -56,15 +51,15 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          src={blogImage}
+          src={image}
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully:", blogImage);
+            console.log("Image loaded successfully:", image);
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.log("Image failed to load:", blogImage);
+            console.log("Image failed to load:", image);
             setImageError(true);
             setImageLoaded(true);
           }}
