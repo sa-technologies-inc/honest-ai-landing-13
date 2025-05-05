@@ -22,7 +22,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   useEffect(() => {
     setImageLoaded(false);
     setImageError(false);
-  }, [post.image]);
+  }, [post.slug]);
   
   // Use specific images for each blog post
   const getImageUrl = () => {
@@ -59,8 +59,14 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             src={imageUrl} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
-            onLoad={() => setImageLoaded(true)}
-            onError={() => setImageError(true)}
+            onLoad={() => {
+              console.log(`Image loaded for ${post.slug}`);
+              setImageLoaded(true);
+            }}
+            onError={() => {
+              console.error(`Image failed to load for ${post.slug}`);
+              setImageError(true);
+            }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">
             {post.category}

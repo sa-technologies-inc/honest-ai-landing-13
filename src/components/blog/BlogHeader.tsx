@@ -28,6 +28,8 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
     ? '/lovable-uploads/cf28d9aa-7f08-46dc-9f98-221f086b56ea.png'
     : slug === 'choosing-right-ai-consulting-services'
     ? '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png'
+    : slug === 'custom-ai-solutions-4-week-mvp'
+    ? '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png'
     : image;
   
   return (
