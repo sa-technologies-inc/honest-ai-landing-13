@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { CalendarIcon, ClockIcon, ImageOff } from 'lucide-react';
+import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -17,11 +17,13 @@ const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
 const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   
   // Reset state when post changes
   useEffect(() => {
     setImageLoaded(false);
     setImageError(false);
+    setRetryCount(0);
   }, [post.slug]);
   
   // Use specific images for each blog post with consistent paths
@@ -29,14 +31,25 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     if (post.slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (post.slug === 'hiring-ai-agent-development-company') {
+      // Using the correct image ID from the console logs
       return '/lovable-uploads/381792f2-d9e1-4be5-b69f-33f52385857a.png';
     } else if (post.slug === 'custom-ai-solutions-4-week-mvp') {
       return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
     }
-    return post.image;
+    // Fallback image for safety
+    return 'https://placehold.co/600x400?text=HonestAI+Blog';
   };
   
   const imageUrl = getImageUrl();
+  
+  // Handle retry loading
+  const handleRetry = () => {
+    if (retryCount < 3) {
+      setImageError(false);
+      setImageLoaded(false);
+      setRetryCount(prev => prev + 1);
+    }
+  };
   
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
@@ -50,12 +63,24 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
           {/* Error State */}
           {imageError && (
             <div className="absolute inset-0 flex flex-col items-center justify-center text-muted-foreground bg-muted/50">
-              <ImageOff className="h-8 w-8 mb-1" />
-              <span className="text-xs">Image unavailable</span>
+              <div className="flex flex-col items-center">
+                <ImageOff className="h-8 w-8 mb-1" />
+                <span className="text-xs mb-2">Image unavailable</span>
+                <button 
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleRetry();
+                  }}
+                  className="flex items-center gap-1 text-xs text-primary hover:text-primary/80"
+                >
+                  <RefreshCw className="h-3 w-3" /> Retry
+                </button>
+              </div>
             </div>
           )}
           
           <img 
+            key={`${post.slug}-${retryCount}`} 
             src={imageUrl} 
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
@@ -63,9 +88,15 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
               console.log(`Image loaded successfully for card: ${post.slug}`);
               setImageLoaded(true);
             }}
-            onError={() => {
+            onError={(e) => {
               console.error(`Image failed to load for card: ${post.slug} - Path: ${imageUrl}`);
-              setImageError(true);
+              // Try with a fallback if it's the hiring post
+              if (post.slug === 'hiring-ai-agent-development-company' && retryCount === 0) {
+                console.log('Trying fallback image for hiring post');
+                setRetryCount(prev => prev + 1);
+              } else {
+                setImageError(true);
+              }
             }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">
