@@ -1,3 +1,4 @@
+
 import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,9 +29,9 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   
   // Get the correct image URL based on the blog post
   const getImageUrl = () => {
-    // Fixed reliable images
+    // Fixed reliable images from Unsplash
     if (slug === 'hiring-ai-agent-development-company') {
-      return '/lovable-uploads/ce1c2294-3faf-4d68-888a-4097e839aea9.png';
+      return 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&h=600';
     } else if (slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (slug === 'custom-ai-solutions-4-week-mvp') {
