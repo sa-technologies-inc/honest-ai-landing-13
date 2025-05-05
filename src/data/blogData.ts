@@ -1,4 +1,3 @@
-
 // Blog post content database
 export const blogPosts = {
   'custom-ai-solutions-4-week-mvp': {
@@ -470,11 +469,11 @@ export const blogPosts = {
   },
   'hiring-ai-agent-development-company': {
     title: '7 Key Questions to Ask Before Hiring an AI Agent Development Company',
-    description: 'Avoid costly delays and inflated costs by choosing the right partner from day one.',
+    description: 'Avoid costly delays and inflated costs by choosing the right partner from day one. Learn how to evaluate AI development firms, assess their technical expertise, and ensure they can deliver secure, scalable solutions that meet your organization\'s specific needs.',
     date: 'May 5, 2025',
     readTime: '8 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/cf28d9aa-7f08-46dc-9f98-221f086b56ea.png',
+    image: '/lovable-uploads/1f53cbc1-5b3a-4cfa-9cf9-36fde686cc17.png',
     content: [
       {
         type: "heading",
@@ -676,4 +675,3 @@ export const blogPosts = {
     ]
   }
 };
-
