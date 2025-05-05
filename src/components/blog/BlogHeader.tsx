@@ -29,9 +29,9 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   
   // Get the correct image URL based on the blog post
   const getImageUrl = () => {
-    // Use absolute path for images
+    // Fixed reliable images from Unsplash
     if (slug === 'hiring-ai-agent-development-company') {
-      return 'https://67c5efa5-8649-440c-9026-aad7788f3c31.lovableproject.com/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
+      return 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&h=600';
     } else if (slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (slug === 'custom-ai-solutions-4-week-mvp') {
@@ -83,15 +83,15 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
       </div>
       
       {/* Featured Image */}
-      <div className="mb-8 rounded-lg overflow-hidden bg-muted">
+      <div className="mb-8 rounded-lg overflow-hidden bg-muted relative" style={{ minHeight: "16rem" }}>
         {/* Loading Skeleton */}
         {!imageLoaded && !imageError && (
-          <Skeleton className="w-full h-64 md:h-96" />
+          <Skeleton className="w-full h-64 md:h-96 absolute inset-0" />
         )}
         
         {/* Error State */}
         {imageError && (
-          <div className="w-full h-64 md:h-96 flex flex-col items-center justify-center text-muted-foreground bg-muted/50">
+          <div className="w-full h-64 md:h-96 flex flex-col items-center justify-center text-muted-foreground bg-muted/50 absolute inset-0">
             <ImageOff className="h-12 w-12 mb-2" />
             <p className="mb-3">Image could not be loaded</p>
             <button 
