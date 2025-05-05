@@ -2,6 +2,7 @@
 import { CalendarIcon, ClockIcon, ImageOff } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton";
+import { useParams } from 'react-router-dom';
 
 interface BlogHeaderProps {
   title: string;
@@ -14,12 +15,20 @@ interface BlogHeaderProps {
 export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeaderProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const { slug } = useParams();
   
   // Reset state when image changes
   useEffect(() => {
     setImageLoaded(false);
     setImageError(false);
   }, [image]);
+  
+  // Determine the correct image URL based on the blog post slug
+  const imageUrl = slug === 'hiring-ai-agent-development-company'
+    ? '/lovable-uploads/cf28d9aa-7f08-46dc-9f98-221f086b56ea.png'
+    : slug === 'choosing-right-ai-consulting-services'
+    ? '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png'
+    : image;
   
   return (
     <>
@@ -64,7 +73,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         
         {/* The Image */}
         <img 
-          src="/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png" 
+          src={imageUrl} 
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {

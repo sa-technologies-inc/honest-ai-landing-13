@@ -24,14 +24,23 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     setImageError(false);
   }, [post.image]);
   
-  // Use uploaded image specifically for the AI consulting blog post
-  const imageUrl = post.slug === 'choosing-right-ai-consulting-services' 
-    ? '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png' 
-    : post.image;
+  // Use specific images for each blog post
+  const getImageUrl = () => {
+    if (post.slug === 'choosing-right-ai-consulting-services') {
+      return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
+    } else if (post.slug === 'hiring-ai-agent-development-company') {
+      return '/lovable-uploads/cf28d9aa-7f08-46dc-9f98-221f086b56ea.png';
+    } else if (post.slug === 'custom-ai-solutions-4-week-mvp') {
+      return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
+    }
+    return post.image;
+  };
+  
+  const imageUrl = getImageUrl();
   
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
-      <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md">
+      <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md h-full flex flex-col">
         <div className="relative h-48 overflow-hidden">
           {/* Loading Skeleton */}
           {!imageLoaded && !imageError && (
@@ -57,7 +66,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             {post.category}
           </span>
         </div>
-        <div className="p-6">
+        <div className="p-6 flex flex-col flex-grow">
           <div className="flex items-center gap-4 mb-3 text-sm text-muted-foreground">
             <div className="flex items-center gap-1">
               <CalendarIcon className="h-4 w-4" />
@@ -71,7 +80,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
           <h3 className="text-xl font-semibold mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {post.title}
           </h3>
-          <p className="text-muted-foreground line-clamp-3 mb-4">
+          <p className="text-muted-foreground line-clamp-3 mb-4 flex-grow">
             {post.description}
           </p>
         </div>
