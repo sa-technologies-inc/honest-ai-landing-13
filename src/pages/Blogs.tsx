@@ -24,7 +24,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     setImageError(false);
   }, [post.slug]);
   
-  // Use specific images for each blog post
+  // Use specific images for each blog post with consistent paths
   const getImageUrl = () => {
     if (post.slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
@@ -60,11 +60,11 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => {
-              console.log(`Image loaded for ${post.slug}`);
+              console.log(`Image loaded successfully for card: ${post.slug}`);
               setImageLoaded(true);
             }}
             onError={() => {
-              console.error(`Image failed to load for ${post.slug}`);
+              console.error(`Image failed to load for card: ${post.slug} - Path: ${imageUrl}`);
               setImageError(true);
             }}
           />

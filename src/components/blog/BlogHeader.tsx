@@ -23,14 +23,19 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
     setImageError(false);
   }, [image]);
   
-  // Determine the correct image URL based on the blog post slug
-  const imageUrl = slug === 'hiring-ai-agent-development-company'
-    ? '/lovable-uploads/5931283b-7e62-44ec-a770-58736e09afe7.png'
-    : slug === 'choosing-right-ai-consulting-services'
-    ? '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png'
-    : slug === 'custom-ai-solutions-4-week-mvp'
-    ? '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png'
-    : image;
+  // Hardcode image paths to ensure consistency
+  const getImageUrl = () => {
+    if (slug === 'hiring-ai-agent-development-company') {
+      return '/lovable-uploads/5931283b-7e62-44ec-a770-58736e09afe7.png';
+    } else if (slug === 'choosing-right-ai-consulting-services') {
+      return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
+    } else if (slug === 'custom-ai-solutions-4-week-mvp') {
+      return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
+    }
+    return image;
+  };
+  
+  const imageUrl = getImageUrl();
   
   return (
     <>
@@ -79,11 +84,11 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log("Image loaded successfully!");
+            console.log(`Image loaded successfully for ${slug}!`);
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.error("Image failed to load");
+            console.error(`Image failed to load for ${slug}: ${imageUrl}`);
             setImageError(true);
           }}
         />
