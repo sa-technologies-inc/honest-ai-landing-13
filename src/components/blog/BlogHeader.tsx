@@ -26,7 +26,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   // Hardcode image paths to ensure consistency
   const getImageUrl = () => {
     if (slug === 'hiring-ai-agent-development-company') {
-      return '/lovable-uploads/5931283b-7e62-44ec-a770-58736e09afe7.png';
+      return '/lovable-uploads/043c116d-0f0c-44f3-982b-1ca2f918ab59.png';
     } else if (slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (slug === 'custom-ai-solutions-4-week-mvp') {
