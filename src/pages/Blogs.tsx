@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -31,8 +30,8 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     if (post.slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (post.slug === 'hiring-ai-agent-development-company') {
-      // Using the correct image ID from the console logs
-      return '/lovable-uploads/381792f2-d9e1-4be5-b69f-33f52385857a.png';
+      // Using the new image that was just uploaded
+      return '/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
     } else if (post.slug === 'custom-ai-solutions-4-week-mvp') {
       return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
     }
@@ -90,13 +89,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             }}
             onError={(e) => {
               console.error(`Image failed to load for card: ${post.slug} - Path: ${imageUrl}`);
-              // Try with a fallback if it's the hiring post
-              if (post.slug === 'hiring-ai-agent-development-company' && retryCount === 0) {
-                console.log('Trying fallback image for hiring post');
-                setRetryCount(prev => prev + 1);
-              } else {
-                setImageError(true);
-              }
+              setImageError(true);
             }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">

@@ -25,11 +25,11 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
     setRetryCount(0);
   }, [image]);
   
-  // Hardcode image paths to ensure consistency
+  // Get the correct image URL based on the blog post
   const getImageUrl = () => {
     if (slug === 'hiring-ai-agent-development-company') {
-      // Using the confirmed working image path from console logs
-      return '/lovable-uploads/381792f2-d9e1-4be5-b69f-33f52385857a.png';
+      // Use the newly uploaded image
+      return '/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
     } else if (slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (slug === 'custom-ai-solutions-4-week-mvp') {
@@ -109,12 +109,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
           }}
           onError={(e) => {
             console.error(`Image failed to load for ${slug}: ${imageUrl}`);
-            if (slug === 'hiring-ai-agent-development-company' && retryCount === 0) {
-              console.log('Trying fallback image for hiring post detail page');
-              setRetryCount(prev => prev + 1);
-            } else {
-              setImageError(true);
-            }
+            setImageError(true);
           }}
         />
       </div>
