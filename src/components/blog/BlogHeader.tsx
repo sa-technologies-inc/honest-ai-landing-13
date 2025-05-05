@@ -25,7 +25,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   
   // Determine the correct image URL based on the blog post slug
   const imageUrl = slug === 'hiring-ai-agent-development-company'
-    ? '/lovable-uploads/1f53cbc1-5b3a-4cfa-9cf9-36fde686cc17.png'
+    ? '/lovable-uploads/5931283b-7e62-44ec-a770-58736e09afe7.png'
     : slug === 'choosing-right-ai-consulting-services'
     ? '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png'
     : slug === 'custom-ai-solutions-4-week-mvp'
