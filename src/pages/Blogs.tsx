@@ -29,7 +29,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     if (post.slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (post.slug === 'hiring-ai-agent-development-company') {
-      return '/lovable-uploads/043c116d-0f0c-44f3-982b-1ca2f918ab59.png';
+      return '/lovable-uploads/381792f2-d9e1-4be5-b69f-33f52385857a.png';
     } else if (post.slug === 'custom-ai-solutions-4-week-mvp') {
       return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
     }

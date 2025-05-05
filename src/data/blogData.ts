@@ -473,7 +473,7 @@ export const blogPosts = {
     date: 'May 5, 2025',
     readTime: '8 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/043c116d-0f0c-44f3-982b-1ca2f918ab59.png',
+    image: '/lovable-uploads/381792f2-d9e1-4be5-b69f-33f52385857a.png',
     content: [
       {
         type: "heading",
