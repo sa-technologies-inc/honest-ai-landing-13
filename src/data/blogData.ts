@@ -297,7 +297,7 @@ export const blogPosts = {
     date: 'April 28, 2025',
     readTime: '6 min read',
     category: 'AI Consulting',
-    image: '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png',
+    image: 'https://67c5efa5-8649-440c-9026-aad7788f3c31.lovableproject.com/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png',
     content: [
       {
         type: "heading",
@@ -473,7 +473,7 @@ export const blogPosts = {
     date: 'May 5, 2025',
     readTime: '8 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png',
+    image: 'https://67c5efa5-8649-440c-9026-aad7788f3c31.lovableproject.com/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png',
     content: [
       {
         type: "heading",

@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -5,6 +6,7 @@ import Footer from '@/components/Footer';
 import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
 import { Skeleton } from "@/components/ui/skeleton";
+import { useToast } from "@/hooks/use-toast";
 
 // Convert blog data from object to array for easier rendering
 const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
@@ -17,6 +19,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
+  const { toast } = useToast();
   
   // Reset state when post changes
   useEffect(() => {
@@ -30,8 +33,8 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     if (post.slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (post.slug === 'hiring-ai-agent-development-company') {
-      // Using the new image that was just uploaded
-      return '/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
+      // Using absolute URL for the problematic image
+      return 'https://67c5efa5-8649-440c-9026-aad7788f3c31.lovableproject.com/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
     } else if (post.slug === 'custom-ai-solutions-4-week-mvp') {
       return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
     }
@@ -47,6 +50,10 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
       setImageError(false);
       setImageLoaded(false);
       setRetryCount(prev => prev + 1);
+      toast({
+        title: "Retrying image load",
+        description: "Attempting to load the image again...",
+      });
     }
   };
   

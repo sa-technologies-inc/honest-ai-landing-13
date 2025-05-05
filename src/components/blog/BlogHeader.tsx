@@ -3,6 +3,7 @@ import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton";
 import { useParams } from 'react-router-dom';
+import { useToast } from "@/hooks/use-toast";
 
 interface BlogHeaderProps {
   title: string;
@@ -17,6 +18,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   const [imageError, setImageError] = useState(false);
   const [retryCount, setRetryCount] = useState(0);
   const { slug } = useParams();
+  const { toast } = useToast();
   
   // Reset state when image changes
   useEffect(() => {
@@ -27,9 +29,9 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
   
   // Get the correct image URL based on the blog post
   const getImageUrl = () => {
+    // Use absolute path for images
     if (slug === 'hiring-ai-agent-development-company') {
-      // Use the newly uploaded image
-      return '/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
+      return 'https://67c5efa5-8649-440c-9026-aad7788f3c31.lovableproject.com/lovable-uploads/153e1b31-f826-4cd7-985d-e4b755384d1f.png';
     } else if (slug === 'choosing-right-ai-consulting-services') {
       return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
     } else if (slug === 'custom-ai-solutions-4-week-mvp') {
@@ -47,6 +49,10 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
       setImageError(false);
       setImageLoaded(false);
       setRetryCount(prev => prev + 1);
+      toast({
+        title: "Retrying image load",
+        description: "Attempting to load the image again...",
+      });
     }
   };
   
