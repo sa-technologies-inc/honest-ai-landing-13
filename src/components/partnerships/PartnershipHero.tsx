@@ -28,13 +28,16 @@ const PartnershipHero = () => {
           
           <div className="w-full md:w-1/2 flex justify-center">
             <div className="relative w-full max-w-xl">
-              <img 
-                src="/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" 
-                alt="Man smiling while using a phone" 
-                className="rounded-2xl w-full h-[600px] object-cover shadow-xl"
-              />
-              {/* Updated Referral link badge - positioned to be partly on the image */}
-              <div className="absolute top-1/4 -right-20 transform translate-x-1/5 bg-white py-3 px-6 rounded-full shadow-lg flex items-center gap-3 animate-float">
+              <div className="bg-gradient-to-tr from-primary/30 to-transparent p-5 rounded-2xl">
+                <img 
+                  src="/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" 
+                  alt="Man smiling while using a phone" 
+                  className="rounded-xl w-full h-[600px] object-cover shadow-xl"
+                />
+              </div>
+              
+              {/* Updated Referral link badge - positioned to be 20% on the image, 80% outside */}
+              <div className="absolute top-1/4 right-0 transform translate-x-[80%] bg-white py-3 px-6 rounded-full shadow-lg flex items-center gap-3 animate-float">
                 <LinkIcon className="h-6 w-6 text-primary" />
                 <span className="text-primary font-medium">Referral link</span>
               </div>

@@ -8,6 +8,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [currentPath, setCurrentPath] = useState(window.location.pathname);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -18,13 +19,26 @@ const Navbar = () => {
       }
     };
     window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    
+    // Update current path when location changes
+    const updatePath = () => setCurrentPath(window.location.pathname);
+    window.addEventListener('popstate', updatePath);
+    
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('popstate', updatePath);
+    };
   }, []);
 
+  // Determine whether we're on homepage or another page
+  const isHomePage = currentPath === '/';
+  
   return (
     <header className={cn(
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
-      isScrolled ? 'bg-[#111827] shadow-sm' : 'bg-transparent'
+      isScrolled 
+        ? (isHomePage ? 'bg-[#111827] shadow-sm' : 'bg-[#111827] shadow-sm') 
+        : (isHomePage ? 'bg-transparent' : 'bg-[#111827]')
     )}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
@@ -78,13 +92,13 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="glass fixed inset-0 top-16 z-40 animate-fade-in-slow">
+        <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
             {/* Updated mobile order as well */}
-            <Link to="/partnerships" className="text-lg font-medium hover:text-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
+            <Link to="/partnerships" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
               Partnerships
             </Link>
-            <Link to="/blogs" className="text-lg font-medium hover:text-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
+            <Link to="/blogs" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
               Blogs
             </Link>
             <a href="#contact" className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90" onClick={() => setIsMobileMenuOpen(false)}>
