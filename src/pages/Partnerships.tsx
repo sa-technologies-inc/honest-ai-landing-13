@@ -7,6 +7,7 @@ import { Link } from 'react-router-dom';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 
 const Partnerships = () => {
   // For form validation
@@ -27,45 +28,40 @@ const Partnerships = () => {
     <main className="min-h-screen bg-background">
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-24 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 rounded-full filter blur-3xl opacity-30 animate-float"></div>
-          <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-primary/20 rounded-full filter blur-3xl opacity-20 animate-float"></div>
-        </div>
-        
+      {/* Hero Section - Updated to match reference */}
+      <section className="relative py-32 overflow-hidden bg-[#111827]">
         <div className="container mx-auto px-6 relative z-10">
-          <div className="flex flex-col-reverse md:flex-row items-center gap-12">
-            <div className="w-full md:w-1/2 space-y-8 animate-fade-in">
-              <h1 className="text-5xl md:text-7xl font-display font-bold mb-6">
-                Join the <span className="text-primary">Honest AI</span> <br />
-                Affiliate Program
+          <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+            <div className="w-full md:w-1/2 space-y-8 animate-fade-in text-white">
+              <h1 className="text-6xl md:text-7xl font-display font-bold">
+                Join the <span className="text-[#bd4af8]">Honest AI</span> <br />
+                Affiliate <br />
+                Program
               </h1>
               
-              <p className="text-xl text-muted-foreground mb-10">
+              <p className="text-xl text-gray-300 mb-10 max-w-lg">
                 Be a part of our Affiliate Marketing Program and earn a commission on every 
                 new customer that uses your referral link.
               </p>
               
-              <a 
-                href="#apply-form" 
-                className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105"
+              <Button 
+                onClick={() => document.getElementById('apply-form')?.scrollIntoView({ behavior: 'smooth' })}
+                className="bg-[#bd4af8] hover:bg-[#a235df] text-white px-8 py-6 rounded-md text-lg h-auto"
               >
-                Apply Now
-              </a>
+                Apply now
+              </Button>
             </div>
             
-            <div className="w-full md:w-1/2 flex justify-center animate-fade-in">
-              <div className="relative">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/50 rounded-2xl blur opacity-70"></div>
-                <div className="relative bg-white p-2 rounded-2xl shadow-xl">
-                  <img 
-                    src="/placeholder.svg" 
-                    alt="Affiliate partnership illustration" 
-                    className="w-full h-auto object-cover rounded-xl"
-                    width={540}
-                    height={400}
-                  />
+            <div className="w-full md:w-1/2 flex justify-center">
+              <div className="relative animate-float">
+                <img 
+                  src="/lovable-uploads/468840ba-1c25-4bd8-832b-4668dbd5e533.png" 
+                  alt="Man smiling while using a phone" 
+                  className="rounded-2xl w-full max-w-md object-cover"
+                />
+                <div className="absolute top-1/4 right-0 transform translate-x-1/2 bg-white py-2 px-4 rounded-full shadow-lg flex items-center gap-2 animate-pulse-slow">
+                  <LinkIcon className="h-5 w-5 text-[#bd4af8]" />
+                  <span className="text-[#bd4af8] font-medium">Referral link</span>
                 </div>
               </div>
             </div>
@@ -365,4 +361,3 @@ const Partnerships = () => {
 };
 
 export default Partnerships;
-
