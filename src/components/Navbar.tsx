@@ -4,12 +4,14 @@ import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const currentPath = location.pathname;
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,19 +28,24 @@ const Navbar = () => {
     };
   }, []);
 
+  // Close mobile menu when changing route
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location]);
+
   // Determine whether we're on homepage or another page
   const isHomePage = currentPath === '/';
   
   return (
     <header className={cn(
-      'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
+      'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-4 sm:px-6 md:px-12',
       isScrolled 
         ? 'bg-[#051836] shadow-sm' 
         : 'bg-[#051836]'
     )}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
-          <Link to="/" className="text-4xl font-display font-bold tracking-tighter group text-white">
+          <Link to="/" className="text-3xl sm:text-4xl font-display font-bold tracking-tighter group text-white z-20">
             honest<span className="text-primary group-hover:scale-105 transition-transform inline-block">AI</span>
           </Link>
 
@@ -57,7 +64,7 @@ const Navbar = () => {
                     Resources
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
-                    <ul className="grid gap-3 p-4 w-48">
+                    <ul className="grid gap-3 p-4 w-48 bg-white">
                       <li className="row-span-1">
                         <Link to="/blogs" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground" onClick={() => setIsMobileMenuOpen(false)}>
                           <div className="text-sm font-medium leading-none">Blogs</div>
@@ -78,7 +85,7 @@ const Navbar = () => {
           </nav>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden focus:outline-none hover:text-primary transition-transform hover:scale-110 text-white" 
+          <button className="md:hidden focus:outline-none hover:text-primary transition-transform hover:scale-110 text-white z-20" 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
             aria-label="Toggle menu">
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -88,8 +95,8 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
-          <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
+        <div className="fixed inset-0 top-0 z-10 bg-[#051836]/95 backdrop-blur-md animate-fade-in-slow md:hidden">
+          <nav className="flex flex-col items-center justify-center h-screen space-y-8 p-4">
             {/* Updated mobile menu label to "Partner Program" */}
             <Link to="/partnerships" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
               Partner Program
