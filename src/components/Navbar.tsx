@@ -24,24 +24,18 @@ const Navbar = () => {
   return (
     <header className={cn(
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
-      isScrolled ? 'bg-background shadow-sm' : 'bg-transparent'
+      isScrolled ? 'bg-[#111827] shadow-sm' : 'bg-transparent'
     )}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
-          <Link to="/" className={cn(
-            "text-4xl font-display font-bold tracking-tighter group",
-            isScrolled ? "text-foreground" : "text-white"
-          )}>
+          <Link to="/" className="text-4xl font-display font-bold tracking-tighter group text-white">
             honest<span className="text-primary group-hover:scale-105 transition-transform inline-block">AI</span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {/* Partnership Link - Now First */}
-            <Link to="/partnerships" className={cn(
-              "text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200",
-              isScrolled ? "text-foreground" : "text-white"
-            )}>
+            <Link to="/partnerships" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
               Partnerships
             </Link>
             
@@ -49,10 +43,7 @@ const Navbar = () => {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className={cn(
-                    "text-sm font-medium hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200",
-                    isScrolled ? "text-foreground" : "text-white"
-                  )}>
+                  <NavigationMenuTrigger className="text-sm font-medium hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200 text-white">
                     Resources
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -77,10 +68,9 @@ const Navbar = () => {
           </nav>
 
           {/* Mobile Menu Button */}
-          <button className={cn(
-            "md:hidden focus:outline-none hover:text-primary transition-transform hover:scale-110",
-            isScrolled ? "text-foreground" : "text-white"
-          )} onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
+          <button className="md:hidden focus:outline-none hover:text-primary transition-transform hover:scale-110 text-white" 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+            aria-label="Toggle menu">
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
