@@ -1,5 +1,6 @@
 
 import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
