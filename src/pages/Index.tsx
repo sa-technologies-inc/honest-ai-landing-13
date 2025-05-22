@@ -23,15 +23,7 @@ const Index = () => {
       if (element) {
         // Add a small delay to ensure the page is fully loaded
         setTimeout(() => {
-          // Calculate navbar height to adjust scroll position
-          const navbarHeight = document.querySelector('header')?.offsetHeight || 0;
-          const elementPosition = element.getBoundingClientRect().top + window.scrollY;
-          
-          // Scroll with offset for navbar
-          window.scrollTo({
-            top: elementPosition - navbarHeight - 20, // Extra 20px for padding
-            behavior: 'smooth'
-          });
+          element.scrollIntoView({ behavior: 'smooth' });
         }, 100);
       }
       
