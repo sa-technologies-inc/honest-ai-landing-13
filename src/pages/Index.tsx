@@ -37,7 +37,7 @@ const Index = () => {
   }, [location]);
 
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen" id="index-hero">
       <div className="bg-[#051836] w-full">
         <Navbar />
       </div>

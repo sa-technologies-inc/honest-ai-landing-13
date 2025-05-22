@@ -3,16 +3,16 @@ import { Check, Link as LinkIcon } from 'lucide-react';
 
 const AffiliateSteps = () => {
   return (
-    <section className="py-24 bg-gradient-to-b from-primary/5 to-white">
-      <div className="container mx-auto px-6">
-        <h2 className="text-4xl md:text-6xl font-display font-bold text-center mb-16">
+    <section className="py-16 md:py-24 bg-gradient-to-b from-primary/5 to-white">
+      <div className="container mx-auto px-4 md:px-6">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-center mb-12 md:mb-16">
           How to become an <span className="text-primary">Affiliate Partner</span>
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10 max-w-6xl mx-auto">
           {/* Apply Card - Enhanced styling with light blue background */}
           <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
-            <div className="relative h-64 overflow-hidden">
+            <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
               <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 
                 src="/lovable-uploads/68420ef7-c040-476f-94ae-6bda27a2e89f.png" 
@@ -20,23 +20,23 @@ const AffiliateSteps = () => {
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute bottom-0 left-0 z-20 p-6">
-                <div className="w-12 h-12 bg-primary rounded-full flex items-center justify-center mb-2 shadow-lg">
-                  <span className="text-white text-xl font-bold">1</span>
+                <div className="w-10 h-10 md:w-12 md:h-12 bg-primary rounded-full flex items-center justify-center mb-2 shadow-lg">
+                  <span className="text-white text-lg md:text-xl font-bold">1</span>
                 </div>
               </div>
             </div>
-            <div className="p-8 text-center">
-              <h3 className="text-2xl font-bold mb-4 text-gray-800">Apply</h3>
-              <p className="text-muted-foreground mb-6">
+            <div className="p-6 md:p-8 text-center">
+              <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">Apply</h3>
+              <p className="text-muted-foreground text-sm md:text-base mb-4 md:mb-6">
                 Share some basic information, we'll review your application and get in touch if you're the right fit.
               </p>
-              <ul className="space-y-3 text-left mb-4">
+              <ul className="space-y-2 md:space-y-3 text-left mb-4 text-sm md:text-base">
                 <li className="flex items-center">
-                  <Check className="h-5 w-5 text-primary mr-3 flex-shrink-0" />
+                  <Check className="h-4 w-4 md:h-5 md:w-5 text-primary mr-2 md:mr-3 flex-shrink-0" />
                   <span>Quick application process</span>
                 </li>
                 <li className="flex items-center">
-                  <Check className="h-5 w-5 text-primary mr-3 flex-shrink-0" />
+                  <Check className="h-4 w-4 md:h-5 md:w-5 text-primary mr-2 md:mr-3 flex-shrink-0" />
                   <span>No complex requirements</span>
                 </li>
               </ul>

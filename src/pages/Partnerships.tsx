@@ -7,6 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from '@/hooks/use-mobile';
 
 // Import components
 import PartnershipHero from '@/components/partnerships/PartnershipHero';
@@ -16,6 +17,7 @@ import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
 const Partnerships = () => {
   // For form validation
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isMobile = useIsMobile();
   
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +31,7 @@ const Partnerships = () => {
   };
 
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background" id="partnerships-hero">
       {/* Fixed navbar with dark background for better visibility */}
       <div className="bg-[#051836] w-full">
         <Navbar />
@@ -45,14 +47,14 @@ const Partnerships = () => {
       <AffiliateSteps />
       
       {/* Application CTA */}
-      <section className="py-24 bg-primary/5 text-center">
-        <div className="container mx-auto px-6">
+      <section className="py-16 md:py-24 bg-primary/5 text-center">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
             <div className="w-full md:w-1/2 text-left">
-              <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
                 Become an <span className="text-primary">Affiliate Partner</span>
               </h2>
-              <p className="text-lg text-muted-foreground mb-6">
+              <p className="text-base md:text-lg text-muted-foreground mb-6">
                 Join our program today and start earning commissions by promoting Honest AI's 
                 products and services to your audience.
               </p>
@@ -75,19 +77,19 @@ const Partnerships = () => {
       </section>
       
       {/* FAQ Section - Above the contact form */}
-      <section id="faq-section" className="py-24 bg-background scroll-mt-20">
-        <div className="container mx-auto px-6">
+      <section id="faq-section" className="py-16 md:py-24 bg-background scroll-mt-20">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-display font-bold text-center mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-center mb-10 md:mb-16">
               Frequently asked <span className="text-primary">questions</span>
             </h2>
             
             <Accordion type="single" collapsible className="w-full">
               <AccordionItem value="item-1" className="border-b border-muted">
-                <AccordionTrigger className="text-lg font-medium py-6 hover:no-underline">
+                <AccordionTrigger className="text-base md:text-lg font-medium py-4 md:py-6 hover:no-underline">
                   What is Affiliate Marketing?
                 </AccordionTrigger>
-                <AccordionContent className="text-muted-foreground pb-6">
+                <AccordionContent className="text-muted-foreground pb-4 md:pb-6 text-sm md:text-base">
                   Affiliate marketing is a way for you to earn money by promoting another service. With Honest AI, 
                   if you're accepted to the Affiliate Marketing Program, you'll receive a unique share link that 
                   you can post across various places, like on your blog, social media, or website, and if people 
