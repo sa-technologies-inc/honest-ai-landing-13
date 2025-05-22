@@ -26,15 +26,18 @@ const Partnerships = () => {
 
   return (
     <main className="min-h-screen bg-background">
-      <Navbar />
+      {/* Fixed navbar - now with a dark background for better visibility */}
+      <div className="bg-[#111827] w-full">
+        <Navbar />
+      </div>
       
-      {/* Hero Section - Updated to match reference */}
+      {/* Hero Section - Updated to use blue instead of pink/purple */}
       <section className="relative py-32 overflow-hidden bg-[#111827]">
         <div className="container mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-12">
             <div className="w-full md:w-1/2 space-y-8 animate-fade-in text-white">
               <h1 className="text-6xl md:text-7xl font-display font-bold">
-                Join the <span className="text-[#bd4af8]">Honest AI</span> <br />
+                Join the <span className="text-primary">Honest AI</span> <br />
                 Affiliate <br />
                 Program
               </h1>
@@ -46,22 +49,23 @@ const Partnerships = () => {
               
               <Button 
                 onClick={() => document.getElementById('apply-form')?.scrollIntoView({ behavior: 'smooth' })}
-                className="bg-[#bd4af8] hover:bg-[#a235df] text-white px-8 py-6 rounded-md text-lg h-auto"
+                className="bg-primary hover:bg-primary/90 text-white px-8 py-6 rounded-md text-lg h-auto"
               >
                 Apply now
               </Button>
             </div>
             
             <div className="w-full md:w-1/2 flex justify-center">
-              <div className="relative animate-float">
+              <div className="relative">
                 <img 
                   src="/lovable-uploads/468840ba-1c25-4bd8-832b-4668dbd5e533.png" 
                   alt="Man smiling while using a phone" 
-                  className="rounded-2xl w-full max-w-md object-cover"
+                  className="rounded-2xl w-full max-w-lg object-cover"
                 />
-                <div className="absolute top-1/4 right-0 transform translate-x-1/2 bg-white py-2 px-4 rounded-full shadow-lg flex items-center gap-2 animate-pulse-slow">
-                  <LinkIcon className="h-5 w-5 text-[#bd4af8]" />
-                  <span className="text-[#bd4af8] font-medium">Referral link</span>
+                {/* Only the referral link badge animates now */}
+                <div className="absolute top-1/4 right-0 transform translate-x-1/2 bg-white py-2 px-4 rounded-full shadow-lg flex items-center gap-2 animate-float">
+                  <LinkIcon className="h-5 w-5 text-primary" />
+                  <span className="text-primary font-medium">Referral link</span>
                 </div>
               </div>
             </div>

@@ -1,11 +1,14 @@
+
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   useEffect(() => {
     const handleScroll = () => {
       if (window.scrollY > 10) {
@@ -17,17 +20,22 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-  return <header className={cn('fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12', isScrolled ? 'glass shadow-sm' : 'bg-transparent')}>
+
+  return (
+    <header className={cn(
+      'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
+      isScrolled ? 'glass shadow-sm' : 'bg-transparent'
+    )}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
-          <Link to="/" className="text-4xl font-display font-bold text-foreground tracking-tighter group">
+          <Link to="/" className="text-4xl font-display font-bold text-white tracking-tighter group">
             honest<span className="text-primary group-hover:scale-105 transition-transform inline-block">AI</span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {/* Partnership Link - Now First */}
-            <Link to="/partnerships" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200">
+            <Link to="/partnerships" className="text-sm font-medium text-white hover:text-primary transition-colors hover:scale-105 transform duration-200">
               Partnerships
             </Link>
             
@@ -35,7 +43,7 @@ const Navbar = () => {
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-sm font-medium hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200">
+                  <NavigationMenuTrigger className="text-sm font-medium text-white hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200">
                     Resources
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -60,14 +68,15 @@ const Navbar = () => {
           </nav>
 
           {/* Mobile Menu Button */}
-          <button className="md:hidden focus:outline-none hover:text-primary transition-transform hover:scale-110" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
+          <button className="md:hidden focus:outline-none text-white hover:text-primary transition-transform hover:scale-110" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} aria-label="Toggle menu">
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && <div className="glass fixed inset-0 top-16 z-40 animate-fade-in-slow">
+      {isMobileMenuOpen && (
+        <div className="glass fixed inset-0 top-16 z-40 animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
             {/* Updated mobile order as well */}
             <Link to="/partnerships" className="text-lg font-medium hover:text-primary transition-colors" onClick={() => setIsMobileMenuOpen(false)}>
@@ -80,7 +89,10 @@ const Navbar = () => {
               Get Started
             </a>
           </nav>
-        </div>}
-    </header>;
+        </div>
+      )}
+    </header>
+  );
 };
+
 export default Navbar;
