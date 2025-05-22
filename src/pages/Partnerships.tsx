@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -13,25 +12,23 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import PartnershipHero from '@/components/partnerships/PartnershipHero';
 import ShareAndEarn from '@/components/partnerships/ShareAndEarn';
 import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
-
 const Partnerships = () => {
   // For form validation
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isMobile = useIsMobile();
-  
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
+
     // Simulate form submission
     setTimeout(() => {
       setIsSubmitting(false);
-      document.getElementById('contactForm')?.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('contactForm')?.scrollIntoView({
+        behavior: 'smooth'
+      });
     }, 1000);
   };
-
-  return (
-    <main className="min-h-screen bg-background" id="partnerships-hero">
+  return <main className="min-h-screen bg-background" id="partnerships-hero">
       {/* Fixed navbar with dark background for better visibility */}
       <div className="bg-[#051836] w-full">
         <Navbar />
@@ -64,11 +61,7 @@ const Partnerships = () => {
               <div className="relative">
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/20 rounded-2xl blur opacity-70"></div>
                 <div className="relative bg-white p-2 rounded-2xl">
-                  <img 
-                    src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" 
-                    alt="People using social media" 
-                    className="w-full h-auto rounded-xl object-cover"
-                  />
+                  <img src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" alt="People using social media" className="w-full h-auto rounded-xl object-cover" />
                 </div>
               </div>
             </div>
@@ -99,7 +92,7 @@ const Partnerships = () => {
               </AccordionItem>
               
               <AccordionItem value="item-2" className="border-b border-muted">
-                <AccordionTrigger className="text-lg font-medium py-6 hover:no-underline">
+                <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
                   How can I apply to the Honest AI Affiliate Program?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-6">
@@ -110,7 +103,7 @@ const Partnerships = () => {
               </AccordionItem>
               
               <AccordionItem value="item-3" className="border-b border-muted">
-                <AccordionTrigger className="text-lg font-medium py-6 hover:no-underline">
+                <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
                   Who can apply to the Honest AI Affiliate Program?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-6">
@@ -122,7 +115,7 @@ const Partnerships = () => {
               </AccordionItem>
               
               <AccordionItem value="item-4" className="border-b border-muted">
-                <AccordionTrigger className="text-lg font-medium py-6 hover:no-underline">
+                <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
                   What is your referral window for someone I refer?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-6">
@@ -132,7 +125,7 @@ const Partnerships = () => {
               </AccordionItem>
               
               <AccordionItem value="item-5" className="border-b border-muted">
-                <AccordionTrigger className="text-lg font-medium py-6 hover:no-underline">
+                <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
                   What are the terms and conditions of the Honest AI Affiliate Program?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-6">
@@ -144,7 +137,7 @@ const Partnerships = () => {
               </AccordionItem>
               
               <AccordionItem value="item-6" className="border-b border-muted">
-                <AccordionTrigger className="text-lg font-medium py-6 hover:no-underline">
+                <AccordionTrigger className="font-medium py-6 hover:no-underline text-base">
                   What is the commission?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground pb-6">
@@ -162,8 +155,6 @@ const Partnerships = () => {
       </section>
       
       <Footer />
-    </main>
-  );
+    </main>;
 };
-
 export default Partnerships;
