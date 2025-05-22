@@ -56,15 +56,6 @@ const Partnerships = () => {
                 Join our program today and start earning commissions by promoting Honest AI's 
                 products and services to your audience.
               </p>
-              
-              <div className="animate-fade-in">
-                <a 
-                  href="#faq-section" 
-                  className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105"
-                >
-                  Learn More
-                </a>
-              </div>
             </div>
             
             <div className="w-full md:w-1/2">
