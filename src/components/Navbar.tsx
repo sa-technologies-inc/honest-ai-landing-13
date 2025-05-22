@@ -45,22 +45,6 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#services" className="text-sm font-medium hover:text-primary transition-colors">
-              Why Choose Us
-            </a>
-            <a href="#process" className="text-sm font-medium hover:text-primary transition-colors">
-              Our Process
-            </a>
-            <a href="#government" className="text-sm font-medium hover:text-primary transition-colors">
-              Government Solutions
-            </a>
-            <a href="#pricing" className="text-sm font-medium hover:text-primary transition-colors">
-              Pricing
-            </a>
-            <a href="#testimonials" className="text-sm font-medium hover:text-primary transition-colors">
-              Testimonials
-            </a>
-            
             {/* Resources Dropdown Menu */}
             <NavigationMenu>
               <NavigationMenuList>
@@ -88,6 +72,13 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
+            <Link
+              to="/partnerships"
+              className="text-sm font-medium hover:text-primary transition-colors"
+            >
+              Partnerships
+            </Link>
+            
             <a 
               href="#contact" 
               className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
@@ -111,47 +102,19 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="glass fixed inset-0 top-16 z-40 animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            <a 
-              href="#services" 
-              className="text-lg font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Why Choose Us
-            </a>
-            <a 
-              href="#process" 
-              className="text-lg font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Our Process
-            </a>
-            <a 
-              href="#government" 
-              className="text-lg font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Government Solutions
-            </a>
-            <a 
-              href="#pricing" 
-              className="text-lg font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Pricing
-            </a>
-            <a 
-              href="#testimonials" 
-              className="text-lg font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Testimonials
-            </a>
             <Link 
               to="/blogs" 
               className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Blogs
+            </Link>
+            <Link 
+              to="/partnerships" 
+              className="text-lg font-medium hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Partnerships
             </Link>
             <a 
               href="#contact" 

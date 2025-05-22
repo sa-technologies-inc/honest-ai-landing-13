@@ -1,5 +1,5 @@
 
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail, Phone, MapPin, Instagram, Linkedin } from 'lucide-react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -15,6 +15,26 @@ const Footer = () => {
             <p className="text-muted-foreground mb-4">
               Custom AI agent development with a 4-week delivery guarantee. No hype, just results.
             </p>
+            <div className="flex space-x-4 mt-4">
+              <a 
+                href="https://www.instagram.com/honestaibysatlabs/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-6 w-6" />
+              </a>
+              <a 
+                href="https://www.linkedin.com/company/honest-aiagents/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-muted-foreground hover:text-primary transition-colors"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="h-6 w-6" />
+              </a>
+            </div>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
@@ -51,11 +71,10 @@ const Footer = () => {
             </div>
             
             <div>
-              <h3 className="font-semibold mb-4">Pricing</h3>
+              <h3 className="font-semibold mb-4">Resources</h3>
               <ul className="space-y-2">
-                <li><a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors">Starter Plan</a></li>
-                <li><a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors">Professional Plan</a></li>
-                <li><a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors">Enterprise Plan</a></li>
+                <li><Link to="/blogs" className="text-muted-foreground hover:text-primary transition-colors">Blogs</Link></li>
+                <li><Link to="/partnerships" className="text-muted-foreground hover:text-primary transition-colors">Partnerships</Link></li>
               </ul>
             </div>
             
