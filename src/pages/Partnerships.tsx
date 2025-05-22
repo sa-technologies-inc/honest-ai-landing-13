@@ -154,7 +154,7 @@ const Partnerships = () => {
         </div>
       </section>
       
-      {/* Contact Form - Now below FAQ */}
+      {/* Contact Form - Now below FAQ with no introduction text */}
       <section id="apply-form" className="scroll-mt-20">
         <Contact />
       </section>

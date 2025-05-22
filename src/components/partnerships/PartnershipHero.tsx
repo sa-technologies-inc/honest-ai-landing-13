@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 
 const PartnershipHero = () => {
   return (
-    <section className="relative py-32 overflow-hidden bg-[#111827]">
+    <section className="relative py-32 overflow-hidden bg-[#051836]">
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="w-full md:w-1/2 space-y-8 animate-fade-in text-white">
