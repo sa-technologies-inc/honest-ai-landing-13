@@ -44,9 +44,9 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Partnership Link - Now First */}
+            {/* Partnership Link - Now First - Updated text to "Partner Program" */}
             <Link to="/partnerships" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
-              Partnerships
+              Partner Program
             </Link>
             
             {/* Resources Dropdown Menu - Now Second */}
@@ -90,9 +90,9 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            {/* Updated mobile order as well */}
+            {/* Updated mobile menu label to "Partner Program" */}
             <Link to="/partnerships" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
-              Partnerships
+              Partner Program
             </Link>
             <Link to="/blogs" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
               Blogs
