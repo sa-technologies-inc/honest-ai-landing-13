@@ -38,8 +38,7 @@ const Partnerships = () => {
             <div className="w-full md:w-1/2 space-y-8 animate-fade-in text-white">
               <h1 className="text-6xl md:text-7xl font-display font-bold">
                 Join the <span className="text-primary">Honest AI</span> <br />
-                Affiliate <br />
-                Program
+                Affiliate Program
               </h1>
               
               <p className="text-xl text-gray-300 mb-10 max-w-lg">
@@ -56,14 +55,14 @@ const Partnerships = () => {
             </div>
             
             <div className="w-full md:w-1/2 flex justify-center">
-              <div className="relative">
+              <div className="relative w-full max-w-xl">
                 <img 
-                  src="/lovable-uploads/468840ba-1c25-4bd8-832b-4668dbd5e533.png" 
-                  alt="Man smiling while using a phone" 
-                  className="rounded-2xl w-full max-w-lg object-cover"
+                  src="/lovable-uploads/1764481b-1418-4499-909c-71830836689a.png" 
+                  alt="Woman smiling while using a phone" 
+                  className="rounded-2xl w-full object-cover shadow-xl"
                 />
-                {/* Only the referral link badge animates now */}
-                <div className="absolute top-1/4 right-0 transform translate-x-1/2 bg-white py-2 px-4 rounded-full shadow-lg flex items-center gap-2 animate-float">
+                {/* Referral link badge - positioned to be partly on the image */}
+                <div className="absolute top-1/4 -right-10 transform translate-x-1/5 bg-white py-2 px-4 rounded-full shadow-lg flex items-center gap-2 animate-float">
                   <LinkIcon className="h-5 w-5 text-primary" />
                   <span className="text-primary font-medium">Referral link</span>
                 </div>
@@ -73,65 +72,63 @@ const Partnerships = () => {
         </div>
       </section>
       
-      {/* Share and Earn */}
+      {/* Share and Earn - Updated with image on left, content on right */}
       <section className="py-24 bg-background relative overflow-hidden">
         <div className="container mx-auto px-6">
           <h2 className="text-4xl md:text-6xl font-display font-bold text-center mb-24">
             <span className="text-primary">Share</span> and <span className="text-primary">earn</span>
           </h2>
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
-            <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
-              <div className="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
-                <LinkIcon className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-2xl font-bold">Earn on your own time</h3>
-              <p className="text-muted-foreground">
-                Promote whenever it's convenient for you. Just share your unique link when you post 
-                and earn on every new customer you bring to Honest AI. Your schedule, your profits.
-              </p>
-              <div className="relative w-full h-48 mt-6 rounded-lg overflow-hidden">
+          <div className="flex flex-col lg:flex-row gap-16">
+            {/* Image section - now on the left */}
+            <div className="w-full lg:w-1/2 relative">
+              <div className="relative w-full h-[500px] rounded-lg overflow-hidden">
                 <img 
                   src="/placeholder.svg" 
-                  alt="Flexible schedule illustration" 
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                  alt="Woman sharing content on social media" 
+                  className="w-full h-full object-cover"
                 />
+                {/* Share link badge */}
+                <div className="absolute top-1/4 right-0 transform translate-x-1/2 bg-white py-2 px-4 rounded-full shadow-lg flex items-center gap-2 animate-float">
+                  <LinkIcon className="h-5 w-5 text-primary" />
+                  <span className="text-primary font-medium">Share link</span>
+                </div>
               </div>
             </div>
             
-            <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
-              <div className="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
-                <Users className="h-8 w-8 text-primary" />
+            {/* Content section - now on the right */}
+            <div className="w-full lg:w-1/2 space-y-16">
+              <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
+                <div className="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                  <LinkIcon className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold">Earn on your own time</h3>
+                <p className="text-muted-foreground">
+                  Promote whenever it's convenient for you. Just share your unique link when you post 
+                  and earn on every new customer you bring to Honest AI. Your schedule, your profits.
+                </p>
               </div>
-              <h3 className="text-2xl font-bold">Share more, earn more</h3>
-              <p className="text-muted-foreground">
-                Turn your love of Honest AI into easy earnings. With your affiliate link, 
-                the more you share, the more you grow. Watch the rewards roll in.
-              </p>
-              <div className="relative w-full h-48 mt-6 rounded-lg overflow-hidden">
-                <img 
-                  src="/placeholder.svg" 
-                  alt="Growth illustration" 
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                />
+              
+              <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
+                <div className="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                  <Users className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold">Share more, earn more</h3>
+                <p className="text-muted-foreground">
+                  Turn your love of Honest AI into easy earnings. With your affiliate link, 
+                  the more you share, the more you grow. Watch the rewards roll in.
+                </p>
               </div>
-            </div>
-            
-            <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
-              <div className="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
-                <BarChart3 className="h-8 w-8 text-primary" />
-              </div>
-              <h3 className="text-2xl font-bold">Track your growth</h3>
-              <p className="text-muted-foreground">
-                Know exactly how much you're earning in real time. See insights into what's 
-                driving your success so you can maximize your growth.
-              </p>
-              <div className="relative w-full h-48 mt-6 rounded-lg overflow-hidden">
-                <img 
-                  src="/placeholder.svg" 
-                  alt="Analytics dashboard illustration" 
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                />
+              
+              <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
+                <div className="bg-primary/10 p-4 rounded-full w-16 h-16 flex items-center justify-center mb-6">
+                  <BarChart3 className="h-8 w-8 text-primary" />
+                </div>
+                <h3 className="text-2xl font-bold">Track your growth</h3>
+                <p className="text-muted-foreground">
+                  Know exactly how much you're earning in real time. See insights into what's 
+                  driving your success so you can maximize your growth.
+                </p>
               </div>
             </div>
           </div>
