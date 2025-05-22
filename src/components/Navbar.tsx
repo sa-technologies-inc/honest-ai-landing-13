@@ -2,13 +2,14 @@
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   const currentPath = location.pathname;
 
   useEffect(() => {
@@ -25,6 +26,22 @@ const Navbar = () => {
       window.removeEventListener('scroll', handleScroll);
     };
   }, []);
+
+  const handleMobileNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string, sectionId: string) => {
+    e.preventDefault();
+    setIsMobileMenuOpen(false);
+    
+    if (location.pathname === path) {
+      // If we're already on the correct page, just scroll to the section
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Navigate to the new page and scroll to section
+      navigate(path, { state: { scrollToId: sectionId } });
+    }
+  };
 
   // Determine whether we're on homepage or another page
   const isHomePage = currentPath === '/';
@@ -90,14 +107,30 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            {/* Updated mobile menu label to "Partner Program" */}
-            <Link to="/partnerships" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
+            {/* Updated mobile links to use the handleMobileNavigation function */}
+            <a 
+              href="/partnerships" 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={(e) => handleMobileNavigation(e, '/partnerships', 'partnerships-hero')}
+            >
               Partner Program
-            </Link>
-            <Link to="/blogs" className="text-lg font-medium hover:text-primary transition-colors text-white" onClick={() => setIsMobileMenuOpen(false)}>
+            </a>
+            <a 
+              href="/blogs" 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={(e) => handleMobileNavigation(e, '/blogs', 'blogs-hero')}
+            >
               Blogs
-            </Link>
-            <a href="#contact" className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90" onClick={() => setIsMobileMenuOpen(false)}>
+            </a>
+            <a 
+              href="#contact" 
+              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90" 
+              onClick={(e) => {
+                e.preventDefault();
+                setIsMobileMenuOpen(false);
+                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+            >
               Get Started
             </a>
           </nav>
