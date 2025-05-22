@@ -44,7 +44,7 @@ const Footer = () => {
   };
   
   return (
-    <footer className="bg-background py-12 border-t border-border relative">
+    <footer className="bg-[#051836] py-12 border-t border-border/20 relative">
       {showScrollTop && (
         <button 
           onClick={scrollToTop} 
@@ -58,17 +58,17 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row justify-between gap-8">
           <div className="md:w-1/3">
-            <Link to="/" className="text-4xl font-display font-bold text-foreground tracking-tighter mb-4 inline-block group">
+            <Link to="/" className="text-4xl font-display font-bold text-white tracking-tighter mb-4 inline-block group">
               honest<span className="text-primary group-hover:scale-105 transition-transform inline-block">AI</span>
             </Link>
-            <p className="text-muted-foreground mb-4">
+            <p className="text-gray-300 mb-4">
               Custom AI agent development with a 4-week delivery guarantee. No hype, just results.
             </p>
             <div className="flex space-x-4 mt-4">
-              <a href="https://www.instagram.com/honestaibysatlabs/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110" aria-label="Instagram">
+              <a href="https://www.instagram.com/honestaibysatlabs/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="Instagram">
                 <Instagram className="h-6 w-6" />
               </a>
-              <a href="https://www.linkedin.com/company/honest-aiagents/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/honest-aiagents/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="LinkedIn">
                 <Linkedin className="h-6 w-6" />
               </a>
             </div>
@@ -76,63 +76,63 @@ const Footer = () => {
           
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
-              <h3 className="font-semibold mb-4 text-foreground">Quick Links</h3>
+              <h3 className="font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "hero")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">4-Week Delivery</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Enterprise Grade</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Custom Solutions</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "hero")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">No-BS Approach</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">4-Week Delivery</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Enterprise Grade</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Custom Solutions</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">No-BS Approach</a></li>
               </ul>
             </div>
             
             <div className="animate-fade-in" style={{ animationDelay: "200ms" }}>
-              <h3 className="font-semibold mb-4 text-foreground">Why Choose Us</h3>
+              <h3 className="font-semibold mb-4 text-white">Why Choose Us</h3>
               <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Custom AI Agents</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">4-Week Development</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Enterprise-Grade Security</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Practical Generative AI</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Document Automation</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Conversational Interfaces</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Custom AI Agents</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">4-Week Development</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Enterprise-Grade Security</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Practical Generative AI</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Document Automation</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Conversational Interfaces</a></li>
               </ul>
             </div>
             
             <div className="animate-fade-in" style={{ animationDelay: "300ms" }}>
-              <h3 className="font-semibold mb-4 text-foreground">Our Process</h3>
+              <h3 className="font-semibold mb-4 text-white">Our Process</h3>
               <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">AI Consultation & Use Case Discovery</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Custom AI Design & Integration Planning</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">AI Agent Development</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Delivery, Launch & Support</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">AI Consultation & Use Case Discovery</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Custom AI Design & Integration Planning</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">AI Agent Development</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Delivery, Launch & Support</a></li>
               </ul>
             </div>
             
             <div className="animate-fade-in" style={{ animationDelay: "400ms" }}>
-              <h3 className="font-semibold mb-4 text-foreground">Resources</h3>
+              <h3 className="font-semibold mb-4 text-white">Resources</h3>
               <ul className="space-y-2">
-                <li><Link to="/blogs" className="text-muted-foreground hover:text-primary transition-colors hover-underline">Blogs</Link></li>
-                <li><Link to="/partnerships" className="text-muted-foreground hover:text-primary transition-colors hover-underline">Partner Program</Link></li>
+                <li><Link to="/blogs" className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</Link></li>
+                <li><Link to="/partnerships" className="text-gray-300 hover:text-primary transition-colors hover-underline">Partner Program</Link></li>
               </ul>
             </div>
             
             <div className="animate-fade-in" style={{ animationDelay: "500ms" }}>
-              <h3 className="font-semibold mb-4 text-foreground">Govt. Solutions</h3>
+              <h3 className="font-semibold mb-4 text-white">Govt. Solutions</h3>
               <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">FedRAMP-Compliant AI Systems</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">AI for Data Processing Automation</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">Citizen-Facing AI Chatbots</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-muted-foreground hover:text-primary transition-colors hover-underline">End-to-End AI Risk Management</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">FedRAMP-Compliant AI Systems</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">AI for Data Processing Automation</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Citizen-Facing AI Chatbots</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">End-to-End AI Risk Management</a></li>
               </ul>
             </div>
           </div>
         </div>
         
-        <div className="border-t border-border mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm text-muted-foreground">
+        <div className="border-t border-border/20 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p className="text-sm text-gray-300">
             © {currentYear} honestAI. All rights reserved.
           </p>
           
-          <div className="mt-4 md:mt-0 flex gap-4 text-sm text-muted-foreground">
+          <div className="mt-4 md:mt-0 flex gap-4 text-sm text-gray-300">
             <a href="mailto:info@honestai.com" className="flex items-center gap-1 hover:text-primary transition-colors group">
               <Mail className="h-4 w-4 group-hover:scale-110 transition-transform" /> info@honestai.com
             </a>

@@ -31,7 +31,7 @@ const Partnerships = () => {
   return (
     <main className="min-h-screen bg-background">
       {/* Fixed navbar with dark background for better visibility */}
-      <div className="bg-[#111827] w-full">
+      <div className="bg-[#051836] w-full">
         <Navbar />
       </div>
       

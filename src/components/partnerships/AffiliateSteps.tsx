@@ -10,8 +10,8 @@ const AffiliateSteps = () => {
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
-          {/* Apply Card - Enhanced styling */}
-          <div className="bg-blue-50 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
+          {/* Apply Card - Enhanced styling with light blue background */}
+          <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
               <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 
@@ -43,8 +43,8 @@ const AffiliateSteps = () => {
             </div>
           </div>
           
-          {/* Promote Card - Enhanced styling */}
-          <div className="bg-blue-50 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
+          {/* Promote Card - Enhanced styling with light blue background */}
+          <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
               <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 
@@ -70,8 +70,8 @@ const AffiliateSteps = () => {
             </div>
           </div>
           
-          {/* Earn Card - Enhanced styling */}
-          <div className="bg-blue-50 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
+          {/* Earn Card - Enhanced styling with light blue background */}
+          <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
               <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 

@@ -33,8 +33,8 @@ const Navbar = () => {
     <header className={cn(
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
       isScrolled 
-        ? 'bg-[#111827] shadow-sm' 
-        : 'bg-[#111827]'
+        ? 'bg-[#051836] shadow-sm' 
+        : 'bg-[#051836]'
     )}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
