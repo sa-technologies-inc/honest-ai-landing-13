@@ -54,7 +54,7 @@ const DownloadLogo = () => {
           fontFamily="Inter, system-ui, sans-serif"
           fontWeight="700"
           fontSize="40"
-          fill="hsl(222, 83%, 53%)" /* default primary color for honest */
+          fill="black" /* Updated color to match logo */
           style={{letterSpacing: '-0.05em'}}
         >
           honest
@@ -65,7 +65,7 @@ const DownloadLogo = () => {
           fontFamily="Inter, system-ui, sans-serif"
           fontWeight="700"
           fontSize="40"
-          fill="hsl(221, 83%, 53%)" /* primary color from CSS variables */
+          fill="#4169E1" /* Updated color to match logo */
         >
           AI
         </text>
