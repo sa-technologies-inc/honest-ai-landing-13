@@ -9,7 +9,7 @@ const PartnershipHero = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-12">
           <div className="w-full md:w-1/2 space-y-8 animate-fade-in text-white">
             <h1 className="text-6xl md:text-7xl font-display font-bold">
-              Join the <br/><span className="text-primary">Honest AI</span> <br />
+              Join the <br /><span className="text-primary">Honest AI</span> <br />
               Affiliate Program
             </h1>
             

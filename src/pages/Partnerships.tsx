@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -34,13 +35,13 @@ const Partnerships = () => {
         <Navbar />
       </div>
       
-      {/* Hero Section - Now using the PartnershipHero component */}
+      {/* Hero Section */}
       <PartnershipHero />
       
-      {/* Share and Earn - Now using the ShareAndEarn component */}
+      {/* Share and Earn */}
       <ShareAndEarn />
       
-      {/* How to become an Affiliate Partner - Now using the AffiliateSteps component */}
+      {/* How to become an Affiliate Partner */}
       <AffiliateSteps />
       
       {/* Application CTA */}
@@ -58,10 +59,10 @@ const Partnerships = () => {
               
               <div className="animate-fade-in">
                 <a 
-                  href="#apply-form" 
+                  href="#faq-section" 
                   className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105"
                 >
-                  Apply Now
+                  Learn More
                 </a>
               </div>
             </div>
@@ -71,9 +72,9 @@ const Partnerships = () => {
                 <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/20 rounded-2xl blur opacity-70"></div>
                 <div className="relative bg-white p-2 rounded-2xl">
                   <img 
-                    src="/placeholder.svg" 
-                    alt="Partnership illustration" 
-                    className="w-full h-auto rounded-xl"
+                    src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" 
+                    alt="People using social media" 
+                    className="w-full h-auto rounded-xl object-cover"
                   />
                 </div>
               </div>
@@ -82,13 +83,8 @@ const Partnerships = () => {
         </div>
       </section>
       
-      {/* Contact Form */}
-      <section id="apply-form" className="scroll-mt-20">
-        <Contact />
-      </section>
-      
-      {/* FAQ Section */}
-      <section className="py-24 bg-background">
+      {/* FAQ Section - Now above the contact form */}
+      <section id="faq-section" className="py-24 bg-background scroll-mt-20">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
             <h2 className="text-4xl md:text-5xl font-display font-bold text-center mb-16">
@@ -165,6 +161,11 @@ const Partnerships = () => {
             </Accordion>
           </div>
         </div>
+      </section>
+      
+      {/* Contact Form - Now below FAQ */}
+      <section id="apply-form" className="scroll-mt-20">
+        <Contact />
       </section>
       
       <Footer />

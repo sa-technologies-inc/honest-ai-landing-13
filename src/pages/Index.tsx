@@ -11,7 +11,9 @@ import Footer from '@/components/Footer';
 const Index = () => {
   return (
     <main className="min-h-screen">
-      <Navbar />
+      <div className="bg-[#111827] w-full">
+        <Navbar />
+      </div>
       <Hero />
       <Services />
       <Process />

@@ -15,8 +15,8 @@ const ShareAndEarn = () => {
             <div className="relative w-full rounded-lg overflow-hidden">
               <div className="bg-gradient-to-tr from-primary/30 to-primary/5 p-6 rounded-2xl">
                 <img 
-                  src="/lovable-uploads/b339533c-f13b-4ad0-a4dd-f26d73317c8e.png" 
-                  alt="Woman on phone enjoying the affiliate program" 
+                  src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" 
+                  alt="People on phones using social media" 
                   className="w-full h-[500px] object-cover rounded-xl shadow-lg transform hover:scale-[1.01] transition-all duration-500"
                 />
               </div>
