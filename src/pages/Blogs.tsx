@@ -1,6 +1,5 @@
-
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
@@ -128,6 +127,25 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
 
 const Blogs = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
+  
+  // Handle scroll to section when navigating from other pages
+  useEffect(() => {
+    if (location.state && location.state.scrollToId) {
+      const sectionId = location.state.scrollToId;
+      const element = document.getElementById(sectionId);
+      
+      if (element) {
+        // Add a small delay to ensure the page is fully loaded
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      }
+      
+      // Clear the state to prevent scrolling on refresh
+      window.history.replaceState({}, document.title);
+    }
+  }, [location]);
   
   const filteredPosts = blogPostsArray.filter(post => 
     post.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -138,7 +156,7 @@ const Blogs = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar />
       
-      <main className="flex-grow pt-32 pb-16">
+      <main className="flex-grow pt-32 pb-16" id="blogs-hero">
         <section className="container mx-auto px-6">
           {/* Hero Section */}
           <div className="max-w-4xl mx-auto text-center mb-12">
