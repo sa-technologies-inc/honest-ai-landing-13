@@ -110,7 +110,7 @@ const Footer = () => {
               <h3 className="font-semibold mb-4 text-foreground">Resources</h3>
               <ul className="space-y-2">
                 <li><Link to="/blogs" className="text-muted-foreground hover:text-primary transition-colors hover-underline">Blogs</Link></li>
-                <li><Link to="/partnerships" className="text-muted-foreground hover:text-primary transition-colors hover-underline">Partnerships</Link></li>
+                <li><Link to="/partnerships" className="text-muted-foreground hover:text-primary transition-colors hover-underline">Partner Program</Link></li>
               </ul>
             </div>
             
