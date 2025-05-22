@@ -39,17 +39,25 @@ const Navbar = () => {
     >
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
-          <Link to="/" className="text-2xl font-display font-bold text-foreground tracking-tighter">
-            honest<span className="text-primary">AI</span>
+          <Link to="/" className="text-2xl font-display font-bold text-foreground tracking-tighter group">
+            honest<span className="text-primary group-hover:scale-105 transition-transform inline-block">AI</span>
           </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Resources Dropdown Menu */}
+            {/* Partnership Link - Now First */}
+            <Link
+              to="/partnerships"
+              className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200"
+            >
+              Partnerships
+            </Link>
+            
+            {/* Resources Dropdown Menu - Now Second */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
-                  <NavigationMenuTrigger className="text-sm font-medium hover:text-primary transition-colors bg-transparent">
+                  <NavigationMenuTrigger className="text-sm font-medium hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200">
                     Resources
                   </NavigationMenuTrigger>
                   <NavigationMenuContent>
@@ -72,16 +80,9 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
-            <Link
-              to="/partnerships"
-              className="text-sm font-medium hover:text-primary transition-colors"
-            >
-              Partnerships
-            </Link>
-            
             <a 
               href="#contact" 
-              className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
             >
               Get Started
             </a>
@@ -89,7 +90,7 @@ const Navbar = () => {
 
           {/* Mobile Menu Button */}
           <button
-            className="md:hidden focus:outline-none"
+            className="md:hidden focus:outline-none hover:text-primary transition-transform hover:scale-110"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -102,19 +103,20 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="glass fixed inset-0 top-16 z-40 animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            <Link 
-              to="/blogs" 
-              className="text-lg font-medium hover:text-primary transition-colors"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              Blogs
-            </Link>
+            {/* Updated mobile order as well */}
             <Link 
               to="/partnerships" 
               className="text-lg font-medium hover:text-primary transition-colors"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Partnerships
+            </Link>
+            <Link 
+              to="/blogs" 
+              className="text-lg font-medium hover:text-primary transition-colors"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Blogs
             </Link>
             <a 
               href="#contact" 

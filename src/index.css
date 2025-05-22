@@ -115,12 +115,13 @@
   border: 1px solid rgba(255, 255, 255, 0.125);
 }
 
-/* Smooth Scrolling */
+/* Enhanced Smooth Scrolling */
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
 
-/* Custom Button Animation */
+/* Improved Button Animation */
 .btn-hover-effect {
   position: relative;
   transition: all 0.3s ease;
@@ -143,20 +144,32 @@ html {
   width: 100%;
 }
 
-/* Floating animations for elements */
+/* Enhanced Floating animations for elements */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes float-slow {
+  0% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-15px) scale(1.03); }
+  100% { transform: translateY(0px) scale(1); }
+}
+
 .float-slow {
-  animation: float 10s ease-in-out infinite;
+  animation: float-slow 15s ease-in-out infinite;
 }
 
 .float-medium {
-  animation: float 7s ease-in-out infinite;
+  animation: float 9s ease-in-out infinite;
 }
 
 .float-fast {
-  animation: float 5s ease-in-out infinite;
+  animation: float 6s ease-in-out infinite;
 }
 
-/* Grid Pattern Background */
+/* Interactive Grid Pattern Background */
 .grid-pattern {
   background-image: 
     linear-gradient(rgba(255, 255, 255, 0.8) 1px, transparent 1px),
@@ -164,7 +177,7 @@ html {
   background-size: 20px 20px;
 }
 
-/* Custom Focus Styles */
+/* Enhanced Focus Styles */
 :focus {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
@@ -172,4 +185,86 @@ html {
 
 :focus:not(:focus-visible) {
   outline: none;
+}
+
+/* New Animations */
+@keyframes slide-down {
+  0% { transform: translateY(-20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes slide-up {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.6s ease-out;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.6s ease-out;
+}
+
+/* Enhanced Content Reveal Animation */
+@keyframes fade-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease-out forwards;
+}
+
+.animate-fade-in-slow {
+  animation: fade-in 1.2s ease-out forwards;
+}
+
+/* Improved Link Hover Effects */
+a.hover-underline {
+  position: relative;
+}
+
+a.hover-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -2px;
+  left: 0;
+  background-color: hsl(var(--primary));
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+
+a.hover-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Card hover effects */
+.card-hover {
+  transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Animated gradient text */
+@keyframes gradient-text {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, hsl(var(--primary)), #4a8bf0, hsl(var(--primary)));
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: gradient-text 8s ease infinite;
 }
