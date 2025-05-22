@@ -5,7 +5,8 @@ import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
 import { Link } from 'react-router-dom';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ChevronRight, Link as LinkIcon, BarChart3, Users } from 'lucide-react';
+import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check } from 'lucide-react';
+import { Card, CardContent } from "@/components/ui/card";
 
 const Partnerships = () => {
   // For form validation
@@ -34,23 +35,40 @@ const Partnerships = () => {
         </div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-5xl md:text-7xl font-display font-bold mb-6 animate-fade-in">
-              Join the <span className="text-primary">Honest AI</span> <br />
-              Affiliate Program
-            </h1>
+          <div className="flex flex-col-reverse md:flex-row items-center gap-12">
+            <div className="w-full md:w-1/2 space-y-8 animate-fade-in">
+              <h1 className="text-5xl md:text-7xl font-display font-bold mb-6">
+                Join the <span className="text-primary">Honest AI</span> <br />
+                Affiliate Program
+              </h1>
+              
+              <p className="text-xl text-muted-foreground mb-10">
+                Be a part of our Affiliate Marketing Program and earn a commission on every 
+                new customer that uses your referral link.
+              </p>
+              
+              <a 
+                href="#apply-form" 
+                className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105"
+              >
+                Apply Now
+              </a>
+            </div>
             
-            <p className="text-xl text-muted-foreground mb-10 animate-fade-in">
-              Be a part of our Affiliate Marketing Program and earn a commission on every 
-              new customer that uses your referral link.
-            </p>
-            
-            <a 
-              href="#apply-form" 
-              className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105 animate-fade-in"
-            >
-              Apply Now
-            </a>
+            <div className="w-full md:w-1/2 flex justify-center animate-fade-in">
+              <div className="relative">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/50 rounded-2xl blur opacity-70"></div>
+                <div className="relative bg-white p-2 rounded-2xl shadow-xl">
+                  <img 
+                    src="/placeholder.svg" 
+                    alt="Affiliate partnership illustration" 
+                    className="w-full h-auto object-cover rounded-xl"
+                    width={540}
+                    height={400}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -72,6 +90,13 @@ const Partnerships = () => {
                 Promote whenever it's convenient for you. Just share your unique link when you post 
                 and earn on every new customer you bring to Honest AI. Your schedule, your profits.
               </p>
+              <div className="relative w-full h-48 mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="/placeholder.svg" 
+                  alt="Flexible schedule illustration" 
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
             </div>
             
             <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
@@ -83,6 +108,13 @@ const Partnerships = () => {
                 Turn your love of Honest AI into easy earnings. With your affiliate link, 
                 the more you share, the more you grow. Watch the rewards roll in.
               </p>
+              <div className="relative w-full h-48 mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="/placeholder.svg" 
+                  alt="Growth illustration" 
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
             </div>
             
             <div className="space-y-6 transform hover:scale-105 transition-all duration-300">
@@ -94,6 +126,13 @@ const Partnerships = () => {
                 Know exactly how much you're earning in real time. See insights into what's 
                 driving your success so you can maximize your growth.
               </p>
+              <div className="relative w-full h-48 mt-6 rounded-lg overflow-hidden">
+                <img 
+                  src="/placeholder.svg" 
+                  alt="Analytics dashboard illustration" 
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                />
+              </div>
             </div>
           </div>
         </div>
@@ -107,42 +146,91 @@ const Partnerships = () => {
           </h2>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-5xl mx-auto">
-            <div className="bg-white rounded-xl shadow-md p-8 text-center transition-all duration-300 hover:shadow-xl">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-primary text-2xl font-bold">1</span>
+            <Card className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+              <div className="relative h-48">
+                <img 
+                  src="/placeholder.svg" 
+                  alt="Application form" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                  <div className="p-4">
+                    <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center mb-2">
+                      <span className="text-primary-foreground text-lg font-bold">1</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-4">Apply</h3>
-              <p className="text-muted-foreground mb-6">
-                Share some basic information, we'll review your application and get in touch if you're the right fit.
-              </p>
-            </div>
+              <CardContent className="p-6 text-center">
+                <h3 className="text-xl font-bold mb-4">Apply</h3>
+                <p className="text-muted-foreground">
+                  Share some basic information, we'll review your application and get in touch if you're the right fit.
+                </p>
+                <ul className="mt-4 space-y-2 text-left">
+                  <li className="flex items-center">
+                    <Check className="h-5 w-5 text-primary mr-2" />
+                    <span>Quick application process</span>
+                  </li>
+                  <li className="flex items-center">
+                    <Check className="h-5 w-5 text-primary mr-2" />
+                    <span>No complex requirements</span>
+                  </li>
+                </ul>
+              </CardContent>
+            </Card>
             
-            <div className="bg-white rounded-xl shadow-md p-8 text-center transition-all duration-300 hover:shadow-xl">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-primary text-2xl font-bold">2</span>
+            <Card className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+              <div className="relative h-48">
+                <img 
+                  src="/placeholder.svg" 
+                  alt="Referral link sharing" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                  <div className="p-4">
+                    <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center mb-2">
+                      <span className="text-primary-foreground text-lg font-bold">2</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-4">Promote</h3>
-              <p className="text-muted-foreground mb-6">
-                If you're approved, you'll get a unique link you can share with your audience.
-              </p>
-              <div className="bg-white shadow-lg p-3 px-5 rounded-full inline-flex items-center gap-2 mx-auto">
-                <LinkIcon className="h-4 w-4 text-primary" />
-                <span className="text-sm text-primary font-medium">Your Referral Link</span>
-              </div>
-            </div>
+              <CardContent className="p-6 text-center">
+                <h3 className="text-xl font-bold mb-4">Promote</h3>
+                <p className="text-muted-foreground mb-6">
+                  If you're approved, you'll get a unique link you can share with your audience.
+                </p>
+                <div className="bg-white shadow-lg p-3 px-5 rounded-full inline-flex items-center gap-2 mx-auto">
+                  <LinkIcon className="h-4 w-4 text-primary" />
+                  <span className="text-sm text-primary font-medium">Your Referral Link</span>
+                </div>
+              </CardContent>
+            </Card>
             
-            <div className="bg-white rounded-xl shadow-md p-8 text-center transition-all duration-300 hover:shadow-xl">
-              <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                <span className="text-primary text-2xl font-bold">3</span>
+            <Card className="bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-2">
+              <div className="relative h-48">
+                <img 
+                  src="/placeholder.svg" 
+                  alt="Commission earnings" 
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end">
+                  <div className="p-4">
+                    <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center mb-2">
+                      <span className="text-primary-foreground text-lg font-bold">3</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <h3 className="text-xl font-bold mb-4">Earn</h3>
-              <p className="text-muted-foreground mb-6">
-                You'll earn 10% recurring commission for every new customer you bring to Honest AI.
-              </p>
-              <div className="bg-green-50 text-green-700 p-2 px-4 rounded-full inline-flex items-center gap-2 mx-auto">
-                <span className="text-xs font-medium">3 referrals accepted!</span>
-              </div>
-            </div>
+              <CardContent className="p-6 text-center">
+                <h3 className="text-xl font-bold mb-4">Earn</h3>
+                <p className="text-muted-foreground mb-6">
+                  You'll earn 10% recurring commission for every new customer you bring to Honest AI.
+                </p>
+                <div className="bg-green-50 text-green-700 p-2 px-4 rounded-full inline-flex items-center gap-2 mx-auto">
+                  <span className="text-xs font-medium">3 referrals accepted!</span>
+                </div>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -150,17 +238,38 @@ const Partnerships = () => {
       {/* Application CTA */}
       <section className="py-24 bg-primary/5 text-center">
         <div className="container mx-auto px-6">
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-10">
-            Become an <span className="text-primary">Affiliate Partner</span>
-          </h2>
-          
-          <div className="animate-fade-in max-w-3xl mx-auto">
-            <a 
-              href="#apply-form" 
-              className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105"
-            >
-              Apply Now
-            </a>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
+            <div className="w-full md:w-1/2 text-left">
+              <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
+                Become an <span className="text-primary">Affiliate Partner</span>
+              </h2>
+              <p className="text-lg text-muted-foreground mb-6">
+                Join our program today and start earning commissions by promoting Honest AI's 
+                products and services to your audience.
+              </p>
+              
+              <div className="animate-fade-in">
+                <a 
+                  href="#apply-form" 
+                  className="inline-flex h-14 items-center justify-center rounded-full bg-primary px-10 text-lg font-medium text-primary-foreground shadow-lg transition-all duration-300 hover:bg-primary/90 hover:shadow-xl hover:scale-105"
+                >
+                  Apply Now
+                </a>
+              </div>
+            </div>
+            
+            <div className="w-full md:w-1/2">
+              <div className="relative">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/20 rounded-2xl blur opacity-70"></div>
+                <div className="relative bg-white p-2 rounded-2xl">
+                  <img 
+                    src="/placeholder.svg" 
+                    alt="Partnership illustration" 
+                    className="w-full h-auto rounded-xl"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -256,3 +365,4 @@ const Partnerships = () => {
 };
 
 export default Partnerships;
+
