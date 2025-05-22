@@ -1,12 +1,13 @@
 
 import { Mail, Phone, MapPin, Instagram, Linkedin, ArrowUp } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [showScrollTop, setShowScrollTop] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
   
   useEffect(() => {
     const checkScrollPosition = () => {
@@ -37,8 +38,8 @@ const Footer = () => {
         element.scrollIntoView({ behavior: 'smooth' });
       }
     } else {
-      // If we're on another page, navigate to homepage with section hash
-      window.location.href = `/#${sectionId}`;
+      // If we're on another page, navigate to homepage with the section ID
+      navigate('/', { state: { scrollToId: sectionId } });
     }
   };
   
