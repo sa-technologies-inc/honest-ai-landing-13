@@ -8,7 +8,7 @@ import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check } from 'lucide-
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
-// Import new component files
+// Import components
 import PartnershipHero from '@/components/partnerships/PartnershipHero';
 import ShareAndEarn from '@/components/partnerships/ShareAndEarn';
 import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
@@ -83,7 +83,7 @@ const Partnerships = () => {
         </div>
       </section>
       
-      {/* FAQ Section - Now above the contact form */}
+      {/* FAQ Section - Above the contact form */}
       <section id="faq-section" className="py-24 bg-background scroll-mt-20">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">

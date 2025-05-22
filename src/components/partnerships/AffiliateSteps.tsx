@@ -10,10 +10,10 @@ const AffiliateSteps = () => {
         </h2>
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-6xl mx-auto">
-          {/* Apply Card - Enhanced with blue accents and better styling */}
+          {/* Apply Card - Enhanced styling */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-10"></div>
+              <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 
                 src="/lovable-uploads/68420ef7-c040-476f-94ae-6bda27a2e89f.png" 
                 alt="Application form fields" 
@@ -25,7 +25,7 @@ const AffiliateSteps = () => {
                 </div>
               </div>
             </div>
-            <div className="p-8 text-center bg-gradient-to-b from-white to-primary/5">
+            <div className="p-8 text-center">
               <h3 className="text-2xl font-bold mb-4 text-gray-800">Apply</h3>
               <p className="text-muted-foreground mb-6">
                 Share some basic information, we'll review your application and get in touch if you're the right fit.
@@ -43,10 +43,10 @@ const AffiliateSteps = () => {
             </div>
           </div>
           
-          {/* Promote Card - Enhanced with blue accents */}
+          {/* Promote Card - Enhanced styling */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-10"></div>
+              <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 
                 src="/lovable-uploads/2d2a4ec1-1505-402c-8b66-01a9f97f6d8d.png" 
                 alt="Referral link visualization" 
@@ -58,22 +58,22 @@ const AffiliateSteps = () => {
                 </div>
               </div>
             </div>
-            <div className="p-8 text-center bg-gradient-to-b from-white to-primary/5">
+            <div className="p-8 text-center">
               <h3 className="text-2xl font-bold mb-4 text-gray-800">Promote</h3>
               <p className="text-muted-foreground mb-6">
                 If you're approved, you'll get a unique link you can share with your audience on social media, your website, or via email.
               </p>
-              <div className="bg-gradient-to-r from-primary/10 to-primary/30 p-4 px-6 rounded-full inline-flex items-center gap-3 mx-auto">
+              <div className="bg-primary/10 p-4 px-6 rounded-full inline-flex items-center gap-3 mx-auto">
                 <LinkIcon className="h-5 w-5 text-primary" />
                 <span className="text-sm font-medium text-gray-800">Your Referral Link</span>
               </div>
             </div>
           </div>
           
-          {/* Earn Card - Enhanced with blue accents */}
+          {/* Earn Card - Enhanced styling */}
           <div className="bg-white rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/30 to-transparent z-10"></div>
+              <div className="absolute inset-0 bg-black/20 z-10"></div>
               <img 
                 src="/lovable-uploads/074a8ca0-9daa-443b-ae3b-e9b6e720b561.png" 
                 alt="Friends celebrating successful referral" 
@@ -85,7 +85,7 @@ const AffiliateSteps = () => {
                 </div>
               </div>
             </div>
-            <div className="p-8 text-center bg-gradient-to-b from-white to-primary/5">
+            <div className="p-8 text-center">
               <h3 className="text-2xl font-bold mb-4 text-gray-800">Earn</h3>
               <p className="text-muted-foreground mb-6">
                 You'll earn 10% recurring commission for every new customer you bring to Honest AI for their first three months.

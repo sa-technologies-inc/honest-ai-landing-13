@@ -2,13 +2,14 @@
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const location = useLocation();
+  const currentPath = location.pathname;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,13 +21,8 @@ const Navbar = () => {
     };
     window.addEventListener('scroll', handleScroll);
     
-    // Update current path when location changes
-    const updatePath = () => setCurrentPath(window.location.pathname);
-    window.addEventListener('popstate', updatePath);
-    
     return () => {
       window.removeEventListener('scroll', handleScroll);
-      window.removeEventListener('popstate', updatePath);
     };
   }, []);
 
@@ -38,7 +34,7 @@ const Navbar = () => {
       'fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6 md:px-12',
       isScrolled 
         ? 'bg-[#111827] shadow-sm' 
-        : (isHomePage ? 'bg-[#111827]' : 'bg-[#111827]')
+        : 'bg-[#111827]'
     )}>
       <div className="container mx-auto">
         <div className="flex items-center justify-between">
