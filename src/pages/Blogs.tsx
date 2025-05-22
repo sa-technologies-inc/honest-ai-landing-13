@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
@@ -128,6 +128,29 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
 
 const Blogs = () => {
   const [searchQuery, setSearchQuery] = useState('');
+  const location = useLocation();
+  
+  useEffect(() => {
+    // Check if we have a section to scroll to from navigation state
+    if (location.state && location.state.scrollToId) {
+      const element = document.getElementById(location.state.scrollToId);
+      if (element) {
+        const navbarHeight = document.querySelector('header')?.offsetHeight || 0;
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        
+        // Add a small delay to ensure the page is fully loaded
+        setTimeout(() => {
+          window.scrollTo({
+            top: elementPosition - navbarHeight - 20, // Extra 20px for padding
+            behavior: 'smooth'
+          });
+        }, 100);
+      }
+      
+      // Clear the state to prevent scrolling on refresh
+      window.history.replaceState({}, document.title);
+    }
+  }, [location]);
   
   const filteredPosts = blogPostsArray.filter(post => 
     post.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
@@ -139,7 +162,7 @@ const Blogs = () => {
       <Navbar />
       
       <main className="flex-grow pt-32 pb-16">
-        <section className="container mx-auto px-6">
+        <section id="blogs-hero" className="container mx-auto px-6">
           {/* Hero Section */}
           <div className="max-w-4xl mx-auto text-center mb-12">
             <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">

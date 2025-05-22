@@ -7,7 +7,7 @@ const PartnershipHero = () => {
   const isMobile = useIsMobile();
 
   return (
-    <section className="relative py-20 md:py-32 overflow-hidden bg-[#051836]">
+    <section id="partnerships-hero" className="relative py-20 md:py-32 overflow-hidden bg-[#051836]">
       <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
           <div className="w-full md:w-1/2 space-y-6 md:space-y-8 animate-fade-in text-white">

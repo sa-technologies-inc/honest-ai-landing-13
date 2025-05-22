@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import Contact from '@/components/Contact';
@@ -16,6 +17,29 @@ import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
 const Partnerships = () => {
   // For form validation
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const location = useLocation();
+  
+  useEffect(() => {
+    // Check if we have a section to scroll to from navigation state
+    if (location.state && location.state.scrollToId) {
+      const element = document.getElementById(location.state.scrollToId);
+      if (element) {
+        const navbarHeight = document.querySelector('header')?.offsetHeight || 0;
+        const elementPosition = element.getBoundingClientRect().top + window.scrollY;
+        
+        // Add a small delay to ensure the page is fully loaded
+        setTimeout(() => {
+          window.scrollTo({
+            top: elementPosition - navbarHeight - 20, // Extra 20px for padding
+            behavior: 'smooth'
+          });
+        }, 100);
+      }
+      
+      // Clear the state to prevent scrolling on refresh
+      window.history.replaceState({}, document.title);
+    }
+  }, [location]);
   
   const handleApply = (e: React.FormEvent) => {
     e.preventDefault();

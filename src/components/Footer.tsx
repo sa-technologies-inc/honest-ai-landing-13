@@ -49,8 +49,24 @@ const Footer = () => {
             <div>
               <h3 className="text-lg font-bold mb-4">Company</h3>
               <ul className="space-y-2">
-                <li><Link to="/partnerships" className="text-gray-300 hover:text-primary transition-colors text-sm">Partner Program</Link></li>
-                <li><Link to="/blogs" className="text-gray-300 hover:text-primary transition-colors text-sm">Blog</Link></li>
+                <li>
+                  <Link 
+                    to="/partnerships" 
+                    state={{ scrollToId: "partnerships-hero" }}
+                    className="text-gray-300 hover:text-primary transition-colors text-sm"
+                  >
+                    Partner Program
+                  </Link>
+                </li>
+                <li>
+                  <Link 
+                    to="/blogs" 
+                    state={{ scrollToId: "blogs-hero" }}
+                    className="text-gray-300 hover:text-primary transition-colors text-sm"
+                  >
+                    Blog
+                  </Link>
+                </li>
                 <li><a href="#contact" className="text-gray-300 hover:text-primary transition-colors text-sm">Contact</a></li>
               </ul>
             </div>
