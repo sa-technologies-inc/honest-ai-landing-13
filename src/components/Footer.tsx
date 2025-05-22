@@ -43,6 +43,22 @@ const Footer = () => {
     }
   };
   
+  // Handle navigation to page hero sections
+  const handlePageHeroLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string, heroId: string) => {
+    e.preventDefault();
+    
+    // If we're already on the target page, just scroll to hero
+    if (location.pathname === path) {
+      const heroElement = document.getElementById(heroId);
+      if (heroElement) {
+        heroElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Navigate to the page with instruction to scroll to hero
+      navigate(path, { state: { scrollToId: heroId } });
+    }
+  };
+  
   return (
     <footer className="bg-[#051836] py-12 border-t border-border/20 relative">
       {showScrollTop && (
@@ -110,8 +126,8 @@ const Footer = () => {
             <div className="animate-fade-in" style={{ animationDelay: "400ms" }}>
               <h3 className="font-semibold mb-4 text-white">Resources</h3>
               <ul className="space-y-2">
-                <li><Link to="/blogs" className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</Link></li>
-                <li><Link to="/partnerships" className="text-gray-300 hover:text-primary transition-colors hover-underline">Partner Program</Link></li>
+                <li><a href="/blogs" onClick={(e) => handlePageHeroLink(e, "/blogs", "blogs-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</a></li>
+                <li><a href="/partnerships" onClick={(e) => handlePageHeroLink(e, "/partnerships", "partnerships-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Partner Program</a></li>
               </ul>
             </div>
             
