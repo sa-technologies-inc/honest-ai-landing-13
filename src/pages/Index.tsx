@@ -10,6 +10,7 @@ import CEOCorner from '@/components/CEOCorner';
 import BlogInsights from '@/components/BlogInsights';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Features from '@/components/Features';
 
 const Index = () => {
   const location = useLocation();
@@ -43,6 +44,7 @@ const Index = () => {
         <Navbar />
       </div>
       <Hero />
+      <Features />
       <Services />
       <Process />
       <CEOCorner />
