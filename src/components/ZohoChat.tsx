@@ -8,7 +8,7 @@ const ZohoChat = () => {
       try {
         // Force widget to show if it's hidden
         setTimeout(() => {
-          if (window.$zoho.salesiq.floatbutton) {
+          if (window.$zoho.salesiq?.floatbutton) {
             window.$zoho.salesiq.floatbutton.visible('show');
             console.log('ZohoChat: Attempted to show chat widget');
           }
