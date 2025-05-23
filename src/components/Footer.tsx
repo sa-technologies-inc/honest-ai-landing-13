@@ -1,3 +1,4 @@
+
 import { Mail, Phone, MapPin, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -86,6 +87,9 @@ const Footer = () => {
               <a href="https://www.linkedin.com/company/honest-aiagents/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="LinkedIn">
                 <Linkedin className="h-6 w-6" />
               </a>
+              <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
+                <Phone className="h-6 w-6" />
+              </a>
             </div>
           </div>
           
@@ -138,12 +142,15 @@ const Footer = () => {
             © {currentYear} honestAI. All rights reserved.
           </p>
           
-          <div className="mt-4 md:mt-0 flex gap-4 text-sm text-gray-300">
+          <div className="mt-4 md:mt-0 flex flex-wrap gap-4 text-sm text-gray-300">
             <a href="mailto:info@honestai.com" className="flex items-center gap-1 hover:text-primary transition-colors group">
               <Mail className="h-4 w-4 group-hover:scale-110 transition-transform" /> info@honestai.com
             </a>
             <a href="tel:+14084955822" className="flex items-center gap-1 hover:text-primary transition-colors group">
               <Phone className="h-4 w-4 group-hover:scale-110 transition-transform" /> (408) 495-5822
+            </a>
+            <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors group">
+              <Phone className="h-4 w-4 group-hover:scale-110 transition-transform" /> WhatsApp
             </a>
           </div>
         </div>
