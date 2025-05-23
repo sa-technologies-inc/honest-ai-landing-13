@@ -1,6 +1,5 @@
 
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { ArrowRight } from "lucide-react";
 
 const CEOCorner = () => {
   return (
@@ -23,13 +22,7 @@ const CEOCorner = () => {
             </Avatar>
             <h3 className="text-2xl font-semibold mb-1">Manoj Joshi</h3>
             <p className="text-muted-foreground mb-4">Founder & CEO</p>
-            <a 
-              href="#" 
-              className="flex items-center text-primary hover:underline gap-1 group transition-all duration-300"
-            >
-              Meet Our Leadership
-              <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-            </a>
+            {/* Removed the "Meet Our Leadership" CTA */}
           </div>
           
           <div className="bg-card border border-border rounded-2xl p-8 flex-1 shadow-sm">

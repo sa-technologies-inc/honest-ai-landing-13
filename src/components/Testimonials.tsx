@@ -88,11 +88,7 @@ const Testimonials = () => {
                   </div>
                   <p className="text-foreground mb-6 flex-grow">{testimonial.quote}</p>
                   <div className="flex items-center">
-                    <img
-                      src={testimonial.image}
-                      alt={testimonial.author}
-                      className="w-10 h-10 rounded-full object-cover mr-4"
-                    />
+                    {/* Removed the image element and just show the author name directly */}
                     <div>
                       <h4 className="font-semibold">{testimonial.author}</h4>
                     </div>
@@ -116,11 +112,7 @@ const Testimonials = () => {
               </div>
               <p className="text-foreground mb-6">{testimonials[activeIndex].quote}</p>
               <div className="flex items-center">
-                <img
-                  src={testimonials[activeIndex].image}
-                  alt={testimonials[activeIndex].author}
-                  className="w-10 h-10 rounded-full object-cover mr-4"
-                />
+                {/* Removed the image element and just show the author name directly */}
                 <div>
                   <h4 className="font-semibold">{testimonials[activeIndex].author}</h4>
                 </div>

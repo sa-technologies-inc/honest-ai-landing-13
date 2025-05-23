@@ -94,9 +94,10 @@ const Navbar = () => {
               Client Login
             </Link>
             
-            <a href="#contact" className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md">
+            {/* Updated to use Link to /contact instead of anchor tag */}
+            <Link to="/contact" className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md">
               Get Started
-            </a>
+            </Link>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -137,17 +138,14 @@ const Navbar = () => {
               Client Login
             </Link>
             
-            <a 
-              href="#contact" 
-              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90" 
-              onClick={(e) => {
-                e.preventDefault();
-                setIsMobileMenuOpen(false);
-                document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-              }}
+            {/* Updated to use Link to /contact instead of anchor tag with # */}
+            <Link
+              to="/contact"
+              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              onClick={() => setIsMobileMenuOpen(false)}
             >
               Get Started
-            </a>
+            </Link>
           </nav>
         </div>
       )}
