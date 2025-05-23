@@ -17,27 +17,27 @@ const Hero = () => {
   const heroSlides = [
     {
       id: 1,
-      text: "What is genuine is what will last",
+      text: "What is <span class='text-primary'>genuine</span> is what will last",
       image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 2,
-      text: "What's built with care is what will last",
+      text: "What's <span class='text-primary'>built with care</span> is what will last",
       image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 3,
-      text: "What's designed to share is what will last",
+      text: "What's <span class='text-primary'>designed to share</span> is what will last",
       image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 4,
-      text: "What serves your pace is what will last",
+      text: "What <span class='text-primary'>serves your pace</span> is what will last",
       image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 5,
-      text: "What is honest is what will last",
+      text: "What is <span class='text-primary'>honest</span> is what will last",
       image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=1920&q=80"
     }
   ];
@@ -53,7 +53,7 @@ const Hero = () => {
   }, [heroSlides.length]);
 
   return (
-    <section className="relative min-h-[80vh] w-full overflow-hidden">
+    <section className="relative min-h-[60vh] w-full overflow-hidden">
       {/* Carousel implementation */}
       <Carousel
         className="w-full h-full"
@@ -77,21 +77,22 @@ const Hero = () => {
         <CarouselContent className="h-full">
           {heroSlides.map((slide) => (
             <CarouselItem key={slide.id} className="w-full">
-              <div className="relative w-full min-h-[80vh] flex items-center justify-center">
-                {/* Background Image with Blue Overlay */}
+              <div className="relative w-full min-h-[60vh] flex items-center justify-center">
+                {/* Background Image with Stronger Blue Overlay */}
                 <div 
                   className="absolute inset-0 z-0 bg-cover bg-center" 
                   style={{ backgroundImage: `url(${slide.image})` }}
                 >
-                  {/* Blue Overlay */}
-                  <div className="absolute inset-0 bg-primary/40"></div>
+                  {/* Darker Blue Overlay */}
+                  <div className="absolute inset-0 bg-primary/70"></div>
                 </div>
                 
                 {/* Content */}
-                <div className="relative z-10 text-center max-w-5xl mx-auto px-6 py-20">
-                  <h1 className="text-5xl md:text-7xl font-display font-bold tracking-tight text-white mb-8 animate-fade-in">
-                    {slide.text}
-                  </h1>
+                <div className="relative z-10 text-center max-w-5xl mx-auto px-6 py-12">
+                  <h1 
+                    className="text-4xl md:text-6xl font-display font-bold tracking-tight text-white mb-8 animate-fade-in shadow-text"
+                    dangerouslySetInnerHTML={{ __html: slide.text }}
+                  />
                 </div>
               </div>
             </CarouselItem>
