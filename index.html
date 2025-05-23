@@ -9,6 +9,10 @@
     <meta name="author" content="honestAI" />
     <meta property="og:image" content="/lovable-uploads/360c0bac-caee-4412-bdaa-dd3471804225.png" />
     
+    <!-- Preconnect to Zoho domains -->
+    <link rel="preconnect" href="https://salesiq.zoho.com">
+    <link rel="preconnect" href="https://salesiq.zohopublic.in">
+    
     <!-- Updated favicon configuration with enhanced Safari support -->
     <link rel="icon" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" type="image/png">
     <link rel="icon" type="image/png" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" sizes="96x96" />
@@ -25,8 +29,14 @@
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Zoho SalesIQ Widget -->
-    <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
-    <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq147b9100d6248cb78737be9d364c26eae0db8e82bbc7847851a17ceade2d4389" defer></script>
+    <!-- Zoho SalesIQ Widget - Updated implementation -->
+    <script type="text/javascript">
+      window.$zoho = window.$zoho || {};
+      $zoho.salesiq = $zoho.salesiq || {widgetcode: "siq147b9100d6248cb78737be9d364c26eae0db8e82bbc7847851a17ceade2d4389", values:{},ready:function(){}};
+      var d=document;s=d.createElement("script");s.type="text/javascript";
+      s.id="zsiqscript";s.defer=true;
+      s.src="https://salesiq.zohopublic.in/widget";
+      t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);
+    </script>
   </body>
 </html>
