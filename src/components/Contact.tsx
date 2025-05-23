@@ -1,9 +1,10 @@
+
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Send, ArrowRight, Instagram, Linkedin, Phone } from 'lucide-react';
+import { Send, ArrowRight, Instagram, Linkedin } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 const Contact = () => {
@@ -79,37 +80,6 @@ const Contact = () => {
             <p className="text-lg text-muted-foreground mb-6">
               Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
             </p>
-            
-            {/* Social Media Links */}
-            <div className="flex justify-center gap-6 mb-8">
-              <a 
-                href="https://www.linkedin.com/company/honest-aiagents/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-125"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-7 w-7" />
-              </a>
-              <a 
-                href="https://www.instagram.com/honestaibysatlabs/" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-125"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-7 w-7" />
-              </a>
-              <a 
-                href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-125"
-                aria-label="WhatsApp"
-              >
-                <Phone className="h-7 w-7" />
-              </a>
-            </div>
           </div>
           
           <form className="space-y-6" onSubmit={handleSubmit}>
@@ -188,6 +158,46 @@ const Contact = () => {
                 </span>
               )}
             </Button>
+            
+            {/* Social Media Links - Moved to below the form for better visibility */}
+            <div className="mt-8 pt-6 border-t border-border">
+              <p className="text-center font-medium mb-4">Connect With Us</p>
+              <div className="flex justify-center gap-8">
+                <a 
+                  href="https://www.linkedin.com/company/honest-aiagents/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                  aria-label="LinkedIn"
+                >
+                  <Linkedin className="h-8 w-8 mb-2" />
+                  <span className="text-sm">LinkedIn</span>
+                </a>
+                <a 
+                  href="https://www.instagram.com/honestaibysatlabs/" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                  aria-label="Instagram"
+                >
+                  <Instagram className="h-8 w-8 mb-2" />
+                  <span className="text-sm">Instagram</span>
+                </a>
+                <a 
+                  href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                  aria-label="WhatsApp"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mb-2">
+                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                    <path d="M9 10a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1H9Z"></path>
+                  </svg>
+                  <span className="text-sm">WhatsApp</span>
+                </a>
+              </div>
+            </div>
           </form>
         </div>
       </div>

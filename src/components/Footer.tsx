@@ -1,5 +1,5 @@
 
-import { Mail, Phone, MapPin, Instagram, Linkedin, ArrowUp } from 'lucide-react';
+import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 
@@ -88,7 +88,11 @@ const Footer = () => {
                 <Linkedin className="h-6 w-6" />
               </a>
               <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
-                <Phone className="h-6 w-6" />
+                {/* WhatsApp SVG icon */}
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+                  <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                  <path d="M9 10a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1H9Z"></path>
+                </svg>
               </a>
             </div>
           </div>
@@ -146,11 +150,13 @@ const Footer = () => {
             <a href="mailto:info@honestai.com" className="flex items-center gap-1 hover:text-primary transition-colors group">
               <Mail className="h-4 w-4 group-hover:scale-110 transition-transform" /> info@honestai.com
             </a>
-            <a href="tel:+14084955822" className="flex items-center gap-1 hover:text-primary transition-colors group">
-              <Phone className="h-4 w-4 group-hover:scale-110 transition-transform" /> (408) 495-5822
-            </a>
             <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-primary transition-colors group">
-              <Phone className="h-4 w-4 group-hover:scale-110 transition-transform" /> WhatsApp
+              {/* WhatsApp SVG icon */}
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 group-hover:scale-110 transition-transform">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
+                <path d="M9 10a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1H9Z"></path>
+              </svg>
+              WhatsApp
             </a>
           </div>
         </div>
