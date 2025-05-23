@@ -78,13 +78,13 @@ const Hero = () => {
           {heroSlides.map((slide) => (
             <CarouselItem key={slide.id} className="w-full">
               <div className="relative w-full min-h-[60vh] flex items-center justify-center">
-                {/* Background Image with Stronger Blue Overlay */}
+                {/* Background Image with Darker Blue Overlay */}
                 <div 
                   className="absolute inset-0 z-0 bg-cover bg-center" 
                   style={{ backgroundImage: `url(${slide.image})` }}
                 >
-                  {/* Darker Blue Overlay */}
-                  <div className="absolute inset-0 bg-primary/70"></div>
+                  {/* Much Darker Blue Overlay for better text contrast */}
+                  <div className="absolute inset-0 bg-[#051836]/85"></div>
                 </div>
                 
                 {/* Content */}
