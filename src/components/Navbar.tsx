@@ -27,8 +27,8 @@ const Navbar = () => {
     };
   }, []);
 
-  const handleMobileNavigation = (e: React.MouseEvent<HTMLAnchorElement>, path: string, sectionId: string) => {
-    e.preventDefault();
+  // Updated navigation handler to ensure it navigates to the hero section
+  const handleNavigation = (path: string, sectionId: string) => {
     setIsMobileMenuOpen(false);
     
     if (location.pathname === path) {
@@ -62,7 +62,11 @@ const Navbar = () => {
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {/* Partnership Link - First */}
-            <Link to="/partnerships" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
+            <Link 
+              to="/partnerships" 
+              onClick={() => handleNavigation('/partnerships', 'partnerships-hero')}
+              className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white"
+            >
               Partner Program
             </Link>
             
@@ -76,7 +80,11 @@ const Navbar = () => {
                   <NavigationMenuContent>
                     <ul className="grid gap-3 p-4 w-48">
                       <li className="row-span-1">
-                        <Link to="/blogs" className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground" onClick={() => setIsMobileMenuOpen(false)}>
+                        <Link 
+                          to="/blogs" 
+                          onClick={() => handleNavigation('/blogs', 'blogs-hero')}
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                        >
                           <div className="text-sm font-medium leading-none">Blogs</div>
                           <p className="line-clamp-2 text-xs text-muted-foreground">
                             Read our latest insights on AI technology
@@ -90,12 +98,20 @@ const Navbar = () => {
             </NavigationMenu>
             
             {/* Client Login Link - Ensure it's clearly visible */}
-            <Link to="/login" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
+            <Link 
+              to="/login" 
+              onClick={() => handleNavigation('/login', 'login-hero')}
+              className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white"
+            >
               Client Login
             </Link>
             
-            {/* Updated to use Link to /contact instead of anchor tag */}
-            <Link to="/contact" className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md">
+            {/* Updated Contact link */}
+            <Link 
+              to="/contact"
+              onClick={() => handleNavigation('/contact', 'contact-hero')}
+              className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
+            >
               Get Started
             </Link>
           </nav>
@@ -113,39 +129,35 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            {/* Updated mobile links to use the handleMobileNavigation function */}
-            <a 
-              href="/partnerships" 
+            {/* Updated mobile links */}
+            <button 
               className="text-lg font-medium hover:text-primary transition-colors text-white" 
-              onClick={(e) => handleMobileNavigation(e, '/partnerships', 'partnerships-hero')}
+              onClick={() => handleNavigation('/partnerships', 'partnerships-hero')}
             >
               Partner Program
-            </a>
-            <a 
-              href="/blogs" 
+            </button>
+            <button 
               className="text-lg font-medium hover:text-primary transition-colors text-white" 
-              onClick={(e) => handleMobileNavigation(e, '/blogs', 'blogs-hero')}
+              onClick={() => handleNavigation('/blogs', 'blogs-hero')}
             >
               Blogs
-            </a>
+            </button>
             
-            {/* Client Login Link for Mobile - Ensure it's clearly visible */}
-            <Link 
-              to="/login" 
+            {/* Client Login Link for Mobile */}
+            <button 
               className="text-lg font-medium hover:text-primary transition-colors text-white"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={() => handleNavigation('/login', 'login-hero')}
             >
               Client Login
-            </Link>
+            </button>
             
-            {/* Updated to use Link to /contact instead of anchor tag with # */}
-            <Link
-              to="/contact"
+            {/* Updated contact button */}
+            <button
               className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
-              onClick={() => setIsMobileMenuOpen(false)}
+              onClick={() => handleNavigation('/contact', 'contact-hero')}
             >
               Get Started
-            </Link>
+            </button>
           </nav>
         </div>
       )}

@@ -53,7 +53,7 @@ const Hero = () => {
   }, [heroSlides.length]);
 
   return (
-    <section className="relative min-h-[66vh] w-full overflow-hidden">
+    <section className="relative min-h-[69.3vh] w-full overflow-hidden">
       {/* Carousel implementation */}
       <Carousel
         className="w-full h-full"
@@ -77,7 +77,7 @@ const Hero = () => {
         <CarouselContent className="h-full">
           {heroSlides.map((slide) => (
             <CarouselItem key={slide.id} className="w-full">
-              <div className="relative w-full min-h-[66vh] flex items-center justify-center">
+              <div className="relative w-full min-h-[69.3vh] flex items-center justify-center">
                 {/* Background Image with Darker Blue Overlay */}
                 <div 
                   className="absolute inset-0 z-0 bg-cover bg-center" 

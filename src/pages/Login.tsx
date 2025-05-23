@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -9,6 +8,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Lock, LogIn } from 'lucide-react';
 import { signInWithEmail, isAuthenticated } from '@/auth/clientAuth';
 import Footer from '@/components/Footer';
+import Navbar from '@/components/Navbar';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -83,18 +83,12 @@ const Login = () => {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Navigation with Logo */}
-      <header className="bg-[#051836] py-4">
-        <div className="container mx-auto px-4">
-          <Link to="/" className="text-4xl font-display font-bold text-white tracking-tighter inline-block group">
-            honest<span className="text-primary group-hover:scale-105 transition-transform inline-block">AI</span>
-          </Link>
-        </div>
-      </header>
+    <div className="flex flex-col min-h-screen" id="login-hero">
+      {/* Added Navbar component */}
+      <Navbar />
 
-      {/* Main Content */}
-      <div className="flex-grow flex items-center justify-center bg-background px-4 py-12">
+      {/* Main Content - pushed down to account for fixed navbar */}
+      <div className="flex-grow flex items-center justify-center bg-background px-4 py-12 pt-24">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-bold tracking-tight">Client Portal</h1>
