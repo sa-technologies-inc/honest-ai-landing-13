@@ -7,6 +7,7 @@ import Services from '@/components/Services';
 import Process from '@/components/Process';
 import Testimonials from '@/components/Testimonials';
 import CEOCorner from '@/components/CEOCorner';
+import BlogInsights from '@/components/BlogInsights';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 
@@ -46,6 +47,7 @@ const Index = () => {
       <Process />
       <CEOCorner />
       <Testimonials />
+      <BlogInsights />
       <Contact />
       <Footer />
     </main>
