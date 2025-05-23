@@ -159,7 +159,7 @@ const Contact = () => {
               )}
             </Button>
             
-            {/* Social Media Links - Moved to below the form for better visibility */}
+            {/* Social Media Links - Below the form for better visibility */}
             <div className="mt-8 pt-6 border-t border-border">
               <p className="text-center font-medium mb-4">Connect With Us</p>
               <div className="flex justify-center gap-8">
@@ -190,9 +190,11 @@ const Contact = () => {
                   className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
                   aria-label="WhatsApp"
                 >
+                  {/* Correct WhatsApp SVG icon */}
                   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mb-2">
-                    <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"></path>
-                    <path d="M9 10a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-1a1 1 0 0 0-1-1H9Z"></path>
+                    <path d="M3.4 8.4 2 22l13.6-1.4c.6.3 1.2.4 1.9.4 4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8c0 1.3.3 2.6 1 3.8" />
+                    <path d="m8.5 14.5 6-6" />
+                    <path d="m14.5 14.5-6-6" />
                   </svg>
                   <span className="text-sm">WhatsApp</span>
                 </a>
