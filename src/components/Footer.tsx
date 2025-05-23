@@ -1,4 +1,3 @@
-
 import { Mail, Phone, MapPin, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -90,7 +89,7 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
               <h3 className="font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
@@ -128,16 +127,7 @@ const Footer = () => {
               <ul className="space-y-2">
                 <li><a href="/blogs" onClick={(e) => handlePageHeroLink(e, "/blogs", "blogs-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</a></li>
                 <li><a href="/partnerships" onClick={(e) => handlePageHeroLink(e, "/partnerships", "partnerships-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Partner Program</a></li>
-              </ul>
-            </div>
-            
-            <div className="animate-fade-in" style={{ animationDelay: "500ms" }}>
-              <h3 className="font-semibold mb-4 text-white">Govt. Solutions</h3>
-              <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">FedRAMP-Compliant AI Systems</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">AI for Data Processing Automation</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Citizen-Facing AI Chatbots</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">End-to-End AI Risk Management</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "ceo-corner")} className="text-gray-300 hover:text-primary transition-colors hover-underline">CEO Corner</a></li>
               </ul>
             </div>
           </div>
