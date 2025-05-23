@@ -61,12 +61,12 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Partnership Link - Now First - Updated text to "Partner Program" */}
+            {/* Partnership Link - First */}
             <Link to="/partnerships" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
               Partner Program
             </Link>
             
-            {/* Resources Dropdown Menu - Now Second */}
+            {/* Resources Dropdown Menu - Second */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -89,7 +89,7 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
-            {/* Client Login Link */}
+            {/* Client Login Link - Ensure it's clearly visible */}
             <Link to="/login" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
               Client Login
             </Link>
@@ -128,7 +128,7 @@ const Navbar = () => {
               Blogs
             </a>
             
-            {/* Client Login Link for Mobile */}
+            {/* Client Login Link for Mobile - Ensure it's clearly visible */}
             <Link 
               to="/login" 
               className="text-lg font-medium hover:text-primary transition-colors text-white"
