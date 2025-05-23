@@ -12,6 +12,10 @@
     <!-- Preconnect to Zoho domains to improve loading performance -->
     <link rel="preconnect" href="https://salesiq.zoho.com" crossorigin />
     <link rel="preconnect" href="https://salesiq.zohopublic.in" crossorigin />
+    <link rel="preconnect" href="https://salesiq.zoho.in" crossorigin />
+    <link rel="preconnect" href="https://css.zohostatic.in" crossorigin />
+    <link rel="preconnect" href="https://js.zohostatic.in" crossorigin />
+    <link rel="preconnect" href="https://static.zohocdn.com" crossorigin />
     
     <!-- Updated favicon configuration with enhanced Safari support -->
     <link rel="icon" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" type="image/png">
@@ -29,7 +33,7 @@
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Zoho SalesIQ Widget - Fixed implementation -->
+    <!-- Zoho SalesIQ Widget - Enhanced implementation -->
     <script type="text/javascript">
       window.$zoho = window.$zoho || {};
       $zoho.salesiq = $zoho.salesiq || {
@@ -37,6 +41,7 @@
         values: {},
         ready: function() {
           $zoho.salesiq.floatbutton.visible('show');
+          console.log('Zoho SalesIQ: Ready function executed');
         }
       };
       
@@ -47,8 +52,23 @@
         s.id = 'zsiqscript';
         s.defer = true;
         s.src = 'https://salesiq.zoho.in/widget';
+        // Add onload handler to ensure the script loads properly
+        s.onload = function() {
+          console.log('Zoho SalesIQ: Script loaded successfully');
+          if (window.$zoho && window.$zoho.salesiq) {
+            window.$zoho.salesiq.floatbutton.visible('show');
+          }
+        };
         var t = d.getElementsByTagName('script')[0];
         t.parentNode.insertBefore(s, t);
+        
+        // Add a global check to ensure the widget is shown
+        setTimeout(function() {
+          if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatbutton) {
+            window.$zoho.salesiq.floatbutton.visible('show');
+            console.log('Zoho SalesIQ: Executed delayed show command');
+          }
+        }, 5000);
       })();
     </script>
   </body>
