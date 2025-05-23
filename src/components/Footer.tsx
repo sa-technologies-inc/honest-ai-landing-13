@@ -88,7 +88,6 @@ const Footer = () => {
                 <Linkedin className="h-6 w-6" />
               </a>
               <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
-                {/* Updated WhatsApp icon using the second uploaded image */}
                 <img 
                   src="/lovable-uploads/c27a1243-ed16-4547-9fa2-a99f3abfc981.png" 
                   alt="WhatsApp" 
@@ -98,14 +97,16 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
             <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
               <h3 className="font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">4-Week Delivery</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Enterprise Grade</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Custom Solutions</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">No-BS Approach</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Why Choose Us</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Our Method</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "ceo-corner")} className="text-gray-300 hover:text-primary transition-colors hover-underline">CEO Corner</a></li>
+                <li><a href="#" onClick={(e) => handleSectionLink(e, "testimonials")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Client Feedback</a></li>
+                <li><Link to="/contact" className="text-gray-300 hover:text-primary transition-colors hover-underline">Contact Us</Link></li>
+                <li><Link to="/login" className="text-gray-300 hover:text-primary transition-colors hover-underline">Client Login</Link></li>
               </ul>
             </div>
             
@@ -122,21 +123,15 @@ const Footer = () => {
             </div>
             
             <div className="animate-fade-in" style={{ animationDelay: "300ms" }}>
-              <h3 className="font-semibold mb-4 text-white">Our Process</h3>
-              <ul className="space-y-2">
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">AI Consultation & Use Case Discovery</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Custom AI Design & Integration Planning</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">AI Agent Development</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Delivery, Launch & Support</a></li>
-              </ul>
-            </div>
-            
-            <div className="animate-fade-in" style={{ animationDelay: "400ms" }}>
               <h3 className="font-semibold mb-4 text-white">Resources</h3>
               <ul className="space-y-2">
                 <li><a href="/blogs" onClick={(e) => handlePageHeroLink(e, "/blogs", "blogs-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</a></li>
-                <li><a href="/partnerships" onClick={(e) => handlePageHeroLink(e, "/partnerships", "partnerships-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Partner Program</a></li>
-                <li><a href="#" onClick={(e) => handleSectionLink(e, "ceo-corner")} className="text-gray-300 hover:text-primary transition-colors hover-underline">CEO Corner</a></li>
+              </ul>
+              
+              {/* Partner Program as a separate heading */}
+              <h3 className="font-semibold mb-4 mt-6 text-white">Partner Program</h3>
+              <ul className="space-y-2">
+                <li><a href="/partnerships" onClick={(e) => handlePageHeroLink(e, "/partnerships", "partnerships-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Join Our Partnership</a></li>
               </ul>
             </div>
           </div>

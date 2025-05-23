@@ -13,7 +13,7 @@ const ContactUs = () => {
       </div>
       
       {/* Hero Section */}
-      <section className="py-20 md:py-32 bg-[#051836] text-white">
+      <section id="contact-hero" className="py-20 md:py-32 bg-[#051836] text-white">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6">

@@ -53,7 +53,7 @@ const Contact = () => {
             <p className="text-lg text-muted-foreground mb-8">
               Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
             </p>
-            <Link to="/contact">
+            <Link to="/contact#contact-hero">
               <Button size="lg" className="rounded-full px-8">
                 Get in Touch
                 <ArrowRight className="ml-2 h-5 w-5" />
