@@ -19,8 +19,18 @@
     <!-- Safari pinned tab icon -->
     
     <!-- Zoho SalesIQ Script -->
-    <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
-    <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq147b9100d6248cb78737be9d364c26eae0db8e82bbc7847851a17ceade2d4389" defer></script>
+    <script type="text/javascript">
+      window.$zoho=window.$zoho || {};
+      $zoho.salesiq = $zoho.salesiq || {widgetcode:"siq147b9100d6248cb78737be9d364c26eae0db8e82bbc7847851a17ceade2d4389", values:{},ready:function(){}};
+      var d=document;
+      s=d.createElement("script");
+      s.type="text/javascript";
+      s.id="zsiqscript";
+      s.defer=true;
+      s.src="https://salesiq.zohopublic.in/widget";
+      t=d.getElementsByTagName("script")[0];
+      t.parentNode.insertBefore(s,t);
+    </script>
   </head>
 
   <body>

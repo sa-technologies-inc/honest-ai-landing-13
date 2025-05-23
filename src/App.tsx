@@ -13,6 +13,7 @@ import Blogs from "./pages/Blogs";
 import BlogPost from "./pages/BlogPost";
 import Partnerships from "./pages/Partnerships";
 import ContactUs from "./pages/ContactUs";
+import { useEffect } from "react";
 
 const queryClient = new QueryClient();
 
@@ -26,41 +27,61 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   return <>{children}</>;
 };
 
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/contact" element={<ContactUs />} />
-          <Route 
-            path="/dashboard" 
-            element={
-              <ProtectedRoute>
-                <Dashboard />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/teams" 
-            element={
-              <ProtectedRoute>
-                <Teams />
-              </ProtectedRoute>
-            } 
-          />
-          <Route path="/blogs" element={<Blogs />} />
-          <Route path="/blogs/:slug" element={<BlogPost />} />
-          <Route path="/partnerships" element={<Partnerships />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
+const App = () => {
+  // Ensure Zoho SalesIQ is properly initialized
+  useEffect(() => {
+    // Check if Zoho is loaded
+    if (window.$zoho && window.$zoho.salesiq) {
+      // Force Zoho widget to show
+      try {
+        window.$zoho.salesiq.ready = function() {
+          // Attempt to make the widget visible if it's hidden
+          if (window.$zoho.salesiq.floatbutton) {
+            window.$zoho.salesiq.floatbutton.visible('show');
+          }
+        };
+      } catch (e) {
+        console.log('Zoho SalesIQ initialization error:', e);
+      }
+    }
+  }, []);
+
+  return (
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/contact" element={<ContactUs />} />
+            <Route 
+              path="/dashboard" 
+              element={
+                <ProtectedRoute>
+                  <Dashboard />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/teams" 
+              element={
+                <ProtectedRoute>
+                  <Teams />
+                </ProtectedRoute>
+              } 
+            />
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/blogs/:slug" element={<BlogPost />} />
+            <Route path="/partnerships" element={<Partnerships />} />
+            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </BrowserRouter>
+      </TooltipProvider>
+    </QueryClientProvider>
+  );
+};
 
 export default App;
