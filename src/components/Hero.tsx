@@ -23,22 +23,22 @@ const Hero = () => {
     {
       id: 2,
       text: "What's <span class='text-blue-300'>built with care</span> is what will last",
-      image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1920&q=80"
+      image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png"
     },
     {
       id: 3,
       text: "What's <span class='text-blue-300'>designed to share</span> is what will last",
-      image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80"
+      image: "/lovable-uploads/ce793cea-f337-4bde-a52f-4b648eac0ef7.png"
     },
     {
       id: 4,
       text: "What <span class='text-blue-300'>serves your pace</span> is what will last",
-      image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1920&q=80"
+      image: "/lovable-uploads/5f674a73-35cc-454f-9e65-453ca958cd10.png"
     },
     {
       id: 5,
       text: "What is <span class='text-blue-300'>honest</span> is what will last",
-      image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=1920&q=80"
+      image: "/lovable-uploads/f3d7f1d3-5ac0-472d-aedd-94a195a88fb5.png"
     }
   ];
   
