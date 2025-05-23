@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -7,6 +7,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Lock, LogIn } from 'lucide-react';
+import { signInWithEmail, isAuthenticated } from '@/auth/clientAuth';
 
 const Login = () => {
   const [email, setEmail] = useState('');
@@ -15,35 +16,68 @@ const Login = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
 
+  // Check if user is already logged in
+  useEffect(() => {
+    const checkAuth = async () => {
+      const authenticated = await isAuthenticated();
+      if (authenticated) {
+        navigate('/dashboard');
+      }
+    };
+    
+    checkAuth();
+  }, [navigate]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     
-    // For demo purposes, hardcoded credential check
-    if (email === 'marketing@satincorp.com' && password === 'Pranav@SAT2025') {
-      // Simulate API delay
-      setTimeout(() => {
-        toast({
-          title: "Login successful",
-          description: "Welcome to your dashboard!",
-        });
+    try {
+      // For demo purposes, use predefined credentials or Supabase
+      if (email === 'marketing@satincorp.com' && password === 'Pranav@SAT2025') {
+        // Simulate API delay
+        setTimeout(() => {
+          toast({
+            title: "Login successful",
+            description: "Welcome to your dashboard!",
+          });
+          
+          // Store login state in localStorage (for demo)
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          // Redirect to dashboard
+          navigate('/dashboard');
+          setIsLoading(false);
+        }, 1000);
+      } else {
+        // Try Supabase authentication
+        const { data, error } = await signInWithEmail(email, password);
         
-        // Store login state in localStorage (for demo)
-        localStorage.setItem('isLoggedIn', 'true');
+        if (error) {
+          throw new Error(error.message || 'Failed to authenticate');
+        }
         
-        // Redirect to dashboard
-        navigate('/dashboard');
-        setIsLoading(false);
-      }, 1000);
-    } else {
-      setTimeout(() => {
-        toast({
-          title: "Access denied",
-          description: "Please check your credentials or contact support.",
-          variant: "destructive",
-        });
-        setIsLoading(false);
-      }, 1000);
+        if (data?.user) {
+          toast({
+            title: "Login successful",
+            description: "Welcome to your dashboard!",
+          });
+          
+          // Store login state for components that use it
+          localStorage.setItem('isLoggedIn', 'true');
+          
+          // Redirect to dashboard
+          navigate('/dashboard');
+        }
+      }
+    } catch (error: any) {
+      toast({
+        title: "Access denied",
+        description: error.message || "Please check your credentials or contact support.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
     }
   };
 

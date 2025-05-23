@@ -1,4 +1,3 @@
-
 import { Check, Link as LinkIcon } from 'lucide-react';
 
 const AffiliateSteps = () => {
@@ -43,6 +42,7 @@ const AffiliateSteps = () => {
             </div>
           </div>
           
+          {/* Keep the rest of the cards */}
           {/* Promote Card - Enhanced styling with light blue background */}
           <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">

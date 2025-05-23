@@ -5,12 +5,13 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useNavigate } from 'react-router-dom';
 import TeamsPanel from '@/components/teams/TeamsPanel';
+import { signOut } from '@/auth/clientAuth';
 
 const Teams = () => {
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    navigate('/login');
+  const handleLogout = async () => {
+    await signOut();
   };
 
   return (

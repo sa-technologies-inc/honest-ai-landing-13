@@ -10,14 +10,14 @@ import ProjectsPanel from '@/components/dashboard/ProjectsPanel';
 import MessagesPanel from '@/components/dashboard/MessagesPanel';
 import BillingPanel from '@/components/dashboard/BillingPanel';
 import TimesheetsPanel from '@/components/dashboard/TimesheetsPanel';
+import { signOut } from '@/auth/clientAuth';
 
 const Dashboard = () => {
   const [activePanel, setActivePanel] = useState('projects');
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    localStorage.removeItem('isLoggedIn');
-    navigate('/login');
+  const handleLogout = async () => {
+    await signOut();
   };
 
   return (

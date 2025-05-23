@@ -4,7 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Send } from 'lucide-react';
+import { Send, ArrowRight } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
 const Contact = () => {
   const [name, setName] = useState('');
@@ -13,6 +14,10 @@ const Contact = () => {
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
+  const location = useLocation();
+
+  // Check if we're on the contact page or elsewhere (homepage)
+  const isContactPage = location.pathname === '/contact';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -33,6 +38,34 @@ const Contact = () => {
     setIsSubmitting(false);
   };
 
+  // If not on contact page, show the CTA section
+  if (!isContactPage) {
+    return (
+      <section id="contact" className="py-24 bg-background">
+        <div className="container mx-auto px-6">
+          <div className="max-w-2xl mx-auto text-center">
+            <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
+              Contact Us
+            </span>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
+              Ready to Build Your AI Solution in 4 Weeks?
+            </h2>
+            <p className="text-lg text-muted-foreground mb-8">
+              Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
+            </p>
+            <Link to="/contact">
+              <Button size="lg" className="rounded-full px-8">
+                Get in Touch
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // If on contact page, show the full form
   return (
     <section id="contact" className="py-24 bg-background">
       <div className="container mx-auto px-6">

@@ -1,33 +1,24 @@
+
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import Contact from '@/components/Contact';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
-import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check } from 'lucide-react';
+import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from '@/hooks/use-mobile';
+import { Link } from 'react-router-dom';
 
 // Import components
 import PartnershipHero from '@/components/partnerships/PartnershipHero';
 import ShareAndEarn from '@/components/partnerships/ShareAndEarn';
 import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
+
 const Partnerships = () => {
   // For form validation
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isMobile = useIsMobile();
-  const handleApply = (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-
-    // Simulate form submission
-    setTimeout(() => {
-      setIsSubmitting(false);
-      document.getElementById('contactForm')?.scrollIntoView({
-        behavior: 'smooth'
-      });
-    }, 1000);
-  };
+  
   return <main className="min-h-screen bg-background" id="partnerships-hero">
       {/* Fixed navbar with dark background for better visibility */}
       <div className="bg-[#051836] w-full">
@@ -55,6 +46,12 @@ const Partnerships = () => {
                 Join our program today and start earning commissions by promoting Honest AI's 
                 products and services to your audience.
               </p>
+              <Link to="/contact">
+                <Button size="lg" className="rounded-full px-8">
+                  Get in Touch
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </Link>
             </div>
             
             <div className="w-full md:w-1/2">
@@ -149,9 +146,21 @@ const Partnerships = () => {
         </div>
       </section>
       
-      {/* Contact Form - Now below FAQ with no introduction text */}
-      <section id="apply-form" className="scroll-mt-20">
-        <Contact />
+      {/* Contact - Replace with CTA to the contact page */}
+      <section id="apply-form" className="py-16 bg-primary/5 text-center scroll-mt-20">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
+              Become Honest AI partner today!
+            </h2>
+            <Link to="/contact">
+              <Button size="lg" className="rounded-full px-8">
+                Get in Touch
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+          </div>
+        </div>
       </section>
       
       <Footer />
