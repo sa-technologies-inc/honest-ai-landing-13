@@ -19,24 +19,32 @@ const Login = () => {
     e.preventDefault();
     setIsLoading(true);
     
-    // Simulate API call
-    setTimeout(() => {
-      // For demo purposes, just check if fields aren't empty
-      if (email && password) {
+    // For demo purposes, hardcoded credential check
+    if (email === 'marketing@satincorp.com' && password === 'Pranav@SAT2025') {
+      // Simulate API delay
+      setTimeout(() => {
         toast({
           title: "Login successful",
-          description: "Welcome back to your dashboard!",
+          description: "Welcome to your dashboard!",
         });
+        
+        // Store login state in localStorage (for demo)
+        localStorage.setItem('isLoggedIn', 'true');
+        
+        // Redirect to dashboard
         navigate('/dashboard');
-      } else {
+        setIsLoading(false);
+      }, 1000);
+    } else {
+      setTimeout(() => {
         toast({
-          title: "Login failed",
-          description: "Please check your credentials and try again.",
+          title: "Access denied",
+          description: "Please check your credentials or contact support.",
           variant: "destructive",
         });
-      }
-      setIsLoading(false);
-    }, 1500);
+        setIsLoading(false);
+      }, 1000);
+    }
   };
 
   return (
@@ -63,7 +71,7 @@ const Login = () => {
                 <Input 
                   id="email" 
                   type="email" 
-                  placeholder="you@example.com" 
+                  placeholder="Enter your email" 
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -89,6 +97,7 @@ const Login = () => {
                 <Input 
                   id="password" 
                   type="password" 
+                  placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required

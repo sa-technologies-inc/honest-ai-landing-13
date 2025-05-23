@@ -89,6 +89,11 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
+            {/* Client Login Link */}
+            <Link to="/login" className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white">
+              Client Login
+            </Link>
+            
             <a href="#contact" className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md">
               Get Started
             </a>
@@ -122,6 +127,16 @@ const Navbar = () => {
             >
               Blogs
             </a>
+            
+            {/* Client Login Link for Mobile */}
+            <Link 
+              to="/login" 
+              className="text-lg font-medium hover:text-primary transition-colors text-white"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Client Login
+            </Link>
+            
             <a 
               href="#contact" 
               className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90" 

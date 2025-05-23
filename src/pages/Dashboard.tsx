@@ -16,6 +16,7 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   const handleLogout = () => {
+    localStorage.removeItem('isLoggedIn');
     navigate('/login');
   };
 
