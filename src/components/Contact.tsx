@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -189,9 +190,9 @@ const Contact = () => {
                   className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
                   aria-label="WhatsApp"
                 >
-                  {/* Updated WhatsApp icon using the new uploaded image */}
+                  {/* Revert back to the original WhatsApp icon */}
                   <img 
-                    src="/lovable-uploads/80687013-2006-484e-bcf6-d6a09458a1d6.png" 
+                    src="/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png" 
                     alt="WhatsApp" 
                     className="h-8 w-8 mb-2" 
                   />
