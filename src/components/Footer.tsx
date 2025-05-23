@@ -89,7 +89,7 @@ const Footer = () => {
               </a>
               <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
                 <img 
-                  src="/lovable-uploads/074a8ca0-9daa-443b-ae3b-e9b6e720b561.png" 
+                  src="/lovable-uploads/80687013-2006-484e-bcf6-d6a09458a1d6.png" 
                   alt="WhatsApp" 
                   className="h-6 w-6" 
                 />
