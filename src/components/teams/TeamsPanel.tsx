@@ -33,10 +33,29 @@ const TeamsPanel = () => {
   const [activeTab, setActiveTab] = useState('my-teams');
   const [isCreateTeamOpen, setIsCreateTeamOpen] = useState(false);
   const [isInviteMemberOpen, setIsInviteMemberOpen] = useState(false);
+  const [isEditTeamOpen, setIsEditTeamOpen] = useState(false);
+  const [isEditMemberOpen, setIsEditMemberOpen] = useState(false);
   const [selectedTeam, setSelectedTeam] = useState<Team | null>(null);
+  const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
   const [newTeamName, setNewTeamName] = useState('');
   const [newTeamDescription, setNewTeamDescription] = useState('');
   const [inviteEmail, setInviteEmail] = useState('');
+  const [editMember, setEditMember] = useState<{
+    name: string;
+    email: string;
+    role: 'admin' | 'member' | 'guest';
+  }>({
+    name: '',
+    email: '',
+    role: 'member'
+  });
+  const [editTeam, setEditTeam] = useState<{
+    name: string;
+    description: string;
+  }>({
+    name: '',
+    description: ''
+  });
   
   // Sample data
   const [teams, setTeams] = useState<Team[]>([
@@ -149,6 +168,102 @@ const TeamsPanel = () => {
     });
   };
 
+  const handleEditTeam = (team: Team) => {
+    setSelectedTeam(team);
+    setEditTeam({
+      name: team.name,
+      description: team.description
+    });
+    setIsEditTeamOpen(true);
+  };
+
+  const handleSaveTeamEdit = () => {
+    if (!selectedTeam || !editTeam.name.trim()) {
+      toast({
+        title: "Required Field",
+        description: "Team name is required",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setTeams(teams.map(team => {
+      if (team.id === selectedTeam.id) {
+        return {
+          ...team,
+          name: editTeam.name,
+          description: editTeam.description
+        };
+      }
+      return team;
+    }));
+
+    setIsEditTeamOpen(false);
+    toast({
+      title: "Team Updated",
+      description: `${editTeam.name} has been updated successfully`,
+    });
+  };
+
+  const handleEditMember = (teamId: number, member: TeamMember) => {
+    setSelectedTeam(teams.find(team => team.id === teamId) || null);
+    setSelectedMember(member);
+    setEditMember({
+      name: member.name,
+      email: member.email,
+      role: member.role
+    });
+    setIsEditMemberOpen(true);
+  };
+
+  const handleSaveMemberEdit = () => {
+    if (!selectedTeam || !selectedMember || !editMember.name.trim() || !editMember.email.trim()) {
+      toast({
+        title: "Required Fields",
+        description: "Name and email are required",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(editMember.email)) {
+      toast({
+        title: "Invalid Email",
+        description: "Please enter a valid email address",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setTeams(teams.map(team => {
+      if (team.id === selectedTeam.id) {
+        return {
+          ...team,
+          members: team.members.map(member => {
+            if (member.id === selectedMember.id) {
+              return {
+                ...member,
+                name: editMember.name,
+                email: editMember.email,
+                role: editMember.role
+              };
+            }
+            return member;
+          })
+        };
+      }
+      return team;
+    }));
+
+    setIsEditMemberOpen(false);
+    toast({
+      title: "Member Updated",
+      description: `${editMember.name}'s information has been updated`,
+    });
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
@@ -190,10 +305,20 @@ const TeamsPanel = () => {
                   <CardTitle className="text-base flex items-center justify-between">
                     <span>{team.name}</span>
                     <div className="flex space-x-1">
-                      <Button variant="ghost" size="icon" className="h-8 w-8" onClick={() => handleDeleteTeam(team.id)}>
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8" 
+                        onClick={() => handleDeleteTeam(team.id)}
+                      >
                         <Trash className="h-4 w-4 text-destructive" />
                       </Button>
-                      <Button variant="ghost" size="icon" className="h-8 w-8">
+                      <Button 
+                        variant="ghost" 
+                        size="icon" 
+                        className="h-8 w-8" 
+                        onClick={() => handleEditTeam(team)}
+                      >
                         <Edit className="h-4 w-4" />
                       </Button>
                     </div>
@@ -226,16 +351,26 @@ const TeamsPanel = () => {
                                   <div className="text-xs text-muted-foreground">{member.email}</div>
                                 </div>
                               </div>
-                              {!isAdmin && (
+                              <div className="flex">
                                 <Button 
                                   variant="ghost" 
                                   size="icon" 
-                                  className="h-6 w-6" 
-                                  onClick={() => handleRemoveMember(team.id, member.id)}
+                                  className="h-6 w-6"
+                                  onClick={() => handleEditMember(team.id, member)}
                                 >
-                                  <UserMinus className="h-3 w-3 text-muted-foreground" />
+                                  <Edit className="h-3 w-3 text-muted-foreground" />
                                 </Button>
-                              )}
+                                {!isAdmin && (
+                                  <Button 
+                                    variant="ghost" 
+                                    size="icon" 
+                                    className="h-6 w-6" 
+                                    onClick={() => handleRemoveMember(team.id, member.id)}
+                                  >
+                                    <UserMinus className="h-3 w-3 text-muted-foreground" />
+                                  </Button>
+                                )}
+                              </div>
                             </div>
                           );
                         })}
@@ -316,6 +451,95 @@ const TeamsPanel = () => {
           <DialogFooter>
             <Button variant="outline" onClick={() => setIsCreateTeamOpen(false)}>Cancel</Button>
             <Button onClick={handleCreateTeam}>Create Team</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Team Dialog */}
+      <Dialog open={isEditTeamOpen} onOpenChange={setIsEditTeamOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Team</DialogTitle>
+            <DialogDescription>
+              Update the team details
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="edit-team-name">Team Name *</Label>
+              <Input 
+                id="edit-team-name" 
+                placeholder="Enter team name" 
+                value={editTeam.name}
+                onChange={(e) => setEditTeam({...editTeam, name: e.target.value})}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="edit-team-description">Description</Label>
+              <Input 
+                id="edit-team-description" 
+                placeholder="Briefly describe the team's purpose" 
+                value={editTeam.description}
+                onChange={(e) => setEditTeam({...editTeam, description: e.target.value})}
+              />
+            </div>
+          </div>
+          
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsEditTeamOpen(false)}>Cancel</Button>
+            <Button onClick={handleSaveTeamEdit}>Save Changes</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Edit Member Dialog */}
+      <Dialog open={isEditMemberOpen} onOpenChange={setIsEditMemberOpen}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Edit Team Member</DialogTitle>
+            <DialogDescription>
+              Update member details
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="grid gap-4 py-4">
+            <div className="grid gap-2">
+              <Label htmlFor="edit-member-name">Name *</Label>
+              <Input 
+                id="edit-member-name" 
+                placeholder="Enter name" 
+                value={editMember.name}
+                onChange={(e) => setEditMember({...editMember, name: e.target.value})}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="edit-member-email">Email *</Label>
+              <Input 
+                id="edit-member-email" 
+                placeholder="Enter email address" 
+                value={editMember.email}
+                onChange={(e) => setEditMember({...editMember, email: e.target.value})}
+              />
+            </div>
+            <div className="grid gap-2">
+              <Label htmlFor="edit-member-role">Role</Label>
+              <select 
+                id="edit-member-role"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                value={editMember.role}
+                onChange={(e) => setEditMember({...editMember, role: e.target.value as 'admin' | 'member' | 'guest'})}
+              >
+                <option value="admin">Admin</option>
+                <option value="member">Member</option>
+                <option value="guest">Guest</option>
+              </select>
+            </div>
+          </div>
+          
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setIsEditMemberOpen(false)}>Cancel</Button>
+            <Button onClick={handleSaveMemberEdit}>Save Changes</Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
