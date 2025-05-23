@@ -9,14 +9,6 @@
     <meta name="author" content="honestAI" />
     <meta property="og:image" content="/lovable-uploads/360c0bac-caee-4412-bdaa-dd3471804225.png" />
     
-    <!-- Preconnect to Zoho domains to improve loading performance -->
-    <link rel="preconnect" href="https://salesiq.zoho.com" crossorigin />
-    <link rel="preconnect" href="https://salesiq.zohopublic.in" crossorigin />
-    <link rel="preconnect" href="https://salesiq.zoho.in" crossorigin />
-    <link rel="preconnect" href="https://css.zohostatic.in" crossorigin />
-    <link rel="preconnect" href="https://js.zohostatic.in" crossorigin />
-    <link rel="preconnect" href="https://static.zohocdn.com" crossorigin />
-    
     <!-- Updated favicon configuration with enhanced Safari support -->
     <link rel="icon" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" type="image/png">
     <link rel="icon" type="image/png" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" sizes="96x96" />
@@ -25,20 +17,6 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" />
     <link rel="mask-icon" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" color="#051836" />
     <!-- Safari pinned tab icon -->
-    
-    <style>
-      /* Ensure Zoho chat widget has proper z-index and visibility */
-      div[id^="zsiq_"], 
-      div[id^="zsiqwidget"], 
-      div[id^="zsiqbtn"], 
-      div[id^="zsiqbox"] {
-        z-index: 99999 !important; 
-        position: relative !important;
-        visibility: visible !important;
-        opacity: 1 !important;
-        display: block !important;
-      }
-    </style>
   </head>
 
   <body>
@@ -46,69 +24,5 @@
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
-    
-    <!-- Zoho SalesIQ Widget - Enhanced implementation with z-index fixes -->
-    <script type="text/javascript">
-      window.$zoho = window.$zoho || {};
-      $zoho.salesiq = $zoho.salesiq || {
-        widgetcode: "siq147b9100d6248cb78737be9d364c26eae0db8e82bbc7847851a17ceade2d4389",
-        values: {},
-        ready: function() {
-          $zoho.salesiq.floatbutton.visible('show');
-          console.log('Zoho SalesIQ: Ready function executed');
-          
-          // Ensure widget is properly displayed
-          setTimeout(function() {
-            if ($zoho.salesiq.floatbutton) {
-              $zoho.salesiq.floatbutton.visible('show');
-            }
-          }, 1000);
-        }
-      };
-      
-      (function() {
-        var d = document;
-        var s = d.createElement('script');
-        s.type = 'text/javascript';
-        s.id = 'zsiqscript';
-        s.defer = true;
-        s.src = 'https://salesiq.zoho.in/widget';
-        // Add onload handler to ensure the script loads properly
-        s.onload = function() {
-          console.log('Zoho SalesIQ: Script loaded successfully');
-          if (window.$zoho && window.$zoho.salesiq) {
-            window.$zoho.salesiq.floatbutton.visible('show');
-            
-            // Force styles to ensure visibility
-            var styleEl = document.createElement('style');
-            styleEl.textContent = `
-              div[id^="zsiq_"], 
-              div[id^="zsiqwidget"], 
-              div[id^="zsiqbtn"], 
-              div[id^="zsiqbox"] {
-                z-index: 99999 !important; 
-                position: relative !important;
-                visibility: visible !important;
-                opacity: 1 !important;
-                display: block !important;
-              }
-            `;
-            document.head.appendChild(styleEl);
-          }
-        };
-        var t = d.getElementsByTagName('script')[0];
-        t.parentNode.insertBefore(s, t);
-        
-        // Add multiple global checks to ensure the widget is shown
-        [2000, 5000, 10000].forEach(function(timeout) {
-          setTimeout(function() {
-            if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatbutton) {
-              window.$zoho.salesiq.floatbutton.visible('show');
-              console.log('Zoho SalesIQ: Executed delayed show command at ' + timeout + 'ms');
-            }
-          }, timeout);
-        });
-      })();
-    </script>
   </body>
 </html>

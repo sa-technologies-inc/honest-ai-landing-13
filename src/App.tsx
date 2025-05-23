@@ -12,7 +12,6 @@ import NotFound from "./pages/NotFound";
 import Blogs from "./pages/Blogs";
 import BlogPost from "./pages/BlogPost";
 import Partnerships from "./pages/Partnerships";
-import ZohoChat from "./components/ZohoChat";
 
 const queryClient = new QueryClient();
 
@@ -22,7 +21,6 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <ZohoChat />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<Login />} />
