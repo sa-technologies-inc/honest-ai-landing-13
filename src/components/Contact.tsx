@@ -190,12 +190,12 @@ const Contact = () => {
                   className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
                   aria-label="WhatsApp"
                 >
-                  {/* Correct WhatsApp SVG icon */}
-                  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="mb-2">
-                    <path d="M3.4 8.4 2 22l13.6-1.4c.6.3 1.2.4 1.9.4 4.4 0 8-3.6 8-8s-3.6-8-8-8-8 3.6-8 8c0 1.3.3 2.6 1 3.8" />
-                    <path d="m8.5 14.5 6-6" />
-                    <path d="m14.5 14.5-6-6" />
-                  </svg>
+                  {/* Updated WhatsApp icon using the first uploaded image */}
+                  <img 
+                    src="/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png" 
+                    alt="WhatsApp" 
+                    className="h-8 w-8 mb-2" 
+                  />
                   <span className="text-sm">WhatsApp</span>
                 </a>
               </div>
