@@ -10,6 +10,10 @@ interface ZohoSalesIQ {
   widgetcode?: string;
   values?: Record<string, any>;
   ready?: () => void;
+  chat?: {
+    open: () => void;
+    close: () => void;
+  };
 }
 
 interface Window {

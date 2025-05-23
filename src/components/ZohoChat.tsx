@@ -1,12 +1,37 @@
 
 import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const ZohoChat = () => {
+  const location = useLocation();
+  
   useEffect(() => {
+    // Add CSS to ensure Zoho widget has proper z-index
+    const addZohoStyles = () => {
+      const styleElement = document.createElement('style');
+      styleElement.textContent = `
+        /* Ensure Zoho chat widget appears above all other elements */
+        div[id^="zsiq_"], 
+        div[id^="zsiqwidget"], 
+        div[id^="zsiqbtn"], 
+        div[id^="zsiqbox"] {
+          z-index: 99999 !important; 
+          position: relative;
+          visibility: visible !important;
+          opacity: 1 !important;
+          display: block !important;
+        }
+      `;
+      document.head.appendChild(styleElement);
+    };
+    
     // Function to initialize and show the Zoho chat widget
     const initializeZohoChat = () => {
       if (window.$zoho && window.$zoho.salesiq) {
         try {
+          // Add CSS to fix z-index issues
+          addZohoStyles();
+          
           // Try multiple times to ensure the chat widget is visible
           const attemptShowWidget = () => {
             if (window.$zoho?.salesiq?.floatbutton) {
@@ -50,10 +75,16 @@ const ZohoChat = () => {
     // Just to be safe, try again after the page is fully loaded
     window.addEventListener('load', initializeZohoChat);
     
+    // Re-initialize when route changes to ensure widget stays visible
+    const routeChangeHandler = () => {
+      setTimeout(initializeZohoChat, 500);
+    };
+    
+    // Clean up
     return () => {
       window.removeEventListener('load', initializeZohoChat);
     };
-  }, []);
+  }, [location.pathname]); // Re-run when the route changes
 
   return null; // This component doesn't render anything
 };

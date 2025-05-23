@@ -25,6 +25,20 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" />
     <link rel="mask-icon" href="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" color="#051836" />
     <!-- Safari pinned tab icon -->
+    
+    <style>
+      /* Ensure Zoho chat widget has proper z-index and visibility */
+      div[id^="zsiq_"], 
+      div[id^="zsiqwidget"], 
+      div[id^="zsiqbtn"], 
+      div[id^="zsiqbox"] {
+        z-index: 99999 !important; 
+        position: relative !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        display: block !important;
+      }
+    </style>
   </head>
 
   <body>
@@ -33,7 +47,7 @@
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Zoho SalesIQ Widget - Enhanced implementation -->
+    <!-- Zoho SalesIQ Widget - Enhanced implementation with z-index fixes -->
     <script type="text/javascript">
       window.$zoho = window.$zoho || {};
       $zoho.salesiq = $zoho.salesiq || {
@@ -42,6 +56,13 @@
         ready: function() {
           $zoho.salesiq.floatbutton.visible('show');
           console.log('Zoho SalesIQ: Ready function executed');
+          
+          // Ensure widget is properly displayed
+          setTimeout(function() {
+            if ($zoho.salesiq.floatbutton) {
+              $zoho.salesiq.floatbutton.visible('show');
+            }
+          }, 1000);
         }
       };
       
@@ -57,18 +78,36 @@
           console.log('Zoho SalesIQ: Script loaded successfully');
           if (window.$zoho && window.$zoho.salesiq) {
             window.$zoho.salesiq.floatbutton.visible('show');
+            
+            // Force styles to ensure visibility
+            var styleEl = document.createElement('style');
+            styleEl.textContent = `
+              div[id^="zsiq_"], 
+              div[id^="zsiqwidget"], 
+              div[id^="zsiqbtn"], 
+              div[id^="zsiqbox"] {
+                z-index: 99999 !important; 
+                position: relative !important;
+                visibility: visible !important;
+                opacity: 1 !important;
+                display: block !important;
+              }
+            `;
+            document.head.appendChild(styleEl);
           }
         };
         var t = d.getElementsByTagName('script')[0];
         t.parentNode.insertBefore(s, t);
         
-        // Add a global check to ensure the widget is shown
-        setTimeout(function() {
-          if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatbutton) {
-            window.$zoho.salesiq.floatbutton.visible('show');
-            console.log('Zoho SalesIQ: Executed delayed show command');
-          }
-        }, 5000);
+        // Add multiple global checks to ensure the widget is shown
+        [2000, 5000, 10000].forEach(function(timeout) {
+          setTimeout(function() {
+            if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.floatbutton) {
+              window.$zoho.salesiq.floatbutton.visible('show');
+              console.log('Zoho SalesIQ: Executed delayed show command at ' + timeout + 'ms');
+            }
+          }, timeout);
+        });
       })();
     </script>
   </body>
