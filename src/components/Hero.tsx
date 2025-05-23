@@ -17,27 +17,27 @@ const Hero = () => {
   const heroSlides = [
     {
       id: 1,
-      text: "What is <span class='text-primary'>genuine</span> is what will last",
+      text: "What is <span class='text-blue-300'>genuine</span> is what will last",
       image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 2,
-      text: "What's <span class='text-primary'>built with care</span> is what will last",
+      text: "What's <span class='text-blue-300'>built with care</span> is what will last",
       image: "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 3,
-      text: "What's <span class='text-primary'>designed to share</span> is what will last",
+      text: "What's <span class='text-blue-300'>designed to share</span> is what will last",
       image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 4,
-      text: "What <span class='text-primary'>serves your pace</span> is what will last",
+      text: "What <span class='text-blue-300'>serves your pace</span> is what will last",
       image: "https://images.unsplash.com/photo-1487058792275-0ad4aaf24ca7?auto=format&fit=crop&w=1920&q=80"
     },
     {
       id: 5,
-      text: "What is <span class='text-primary'>honest</span> is what will last",
+      text: "What is <span class='text-blue-300'>honest</span> is what will last",
       image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?auto=format&fit=crop&w=1920&q=80"
     }
   ];
@@ -53,7 +53,7 @@ const Hero = () => {
   }, [heroSlides.length]);
 
   return (
-    <section className="relative min-h-[60vh] w-full overflow-hidden">
+    <section className="relative min-h-[66vh] w-full overflow-hidden">
       {/* Carousel implementation */}
       <Carousel
         className="w-full h-full"
@@ -77,7 +77,7 @@ const Hero = () => {
         <CarouselContent className="h-full">
           {heroSlides.map((slide) => (
             <CarouselItem key={slide.id} className="w-full">
-              <div className="relative w-full min-h-[60vh] flex items-center justify-center">
+              <div className="relative w-full min-h-[66vh] flex items-center justify-center">
                 {/* Background Image with Darker Blue Overlay */}
                 <div 
                   className="absolute inset-0 z-0 bg-cover bg-center" 
