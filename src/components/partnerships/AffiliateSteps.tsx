@@ -1,3 +1,4 @@
+
 import { Check, Link as LinkIcon } from 'lucide-react';
 
 const AffiliateSteps = () => {
@@ -12,7 +13,7 @@ const AffiliateSteps = () => {
           {/* Apply Card - Enhanced styling with light blue background */}
           <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-48 sm:h-56 md:h-64 overflow-hidden">
-              <div className="absolute inset-0 bg-black/20 z-10"></div>
+              <div className="absolute inset-0 bg-primary/10 z-10"></div>
               <img 
                 src="/lovable-uploads/68420ef7-c040-476f-94ae-6bda27a2e89f.png" 
                 alt="Application form fields" 
@@ -42,11 +43,10 @@ const AffiliateSteps = () => {
             </div>
           </div>
           
-          {/* Keep the rest of the cards */}
           {/* Promote Card - Enhanced styling with light blue background */}
           <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
-              <div className="absolute inset-0 bg-black/20 z-10"></div>
+              <div className="absolute inset-0 bg-primary/10 z-10"></div>
               <img 
                 src="/lovable-uploads/2d2a4ec1-1505-402c-8b66-01a9f97f6d8d.png" 
                 alt="Referral link visualization" 
@@ -73,7 +73,7 @@ const AffiliateSteps = () => {
           {/* Earn Card - Enhanced styling with light blue background */}
           <div className="bg-blue-50/80 rounded-2xl shadow-xl overflow-hidden group hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 border border-primary/10">
             <div className="relative h-64 overflow-hidden">
-              <div className="absolute inset-0 bg-black/20 z-10"></div>
+              <div className="absolute inset-0 bg-primary/10 z-10"></div>
               <img 
                 src="/lovable-uploads/074a8ca0-9daa-443b-ae3b-e9b6e720b561.png" 
                 alt="Friends celebrating successful referral" 
