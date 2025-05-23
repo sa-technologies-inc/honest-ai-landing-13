@@ -1,9 +1,6 @@
-
 import { Clock, Shield, MessageSquare, FileCheck } from 'lucide-react';
-
 const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
+  return <section className="relative min-h-screen flex items-center justify-center pt-20 pb-16 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 z-0">
         <div className="absolute top-20 left-1/4 w-96 h-96 bg-blue-200 rounded-full filter blur-3xl opacity-20 animate-float"></div>
@@ -31,10 +28,7 @@ const Hero = () => {
           </p>
           
           <div className="mt-6">
-            <a 
-              href="#contact" 
-              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-md transition-all duration-300 hover:bg-primary/90 hover:shadow-lg animate-fade-in"
-            >
+            <a href="#contact" className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-md transition-all duration-300 hover:bg-primary/90 hover:shadow-lg animate-fade-in">
               Get Started Today
             </a>
           </div>
@@ -44,28 +38,32 @@ const Hero = () => {
         <div className="mt-16 grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
           <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300">
             <Clock className="h-8 w-8 text-primary mb-3" />
-            <h3 className="font-medium mb-1">4-Week Delivery</h3>
+            <h3 className="mb-1 text-3xl font-bold">4-Week Delivery</h3>
             <p className="text-sm text-muted-foreground">Guaranteed timeline</p>
           </div>
-          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{ animationDelay: "100ms" }}>
+          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{
+          animationDelay: "100ms"
+        }}>
             <Shield className="h-8 w-8 text-primary mb-3" />
-            <h3 className="font-medium mb-1">Enterprise Grade</h3>
+            <h3 className="mb-1 text-3xl font-bold">Enterprise Grade</h3>
             <p className="text-sm text-muted-foreground">Rigorous security</p>
           </div>
-          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{ animationDelay: "200ms" }}>
+          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{
+          animationDelay: "200ms"
+        }}>
             <FileCheck className="h-8 w-8 text-primary mb-3" />
-            <h3 className="font-medium mb-1">Custom Solutions</h3>
+            <h3 className="mb-1 text-3xl font-bold">Custom Solutions</h3>
             <p className="text-sm text-muted-foreground">Built for your needs</p>
           </div>
-          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{ animationDelay: "300ms" }}>
+          <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{
+          animationDelay: "300ms"
+        }}>
             <MessageSquare className="h-8 w-8 text-primary mb-3" />
-            <h3 className="font-medium mb-1">No-BS Approach</h3>
+            <h3 className="mb-1 text-3xl font-bold">No-BS Approach</h3>
             <p className="text-sm text-muted-foreground">Clear communication & feedback</p>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
