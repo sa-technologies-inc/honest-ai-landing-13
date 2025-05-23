@@ -19,7 +19,7 @@ const projectMessages: Message[] = [
   {
     id: 1,
     sender: 'team',
-    content: 'Hi there! Your AI agent project is progressing well. We've completed phase 1 and are moving to phase 2.',
+    content: "Hi there! Your AI agent project is progressing well. We've completed phase 1 and are moving to phase 2.",
     timestamp: '2023-05-20T10:30:00'
   },
   {
@@ -46,13 +46,13 @@ const supportMessages: Message[] = [
   {
     id: 2,
     sender: 'client',
-    content: 'I'm having trouble configuring the API connection. Can you assist?',
+    content: "I'm having trouble configuring the API connection. Can you assist?",
     timestamp: '2023-05-19T14:20:00'
   },
   {
     id: 3,
     sender: 'team',
-    content: 'Absolutely! Could you provide more details about the error you're encountering?',
+    content: "Absolutely! Could you provide more details about the error you're encountering?",
     timestamp: '2023-05-19T14:25:00'
   }
 ];
