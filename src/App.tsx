@@ -21,8 +21,8 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <ZohoChat />
       <BrowserRouter>
+        <ZohoChat />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<Login />} />

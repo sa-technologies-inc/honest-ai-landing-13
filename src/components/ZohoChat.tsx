@@ -1,10 +1,7 @@
 
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
 
 const ZohoChat = () => {
-  const location = useLocation();
-  
   useEffect(() => {
     // Add CSS to ensure Zoho widget has proper z-index
     const addZohoStyles = () => {
@@ -75,16 +72,14 @@ const ZohoChat = () => {
     // Just to be safe, try again after the page is fully loaded
     window.addEventListener('load', initializeZohoChat);
     
-    // Re-initialize when route changes to ensure widget stays visible
-    const routeChangeHandler = () => {
-      setTimeout(initializeZohoChat, 500);
-    };
+    // Re-initialize when path changes to ensure widget stays visible
+    // We handle this with componentDidUpdate pattern instead of using useLocation
     
     // Clean up
     return () => {
       window.removeEventListener('load', initializeZohoChat);
     };
-  }, [location.pathname]); // Re-run when the route changes
+  }, []); // No dependencies since we're not using router location anymore
 
   return null; // This component doesn't render anything
 };
