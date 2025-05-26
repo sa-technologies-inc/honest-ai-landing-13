@@ -58,7 +58,7 @@ const Hero = () => {
             {/* Supportive Statement */}
             <div className="bg-gradient-to-r from-primary/20 to-primary/10 backdrop-blur-sm border border-primary/30 rounded-xl p-6 shadow-lg">
               <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
-                <span className="text-primary font-bold">No false promises.</span> No marketing hype. Just practical, transparent AI agent services built to your specifications in <span className="text-primary font-bold">4 weeks, guaranteed.</span>
+                <span className="text-primary font-bold">Skip the false promises and marketing hype.</span> Get practical, transparent AI solutions built to your exact specifications with our <span className="text-primary font-bold">guaranteed 4-week delivery timeline.</span>
               </p>
             </div>
             
@@ -132,26 +132,26 @@ const Hero = () => {
               <h3 className="mb-1 text-3xl font-bold text-gray-800">4-Week Delivery</h3>
               <p className="text-sm text-gray-600">Guaranteed timeline</p>
             </div>
-            <div className="bg-gradient-to-br from-green-50 to-green-100 backdrop-blur-sm p-6 rounded-lg border border-green-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
               animationDelay: "100ms"
             }}>
-              <Shield className="h-8 w-8 text-green-600 mb-3" />
+              <Shield className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold text-gray-800">Enterprise Grade</h3>
               <p className="text-sm text-gray-600">Rigorous security</p>
             </div>
-            <div className="bg-gradient-to-br from-purple-50 to-purple-100 backdrop-blur-sm p-6 rounded-lg border border-purple-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
+            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
               animationDelay: "200ms"
             }}>
-              <FileCheck className="h-8 w-8 text-purple-600 mb-3" />
+              <FileCheck className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold text-gray-800">Custom Solutions</h3>
               <p className="text-sm text-gray-600">Built for your needs</p>
             </div>
-            <div className="bg-gradient-to-br from-orange-50 to-orange-100 backdrop-blur-sm p-6 rounded-lg border border-orange-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
+            <div className="bg-gradient-to-br from-blue-600 to-blue-700 backdrop-blur-sm p-6 rounded-lg border-2 border-blue-400 shadow-lg flex flex-col items-center text-center animate-fade-in transform hover:scale-110 transition-all duration-300 hover:shadow-xl ring-2 ring-blue-300" style={{
               animationDelay: "300ms"
             }}>
-              <MessageSquare className="h-8 w-8 text-orange-600 mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">No-BS Approach</h3>
-              <p className="text-sm text-gray-600">Clear communication & feedback</p>
+              <MessageSquare className="h-8 w-8 text-white mb-3" />
+              <h3 className="mb-1 text-3xl font-bold text-white">No-BS Approach</h3>
+              <p className="text-sm text-blue-100">Clear communication & feedback</p>
             </div>
           </div>
         </div>
