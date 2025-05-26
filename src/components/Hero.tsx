@@ -110,9 +110,9 @@ const Hero = () => {
               <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-6 md:p-12 shadow-2xl w-full relative overflow-hidden transform transition-all duration-500 hover:bg-white/20 hover:scale-105 hover:shadow-3xl glow-box">
                 {/* Rotating text content */}
                 <div className="relative min-h-[100px] md:min-h-[120px] flex items-center justify-center px-2">
-                  <div className="text-lg md:text-xl lg:text-2xl font-display font-bold text-white text-center leading-tight max-w-full">
+                  <div className="text-xl md:text-2xl lg:text-3xl font-display font-bold text-white text-center leading-tight max-w-full">
                     <span className="block">What is</span>
-                    <div className="relative h-10 md:h-12 my-2 flex items-center justify-center">
+                    <div className="relative h-12 md:h-14 my-2 flex items-center justify-center">
                       {rotatingWords.map((word, index) => (
                         <span
                           key={index}
@@ -122,7 +122,7 @@ const Hero = () => {
                               : 'opacity-0 transform translate-y-4 scale-95'
                           }`}
                         >
-                          <span className="text-blue-300 animate-pulse-slow text-base md:text-lg">{word}</span>
+                          <span className="text-blue-300 animate-pulse-slow text-lg md:text-xl lg:text-2xl">{word}</span>
                         </span>
                       ))}
                     </div>
