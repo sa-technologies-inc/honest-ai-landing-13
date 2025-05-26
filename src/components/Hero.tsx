@@ -1,15 +1,12 @@
-
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
-
 const Hero = () => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const isMobile = useIsMobile();
   const rotatingTexts = ["What is genuine is what will last", "What's built with care is what will last", "What's designed to share is what will last", "What serves your pace is what will last", "What is honest is what will last"];
-
   useEffect(() => {
     setIsVisible(true);
     const interval = setInterval(() => {
@@ -17,14 +14,12 @@ const Hero = () => {
     }, 4000);
     return () => clearInterval(interval);
   }, [rotatingTexts.length]);
-
-  return (
-    <section className="relative min-h-screen w-full overflow-hidden pt-24">
+  return <section className="relative min-h-screen w-full overflow-hidden pt-24">
       {/* Background with AI chip image and blue overlay - increased visibility */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-          backgroundImage: `url('/lovable-uploads/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
-        }} />
+        backgroundImage: `url('/lovable-uploads/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
+      }} />
         <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
       </div>
       
@@ -38,27 +33,37 @@ const Hero = () => {
             <div className="space-y-4">
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105">
                 Looking for an 
-                <span className="text-blue-300 block mt-2 animate-fade-in" style={{ animationDelay: '0.3s' }}>AI development company</span>
-                <span className="block mt-2 animate-fade-in" style={{ animationDelay: '0.6s' }}>that actually delivers what it promises?</span>
+                <span className="text-blue-300 block mt-2 animate-fade-in" style={{
+                animationDelay: '0.3s'
+              }}>AI development company</span>
+                <span className="block mt-2 animate-fade-in" style={{
+                animationDelay: '0.6s'
+              }}>that actually delivers what it promises?</span>
               </h1>
             </div>
             
             {/* Subheading */}
-            <div className="space-y-6 animate-fade-in" style={{ animationDelay: '0.9s' }}>
+            <div className="space-y-6 animate-fade-in" style={{
+            animationDelay: '0.9s'
+          }}>
               <p className="text-xl md:text-2xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white">
                 We design and develop production-ready custom AI solutions.
               </p>
             </div>
             
             {/* Supportive Statement */}
-            <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-8 shadow-lg transform transition-all duration-500 hover:shadow-2xl hover:scale-105 animate-fade-in" style={{ animationDelay: '1.2s' }}>
+            <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-8 shadow-lg transform transition-all duration-500 hover:shadow-2xl hover:scale-105 animate-fade-in" style={{
+            animationDelay: '1.2s'
+          }}>
               <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
                 <span className="text-blue-300 font-bold">No false promises. No marketing hype.</span> Just practical, transparent AI solutions built to your exact specifications with our <span className="text-blue-300 font-bold">guaranteed 4-week delivery timeline.</span>
               </p>
             </div>
             
             {/* CTAs */}
-            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-6 pt-4 animate-fade-in`} style={{ animationDelay: '1.5s' }}>
+            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-6 pt-4 animate-fade-in`} style={{
+            animationDelay: '1.5s'
+          }}>
               <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block group">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform">
                   <span className="relative z-10">Book a Meeting</span>
@@ -67,7 +72,7 @@ const Hero = () => {
               
               <Link to="/login" className="inline-block group">
                 <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300">
-                  <span className="relative z-10">Client Login</span>
+                  <span className="relative z-10 text-zinc-950">Client Login</span>
                 </Button>
               </Link>
             </div>
@@ -75,42 +80,30 @@ const Hero = () => {
           
           {/* Right Side - Floating Rotating Text Box */}
           <div className={`${isMobile ? 'col-span-1' : 'col-span-2'} flex items-center justify-end pr-8`}>
-            <div className={`relative w-full max-w-lg ${isVisible ? 'animate-slide-down' : 'opacity-0'}`} style={{ animationDelay: '1.8s' }}>
+            <div className={`relative w-full max-w-lg ${isVisible ? 'animate-slide-down' : 'opacity-0'}`} style={{
+            animationDelay: '1.8s'
+          }}>
               {/* Floating animated container with rotating text */}
               <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-16 shadow-2xl w-full relative overflow-hidden transform transition-all duration-500 hover:bg-white/20 hover:scale-105 hover:shadow-3xl">
                 {/* Rotating text content */}
                 <div className="relative min-h-[120px] md:min-h-[140px] flex items-center justify-center px-2">
-                  {rotatingTexts.map((text, index) => (
-                    <div 
-                      key={index} 
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-2 ${
-                        currentTextIndex === index 
-                          ? 'opacity-100 transform translate-y-0 scale-100' 
-                          : 'opacity-0 transform translate-y-4 scale-95'
-                      }`}
-                    >
+                  {rotatingTexts.map((text, index) => <div key={index} className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-2 ${currentTextIndex === index ? 'opacity-100 transform translate-y-0 scale-100' : 'opacity-0 transform translate-y-4 scale-95'}`}>
                       <p className="text-xl md:text-2xl lg:text-3xl font-display font-bold text-white text-center leading-tight max-w-full transform transition-all duration-300 hover:scale-105">
                         {text.split(' ').map((word, wordIndex) => {
-                          const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
-                          return (
-                            <span 
-                              key={wordIndex} 
-                              className={`${isHighlightWord ? 'text-blue-300 animate-pulse-slow' : ''} transition-colors duration-300`}
-                            >
+                      const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
+                      return <span key={wordIndex} className={`${isHighlightWord ? 'text-blue-300 animate-pulse-slow' : ''} transition-colors duration-300`}>
                               {word}{wordIndex < text.split(' ').length - 1 ? ' ' : ''}
-                            </span>
-                          );
-                        })}
+                            </span>;
+                    })}
                       </p>
-                    </div>
-                  ))}
+                    </div>)}
                 </div>
                 
                 {/* Decorative elements */}
                 <div className="absolute -top-2 -right-2 w-4 h-4 bg-primary rounded-full animate-pulse transform transition-all duration-300 hover:scale-125"></div>
                 <div className="absolute -bottom-2 -left-2 w-6 h-6 border-2 border-primary rounded-full animate-pulse transform transition-all duration-300 hover:scale-125" style={{
-                  animationDelay: '1s'
-                }}></div>
+                animationDelay: '1s'
+              }}></div>
                 
                 {/* Subtle glow effect */}
                 <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/5 to-purple-500/5 opacity-0 transition-opacity duration-500 hover:opacity-100"></div>
@@ -120,8 +113,6 @@ const Hero = () => {
           
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
