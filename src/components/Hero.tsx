@@ -1,36 +1,48 @@
+
 import { Clock, Shield, FileCheck, MessageSquare } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
+
 const Hero = () => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const isMobile = useIsMobile();
-  const rotatingTexts = ["What is genuine is what will last", "What's built with care is what will last", "What's designed to share is what will last", "What serves your pace is what will last", "What is honest is what will last"];
+  
+  const rotatingTexts = [
+    "What is genuine is what will last",
+    "What's built with care is what will last", 
+    "What's designed to share is what will last",
+    "What serves your pace is what will last",
+    "What is honest is what will last"
+  ];
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentTextIndex(prev => (prev + 1) % rotatingTexts.length);
     }, 4000);
     return () => clearInterval(interval);
   }, [rotatingTexts.length]);
-  return <section className="relative min-h-[82vh] w-full overflow-hidden">
+
+  return (
+    <section className="relative min-h-[87vh] w-full overflow-hidden">
       {/* Background with subtle tech pattern and gradient overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{
-        backgroundImage: `url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')`
-      }} />
+          backgroundImage: `url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')`
+        }} />
         <div className="absolute inset-0 bg-gradient-to-br from-[#051836] via-[#051836]/95 to-[#0a2851]/90"></div>
       </div>
       
       {/* Main Hero Content */}
-      <div className="relative z-10 container mx-auto px-6 py-20 min-h-[82vh] flex items-center">
+      <div className="relative z-10 container mx-auto px-6 py-20 min-h-[87vh] flex items-center">
         <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-2 gap-16'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center' : 'text-left'} space-y-8`}>
-            {/* Headline */}
+            {/* Headline - Single Line */}
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight text-white leading-tight">
-              Welcome to <span className="text-primary">Honest</span>AI
+              Welcome to <span className="text-primary">Honest AI</span>
             </h1>
             
             {/* Subheading */}
@@ -73,16 +85,26 @@ const Hero = () => {
               <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-12 shadow-2xl max-w-md">
                 {/* Rotating text content */}
                 <div className="relative h-20 md:h-24 flex items-center justify-center overflow-hidden">
-                  {rotatingTexts.map((text, index) => <p key={index} className={`absolute inset-0 flex items-center justify-center text-xl md:text-2xl font-display font-bold text-white text-center leading-tight transition-all duration-1000 ${currentTextIndex === index ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'}`} dangerouslySetInnerHTML={{
-                  __html: text.replace(/honest|genuine|care|share|pace/g, '<span class="text-blue-300">$&</span>')
-                }} />)}
+                  {rotatingTexts.map((text, index) => (
+                    <p 
+                      key={index} 
+                      className={`absolute inset-0 flex items-center justify-center text-xl md:text-2xl font-display font-bold text-white text-center leading-tight transition-all duration-1000 ${
+                        currentTextIndex === index 
+                          ? 'opacity-100 transform translate-y-0' 
+                          : 'opacity-0 transform translate-y-4'
+                      }`}
+                      dangerouslySetInnerHTML={{
+                        __html: text.replace(/honest|genuine|care|share|pace/gi, '<span class="text-blue-300">$&</span>')
+                      }} 
+                    />
+                  ))}
                 </div>
                 
                 {/* Decorative elements */}
                 <div className="absolute -top-2 -right-2 w-4 h-4 bg-primary rounded-full animate-pulse"></div>
                 <div className="absolute -bottom-2 -left-2 w-6 h-6 border-2 border-primary rounded-full animate-pulse" style={{
-                animationDelay: '1s'
-              }}></div>
+                  animationDelay: '1s'
+                }}></div>
               </div>
             </div>
           </div>
@@ -100,22 +122,22 @@ const Hero = () => {
               <p className="text-sm text-muted-foreground">Guaranteed timeline</p>
             </div>
             <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{
-            animationDelay: "100ms"
-          }}>
+              animationDelay: "100ms"
+            }}>
               <Shield className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold">Enterprise Grade</h3>
               <p className="text-sm text-muted-foreground">Rigorous security</p>
             </div>
             <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{
-            animationDelay: "200ms"
-          }}>
+              animationDelay: "200ms"
+            }}>
               <FileCheck className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold">Custom Solutions</h3>
               <p className="text-sm text-muted-foreground">Built for your needs</p>
             </div>
             <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300" style={{
-            animationDelay: "300ms"
-          }}>
+              animationDelay: "300ms"
+            }}>
               <MessageSquare className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold">No-BS Approach</h3>
               <p className="text-sm text-muted-foreground">Clear communication & feedback</p>
@@ -123,6 +145,8 @@ const Hero = () => {
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default Hero;
