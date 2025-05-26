@@ -1,4 +1,3 @@
-
 import { Clock, Shield, FileCheck, MessageSquare } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -42,14 +41,11 @@ const Hero = () => {
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-6`}>
             {/* Headline - Single Line */}
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight whitespace-nowrap">
-              Welcome to <span className="text-primary">Honest AI</span>
+              Looking for an <span className="text-primary">AI development company</span> that actually delivers what it promises?
             </h1>
             
             {/* Subheading */}
             <div className="space-y-4">
-              <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
-                Looking for an AI development company that actually delivers what it promises?
-              </p>
               <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
                 We design and develop production-ready custom AI solutions.
               </p>
