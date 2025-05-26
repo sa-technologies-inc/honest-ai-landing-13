@@ -34,11 +34,10 @@ const Hero = () => {
           
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-3'} space-y-10 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`}>
-            {/* Headline - Updated content */}
+            {/* Headline - Single line with better blue color */}
             <div className="space-y-3">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                Welcome to 
-                <span className="text-blue-300 block mt-2 animate-fade-in glow-text" style={{
+                Welcome to <span className="text-cyan-400 animate-fade-in glow-text" style={{
                   animationDelay: '0.3s'
                 }}>Honest AI</span>
               </h1>
