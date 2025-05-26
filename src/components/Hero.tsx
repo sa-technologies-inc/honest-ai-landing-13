@@ -82,19 +82,19 @@ const Hero = () => {
           <div className="flex items-center justify-center">
             <div className="relative">
               {/* Floating animated container with rotating text */}
-              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-12 shadow-2xl max-w-md relative overflow-hidden">
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-12 md:p-16 shadow-2xl max-w-lg w-full relative overflow-hidden">
                 {/* Rotating text content */}
-                <div className="relative min-h-[120px] flex items-center justify-center">
+                <div className="relative min-h-[160px] md:min-h-[180px] flex items-center justify-center px-4">
                   {rotatingTexts.map((text, index) => (
                     <div 
                       key={index} 
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out ${
+                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-4 ${
                         currentTextIndex === index 
                           ? 'opacity-100 transform translate-y-0' 
                           : 'opacity-0 transform translate-y-4'
                       }`}
                     >
-                      <p className="text-xl md:text-2xl font-display font-bold text-white text-center leading-tight">
+                      <p className="text-2xl md:text-3xl font-display font-bold text-white text-center leading-tight">
                         {text.split(' ').map((word, wordIndex) => {
                           const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
                           return (
