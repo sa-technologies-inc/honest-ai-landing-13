@@ -18,22 +18,21 @@ const Benefits = () => {
       title: "Enterprise Grade",
       subtitle: "Rigorous security",
       description: "Bank-level security with compliance standards",
-      color: "text-green-500"
+      color: "text-blue-500"
     },
     {
       icon: FileCheck,
       title: "Custom Solutions",
       subtitle: "Built for your needs",
       description: "Tailored AI solutions that fit your business perfectly",
-      color: "text-purple-500"
+      color: "text-blue-500"
     },
     {
       icon: MessageSquare,
       title: "No-BS Approach",
       subtitle: "Clear communication & feedback",
       description: "Honest communication with regular updates",
-      color: "text-primary",
-      featured: true
+      color: "text-blue-500"
     }
   ];
 
@@ -51,46 +50,29 @@ const Benefits = () => {
           {benefits.map((benefit, index) => {
             const IconComponent = benefit.icon;
             const isHovered = hoveredCard === index;
-            const isFeatured = benefit.featured;
             
             return (
               <div
                 key={index}
-                className={`group relative bg-white p-6 rounded-xl border shadow-sm flex flex-col items-center text-center animate-fade-in transform transition-all duration-500 hover:shadow-2xl cursor-pointer ${
-                  isFeatured 
-                    ? 'bg-gradient-to-br from-primary to-primary/90 border-primary/20 ring-2 ring-primary/30 hover:scale-110' 
-                    : 'border-slate-200 hover:scale-105 hover:border-slate-300'
-                } ${isHovered ? 'z-10' : ''}`}
+                className={`group relative bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:border-slate-300 cursor-pointer ${isHovered ? 'z-10' : ''}`}
                 style={{ animationDelay: `${index * 100}ms` }}
                 onMouseEnter={() => setHoveredCard(index)}
                 onMouseLeave={() => setHoveredCard(null)}
               >
-                {/* Animated background for non-featured cards */}
-                {!isFeatured && (
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                )}
+                {/* Animated background */}
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 
                 {/* Icon container with enhanced animations */}
-                <div className={`relative z-10 p-3 rounded-full mb-4 transition-all duration-500 ${
-                  isFeatured 
-                    ? 'bg-white/20' 
-                    : 'bg-slate-100 group-hover:bg-gradient-to-br group-hover:from-blue-100 group-hover:to-purple-100'
-                } ${isHovered ? 'transform rotate-12 scale-110' : ''}`}>
-                  <IconComponent className={`h-8 w-8 transition-all duration-500 ${
-                    isFeatured ? 'text-white' : `${benefit.color} group-hover:scale-110`
-                  }`} />
+                <div className={`relative z-10 p-3 rounded-full mb-4 transition-all duration-500 bg-slate-100 group-hover:bg-gradient-to-br group-hover:from-blue-100 group-hover:to-purple-100 ${isHovered ? 'transform rotate-12 scale-110' : ''}`}>
+                  <IconComponent className={`h-8 w-8 transition-all duration-500 ${benefit.color} group-hover:scale-110`} />
                 </div>
                 
                 {/* Content */}
                 <div className="relative z-10">
-                  <h3 className={`mb-1 text-2xl md:text-3xl font-bold transition-all duration-300 ${
-                    isFeatured ? 'text-white' : 'text-slate-800 group-hover:text-slate-900'
-                  }`}>
+                  <h3 className="mb-1 text-2xl md:text-3xl font-bold transition-all duration-300 text-slate-800 group-hover:text-slate-900">
                     {benefit.title}
                   </h3>
-                  <p className={`text-sm mb-2 transition-all duration-300 ${
-                    isFeatured ? 'text-white/90' : 'text-slate-600 group-hover:text-slate-700'
-                  }`}>
+                  <p className="text-sm mb-2 transition-all duration-300 text-slate-600 group-hover:text-slate-700">
                     {benefit.subtitle}
                   </p>
                   
@@ -98,20 +80,14 @@ const Benefits = () => {
                   <div className={`overflow-hidden transition-all duration-500 ${
                     isHovered ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'
                   }`}>
-                    <p className={`text-xs mt-2 leading-relaxed ${
-                      isFeatured ? 'text-white/80' : 'text-slate-500'
-                    }`}>
+                    <p className="text-xs mt-2 leading-relaxed text-slate-500">
                       {benefit.description}
                     </p>
                   </div>
                 </div>
                 
                 {/* Subtle glow effect */}
-                <div className={`absolute inset-0 rounded-xl transition-opacity duration-500 ${
-                  isFeatured 
-                    ? 'bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100'
-                    : 'bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100'
-                }`}></div>
+                <div className="absolute inset-0 rounded-xl transition-opacity duration-500 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100"></div>
               </div>
             );
           })}
