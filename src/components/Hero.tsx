@@ -36,7 +36,7 @@ const Hero = () => {
       
       {/* Main Hero Content */}
       <div className="relative z-10 container mx-auto px-6 py-20 min-h-[92vh] flex items-center">
-        <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-5 gap-8'} w-full items-center`}>
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-16'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-8`}>
@@ -56,14 +56,14 @@ const Hero = () => {
             </div>
             
             {/* Supportive Statement */}
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-6">
+            <div className="bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-6 shadow-lg">
               <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
-                <span className="text-primary font-bold">No false promises.</span> No marketing hype. Just practical, transparent AI agent services built to your specifications in <span className="text-primary font-bold">4 weeks, guaranteed.</span>
+                <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent font-bold">No false promises.</span> No marketing hype. Just practical, transparent AI agent services built to your specifications in <span className="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent font-bold">4 weeks, guaranteed.</span>
               </p>
             </div>
             
             {/* CTAs */}
-            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-4 pt-4`}>
+            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-4 pt-6`}>
               <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg w-full sm:w-auto">
                   Book a Meeting
@@ -82,19 +82,19 @@ const Hero = () => {
           <div className={`${isMobile ? 'col-span-1' : 'col-span-3'} flex items-center justify-center`}>
             <div className="relative w-full max-w-2xl">
               {/* Floating animated container with rotating text */}
-              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-10 md:p-16 shadow-2xl w-full relative overflow-hidden">
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-12 md:p-20 shadow-2xl w-full relative overflow-hidden">
                 {/* Rotating text content */}
-                <div className="relative min-h-[140px] md:min-h-[160px] flex items-center justify-center px-8">
+                <div className="relative min-h-[140px] md:min-h-[160px] flex items-center justify-center px-4">
                   {rotatingTexts.map((text, index) => (
                     <div 
                       key={index} 
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-8 ${
+                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-4 ${
                         currentTextIndex === index 
                           ? 'opacity-100 transform translate-y-0' 
                           : 'opacity-0 transform translate-y-4'
                       }`}
                     >
-                      <p className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white text-center leading-tight max-w-full">
+                      <p className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-white text-center leading-tight max-w-full">
                         {text.split(' ').map((word, wordIndex) => {
                           const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
                           return (
