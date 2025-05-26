@@ -17,7 +17,7 @@ const Hero = () => {
   }, [rotatingTexts.length]);
 
   return (
-    <section className="relative min-h-[92vh] w-full overflow-hidden">
+    <section className="relative min-h-screen w-full overflow-hidden pt-24">
       {/* Background with subtle tech pattern and gradient overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{
@@ -27,34 +27,38 @@ const Hero = () => {
       </div>
       
       {/* Main Hero Content */}
-      <div className="relative z-10 container mx-auto px-6 py-20 min-h-[75vh] flex items-center">
-        <div className={`grid ${isMobile ? 'grid-cols-1 gap-20' : 'grid-cols-5 gap-24'} w-full items-center`}>
+      <div className="relative z-10 container mx-auto px-6 py-16 min-h-[calc(100vh-6rem)] flex items-center">
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-20'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
-          <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-8`}>
-            {/* Headline - Split into two lines */}
-            <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-white leading-tight lg:text-4xl">
-              Looking for an <span className="text-slate-300">AI development company</span>
-              <br />
-              that actually delivers what it promises?
-            </h1>
+          <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-10`}>
+            {/* Headline - Split into two lines with proper spacing */}
+            <div className="space-y-2">
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight">
+                Looking for an 
+                <span className="text-blue-300 block mt-2">AI development company</span>
+              </h1>
+              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight text-white leading-tight mt-4">
+                that actually delivers what it promises?
+              </h2>
+            </div>
             
             {/* Subheading */}
             <div className="space-y-6">
-              <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
+              <p className="text-xl md:text-2xl text-gray-200 leading-relaxed font-medium">
                 We design and develop production-ready custom AI solutions.
               </p>
             </div>
             
             {/* Supportive Statement */}
-            <div className="bg-gradient-to-r from-primary/15 to-primary/8 backdrop-blur-sm border border-primary/20 rounded-xl p-8 shadow-lg">
+            <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-8 shadow-lg">
               <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
-                <span className="text-slate-300 font-bold">No false promises. No marketing hype.</span> Just practical, transparent AI solutions built to your exact specifications with our <span className="text-slate-300 font-bold">guaranteed 4-week delivery timeline.</span>
+                <span className="text-blue-300 font-bold">No false promises. No marketing hype.</span> Just practical, transparent AI solutions built to your exact specifications with our <span className="text-blue-300 font-bold">guaranteed 4-week delivery timeline.</span>
               </p>
             </div>
             
-            {/* CTAs */}
-            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-6 pt-6`}>
+            {/* CTAs - Reduced bottom spacing */}
+            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-6 pt-4`}>
               <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg w-full sm:w-auto">
                   Book a Meeting
@@ -91,7 +95,7 @@ const Hero = () => {
                           return (
                             <span 
                               key={wordIndex} 
-                              className={isHighlightWord ? 'text-slate-300' : ''}
+                              className={isHighlightWord ? 'text-blue-300' : ''}
                             >
                               {word}{wordIndex < text.split(' ').length - 1 ? ' ' : ''}
                             </span>
