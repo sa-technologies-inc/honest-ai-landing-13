@@ -103,17 +103,17 @@ const Hero = () => {
                 <div className="relative min-h-[100px] md:min-h-[120px] flex items-center justify-center px-2">
                   <div className="text-lg md:text-xl lg:text-2xl font-display font-bold text-white text-center leading-tight max-w-full">
                     <span className="block">What is</span>
-                    <div className="relative h-8 md:h-10 my-2">
+                    <div className="relative h-10 md:h-12 my-2 flex items-center justify-center">
                       {rotatingWords.map((word, index) => (
                         <span
                           key={index}
-                          className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out ${
+                          className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out whitespace-nowrap ${
                             currentTextIndex === index 
                               ? 'opacity-100 transform translate-y-0 scale-100' 
                               : 'opacity-0 transform translate-y-4 scale-95'
                           }`}
                         >
-                          <span className="text-blue-300 animate-pulse-slow">{word}</span>
+                          <span className="text-blue-300 animate-pulse-slow text-lg md:text-xl">{word}</span>
                         </span>
                       ))}
                     </div>
