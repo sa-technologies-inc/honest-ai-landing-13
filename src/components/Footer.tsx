@@ -1,4 +1,3 @@
-
 import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -81,13 +80,13 @@ const Footer = () => {
               Custom AI agent development with a 4-week delivery guarantee. No hype, just results.
             </p>
             <div className="flex space-x-4 mt-4">
-              <a href="https://www.instagram.com/honestaibysatlabs/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="Instagram">
+              <a href="https://www.instagram.com/honestaicompany/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="Instagram">
                 <Instagram className="h-6 w-6" />
               </a>
               <a href="https://www.linkedin.com/company/honest-aiagents/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="LinkedIn">
                 <Linkedin className="h-6 w-6" />
               </a>
-              <a href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
+              <a href="https://api.whatsapp.com/send/?phone=917058188896&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
                 <img 
                   src="/lovable-uploads/80687013-2006-484e-bcf6-d6a09458a1d6.png" 
                   alt="WhatsApp" 

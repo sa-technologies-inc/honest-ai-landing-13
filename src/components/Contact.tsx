@@ -174,7 +174,7 @@ const Contact = () => {
                   <span className="text-sm">LinkedIn</span>
                 </a>
                 <a 
-                  href="https://www.instagram.com/honestaibysatlabs/" 
+                  href="https://www.instagram.com/honestaicompany/" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
@@ -184,7 +184,7 @@ const Contact = () => {
                   <span className="text-sm">Instagram</span>
                 </a>
                 <a 
-                  href="https://api.whatsapp.com/send/?phone=917058644492&text&type=phone_number&app_absent=0" 
+                  href="https://api.whatsapp.com/send/?phone=917058188896&text&type=phone_number&app_absent=0" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
