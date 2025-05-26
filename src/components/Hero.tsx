@@ -34,34 +34,31 @@ const Hero = () => {
           
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-3'} space-y-10 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`}>
-            {/* Headline - Consistent font size */}
+            {/* Headline - Updated content */}
             <div className="space-y-3">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                Looking for an 
+                Welcome to 
                 <span className="text-blue-300 block mt-2 animate-fade-in glow-text" style={{
                   animationDelay: '0.3s'
-                }}>AI development company</span>
-                <span className="block mt-2 animate-fade-in" style={{
-                  animationDelay: '0.6s'
-                }}>that actually delivers what it promises?</span>
+                }}>Honest AI</span>
               </h1>
             </div>
             
-            {/* Subheading */}
+            {/* Subheading - Updated content */}
             <div className="space-y-5 animate-fade-in" style={{
               animationDelay: '0.9s'
             }}>
               <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                We design and develop production-ready custom AI solutions.
+                No false promises. No marketing hype. Just honest AI solutions built to your specifications in 4 weeks, guaranteed.
               </p>
             </div>
             
-            {/* Supportive Statement */}
+            {/* Supportive Statement - Updated content */}
             <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-6 shadow-lg transform transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-blue-400/15 animate-fade-in glow-box" style={{
               animationDelay: '1.2s'
             }}>
               <p className="text-base md:text-lg text-white font-medium leading-relaxed">
-                <span className="text-blue-300 font-bold">No false promises. No marketing hype.</span> Just practical, transparent AI solutions built to your exact specifications with our <span className="text-blue-300 font-bold">guaranteed 4-week delivery timeline.</span>
+                For businesses with <span className="text-blue-300 font-bold">enterprise-grade security requirements.</span>
               </p>
             </div>
             
