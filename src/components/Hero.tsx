@@ -18,12 +18,12 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen w-full overflow-hidden pt-24">
-      {/* Background with subtle tech pattern and gradient overlay */}
+      {/* Background with AI chip image and blue overlay */}
       <div className="absolute inset-0 z-0">
-        <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')`
+        <div className="absolute inset-0 bg-cover bg-center" style={{
+          backgroundImage: `url('/lovable-uploads/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
         }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#051836] via-[#051836]/95 to-[#0a2851]/90"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/85 via-[#051836]/90 to-[#0a2851]/95"></div>
       </div>
       
       {/* Main Hero Content */}
