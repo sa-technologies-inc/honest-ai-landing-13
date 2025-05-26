@@ -36,7 +36,7 @@ const Hero = () => {
       
       {/* Main Hero Content */}
       <div className="relative z-10 container mx-auto px-6 py-20 min-h-[92vh] flex items-center">
-        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-16'} w-full items-center`}>
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-20'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-8`}>
@@ -79,22 +79,22 @@ const Hero = () => {
           </div>
           
           {/* Right Side - Floating Rotating Text Box */}
-          <div className={`${isMobile ? 'col-span-1' : 'col-span-3'} flex items-center justify-center`}>
-            <div className="relative w-full max-w-2xl">
-              {/* Floating animated container with rotating text */}
-              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-12 md:p-20 shadow-2xl w-full relative overflow-hidden">
+          <div className={`${isMobile ? 'col-span-1' : 'col-span-3'} flex items-center justify-end pr-8`}>
+            <div className="relative w-full max-w-lg">
+              {/* Floating animated container with rotating text - reduced width by 20% */}
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-16 shadow-2xl w-full relative overflow-hidden">
                 {/* Rotating text content */}
-                <div className="relative min-h-[140px] md:min-h-[160px] flex items-center justify-center px-4">
+                <div className="relative min-h-[120px] md:min-h-[140px] flex items-center justify-center px-2">
                   {rotatingTexts.map((text, index) => (
                     <div 
                       key={index} 
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-4 ${
+                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-2 ${
                         currentTextIndex === index 
                           ? 'opacity-100 transform translate-y-0' 
                           : 'opacity-0 transform translate-y-4'
                       }`}
                     >
-                      <p className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-white text-center leading-tight max-w-full">
+                      <p className="text-xl md:text-2xl lg:text-3xl font-display font-bold text-white text-center leading-tight max-w-full">
                         {text.split(' ').map((word, wordIndex) => {
                           const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
                           return (
@@ -123,8 +123,8 @@ const Hero = () => {
         </div>
       </div>
       
-      {/* Key Benefits Section - Reduced top padding */}
-      <div className="bg-background py-8">
+      {/* Key Benefits Section - Further reduced top padding */}
+      <div className="bg-background py-4">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
             <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300">
