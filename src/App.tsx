@@ -28,22 +28,62 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
 };
 
 const App = () => {
-  // Ensure Zoho SalesIQ is properly initialized
+  // Enhanced Zoho SalesIQ initialization
   useEffect(() => {
-    // Check if Zoho is loaded
-    if (window.$zoho && window.$zoho.salesiq) {
-      // Force Zoho widget to show
-      try {
-        window.$zoho.salesiq.ready = function() {
-          // Attempt to make the widget visible if it's hidden
-          if (window.$zoho.salesiq.floatbutton) {
-            window.$zoho.salesiq.floatbutton.visible('show');
+    // Function to initialize Zoho with retries
+    const initializeZoho = () => {
+      console.log('Attempting to initialize Zoho SalesIQ...');
+      
+      if (window.$zoho && window.$zoho.salesiq) {
+        console.log('Zoho SalesIQ object found, initializing...');
+        
+        try {
+          // Set up the ready function
+          window.$zoho.salesiq.ready = function() {
+            console.log('Zoho SalesIQ ready callback triggered');
+            
+            // Force widget to be visible
+            setTimeout(() => {
+              try {
+                if (window.$zoho.salesiq.floatbutton) {
+                  window.$zoho.salesiq.floatbutton.visible('show');
+                  console.log('Zoho widget visibility set to show');
+                }
+                if (window.$zoho.salesiq.chat) {
+                  window.$zoho.salesiq.chat.start();
+                  console.log('Zoho chat started');
+                }
+              } catch (e) {
+                console.log('Error in Zoho ready callback:', e);
+              }
+            }, 1000);
+          };
+          
+          // Try to trigger initialization if the widget is already loaded
+          if (typeof window.$zoho.salesiq.ready === 'function') {
+            window.$zoho.salesiq.ready();
           }
-        };
-      } catch (e) {
-        console.log('Zoho SalesIQ initialization error:', e);
+          
+        } catch (e) {
+          console.log('Error initializing Zoho SalesIQ:', e);
+        }
+      } else {
+        console.log('Zoho SalesIQ not yet loaded, retrying...');
+        // Retry after a short delay
+        setTimeout(initializeZoho, 2000);
       }
-    }
+    };
+
+    // Start initialization with a small delay to ensure DOM is ready
+    const timer = setTimeout(initializeZoho, 1000);
+    
+    // Also try again after page is fully loaded
+    const retryTimer = setTimeout(initializeZoho, 5000);
+
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(retryTimer);
+    };
   }, []);
 
   return (

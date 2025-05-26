@@ -25,7 +25,15 @@
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>
     
-    <!-- Zoho SalesIQ Script -->
-    <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script><script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffaf2600c80cecaa4da8dac49efa4c4" defer></script>
+    <!-- Zoho SalesIQ Script - Updated with correct widget code -->
+    <script>
+      window.$zoho = window.$zoho || {};
+      $zoho.salesiq = $zoho.salesiq || {
+        ready: function() {
+          console.log('Zoho SalesIQ is ready');
+        }
+      };
+    </script>
+    <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffaf2600c80cecf9ad0ecaa4da8dac49efa4c4" defer async></script>
   </body>
 </html>
