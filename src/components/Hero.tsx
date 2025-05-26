@@ -37,7 +37,7 @@ const Hero = () => {
             {/* Headline - Single line with better blue color */}
             <div className="space-y-3">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                Welcome to <span className="text-cyan-400 animate-fade-in glow-text" style={{
+                Welcome to <span className="text-blue-400 animate-fade-in glow-text" style={{
                   animationDelay: '0.3s'
                 }}>Honest AI</span>
               </h1>
