@@ -82,13 +82,13 @@ const Hero = () => {
           <div className="flex items-center justify-center">
             <div className="relative">
               {/* Floating animated container with rotating text */}
-              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-12 md:p-16 shadow-2xl max-w-lg w-full relative overflow-hidden">
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-12 md:p-20 shadow-2xl max-w-2xl w-full relative overflow-hidden">
                 {/* Rotating text content */}
-                <div className="relative min-h-[160px] md:min-h-[180px] flex items-center justify-center px-4">
+                <div className="relative min-h-[160px] md:min-h-[180px] flex items-center justify-center px-6">
                   {rotatingTexts.map((text, index) => (
                     <div 
                       key={index} 
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-4 ${
+                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-6 ${
                         currentTextIndex === index 
                           ? 'opacity-100 transform translate-y-0' 
                           : 'opacity-0 transform translate-y-4'
