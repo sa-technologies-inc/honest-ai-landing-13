@@ -3,33 +3,22 @@ import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
-
 const Hero = () => {
   const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const isMobile = useIsMobile();
-  
-  const rotatingTexts = [
-    "What is genuine is what will last",
-    "What's built with care is what will last", 
-    "What's designed to share is what will last",
-    "What serves your pace is what will last",
-    "What is honest is what will last"
-  ];
-
+  const rotatingTexts = ["What is genuine is what will last", "What's built with care is what will last", "What's designed to share is what will last", "What serves your pace is what will last", "What is honest is what will last"];
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentTextIndex(prev => (prev + 1) % rotatingTexts.length);
     }, 4000);
     return () => clearInterval(interval);
   }, [rotatingTexts.length]);
-
-  return (
-    <section className="relative min-h-[92vh] w-full overflow-hidden">
+  return <section className="relative min-h-[92vh] w-full overflow-hidden">
       {/* Background with subtle tech pattern and gradient overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center opacity-20" style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')`
-        }} />
+        backgroundImage: `url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')`
+      }} />
         <div className="absolute inset-0 bg-gradient-to-br from-[#051836] via-[#051836]/95 to-[#0a2851]/90"></div>
       </div>
       
@@ -40,7 +29,7 @@ const Hero = () => {
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-6`}>
             {/* Headline - Single Line */}
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight whitespace-nowrap">
+            <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-white leading-tight whitespace-nowrap lg:text-3xl">
               Looking for an <span className="text-primary">AI development company</span> that actually delivers what it promises?
             </h1>
             
@@ -81,37 +70,23 @@ const Hero = () => {
               <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-16 shadow-2xl w-full relative overflow-hidden">
                 {/* Rotating text content */}
                 <div className="relative min-h-[120px] md:min-h-[140px] flex items-center justify-center px-2">
-                  {rotatingTexts.map((text, index) => (
-                    <div 
-                      key={index} 
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-2 ${
-                        currentTextIndex === index 
-                          ? 'opacity-100 transform translate-y-0' 
-                          : 'opacity-0 transform translate-y-4'
-                      }`}
-                    >
+                  {rotatingTexts.map((text, index) => <div key={index} className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out px-2 ${currentTextIndex === index ? 'opacity-100 transform translate-y-0' : 'opacity-0 transform translate-y-4'}`}>
                       <p className="text-xl md:text-2xl lg:text-3xl font-display font-bold text-white text-center leading-tight max-w-full">
                         {text.split(' ').map((word, wordIndex) => {
-                          const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
-                          return (
-                            <span 
-                              key={wordIndex} 
-                              className={isHighlightWord ? 'text-blue-300' : ''}
-                            >
+                      const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
+                      return <span key={wordIndex} className={isHighlightWord ? 'text-blue-300' : ''}>
                               {word}{wordIndex < text.split(' ').length - 1 ? ' ' : ''}
-                            </span>
-                          );
-                        })}
+                            </span>;
+                    })}
                       </p>
-                    </div>
-                  ))}
+                    </div>)}
                 </div>
                 
                 {/* Decorative elements */}
                 <div className="absolute -top-2 -right-2 w-4 h-4 bg-primary rounded-full animate-pulse"></div>
                 <div className="absolute -bottom-2 -left-2 w-6 h-6 border-2 border-primary rounded-full animate-pulse" style={{
-                  animationDelay: '1s'
-                }}></div>
+                animationDelay: '1s'
+              }}></div>
               </div>
             </div>
           </div>
@@ -129,22 +104,22 @@ const Hero = () => {
               <p className="text-sm text-gray-600">Guaranteed timeline</p>
             </div>
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
-              animationDelay: "100ms"
-            }}>
+            animationDelay: "100ms"
+          }}>
               <Shield className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold text-gray-800">Enterprise Grade</h3>
               <p className="text-sm text-gray-600">Rigorous security</p>
             </div>
             <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
-              animationDelay: "200ms"
-            }}>
+            animationDelay: "200ms"
+          }}>
               <FileCheck className="h-8 w-8 text-primary mb-3" />
               <h3 className="mb-1 text-3xl font-bold text-gray-800">Custom Solutions</h3>
               <p className="text-sm text-gray-600">Built for your needs</p>
             </div>
             <div className="bg-gradient-to-br from-blue-600 to-blue-700 backdrop-blur-sm p-6 rounded-lg border-2 border-blue-400 shadow-lg flex flex-col items-center text-center animate-fade-in transform hover:scale-110 transition-all duration-300 hover:shadow-xl ring-2 ring-blue-300" style={{
-              animationDelay: "300ms"
-            }}>
+            animationDelay: "300ms"
+          }}>
               <MessageSquare className="h-8 w-8 text-white mb-3" />
               <h3 className="mb-1 text-3xl font-bold text-white">No-BS Approach</h3>
               <p className="text-sm text-blue-100">Clear communication & feedback</p>
@@ -152,8 +127,6 @@ const Hero = () => {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Hero;
