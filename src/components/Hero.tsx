@@ -28,7 +28,7 @@ const Hero = () => {
       
       {/* Main Hero Content */}
       <div className="relative z-10 container mx-auto px-6 py-16 min-h-[calc(100vh-6rem)] flex items-center">
-        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-16'} w-full items-center`}>
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-24'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-3'} space-y-12`}>
