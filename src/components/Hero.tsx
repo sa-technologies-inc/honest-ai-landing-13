@@ -80,7 +80,7 @@ const Hero = () => {
           
           {/* Right Side - Floating Rotating Text Box */}
           <div className={`${isMobile ? 'col-span-1' : 'col-span-3'} flex items-center justify-center`}>
-            <div className="relative w-full max-w-4xl">
+            <div className="relative w-full max-w-2xl">
               {/* Floating animated container with rotating text */}
               <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-10 md:p-16 shadow-2xl w-full relative overflow-hidden">
                 {/* Rotating text content */}
