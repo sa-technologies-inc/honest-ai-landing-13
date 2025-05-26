@@ -45,15 +45,22 @@ const Hero = () => {
       <div className="relative z-10 container mx-auto px-6 py-12 min-h-[calc(81vh-5rem)] flex items-center">
         <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-5 gap-28'} w-full items-center`}>
           
-          {/* Left Side - Content + CTAs */}
+          {/* Left Side - Content + CTAs (Desktop/Tablet) */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-3'} space-y-10 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`}>
-            {/* Headline - Single line with better blue color */}
+            {/* Headline - Mobile: Two lines, Desktop: Single line */}
             <div className="space-y-3">
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                Welcome to <span style={{
-                  animationDelay: '0.3s'
-                }} className="animate-fade-in glow-text text-blue-400">Honest AI</span>
-              </h1>
+              {isMobile ? (
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
+                  <span className="block">Welcome to</span>
+                  <span className="block animate-fade-in glow-text text-blue-400" style={{ animationDelay: '0.3s' }}>Honest AI</span>
+                </h1>
+              ) : (
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
+                  Welcome to <span style={{
+                    animationDelay: '0.3s'
+                  }} className="animate-fade-in glow-text text-blue-400">Honest AI</span>
+                </h1>
+              )}
             </div>
             
             {/* Subheading - Updated content */}
@@ -74,22 +81,24 @@ const Hero = () => {
               </p>
             </div>
             
-            {/* CTAs */}
-            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-5 pt-3 animate-fade-in`} style={{
-              animationDelay: '1.5s'
-            }}>
-              <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block group">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
-                  <span className="relative z-10">Book a Meeting</span>
-                </Button>
-              </a>
-              
-              <Link to="/login" className="inline-block group">
-                <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300 hover:glow-white">
-                  <span className="relative z-10 text-zinc-950">Client Login</span>
-                </Button>
-              </Link>
-            </div>
+            {/* CTAs - Only show on desktop/tablet */}
+            {!isMobile && (
+              <div className="flex flex-row gap-5 pt-3 animate-fade-in" style={{
+                animationDelay: '1.5s'
+              }}>
+                <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
+                    <span className="relative z-10">Book a Meeting</span>
+                  </Button>
+                </a>
+                
+                <Link to="/login" className="inline-block group">
+                  <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300 hover:glow-white">
+                    <span className="relative z-10 text-zinc-950">Client Login</span>
+                  </Button>
+                </Link>
+              </div>
+            )}
           </div>
           
           {/* Right Side - Floating Rotating Text Box */}
@@ -113,7 +122,7 @@ const Hero = () => {
                               : 'opacity-0 transform translate-y-4 scale-95'
                           }`}
                         >
-                          <span className="text-blue-300 animate-pulse-slow text-lg md:text-xl">{word}</span>
+                          <span className="text-blue-300 animate-pulse-slow text-base md:text-lg">{word}</span>
                         </span>
                       ))}
                     </div>
@@ -132,6 +141,25 @@ const Hero = () => {
               </div>
             </div>
           </div>
+          
+          {/* CTAs - Only show on mobile, below the rotating text box */}
+          {isMobile && (
+            <div className="col-span-1 flex flex-col gap-5 pt-3 animate-fade-in" style={{
+              animationDelay: '2.1s'
+            }}>
+              <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full transform hover:glow-primary">
+                  <span className="relative z-10">Book a Meeting</span>
+                </Button>
+              </a>
+              
+              <Link to="/login" className="inline-block group">
+                <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full text-white group-hover:border-blue-300 hover:glow-white">
+                  <span className="relative z-10 text-zinc-950">Client Login</span>
+                </Button>
+              </Link>
+            </div>
+          )}
           
         </div>
       </div>
