@@ -28,19 +28,17 @@ const Hero = () => {
       
       {/* Main Hero Content */}
       <div className="relative z-10 container mx-auto px-6 py-16 min-h-[calc(100vh-6rem)] flex items-center">
-        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-20'} w-full items-center`}>
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-16' : 'grid-cols-5 gap-16'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
-          <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-10`}>
-            {/* Headline - Split into two lines with proper spacing */}
-            <div className="space-y-2">
+          <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-3'} space-y-12`}>
+            {/* Headline - Consistent font size */}
+            <div className="space-y-4">
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight">
                 Looking for an 
                 <span className="text-blue-300 block mt-2">AI development company</span>
+                <span className="block mt-2">that actually delivers what it promises?</span>
               </h1>
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight text-white leading-tight mt-4">
-                that actually delivers what it promises?
-              </h2>
             </div>
             
             {/* Subheading */}
@@ -57,7 +55,7 @@ const Hero = () => {
               </p>
             </div>
             
-            {/* CTAs - Reduced bottom spacing */}
+            {/* CTAs */}
             <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-6 pt-4`}>
               <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer" className="inline-block">
                 <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg w-full sm:w-auto">
@@ -74,7 +72,7 @@ const Hero = () => {
           </div>
           
           {/* Right Side - Floating Rotating Text Box */}
-          <div className={`${isMobile ? 'col-span-1' : 'col-span-3'} flex items-center justify-end pr-8`}>
+          <div className={`${isMobile ? 'col-span-1' : 'col-span-2'} flex items-center justify-end pr-8`}>
             <div className="relative w-full max-w-lg">
               {/* Floating animated container with rotating text */}
               <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-16 shadow-2xl w-full relative overflow-hidden">
