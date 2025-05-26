@@ -36,10 +36,10 @@ const Hero = () => {
       
       {/* Main Hero Content */}
       <div className="relative z-10 container mx-auto px-6 py-20 min-h-[92vh] flex items-center">
-        <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-2 gap-16'} w-full items-center`}>
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-5 gap-8'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
-          <div className={`${isMobile ? 'text-center' : 'text-left'} space-y-8`}>
+          <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-8`}>
             {/* Headline - Single Line */}
             <h1 className="text-5xl md:text-6xl font-display font-bold tracking-tight text-white leading-tight lg:text-6xl">
               Welcome to <span className="text-primary">Honest AI</span>
@@ -79,12 +79,12 @@ const Hero = () => {
           </div>
           
           {/* Right Side - Floating Rotating Text Box */}
-          <div className="flex items-center justify-center">
-            <div className="relative">
+          <div className={`${isMobile ? 'col-span-1' : 'col-span-3'} flex items-center justify-center`}>
+            <div className="relative w-full max-w-4xl">
               {/* Floating animated container with rotating text */}
-              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-12 shadow-2xl max-w-3xl w-full relative overflow-hidden">
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-10 md:p-16 shadow-2xl w-full relative overflow-hidden">
                 {/* Rotating text content */}
-                <div className="relative min-h-[120px] md:min-h-[140px] flex items-center justify-center px-8">
+                <div className="relative min-h-[140px] md:min-h-[160px] flex items-center justify-center px-8">
                   {rotatingTexts.map((text, index) => (
                     <div 
                       key={index} 
@@ -94,7 +94,7 @@ const Hero = () => {
                           : 'opacity-0 transform translate-y-4'
                       }`}
                     >
-                      <p className="text-2xl md:text-3xl lg:text-4xl font-display font-bold text-white text-center leading-tight max-w-full">
+                      <p className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-white text-center leading-tight max-w-full">
                         {text.split(' ').map((word, wordIndex) => {
                           const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
                           return (
