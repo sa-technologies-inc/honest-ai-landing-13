@@ -123,34 +123,34 @@ const Hero = () => {
         </div>
       </div>
       
-      {/* Key Benefits Section - Minimal spacing to fit in first fold */}
-      <div className="bg-background py-2">
+      {/* Key Benefits Section - More subtle and visually pleasing */}
+      <div className="bg-gradient-to-r from-slate-50 to-blue-50/30 py-4 border-t border-gray-100/50">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-7xl mx-auto">
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg">
-              <Clock className="h-8 w-8 text-primary mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">4-Week Delivery</h3>
-              <p className="text-sm text-gray-600">Guaranteed timeline</p>
+            <div className="bg-white/70 backdrop-blur-sm p-6 rounded-lg border border-gray-200/60 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-102 transition-all duration-300 hover:shadow-md hover:bg-white/80">
+              <Clock className="h-7 w-7 text-primary mb-3 opacity-80" />
+              <h3 className="mb-1 text-2xl font-bold text-gray-700">4-Week Delivery</h3>
+              <p className="text-sm text-gray-500">Guaranteed timeline</p>
             </div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
+            <div className="bg-white/70 backdrop-blur-sm p-6 rounded-lg border border-gray-200/60 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-102 transition-all duration-300 hover:shadow-md hover:bg-white/80" style={{
               animationDelay: "100ms"
             }}>
-              <Shield className="h-8 w-8 text-primary mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">Enterprise Grade</h3>
-              <p className="text-sm text-gray-600">Rigorous security</p>
+              <Shield className="h-7 w-7 text-primary mb-3 opacity-80" />
+              <h3 className="mb-1 text-2xl font-bold text-gray-700">Enterprise Grade</h3>
+              <p className="text-sm text-gray-500">Rigorous security</p>
             </div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
+            <div className="bg-white/70 backdrop-blur-sm p-6 rounded-lg border border-gray-200/60 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-102 transition-all duration-300 hover:shadow-md hover:bg-white/80" style={{
               animationDelay: "200ms"
             }}>
-              <FileCheck className="h-8 w-8 text-primary mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">Custom Solutions</h3>
-              <p className="text-sm text-gray-600">Built for your needs</p>
+              <FileCheck className="h-7 w-7 text-primary mb-3 opacity-80" />
+              <h3 className="mb-1 text-2xl font-bold text-gray-700">Custom Solutions</h3>
+              <p className="text-sm text-gray-500">Built for your needs</p>
             </div>
-            <div className="bg-gradient-to-br from-blue-600 to-blue-700 backdrop-blur-sm p-6 rounded-lg border-2 border-blue-400 shadow-lg flex flex-col items-center text-center animate-fade-in transform hover:scale-110 transition-all duration-300 hover:shadow-xl ring-2 ring-blue-300" style={{
+            <div className="bg-gradient-to-br from-primary/90 to-primary backdrop-blur-sm p-6 rounded-lg border border-primary/40 shadow-md flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
               animationDelay: "300ms"
             }}>
-              <MessageSquare className="h-8 w-8 text-white mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-white">No-BS Approach</h3>
+              <MessageSquare className="h-7 w-7 text-white mb-3" />
+              <h3 className="mb-1 text-2xl font-bold text-white">No-BS Approach</h3>
               <p className="text-sm text-blue-100">Clear communication & feedback</p>
             </div>
           </div>
