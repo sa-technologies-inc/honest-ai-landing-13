@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
@@ -191,7 +192,7 @@ html {
 /* Enhanced Floating animations for elements */
 @keyframes float {
   0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
+  50% { transform: translateY(-15px); }
   100% { transform: translateY(0px); }
 }
 
@@ -199,6 +200,10 @@ html {
   0% { transform: translateY(0px) scale(1); }
   50% { transform: translateY(-15px) scale(1.03); }
   100% { transform: translateY(0px) scale(1); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
 
 .float-slow {

@@ -1,129 +1,132 @@
 
 import { Clock, Shield, FileCheck, MessageSquare } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Button } from "@/components/ui/button";
+import { Link } from 'react-router-dom';
 
 const Hero = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
+  const [currentTextIndex, setCurrentTextIndex] = useState(0);
   const isMobile = useIsMobile();
   
-  const heroSlides = [
-    {
-      id: 1,
-      text: "What is <span class='text-blue-300'>genuine</span> is what will last",
-      image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80"
-    },
-    {
-      id: 2,
-      text: "What's <span class='text-blue-300'>built with care</span> is what will last",
-      image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png"
-    },
-    {
-      id: 3,
-      text: "What's <span class='text-blue-300'>designed to share</span> is what will last",
-      image: "/lovable-uploads/ce793cea-f337-4bde-a52f-4b648eac0ef7.png"
-    },
-    {
-      id: 4,
-      text: "What <span class='text-blue-300'>serves your pace</span> is what will last",
-      image: "/lovable-uploads/5f674a73-35cc-454f-9e65-453ca958cd10.png"
-    },
-    {
-      id: 5,
-      text: "What is <span class='text-blue-300'>honest</span> is what will last",
-      image: "/lovable-uploads/f3d7f1d3-5ac0-472d-aedd-94a195a88fb5.png"
-    }
+  const rotatingTexts = [
+    "What is genuine is what will last",
+    "What's built with care is what will last", 
+    "What's designed to share is what will last",
+    "What serves your pace is what will last",
+    "What is honest is what will last"
   ];
   
   useEffect(() => {
-    // Set up automatic rotation every 4 seconds
     const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
+      setCurrentTextIndex((prev) => (prev + 1) % rotatingTexts.length);
     }, 4000);
     
-    // Cleanup function
     return () => clearInterval(interval);
-  }, [heroSlides.length]);
+  }, [rotatingTexts.length]);
 
   return (
-    <section className="relative min-h-[69.3vh] w-full overflow-hidden">
-      {/* Carousel implementation */}
-      <Carousel
-        className="w-full h-full"
-        opts={{
-          align: "start",
-          loop: true,
-        }}
-        setApi={(api) => {
-          if (api) {
-            api.on("select", () => {
-              const selectedIndex = api.selectedScrollSnap();
-              setCurrentSlide(selectedIndex);
-            });
-            // Move to the current slide when it changes from the automatic rotation
-            if (api.selectedScrollSnap() !== currentSlide) {
-              api.scrollTo(currentSlide);
-            }
-          }
-        }}
-      >
-        <CarouselContent className="h-full">
-          {heroSlides.map((slide) => (
-            <CarouselItem key={slide.id} className="w-full">
-              <div className="relative w-full min-h-[69.3vh] flex items-center justify-center">
-                {/* Background Image with Darker Blue Overlay */}
-                <div 
-                  className="absolute inset-0 z-0 bg-cover bg-center" 
-                  style={{ backgroundImage: `url(${slide.image})` }}
+    <section className="relative min-h-[82vh] w-full overflow-hidden">
+      {/* Background with subtle tech pattern and gradient overlay */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-20" 
+          style={{ 
+            backgroundImage: `url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80')`
+          }}
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#051836] via-[#051836]/95 to-[#0a2851]/90"></div>
+      </div>
+      
+      {/* Main Hero Content */}
+      <div className="relative z-10 container mx-auto px-6 py-20 min-h-[82vh] flex items-center">
+        <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-2 gap-16'} w-full items-center`}>
+          
+          {/* Left Side - Content + CTAs */}
+          <div className={`${isMobile ? 'text-center' : 'text-left'} space-y-8`}>
+            {/* Headline */}
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-display font-bold tracking-tight text-white leading-tight">
+              Welcome to <span className="text-primary">Honest</span>AI
+            </h1>
+            
+            {/* Subheading */}
+            <div className="space-y-4">
+              <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
+                Looking for an AI development company that actually delivers what it promises?
+              </p>
+              <p className="text-xl md:text-2xl text-gray-200 leading-relaxed">
+                We design and develop production-ready custom AI solutions.
+              </p>
+            </div>
+            
+            {/* Supportive Statement */}
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg p-6">
+              <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
+                <span className="text-primary font-bold">No false promises.</span> No marketing hype. Just practical, transparent AI agent services built to your specifications in <span className="text-primary font-bold">4 weeks, guaranteed.</span>
+              </p>
+            </div>
+            
+            {/* CTAs */}
+            <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} gap-4 pt-4`}>
+              <a 
+                href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block"
+              >
+                <Button 
+                  size="lg" 
+                  className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg w-full sm:w-auto"
                 >
-                  {/* Much Darker Blue Overlay for better text contrast */}
-                  <div className="absolute inset-0 bg-[#051836]/85"></div>
+                  Book a Meeting
+                </Button>
+              </a>
+              
+              <Link to="/login" className="inline-block">
+                <Button 
+                  variant="outline" 
+                  size="lg"
+                  className="border-white text-white hover:bg-white hover:text-[#051836] px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg w-full sm:w-auto"
+                >
+                  Client Login
+                </Button>
+              </Link>
+            </div>
+          </div>
+          
+          {/* Right Side - Floating Rotating Text Box */}
+          <div className="flex items-center justify-center">
+            <div className="relative">
+              {/* Floating animated container */}
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-12 shadow-2xl max-w-md">
+                {/* Rotating text content */}
+                <div className="relative h-20 md:h-24 flex items-center justify-center overflow-hidden">
+                  {rotatingTexts.map((text, index) => (
+                    <p
+                      key={index}
+                      className={`absolute inset-0 flex items-center justify-center text-xl md:text-2xl font-display font-bold text-white text-center leading-tight transition-all duration-1000 ${
+                        currentTextIndex === index 
+                          ? 'opacity-100 transform translate-y-0' 
+                          : 'opacity-0 transform translate-y-4'
+                      }`}
+                      dangerouslySetInnerHTML={{ 
+                        __html: text.replace(/honest|genuine|care|share|pace/g, '<span class="text-blue-300">$&</span>')
+                      }}
+                    />
+                  ))}
                 </div>
                 
-                {/* Content */}
-                <div className="relative z-10 text-center max-w-5xl mx-auto px-6 py-12">
-                  <h1 
-                    className="text-4xl md:text-6xl font-display font-bold tracking-tight text-white mb-8 animate-fade-in shadow-text"
-                    dangerouslySetInnerHTML={{ __html: slide.text }}
-                  />
-                </div>
+                {/* Decorative elements */}
+                <div className="absolute -top-2 -right-2 w-4 h-4 bg-primary rounded-full animate-pulse"></div>
+                <div className="absolute -bottom-2 -left-2 w-6 h-6 border-2 border-primary rounded-full animate-pulse" style={{ animationDelay: '1s' }}></div>
               </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        
-        {/* Navigation controls */}
-        <div className="absolute bottom-8 left-0 right-0 z-20 flex justify-center gap-2">
-          {heroSlides.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => setCurrentSlide(index)}
-              className={`w-3 h-3 rounded-full transition-all ${
-                currentSlide === index 
-                  ? "bg-white scale-125" 
-                  : "bg-white/50 hover:bg-white/80"
-              }`}
-              aria-label={`Go to slide ${index + 1}`}
-            />
-          ))}
+            </div>
+          </div>
+          
         </div>
-        
-        {!isMobile && (
-          <>
-            <CarouselPrevious className="absolute left-8 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white border-none h-12 w-12" />
-            <CarouselNext className="absolute right-8 top-1/2 -translate-y-1/2 z-20 bg-white/20 hover:bg-white/30 text-white border-none h-12 w-12" />
-          </>
-        )}
-      </Carousel>
+      </div>
       
-      {/* Key Benefits - Preserved from the original design */}
+      {/* Key Benefits Section - Preserved */}
       <div className="bg-background py-16">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
