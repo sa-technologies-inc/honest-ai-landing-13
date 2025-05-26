@@ -41,7 +41,7 @@ const Hero = () => {
           {/* Left Side - Content + CTAs */}
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-8`}>
             {/* Headline - Single Line */}
-            <h1 className="text-5xl md:text-6xl font-display font-bold tracking-tight text-white leading-tight lg:text-6xl">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight whitespace-nowrap">
               Welcome to <span className="text-primary">Honest AI</span>
             </h1>
             
@@ -58,7 +58,7 @@ const Hero = () => {
             {/* Supportive Statement */}
             <div className="bg-gradient-to-r from-white/10 to-white/5 backdrop-blur-sm border border-white/20 rounded-xl p-6 shadow-lg">
               <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
-                <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent font-bold">No false promises.</span> No marketing hype. Just practical, transparent AI agent services built to your specifications in <span className="bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent font-bold">4 weeks, guaranteed.</span>
+                <span className="text-primary font-bold">No false promises.</span> No marketing hype. Just practical, transparent AI agent services built to your specifications in <span className="text-primary font-bold">4 weeks, guaranteed.</span>
               </p>
             </div>
             
@@ -123,8 +123,8 @@ const Hero = () => {
         </div>
       </div>
       
-      {/* Key Benefits Section - Preserved */}
-      <div className="bg-background py-16">
+      {/* Key Benefits Section - Reduced top padding */}
+      <div className="bg-background py-8">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4 max-w-5xl mx-auto">
             <div className="bg-white/80 backdrop-blur-sm p-6 rounded-lg border border-gray-100 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300">
