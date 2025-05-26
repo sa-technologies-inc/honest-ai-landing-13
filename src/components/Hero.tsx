@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
@@ -19,17 +18,18 @@ const Hero = () => {
   }, [rotatingTexts.length]);
 
   return (
-    <section className="relative min-h-[90vh] w-full overflow-hidden pt-20">
-      {/* Background with AI chip image and blue overlay - increased visibility */}
+    <section className="relative min-h-[81vh] w-full overflow-hidden pt-20">
+      {/* Background with AI chip image and enhanced blue overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
           backgroundImage: `url('/lovable-uploads/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
         }} />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/55 via-[#051836]/60 to-[#0a2851]/65"></div>
+        {/* Enhanced blue overlay for better content visibility */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
       </div>
       
       {/* Main Hero Content */}
-      <div className="relative z-10 container mx-auto px-6 py-12 min-h-[calc(90vh-5rem)] flex items-center">
+      <div className="relative z-10 container mx-auto px-6 py-12 min-h-[calc(81vh-5rem)] flex items-center">
         <div className={`grid ${isMobile ? 'grid-cols-1 gap-12' : 'grid-cols-5 gap-28'} w-full items-center`}>
           
           {/* Left Side - Content + CTAs */}
