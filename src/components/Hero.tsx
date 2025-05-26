@@ -82,21 +82,32 @@ const Hero = () => {
           <div className="flex items-center justify-center">
             <div className="relative">
               {/* Floating animated container with rotating text */}
-              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-12 shadow-2xl max-w-md">
+              <div className="animate-float bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl p-8 md:p-12 shadow-2xl max-w-md relative overflow-hidden">
                 {/* Rotating text content */}
-                <div className="relative h-20 md:h-24 flex items-center justify-center overflow-hidden">
+                <div className="relative min-h-[120px] flex items-center justify-center">
                   {rotatingTexts.map((text, index) => (
-                    <p 
+                    <div 
                       key={index} 
-                      className={`absolute inset-0 flex items-center justify-center text-xl md:text-2xl font-display font-bold text-white text-center leading-tight transition-all duration-1000 ${
+                      className={`absolute inset-0 flex items-center justify-center transition-all duration-1000 ease-in-out ${
                         currentTextIndex === index 
                           ? 'opacity-100 transform translate-y-0' 
                           : 'opacity-0 transform translate-y-4'
                       }`}
-                      dangerouslySetInnerHTML={{
-                        __html: text.replace(/honest|genuine|care|share|pace/gi, '<span class="text-blue-300">$&</span>')
-                      }}
-                    />
+                    >
+                      <p className="text-xl md:text-2xl font-display font-bold text-white text-center leading-tight">
+                        {text.split(' ').map((word, wordIndex) => {
+                          const isHighlightWord = /honest|genuine|care|share|pace/i.test(word);
+                          return (
+                            <span 
+                              key={wordIndex} 
+                              className={isHighlightWord ? 'text-blue-300' : ''}
+                            >
+                              {word}{wordIndex < text.split(' ').length - 1 ? ' ' : ''}
+                            </span>
+                          );
+                        })}
+                      </p>
+                    </div>
                   ))}
                 </div>
                 
