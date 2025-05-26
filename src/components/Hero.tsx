@@ -1,5 +1,4 @@
 
-import { Clock, Shield, FileCheck, MessageSquare } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
@@ -35,7 +34,7 @@ const Hero = () => {
           <div className={`${isMobile ? 'text-center col-span-1' : 'text-left col-span-2'} space-y-8`}>
             {/* Headline - Split into two lines */}
             <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-white leading-tight lg:text-4xl">
-              Looking for an <span className="text-blue-200">AI development company</span>
+              Looking for an <span className="text-slate-300">AI development company</span>
               <br />
               that actually delivers what it promises?
             </h1>
@@ -50,7 +49,7 @@ const Hero = () => {
             {/* Supportive Statement */}
             <div className="bg-gradient-to-r from-primary/15 to-primary/8 backdrop-blur-sm border border-primary/20 rounded-xl p-8 shadow-lg">
               <p className="text-lg md:text-xl text-white font-medium leading-relaxed">
-                <span className="text-blue-200 font-bold">No false promises. No marketing hype.</span> Just practical, transparent AI solutions built to your exact specifications with our <span className="text-blue-200 font-bold">guaranteed 4-week delivery timeline.</span>
+                <span className="text-slate-300 font-bold">No false promises. No marketing hype.</span> Just practical, transparent AI solutions built to your exact specifications with our <span className="text-slate-300 font-bold">guaranteed 4-week delivery timeline.</span>
               </p>
             </div>
             
@@ -92,7 +91,7 @@ const Hero = () => {
                           return (
                             <span 
                               key={wordIndex} 
-                              className={isHighlightWord ? 'text-blue-200' : ''}
+                              className={isHighlightWord ? 'text-slate-300' : ''}
                             >
                               {word}{wordIndex < text.split(' ').length - 1 ? ' ' : ''}
                             </span>
@@ -112,40 +111,6 @@ const Hero = () => {
             </div>
           </div>
           
-        </div>
-      </div>
-      
-      {/* Key Benefits Section - More breathing room */}
-      <div className="bg-background py-8">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-6 max-w-7xl mx-auto">
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg">
-              <Clock className="h-8 w-8 text-primary mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">4-Week Delivery</h3>
-              <p className="text-sm text-gray-600">Guaranteed timeline</p>
-            </div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
-              animationDelay: "100ms"
-            }}>
-              <Shield className="h-8 w-8 text-primary mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">Enterprise Grade</h3>
-              <p className="text-sm text-gray-600">Rigorous security</p>
-            </div>
-            <div className="bg-gradient-to-br from-blue-50 to-blue-100 backdrop-blur-sm p-6 rounded-lg border border-blue-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform hover:scale-105 transition-all duration-300 hover:shadow-lg" style={{
-              animationDelay: "200ms"
-            }}>
-              <FileCheck className="h-8 w-8 text-primary mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-gray-800">Custom Solutions</h3>
-              <p className="text-sm text-gray-600">Built for your needs</p>
-            </div>
-            <div className="bg-gradient-to-br from-blue-600 to-blue-700 backdrop-blur-sm p-6 rounded-lg border-2 border-blue-400 shadow-lg flex flex-col items-center text-center animate-fade-in transform hover:scale-110 transition-all duration-300 hover:shadow-xl ring-2 ring-blue-300" style={{
-              animationDelay: "300ms"
-            }}>
-              <MessageSquare className="h-8 w-8 text-white mb-3" />
-              <h3 className="mb-1 text-3xl font-bold text-white">No-BS Approach</h3>
-              <p className="text-sm text-blue-100">Clear communication & feedback</p>
-            </div>
-          </div>
         </div>
       </div>
     </section>

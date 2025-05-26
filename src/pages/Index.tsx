@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import Benefits from '@/components/Benefits';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
 import Testimonials from '@/components/Testimonials';
@@ -44,6 +45,7 @@ const Index = () => {
         <Navbar />
       </div>
       <Hero />
+      <Benefits />
       <Features />
       <Services />
       <Process />
