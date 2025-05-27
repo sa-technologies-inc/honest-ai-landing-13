@@ -2,12 +2,12 @@
 import { Bot, Clock, ShieldCheck, Lightbulb, FileText, MessageCircle, Activity } from 'lucide-react';
 
 const ServiceCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
-  <div className="group p-6 rounded-2xl bg-card border border-border transition-all duration-300 hover:shadow-md hover:border-primary/20 animate-fade-in">
+  <div className="group p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 transition-all duration-300 hover:shadow-md hover:border-primary/20 animate-fade-in backdrop-blur-sm">
     <div className="rounded-full bg-primary/10 w-12 h-12 flex items-center justify-center mb-4 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
       {icon}
     </div>
-    <h3 className="text-xl font-semibold mb-2">{title}</h3>
-    <p className="text-muted-foreground">{description}</p>
+    <h3 className="text-xl font-semibold mb-2 text-white">{title}</h3>
+    <p className="text-slate-300">{description}</p>
   </div>
 );
 
