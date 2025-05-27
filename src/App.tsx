@@ -16,6 +16,7 @@ import ContactUs from "./pages/ContactUs";
 import CaseStudies from "./pages/CaseStudies";
 import CaseStudyDetailPage from "./pages/CaseStudyDetail";
 import InsuranceClaimsDetailPage from "./pages/InsuranceClaimsDetail";
+import VirtualAssistantDetailPage from "./pages/VirtualAssistantDetail";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -121,6 +122,7 @@ const App = () => {
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-studies/financial-advisory-gen-ai" element={<CaseStudyDetailPage />} />
             <Route path="/case-studies/insurance-claims-automation" element={<InsuranceClaimsDetailPage />} />
+            <Route path="/case-studies/virtual-assistant-banking" element={<VirtualAssistantDetailPage />} />
             <Route path="/case-studies/:id" element={<CaseStudyDetailPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

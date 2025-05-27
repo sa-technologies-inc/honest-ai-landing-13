@@ -1,207 +1,128 @@
-
-import { useState } from 'react';
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Building2, Zap, TrendingUp, Shield, FileText } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight, Clock, TrendingUp } from 'lucide-react';
 
 const CaseStudiesGrid = () => {
-  // Sample case studies data - you can replace this with real data
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
+
   const caseStudies = [
     {
-      id: "financial-advisory-gen-ai",
-      title: "Transforming Financial Advisory Workflows with Gen AI",
-      client: "Prominent Financial Institution",
-      industry: "Financial Services",
-      category: "Automation",
-      image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
-      description: "Automated labor-intensive documentation processes using cutting-edge generative AI, reducing documentation time from hours to minutes.",
-      results: ["90% reduction in documentation time", "Enhanced regulatory compliance", "Increased advisor productivity"],
-      timeline: "6 weeks",
-      technologies: ["Generative AI", "Long-context Multimodal AI", "Speaker Diarization"]
+      id: 'financial-advisory-gen-ai',
+      title: 'Transforming Financial Advisory Workflows with Gen AI',
+      industry: 'Financial Services',
+      excerpt: 'How we helped a prominent financial institution automate documentation processes and reduce processing time by 90%.',
+      image: '/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png',
+      metrics: [
+        { label: 'Time Saved', value: '90%' },
+        { label: 'Accuracy Rate', value: '99.9%' },
+        { label: 'ROI Increase', value: '300%' }
+      ],
+      tags: ['AI Automation', 'Document Processing', 'Financial Services'],
+      readTime: '8 min read',
+      path: '/case-studies/financial-advisory-gen-ai'
     },
     {
-      id: "insurance-claims-automation",
-      title: "Can AI Eliminate Manual Processing for Insurance Claims?",
-      client: "Forward-Thinking Insurance Technology Provider",
-      industry: "Insurance Technology",
-      category: "Automation",
-      image: "/lovable-uploads/468840ba-1c25-4bd8-832b-4668dbd5e533.png",
-      description: "Revolutionized insurance claims processing with AI-powered document verification, achieving near real-time processing and 95%+ extraction accuracy.",
-      results: ["Near real-time processing", "95%+ extraction accuracy", "90% error reduction"],
-      timeline: "4 weeks",
-      technologies: ["Smart Document Classification", "Context-Aware Data Extraction", "Generative AI"]
+      id: 'insurance-claims-automation',
+      title: 'Can AI Eliminate Manual Processing for Insurance Claims?',
+      industry: 'Insurance Technology',
+      excerpt: 'Revolutionizing insurance claims processing with AI-powered document verification and real-time automation.',
+      image: '/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png',
+      metrics: [
+        { label: 'Processing Speed', value: 'Real-time' },
+        { label: 'Extraction Accuracy', value: '95%+' },
+        { label: 'Cost Reduction', value: '50%' }
+      ],
+      tags: ['Claims Processing', 'Document AI', 'Insurance'],
+      readTime: '7 min read',
+      path: '/case-studies/insurance-claims-automation'
     },
     {
-      id: 3,
-      title: "AI-Powered Customer Service Automation",
-      client: "TechCorp Solutions",
-      industry: "Technology",
-      category: "Automation",
-      image: "/lovable-uploads/864c8952-d9e5-47ad-a312-b43171a05398.png",
-      description: "Reduced customer response time by 80% while maintaining 95% satisfaction rates through intelligent chatbot implementation.",
-      results: ["80% faster response time", "95% customer satisfaction", "60% cost reduction"],
-      timeline: "3 weeks",
-      technologies: ["Natural Language Processing", "Machine Learning", "API Integration"]
-    },
-    {
-      id: 4,
-      title: "Smart Recommendation Engine",
-      client: "RetailMax",
-      industry: "Retail",
-      category: "Recommendations",
-      image: "/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png",
-      description: "Personalized product recommendations increased sales by 45% and customer engagement by 60%.",
-      results: ["45% sales increase", "60% engagement boost", "25% customer retention"],
-      timeline: "3 weeks",
-      technologies: ["Recommendation Systems", "Behavioral Analytics", "A/B Testing"]
+      id: 'virtual-assistant-banking',
+      title: 'Transforming Customer Engagement with a Virtual Assistant',
+      industry: 'Digital Banking',
+      excerpt: 'Building an AI-powered virtual assistant that achieved 98% accuracy and handled 1.4M+ queries annually.',
+      image: '/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png',
+      metrics: [
+        { label: 'Answer Accuracy', value: '98%' },
+        { label: 'Annual Queries', value: '1.4M+' },
+        { label: 'Cost Savings', value: '50%' }
+      ],
+      tags: ['Conversational AI', 'Virtual Assistant', 'Banking'],
+      readTime: '6 min read',
+      path: '/case-studies/virtual-assistant-banking'
     }
   ];
 
-  const getIndustryIcon = (industry: string) => {
-    switch (industry) {
-      case 'Technology': return Building2;
-      case 'Manufacturing': return Zap;
-      case 'Financial Services': return Shield;
-      case 'Insurance Technology': return FileText;
-      case 'Retail': return TrendingUp;
-      default: return Building2;
-    }
-  };
-
   return (
-    <section className="py-16 bg-white">
+    <section className="py-12 bg-white">
       <div className="container mx-auto px-6">
-        
-        {/* Section Header */}
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
-            Success Stories That Speak Volumes
+            Explore Our Case Studies
           </h2>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto mb-8">
-            Explore how we've helped businesses across industries achieve remarkable results with our AI solutions
+          <p className="text-lg text-slate-600">
+            Discover how we've helped businesses transform with honest AI solutions.
           </p>
         </div>
-
-        {/* Case Studies Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {caseStudies.map((study, index) => {
-            const IndustryIcon = getIndustryIcon(study.industry);
-            
-            return (
-              <div
-                key={study.id}
-                className="group bg-white rounded-xl border border-slate-200 shadow-lg overflow-hidden animate-fade-in transform transition-all duration-500 hover:shadow-2xl hover:scale-[1.02]"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                {/* Image */}
-                <div className="relative h-48 overflow-hidden">
-                  <img 
-                    src={study.image} 
-                    alt={study.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
-                  <div className="absolute top-4 left-4">
-                    <Badge className="bg-white/90 text-slate-800">
-                      {study.industry}
-                    </Badge>
-                  </div>
-                  <div className="absolute top-4 right-4">
-                    <div className="bg-blue-500 text-white px-3 py-1 rounded-full text-sm font-medium">
-                      {study.timeline}
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {caseStudies.map((study) => (
+            <Card key={study.id} className={`group relative overflow-hidden bg-white border border-slate-200 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-[1.02] ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
+              {/* Image Overlay */}
+              <div className="relative overflow-hidden">
+                <div
+                  className="absolute inset-0 bg-cover bg-center transform scale-100 transition-transform duration-500 group-hover:scale-110"
+                  style={{ backgroundImage: `url('${study.image}')` }}
+                ></div>
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-800/50 to-slate-900/80"></div>
+              </div>
+              
+              <CardContent className="relative p-6 flex flex-col h-full">
+                {/* Meta Info */}
+                <div className="mb-4">
+                  <Badge className="bg-blue-500/20 text-blue-200 border-blue-400/30 hover:bg-blue-500/30 transition-colors cursor-pointer">
+                    {study.industry}
+                  </Badge>
+                </div>
+                
+                {/* Title and Excerpt */}
+                <h3 className="text-xl font-semibold text-white mb-2 mt-auto">
+                  {study.title}
+                </h3>
+                <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                  {study.excerpt}
+                </p>
+                
+                {/* Metrics */}
+                <div className="grid grid-cols-3 gap-2 mb-4">
+                  {study.metrics.map((metric, index) => (
+                    <div key={index} className="text-center">
+                      <div className="text-lg font-bold text-blue-300">{metric.value}</div>
+                      <div className="text-xs text-slate-400">{metric.label}</div>
                     </div>
-                  </div>
+                  ))}
                 </div>
 
-                {/* Content */}
-                <div className="p-6">
-                  <div className="flex items-start gap-3 mb-3">
-                    <IndustryIcon className="h-6 w-6 text-blue-500 mt-1 flex-shrink-0" />
-                    <div>
-                      <h3 className="text-xl font-bold text-slate-800 mb-1 group-hover:text-blue-600 transition-colors">
-                        {study.title}
-                      </h3>
-                      <p className="text-slate-600 text-sm font-medium">
-                        {study.client}
-                      </p>
-                    </div>
+                {/* Read Time and CTA */}
+                <div className="flex items-center justify-between mt-auto">
+                  <div className="text-xs text-slate-400">
+                    <Clock className="inline-block h-3 w-3 mr-1 align-middle" />
+                    {study.readTime}
                   </div>
-
-                  <p className="text-slate-600 mb-4 leading-relaxed">
-                    {study.description}
-                  </p>
-
-                  {/* Key Results */}
-                  <div className="mb-4">
-                    <h4 className="text-sm font-semibold text-slate-800 mb-2">Key Results:</h4>
-                    <div className="space-y-1">
-                      {study.results.slice(0, 2).map((result, idx) => (
-                        <div key={idx} className="text-sm text-green-600 flex items-center gap-2">
-                          <div className="w-1.5 h-1.5 bg-green-500 rounded-full"></div>
-                          {result}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* Technologies */}
-                  <div className="mb-4">
-                    <div className="flex flex-wrap gap-2">
-                      {study.technologies.slice(0, 2).map((tech, idx) => (
-                        <Badge key={idx} variant="secondary" className="text-xs">
-                          {tech}
-                        </Badge>
-                      ))}
-                      {study.technologies.length > 2 && (
-                        <Badge variant="outline" className="text-xs">
-                          +{study.technologies.length - 2} more
-                        </Badge>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Read More Button */}
-                  <Link to={`/case-studies/${study.id}`}>
-                    <Button 
-                      variant="outline" 
-                      className="w-full group-hover:bg-primary group-hover:text-white transition-all duration-300"
-                    >
-                      <span className="flex items-center gap-2">
-                        Read Full Case Study
-                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </span>
-                    </Button>
+                  <Link to={study.path}>
+                    <ArrowRight className="h-4 w-4 text-blue-300 group-hover:text-blue-400 transition-colors duration-300" />
                   </Link>
                 </div>
-              </div>
-            );
-          })}
+              </CardContent>
+            </Card>
+          ))}
         </div>
-
-        {/* Load More Button */}
-        <div className="text-center mt-12">
-          <Button size="lg" variant="outline" className="px-8 py-3 hover:bg-primary hover:text-white transition-all duration-300">
-            Load More Case Studies
-          </Button>
-        </div>
-
-        {/* CTA Section */}
-        <div className="mt-16 text-center bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 md:p-12">
-          <h3 className="text-2xl md:text-3xl font-bold text-slate-800 mb-4">
-            Ready to Create Your Success Story?
-          </h3>
-          <p className="text-lg text-slate-600 mb-6 max-w-2xl mx-auto">
-            Join the businesses that have transformed their operations with our honest AI solutions. 
-            Let's discuss your project today.
-          </p>
-          <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer">
-            <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-xl">
-              Book Your Consultation
-            </Button>
-          </a>
-        </div>
-
       </div>
     </section>
   );
