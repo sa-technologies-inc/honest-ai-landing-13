@@ -64,7 +64,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
             
             {/* Meta Info */}
             <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-              <Badge className="bg-blue-500/20 text-blue-300 border-blue-400/30">
+              <Badge className="bg-primary/20 text-blue-300 border-primary/30">
                 <Building2 className="h-3 w-3 mr-1" />
                 {caseStudy.industry}
               </Badge>
@@ -89,7 +89,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
       </section>
 
       {/* Overview Section */}
-      <section className="py-16 bg-gradient-to-br from-slate-50 to-slate-100">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
@@ -105,10 +105,10 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
             {caseStudy.keyResults.map((result, index) => (
               <div
                 key={index}
-                className="flex items-start gap-3 p-4 bg-white rounded-lg border border-slate-200 shadow-sm animate-fade-in"
+                className="flex items-start gap-3 p-4 bg-slate-50 rounded-lg border border-slate-200 shadow-sm animate-fade-in"
                 style={{ animationDelay: `${index * 100}ms` }}
               >
-                <CheckCircle className="h-6 w-6 text-green-500 mt-0.5 flex-shrink-0" />
+                <CheckCircle className="h-6 w-6 text-primary mt-0.5 flex-shrink-0" />
                 <span className="text-slate-700 font-medium">{result}</span>
               </div>
             ))}
@@ -119,7 +119,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
             <h3 className="text-xl font-bold text-slate-800 mb-4">Technologies Used</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {caseStudy.technologies.map((tech, index) => (
-                <Badge key={index} variant="secondary" className="px-4 py-2">
+                <Badge key={index} variant="secondary" className="px-4 py-2 bg-slate-100 text-slate-700">
                   {tech}
                 </Badge>
               ))}
@@ -129,7 +129,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
       </section>
 
       {/* Challenge Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-slate-50">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
@@ -149,18 +149,18 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               </div>
             </div>
             <div className="relative">
-              <div className="bg-gradient-to-br from-red-50 to-orange-50 rounded-2xl p-8 border border-red-100">
+              <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
                 <div className="space-y-4">
-                  <div className="flex items-center gap-3 text-red-600">
-                    <Clock className="h-6 w-6" />
+                  <div className="flex items-center gap-3 text-slate-600">
+                    <Clock className="h-6 w-6 text-primary" />
                     <span className="font-semibold">Time-Intensive Process</span>
                   </div>
-                  <div className="flex items-center gap-3 text-red-600">
-                    <Users className="h-6 w-6" />
+                  <div className="flex items-center gap-3 text-slate-600">
+                    <Users className="h-6 w-6 text-primary" />
                     <span className="font-semibold">Reduced Client Focus</span>
                   </div>
-                  <div className="flex items-center gap-3 text-red-600">
-                    <Shield className="h-6 w-6" />
+                  <div className="flex items-center gap-3 text-slate-600">
+                    <Shield className="h-6 w-6 text-primary" />
                     <span className="font-semibold">Compliance Risks</span>
                   </div>
                 </div>
@@ -171,7 +171,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
       </section>
 
       {/* Solution Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-50 to-purple-50">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
@@ -226,14 +226,14 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               return (
                 <div
                   key={index}
-                  className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm animate-fade-in transform transition-all duration-500 hover:shadow-lg hover:scale-105"
+                  className="bg-slate-50 rounded-xl p-6 border border-slate-200 shadow-sm animate-fade-in transform transition-all duration-500 hover:shadow-lg hover:scale-105"
                   style={{ animationDelay: `${index * 100}ms` }}
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="bg-blue-500 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
+                    <div className="bg-primary text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold">
                       {step.step}
                     </div>
-                    <IconComponent className="h-6 w-6 text-blue-500" />
+                    <IconComponent className="h-6 w-6 text-primary" />
                   </div>
                   <h3 className="text-lg font-bold text-slate-800 mb-3">{step.title}</h3>
                   <p className="text-slate-600 text-sm leading-relaxed">{step.description}</p>
@@ -245,7 +245,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
       </section>
 
       {/* Results Section */}
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-slate-50">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
@@ -257,27 +257,27 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-green-50 to-blue-50 rounded-2xl p-8 border border-green-100">
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
               <h3 className="text-2xl font-bold text-slate-800 mb-4">Time Savings</h3>
               <p className="text-slate-600 mb-4">
                 What once took over an hour per client session can now be completed in minutes.
               </p>
-              <div className="text-3xl font-bold text-green-600">90%+ Reduction</div>
+              <div className="text-3xl font-bold text-primary">90%+ Reduction</div>
             </div>
             
-            <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 border border-blue-100">
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
               <h3 className="text-2xl font-bold text-slate-800 mb-4">Strategic Focus</h3>
               <p className="text-slate-600 mb-4">
                 Advisors redirected focus toward strategic client engagement and value-added activities.
               </p>
-              <div className="text-3xl font-bold text-blue-600">Enhanced ROI</div>
+              <div className="text-3xl font-bold text-primary">Enhanced ROI</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Future Outlook */}
-      <section className="py-16 bg-gradient-to-br from-slate-50 to-slate-100">
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-6 max-w-4xl text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
             Looking Ahead: Scaling Innovation
@@ -291,7 +291,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
             </p>
           </div>
           
-          <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+          <div className="bg-slate-50 rounded-2xl p-8 border border-slate-200 shadow-sm">
             <p className="text-lg text-slate-700 italic font-medium">
               "This case study underscores the potential of generative AI to transform traditional workflows and empower professionals to focus on value-added tasks. Honest AI continues to lead the charge in delivering scalable, secure, and intelligent automation solutions for forward-thinking enterprises."
             </p>
@@ -300,7 +300,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-br from-blue-600 to-purple-600 text-white">
+      <section className="py-16 bg-[#051836] text-white">
         <div className="container mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
             Ready to Transform Your Workflows?
@@ -310,7 +310,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
           </p>
           <div className="space-x-4">
             <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-xl">
+              <Button size="lg" className="bg-white text-[#051836] hover:bg-gray-100 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 Schedule a Consultation
               </Button>
             </a>
