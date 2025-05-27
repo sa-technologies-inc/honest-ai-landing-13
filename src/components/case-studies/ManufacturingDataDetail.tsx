@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -294,11 +293,11 @@ const ManufacturingDataDetail = ({ caseStudyId }: ManufacturingDataDetailProps) 
         </div>
       </section>
 
-      {/* Overview Section */}
+      {/* Overview Section - Fixed layout for better balance */}
       <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+            <div className="lg:col-span-2 space-y-8">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
                 Project Overview
               </h2>
