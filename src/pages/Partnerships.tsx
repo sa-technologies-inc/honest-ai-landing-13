@@ -46,12 +46,12 @@ const Partnerships = () => {
                 Join our program today and start earning commissions by promoting Honest AI's 
                 products and services to your audience.
               </p>
-              <Link to="/contact">
+              <a href="https://honestai.tolt.io" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="rounded-full px-8">
                   Get in Touch
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
-              </Link>
+              </a>
             </div>
             
             <div className="w-full md:w-1/2">
@@ -153,12 +153,12 @@ const Partnerships = () => {
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
               Become Honest AI partner today!
             </h2>
-            <Link to="/contact">
+            <a href="https://honestai.tolt.io" target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="rounded-full px-8">
                 Get in Touch
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </section>

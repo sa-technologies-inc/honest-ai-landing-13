@@ -1,3 +1,4 @@
+
 import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -80,7 +81,7 @@ const Footer = () => {
               Custom AI agent development with a 4-week delivery guarantee. No hype, just results.
             </p>
             <div className="flex space-x-4 mt-4">
-              <a href="https://www.instagram.com/honestaicompany/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="Instagram">
+              <a href="https://www.instagram.com/honestai.us/profilecard/?igsh=OGV4eTQ0YnBkN201" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="Instagram">
                 <Instagram className="h-6 w-6" />
               </a>
               <a href="https://www.linkedin.com/company/honest-aiagents/" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="LinkedIn">

@@ -20,12 +20,13 @@ const PartnershipHero = () => {
               new customer that uses your referral link.
             </p>
             
-            <Button 
-              onClick={() => document.getElementById('apply-form')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-5 md:py-6 rounded-md text-base md:text-lg h-auto"
-            >
-              Apply now
-            </Button>
+            <a href="https://honestai.tolt.io" target="_blank" rel="noopener noreferrer">
+              <Button 
+                className="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-5 md:py-6 rounded-md text-base md:text-lg h-auto"
+              >
+                Apply now
+              </Button>
+            </a>
           </div>
           
           <div className="w-full md:w-1/2 flex justify-center mt-8 md:mt-0">
