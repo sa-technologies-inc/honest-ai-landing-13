@@ -249,7 +249,7 @@ const CaseStudyDetail = ({
               <div className="space-y-4">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-5xl">
                   <span className="block">Transforming Financial Advisory Workflows with Gen AI</span>
-                  <span className="block text-blue-300">with Gen AI</span>
+                  
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-3xl leading-relaxed">
                   {caseStudy.subtitle}
