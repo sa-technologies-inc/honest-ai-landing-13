@@ -3,12 +3,25 @@ import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Building2, Zap, TrendingUp, Shield } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CaseStudiesGrid = () => {
   // Sample case studies data - you can replace this with real data
   const caseStudies = [
     {
-      id: 1,
+      id: "financial-advisory-gen-ai",
+      title: "Transforming Financial Advisory Workflows with Gen AI",
+      client: "Prominent Financial Institution",
+      industry: "Financial Services",
+      category: "Automation",
+      image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
+      description: "Automated labor-intensive documentation processes using cutting-edge generative AI, reducing documentation time from hours to minutes.",
+      results: ["90% reduction in documentation time", "Enhanced regulatory compliance", "Increased advisor productivity"],
+      timeline: "6 weeks",
+      technologies: ["Generative AI", "Long-context Multimodal AI", "Speaker Diarization"]
+    },
+    {
+      id: 2,
       title: "AI-Powered Customer Service Automation",
       client: "TechCorp Solutions",
       industry: "Technology",
@@ -20,7 +33,7 @@ const CaseStudiesGrid = () => {
       technologies: ["Natural Language Processing", "Machine Learning", "API Integration"]
     },
     {
-      id: 2,
+      id: 3,
       title: "Predictive Analytics for Supply Chain",
       client: "GlobalManufacturing Inc.",
       industry: "Manufacturing",
@@ -30,18 +43,6 @@ const CaseStudiesGrid = () => {
       results: ["35% inventory cost reduction", "90% delivery accuracy", "50% waste reduction"],
       timeline: "4 weeks",
       technologies: ["Predictive Modeling", "Data Analytics", "Real-time Processing"]
-    },
-    {
-      id: 3,
-      title: "Intelligent Document Processing",
-      client: "FinanceFirst Bank",
-      industry: "Finance",
-      category: "Document Processing",
-      image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
-      description: "Automated loan application processing, reducing approval time from days to minutes with 99.8% accuracy.",
-      results: ["95% time reduction", "99.8% accuracy", "70% operational cost savings"],
-      timeline: "4 weeks",
-      technologies: ["OCR", "Document AI", "Workflow Automation"]
     },
     {
       id: 4,
@@ -61,7 +62,7 @@ const CaseStudiesGrid = () => {
     switch (industry) {
       case 'Technology': return Building2;
       case 'Manufacturing': return Zap;
-      case 'Finance': return Shield;
+      case 'Financial Services': return Shield;
       case 'Retail': return TrendingUp;
       default: return Building2;
     }
@@ -160,15 +161,17 @@ const CaseStudiesGrid = () => {
                   </div>
 
                   {/* Read More Button */}
-                  <Button 
-                    variant="outline" 
-                    className="w-full group-hover:bg-primary group-hover:text-white transition-all duration-300"
-                  >
-                    <span className="flex items-center gap-2">
-                      Read Full Case Study
-                      <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </span>
-                  </Button>
+                  <Link to={`/case-studies/${study.id}`}>
+                    <Button 
+                      variant="outline" 
+                      className="w-full group-hover:bg-primary group-hover:text-white transition-all duration-300"
+                    >
+                      <span className="flex items-center gap-2">
+                        Read Full Case Study
+                        <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                      </span>
+                    </Button>
+                  </Link>
                 </div>
               </div>
             );

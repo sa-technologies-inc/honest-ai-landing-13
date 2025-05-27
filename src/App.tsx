@@ -14,6 +14,7 @@ import BlogPost from "./pages/BlogPost";
 import Partnerships from "./pages/Partnerships";
 import ContactUs from "./pages/ContactUs";
 import CaseStudies from "./pages/CaseStudies";
+import CaseStudyDetailPage from "./pages/CaseStudyDetail";
 import { useEffect } from "react";
 
 const queryClient = new QueryClient();
@@ -117,6 +118,7 @@ const App = () => {
             <Route path="/blogs/:slug" element={<BlogPost />} />
             <Route path="/partnerships" element={<Partnerships />} />
             <Route path="/case-studies" element={<CaseStudies />} />
+            <Route path="/case-studies/:id" element={<CaseStudyDetailPage />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
