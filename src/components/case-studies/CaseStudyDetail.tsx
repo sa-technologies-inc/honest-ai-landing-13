@@ -4,11 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ExternalLink, Share2, Download, Heart, Lightbulb, Cog, Database } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 interface CaseStudyDetailProps {
   caseStudyId?: string;
 }
-
 const CaseStudyDetail = ({
   caseStudyId
 }: CaseStudyDetailProps) => {
@@ -16,7 +14,6 @@ const CaseStudyDetail = ({
   const [activeStep, setActiveStep] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
-
   useEffect(() => {
     setIsVisible(true);
     window.scrollTo(0, 0);
@@ -38,7 +35,6 @@ const CaseStudyDetail = ({
     }, 3000);
     return () => clearInterval(interval);
   }, []);
-
   const caseStudy = {
     id: "financial-advisory-gen-ai",
     title: "Transforming Financial Advisory Workflows with Gen AI",
@@ -99,7 +95,6 @@ const CaseStudyDetail = ({
       icon: TrendingUp
     }]
   };
-
   const processSteps = [{
     step: "01",
     title: "Advisor Interface and Data Ingestion",
@@ -137,7 +132,6 @@ const CaseStudyDetail = ({
     icon: Award,
     color: "bg-orange-500"
   }];
-
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
@@ -147,12 +141,10 @@ const CaseStudyDetail = ({
       });
     }
   };
-
   const handleDownload = () => {
     // Simulate PDF download
     window.open('#', '_blank');
   };
-
   return <article className="min-h-screen bg-white relative">
       {/* Reading Progress Bar */}
       <div className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-300" style={{
@@ -453,7 +445,7 @@ const CaseStudyDetail = ({
               </Button>
             </a>
             <Link to="/case-studies">
-              <Button size="lg" variant="outline" className="border-white hover:bg-white/10 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 text-zinc-50">
+              <Button size="lg" variant="outline" className="border-white px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 text-zinc-50 bg-transparent">
                 View More Case Studies
               </Button>
             </Link>
@@ -462,5 +454,4 @@ const CaseStudyDetail = ({
       </section>
     </article>;
 };
-
 export default CaseStudyDetail;
