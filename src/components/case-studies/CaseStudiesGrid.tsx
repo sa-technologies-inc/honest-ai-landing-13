@@ -1,38 +1,39 @@
+
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { BookOpen, FileText, Code, Rocket, BrainCircuit, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CaseStudiesGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [activeIndustry, setActiveIndustry] = useState('all');
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
 const caseStudies = [
-  // Financial services case studies
+  // Financial services case studies (first 3)
   {
     id: "financial-advisory-gen-ai",
     title: "Transforming Financial Advisory Workflows",
     excerpt: "Automating documentation with generative AI to improve efficiency and compliance.",
     image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
-    category: "financial services",
+    category: "financial-services",
     readTime: "7 min read",
     tags: ["Financial Services", "GenAI", "Automation"],
     link: "/case-studies/financial-advisory-gen-ai"
   },
-
-  // Healthcare case studies
   {
     id: "insurance-claims-automation",
     title: "AI-Powered Insurance Claims Processing",
     excerpt: "Transforming claims processing with intelligent automation and fraud detection capabilities.",
     image: "/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png",
-    category: "healthcare",
+    category: "financial-services",
     readTime: "8 min read",
-    tags: ["Healthcare", "Automation", "AI"],
+    tags: ["Insurance", "Automation", "AI"],
     link: "/case-studies/insurance-claims-automation"
   },
   {
@@ -40,13 +41,13 @@ const caseStudies = [
     title: "Intelligent Virtual Assistant for Banking",
     excerpt: "Enhancing customer service with AI-powered conversational banking solutions.",
     image: "/lovable-uploads/bd18c473-dde7-48f7-9b31-f75003748341.png",
-    category: "healthcare",
+    category: "financial-services",
     readTime: "6 min read",
     tags: ["Banking", "Virtual Assistant", "AI"],
     link: "/case-studies/virtual-assistant-banking"
   },
 
-  // Manufacturing case studies  
+  // Manufacturing case study (fourth)
   {
     id: "manufacturing-data-integration",
     title: "Bridging IT and OT Data in Manufacturing",
@@ -58,7 +59,7 @@ const caseStudies = [
     link: "/case-studies/manufacturing-data-integration"
   },
 
-  // Retail case studies
+  // Retail case study (fifth)
   {
     id: "retail-mlops-platform",
     title: "Building a Scalable, Modular MLOps Platform",
@@ -71,12 +72,22 @@ const caseStudies = [
   }
 ];
 
+  const industries = [
+    { id: 'all', name: 'All Industries', icon: BrainCircuit },
+    { id: 'financial-services', name: 'Financial Services', icon: FileText },
+    { id: 'manufacturing', name: 'Manufacturing', icon: Code },
+    { id: 'retail', name: 'Retail', icon: ShoppingBag }
+  ];
+
   const categoryIcons: { [key: string]: any } = {
-    "financial services": FileText,
-    healthcare: BookOpen,
+    "financial-services": FileText,
     manufacturing: Code,
     retail: ShoppingBag,
   };
+
+  const filteredCaseStudies = activeIndustry === 'all' 
+    ? caseStudies 
+    : caseStudies.filter(study => study.category === activeIndustry);
 
   return (
     <section className="py-20 bg-white">
@@ -91,8 +102,33 @@ const caseStudies = [
           </p>
         </div>
 
+        {/* Industry Filter Bar */}
+        <div className="flex justify-center mb-12">
+          <div className="bg-gray-100 rounded-lg p-2 flex flex-wrap gap-2 max-w-4xl">
+            {industries.map((industry) => {
+              const IconComponent = industry.icon;
+              const isActive = activeIndustry === industry.id;
+              return (
+                <Button
+                  key={industry.id}
+                  onClick={() => setActiveIndustry(industry.id)}
+                  variant={isActive ? "default" : "ghost"}
+                  className={`flex items-center gap-2 px-4 py-2 rounded-md transition-all duration-200 ${
+                    isActive 
+                      ? 'bg-blue-600 text-white shadow-md' 
+                      : 'bg-transparent text-gray-600 hover:bg-white hover:text-blue-600'
+                  }`}
+                >
+                  <IconComponent className="h-4 w-4" />
+                  <span className="font-medium">{industry.name}</span>
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {caseStudies.map((study) => {
+          {filteredCaseStudies.map((study) => {
             const IconComponent = categoryIcons[study.category] || BrainCircuit;
             return (
               <Card
@@ -110,7 +146,7 @@ const caseStudies = [
                   <div className="flex items-center justify-between mb-3">
                     <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
                       <IconComponent className="h-4 w-4 mr-1" />
-                      {study.category}
+                      {study.category.replace('-', ' ')}
                     </Badge>
                     <span className="text-gray-500 text-sm">{study.readTime}</span>
                   </div>
@@ -118,7 +154,7 @@ const caseStudies = [
                     {study.title}
                   </h3>
                   <p className="text-gray-600 mb-4">{study.excerpt}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-2 mb-4">
                     {study.tags.map((tag) => (
                       <Badge
                         key={tag}
@@ -129,7 +165,7 @@ const caseStudies = [
                     ))}
                   </div>
                   <Link to={study.link}>
-                    <span className="inline-block mt-4 text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
+                    <span className="inline-block text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
                       Read More &rarr;
                     </span>
                   </Link>
@@ -138,6 +174,15 @@ const caseStudies = [
             );
           })}
         </div>
+
+        {/* Show message when no case studies match the filter */}
+        {filteredCaseStudies.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-gray-500 text-lg">
+              No case studies found for the selected industry.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );
