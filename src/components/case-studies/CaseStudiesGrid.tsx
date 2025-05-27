@@ -7,10 +7,18 @@ import { ArrowRight, Clock } from 'lucide-react';
 
 const CaseStudiesGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [activeFilter, setActiveFilter] = useState('All');
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
+
+  const industries = [
+    'All',
+    'Financial Services',
+    'Manufacturing',
+    'Retail'
+  ];
 
   const caseStudies = [
     {
@@ -18,7 +26,7 @@ const CaseStudiesGrid = () => {
       title: 'Transforming Financial Advisory Workflows with Gen AI',
       industry: 'Financial Services',
       excerpt: 'How we helped a prominent financial institution automate documentation processes and reduce processing time by 90%.',
-      image: '/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png',
+      image: '/lovable-uploads/photo-1581091226825-a6a2a5aee158',
       metrics: [
         { label: 'Time Saved', value: '90%' },
         { label: 'Accuracy Rate', value: '99.9%' },
@@ -31,9 +39,9 @@ const CaseStudiesGrid = () => {
     {
       id: 'insurance-claims-automation',
       title: 'Can AI Eliminate Manual Processing for Insurance Claims?',
-      industry: 'Insurance Technology',
+      industry: 'Financial Services',
       excerpt: 'Revolutionizing insurance claims processing with AI-powered document verification and real-time automation.',
-      image: '/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png',
+      image: '/lovable-uploads/photo-1518770660439-4636190af475',
       metrics: [
         { label: 'Processing Speed', value: 'Real-time' },
         { label: 'Extraction Accuracy', value: '95%+' },
@@ -46,9 +54,9 @@ const CaseStudiesGrid = () => {
     {
       id: 'virtual-assistant-banking',
       title: 'Transforming Customer Engagement with a Virtual Assistant',
-      industry: 'Digital Banking',
-      excerpt: 'Building an AI-powered virtual assistant that achieved 98% accuracy and handled 1.4M+ queries annually.',
-      image: '/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png',
+      industry: 'Financial Services',
+      excerpt: 'Building an AI-powered virtual assistant that achieved 98% accuracy, handled 1.4M+ queries annually and slashed costs by half.',
+      image: '/lovable-uploads/photo-1486312338219-ce68d2c6f44d',
       metrics: [
         { label: 'Answer Accuracy', value: '98%' },
         { label: 'Annual Queries', value: '1.4M+' },
@@ -59,6 +67,10 @@ const CaseStudiesGrid = () => {
       path: '/case-studies/virtual-assistant-banking'
     }
   ];
+
+  const filteredCaseStudies = activeFilter === 'All' 
+    ? caseStudies 
+    : caseStudies.filter(study => study.industry === activeFilter);
 
   return (
     <section className="py-20 bg-white">
@@ -71,12 +83,29 @@ const CaseStudiesGrid = () => {
             Discover how we've helped businesses transform with honest AI solutions that deliver real, measurable results.
           </p>
         </div>
+
+        {/* Industry Filter Tags */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {industries.map((industry) => (
+            <button
+              key={industry}
+              onClick={() => setActiveFilter(industry)}
+              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
+                activeFilter === industry
+                  ? 'bg-blue-600 text-white shadow-lg'
+                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+              }`}
+            >
+              {industry}
+            </button>
+          ))}
+        </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {caseStudies.map((study, index) => (
+          {filteredCaseStudies.map((study, index) => (
             <Card 
               key={study.id} 
-              className={`group relative overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-[1.02] ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}
+              className={`group relative overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-[1.02] flex flex-col ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}
               style={{ animationDelay: `${index * 150}ms` }}
             >
               {/* Image Section */}
@@ -101,14 +130,14 @@ const CaseStudiesGrid = () => {
                 </div>
               </div>
               
-              <CardContent className="p-6">
+              <CardContent className="p-6 flex-1 flex flex-col">
                 {/* Title */}
                 <h3 className="text-xl font-bold text-slate-800 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
                   {study.title}
                 </h3>
                 
                 {/* Excerpt */}
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
+                <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-1">
                   {study.excerpt}
                 </p>
                 
@@ -122,8 +151,8 @@ const CaseStudiesGrid = () => {
                   ))}
                 </div>
 
-                {/* CTA */}
-                <div className="flex items-center justify-between">
+                {/* CTA - Fixed positioning */}
+                <div className="mt-auto">
                   <Link 
                     to={study.path}
                     className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors group/link"

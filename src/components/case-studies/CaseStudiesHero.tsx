@@ -17,8 +17,8 @@ const CaseStudiesHero = () => {
         <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
           backgroundImage: `url('/lovable-uploads/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
         }} />
-        {/* Enhanced blue overlay for better content visibility */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
+        {/* Enhanced darker overlay for better content visibility */}
+        <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/85 via-[#051836]/90 to-[#0a2851]/95"></div>
       </div>
       
       {/* Main Hero Content */}
