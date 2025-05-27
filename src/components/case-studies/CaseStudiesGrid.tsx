@@ -133,7 +133,7 @@ const caseStudies = [
             return (
               <Card
                 key={study.id}
-                className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 ${
+                className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 flex flex-col h-full ${
                   isVisible ? "animate-fade-in" : "opacity-0"
                 }`}
               >
@@ -142,7 +142,7 @@ const caseStudies = [
                   alt={study.title}
                   className="w-full h-52 object-cover"
                 />
-                <CardContent className="p-6">
+                <CardContent className="p-6 flex flex-col flex-grow">
                   <div className="flex items-center justify-between mb-3">
                     <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
                       <IconComponent className="h-4 w-4 mr-1" />
@@ -153,7 +153,7 @@ const caseStudies = [
                   <h3 className="text-xl font-semibold text-gray-800 mb-2">
                     {study.title}
                   </h3>
-                  <p className="text-gray-600 mb-4">{study.excerpt}</p>
+                  <p className="text-gray-600 mb-4 flex-grow">{study.excerpt}</p>
                   <div className="flex flex-wrap gap-2 mb-4">
                     {study.tags.map((tag) => (
                       <Badge
@@ -164,11 +164,13 @@ const caseStudies = [
                       </Badge>
                     ))}
                   </div>
-                  <Link to={study.link}>
-                    <span className="inline-block text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
-                      Read More &rarr;
-                    </span>
-                  </Link>
+                  <div className="mt-auto">
+                    <Link to={study.link}>
+                      <span className="inline-block text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
+                        Read More &rarr;
+                      </span>
+                    </Link>
+                  </div>
                 </CardContent>
               </Card>
             );
