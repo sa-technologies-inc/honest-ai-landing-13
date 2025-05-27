@@ -20,7 +20,7 @@ const caseStudies = [
     id: "financial-advisory-gen-ai",
     title: "Transforming Financial Advisory Workflows",
     excerpt: "Automating documentation with generative AI to improve efficiency and compliance.",
-    image: "/lovable-uploads/1a56f1c6-c00b-4ea6-83d9-d8a29c230f48.png",
+    image: "/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png",
     category: "financial-services",
     readTime: "7 min read",
     tags: ["Financial Services", "GenAI", "Automation"],
@@ -30,7 +30,7 @@ const caseStudies = [
     id: "insurance-claims-automation",
     title: "AI-Powered Insurance Claims Processing",
     excerpt: "Transforming claims processing with intelligent automation and fraud detection capabilities.",
-    image: "/lovable-uploads/529fbac5-7053-4d18-90f1-ff78b3e93dff.png",
+    image: "/lovable-uploads/2d2a4ec1-1505-402c-8b66-01a9f97f6d8d.png",
     category: "financial-services",
     readTime: "8 min read",
     tags: ["Insurance", "Automation", "AI"],
@@ -40,7 +40,7 @@ const caseStudies = [
     id: "virtual-assistant-banking",
     title: "Intelligent Virtual Assistant for Banking",
     excerpt: "Enhancing customer service with AI-powered conversational banking solutions.",
-    image: "/lovable-uploads/f66e2637-80cf-46fb-9bf5-f916ec61904d.png",
+    image: "/lovable-uploads/360c0bac-caee-4412-bdaa-dd3471804225.png",
     category: "financial-services",
     readTime: "6 min read",
     tags: ["Banking", "Virtual Assistant", "AI"],
@@ -52,7 +52,7 @@ const caseStudies = [
     id: "manufacturing-data-integration",
     title: "Bridging IT and OT Data in Manufacturing",
     excerpt: "Enabling unified visibility across the factory and enterprise with AI-powered integration.",
-    image: "/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png",
+    image: "/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png",
     category: "manufacturing",
     readTime: "10 min read",
     tags: ["Manufacturing", "Data Integration", "IoT"],
@@ -64,7 +64,7 @@ const caseStudies = [
     id: "retail-mlops-platform",
     title: "Building a Scalable, Modular MLOps Platform",
     excerpt: "Empowering teams with a flexible, high-impact AI deployment platform for consumer innovation.",
-    image: "/lovable-uploads/753e4f74-5814-47ef-9a04-5190827a7af3.png",
+    image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
     category: "retail",
     readTime: "12 min read",
     tags: ["Retail", "MLOps", "Platform", "AI"],
@@ -102,9 +102,9 @@ const caseStudies = [
           </p>
         </div>
 
-        {/* Industry Filter Bar */}
+        {/* Industry Filter Bar - Improved for mobile */}
         <div className="flex justify-center mb-12">
-          <div className="bg-gray-100 rounded-lg p-2 flex flex-wrap gap-2 max-w-4xl">
+          <div className="bg-gray-100 rounded-lg p-2 flex flex-wrap gap-2 max-w-4xl w-full md:w-auto overflow-x-auto">
             {industries.map((industry) => {
               const IconComponent = industry.icon;
               const isActive = activeIndustry === industry.id;
@@ -113,14 +113,14 @@ const caseStudies = [
                   key={industry.id}
                   onClick={() => setActiveIndustry(industry.id)}
                   variant={isActive ? "default" : "ghost"}
-                  className={`flex items-center gap-2 px-4 py-2 rounded-md transition-all duration-200 ${
+                  className={`flex items-center gap-1 md:gap-2 px-2 md:px-4 py-2 rounded-md transition-all duration-200 text-xs md:text-sm flex-shrink-0 ${
                     isActive 
                       ? 'bg-blue-600 text-white shadow-md' 
                       : 'bg-transparent text-gray-600 hover:bg-white hover:text-blue-600'
                   }`}
                 >
-                  <IconComponent className="h-4 w-4" />
-                  <span className="font-medium">{industry.name}</span>
+                  <IconComponent className="h-3 w-3 md:h-4 md:w-4" />
+                  <span className="font-medium whitespace-nowrap">{industry.name}</span>
                 </Button>
               );
             })}

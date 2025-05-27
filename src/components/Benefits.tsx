@@ -1,101 +1,64 @@
 
-import { Clock, Shield, FileCheck, MessageSquare } from 'lucide-react';
-import { useState } from 'react';
+import { CheckCircle, Clock, Shield, Zap } from 'lucide-react';
 
 const Benefits = () => {
-  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-
   const benefits = [
     {
-      icon: Clock,
+      icon: <CheckCircle className="h-8 w-8 text-primary" />,
+      title: "No False Promises",
+      description: "We tell you exactly what we can deliver and stick to it. No overpromising, no underdelivering."
+    },
+    {
+      icon: <Clock className="h-8 w-8 text-primary" />,
       title: "4-Week Delivery",
-      subtitle: "Guaranteed timeline",
-      description: "Fast, reliable delivery with transparent milestones",
-      color: "text-blue-500"
+      description: "Your custom AI agent will be built and deployed within 4 weeks, guaranteed."
     },
     {
-      icon: Shield,
-      title: "Enterprise Grade",
-      subtitle: "Rigorous security",
-      description: "Bank-level security with compliance standards",
-      color: "text-blue-500"
+      icon: <Shield className="h-8 w-8 text-primary" />,
+      title: "Enterprise Security",
+      description: "Built with enterprise-grade security standards from day one."
     },
     {
-      icon: FileCheck,
-      title: "Custom Solutions",
-      subtitle: "Built for your needs",
-      description: "Tailored AI solutions that fit your business perfectly",
-      color: "text-blue-500"
-    },
-    {
-      icon: MessageSquare,
-      title: "No-BS Approach",
-      subtitle: "Clear communication & feedback",
-      description: "Honest communication with regular updates",
-      color: "text-blue-500"
+      icon: <Zap className="h-8 w-8 text-primary" />,
+      title: "Practical AI",
+      description: "We focus on AI that actually works for your business, not just impressive demos."
     }
   ];
 
   return (
-    <section className="py-16 bg-gradient-to-br from-slate-50 to-slate-100 relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234f46e5' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }}></div>
-      </div>
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          {benefits.map((benefit, index) => {
-            const IconComponent = benefit.icon;
-            const isHovered = hoveredCard === index;
-            
-            return (
-              <div
-                key={index}
-                className={`group relative bg-white p-6 rounded-xl border border-slate-200 shadow-sm flex flex-col items-center text-center animate-fade-in transform transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:border-slate-300 cursor-pointer ${isHovered ? 'z-10' : ''}`}
-                style={{ animationDelay: `${index * 100}ms` }}
-                onMouseEnter={() => setHoveredCard(index)}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
-                {/* Animated background */}
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-50 to-purple-50 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
-                {/* Icon container with enhanced animations */}
-                <div className={`relative z-10 p-3 rounded-full mb-4 transition-all duration-500 bg-slate-100 group-hover:bg-gradient-to-br group-hover:from-blue-100 group-hover:to-purple-100 ${isHovered ? 'transform rotate-12 scale-110' : ''}`}>
-                  <IconComponent className={`h-8 w-8 transition-all duration-500 ${benefit.color} group-hover:scale-110`} />
-                </div>
-                
-                {/* Content */}
-                <div className="relative z-10">
-                  <h3 className="mb-1 text-2xl md:text-3xl font-bold transition-all duration-300 text-slate-800 group-hover:text-slate-900">
-                    {benefit.title}
-                  </h3>
-                  <p className="text-sm mb-2 transition-all duration-300 text-slate-600 group-hover:text-slate-700">
-                    {benefit.subtitle}
-                  </p>
-                  
-                  {/* Expandable description */}
-                  <div className={`overflow-hidden transition-all duration-500 ${
-                    isHovered ? 'max-h-20 opacity-100' : 'max-h-0 opacity-0'
-                  }`}>
-                    <p className="text-xs mt-2 leading-relaxed text-slate-500">
-                      {benefit.description}
-                    </p>
-                  </div>
-                </div>
-                
-                {/* Subtle glow effect */}
-                <div className="absolute inset-0 rounded-xl transition-opacity duration-500 bg-gradient-to-br from-blue-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100"></div>
-              </div>
-            );
-          })}
+    <section id="benefits" className="py-24 bg-white md:bg-white mobile:bg-[#051836]">
+      <div className="container mx-auto px-6">
+        <div className="max-w-2xl mx-auto text-center mb-16">
+          <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
+            Why Choose Us
+          </span>
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-gray-800 md:text-gray-800 mobile:text-white">
+            Honest AI Development
+          </h2>
+          <p className="text-lg text-gray-600 md:text-gray-600 mobile:text-gray-200">
+            We believe in straightforward communication and delivering exactly what we promise.
+          </p>
         </div>
-        
-        {/* Optional floating elements for visual interest */}
-        <div className="absolute top-10 left-10 w-20 h-20 bg-blue-200/20 rounded-full animate-float opacity-50"></div>
-        <div className="absolute bottom-10 right-10 w-16 h-16 bg-purple-200/20 rounded-full animate-float opacity-50" style={{ animationDelay: '2s' }}></div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {benefits.map((benefit, index) => (
+            <div
+              key={index}
+              className="text-center p-6 rounded-xl bg-gray-50 md:bg-gray-50 mobile:bg-white/10 mobile:backdrop-blur-sm mobile:border mobile:border-white/20 hover:shadow-lg transition-shadow duration-300 animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="mb-4 flex justify-center">
+                {benefit.icon}
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-gray-800 md:text-gray-800 mobile:text-white">
+                {benefit.title}
+              </h3>
+              <p className="text-gray-600 md:text-gray-600 mobile:text-gray-200">
+                {benefit.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -97,7 +97,7 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
             <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
               <h3 className="font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
