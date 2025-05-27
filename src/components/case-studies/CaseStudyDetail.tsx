@@ -1,12 +1,15 @@
+
 import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ChevronDown, ExternalLink, Share2, Download, Heart } from 'lucide-react';
+import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ExternalLink, Share2, Download, Heart, Lightbulb, Cog, Database } from 'lucide-react';
 import { Link } from 'react-router-dom';
+
 interface CaseStudyDetailProps {
   caseStudyId?: string;
 }
+
 const CaseStudyDetail = ({
   caseStudyId
 }: CaseStudyDetailProps) => {
@@ -14,6 +17,7 @@ const CaseStudyDetail = ({
   const [activeStep, setActiveStep] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
+
   useEffect(() => {
     setIsVisible(true);
     window.scrollTo(0, 0);
@@ -35,6 +39,7 @@ const CaseStudyDetail = ({
     }, 3000);
     return () => clearInterval(interval);
   }, []);
+
   const caseStudy = {
     id: "financial-advisory-gen-ai",
     title: "Transforming Financial Advisory Workflows with Gen AI",
@@ -43,75 +48,103 @@ const CaseStudyDetail = ({
     industry: "Financial Services",
     image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
     overview: "In today's dynamic financial environment, staying competitive means embracing technology that improves speed, accuracy, and productivity. A prominent financial institution, seeking to modernize its corporate advisory operations, partnered with Honest AI to automate labor-intensive documentation processes using cutting-edge generative AI.",
-    keyResults: [{
-      text: "Reduced documentation time from hours to minutes",
-      impact: "90% time reduction"
-    }, {
-      text: "Increased advisor productivity significantly",
-      impact: "40% boost"
-    }, {
-      text: "Enhanced regulatory compliance confidence",
-      impact: "99.9% accuracy"
-    }, {
-      text: "Enabled strategic refocus on client engagement",
-      impact: "60% more client time"
-    }],
-    technologies: ["Generative AI", "Long-context Multimodal AI", "Speaker Diarization", "Cloud Infrastructure"],
-    metrics: [{
-      label: "Time Saved",
-      value: "90%",
-      icon: Clock
-    }, {
-      label: "Accuracy Rate",
-      value: "99.9%",
-      icon: Target
-    }, {
-      label: "Client Satisfaction",
-      value: "95%",
-      icon: Star
-    }, {
-      label: "ROI Increase",
-      value: "300%",
-      icon: TrendingUp
-    }]
+    keyResults: [
+      {
+        text: "Reduced documentation time from hours to minutes",
+        impact: "90% time reduction",
+        description: "Automated processing eliminated manual transcription and analysis tasks"
+      },
+      {
+        text: "Increased advisor productivity significantly", 
+        impact: "40% boost",
+        description: "Advisors can now focus on strategic client engagement instead of paperwork"
+      },
+      {
+        text: "Enhanced regulatory compliance confidence",
+        impact: "99.9% accuracy", 
+        description: "AI-powered documentation ensures consistent and compliant record-keeping"
+      },
+      {
+        text: "Enabled strategic refocus on client engagement",
+        impact: "60% more client time",
+        description: "Time savings redirected to high-value client relationship building"
+      }
+    ],
+    technologies: [
+      { name: "Generative AI", icon: Lightbulb, description: "Advanced language models for content generation" },
+      { name: "Long-context Multimodal AI", icon: Database, description: "Processing extended conversations with context awareness" },
+      { name: "Speaker Diarization", icon: Users, description: "Intelligent speaker identification and separation" },
+      { name: "Cloud Infrastructure", icon: Cog, description: "Scalable and secure processing environment" }
+    ],
+    metrics: [
+      {
+        label: "Time Saved",
+        value: "90%",
+        icon: Clock
+      },
+      {
+        label: "Accuracy Rate", 
+        value: "99.9%",
+        icon: Target
+      },
+      {
+        label: "Client Satisfaction",
+        value: "95%",
+        icon: Star
+      },
+      {
+        label: "ROI Increase",
+        value: "300%",
+        icon: TrendingUp
+      }
+    ]
   };
-  const processSteps = [{
-    step: "01",
-    title: "Advisor Interface and Data Ingestion",
-    description: "Advisors select recorded client calls through a user-friendly web interface for secure processing.",
-    icon: Users,
-    color: "bg-blue-500"
-  }, {
-    step: "02",
-    title: "Audio Chunking for Scalable Processing",
-    description: "Audio is segmented into manageable chunks for efficient processing of extended conversations.",
-    icon: Zap,
-    color: "bg-indigo-500"
-  }, {
-    step: "03",
-    title: "Diarization and Structured Transcription",
-    description: "Advanced transcription with speaker diarization preserves numerical precision and context.",
-    icon: Shield,
-    color: "bg-purple-500"
-  }, {
-    step: "04",
-    title: "Automated Fact Extraction",
-    description: "AI identifies and extracts client-specific data like investment objectives and risk appetite.",
-    icon: TrendingUp,
-    color: "bg-blue-600"
-  }, {
-    step: "05",
-    title: "Tailored Summary Generation",
-    description: "Generates multilingual summaries customized to documentation fields with regulatory compliance.",
-    icon: CheckCircle,
-    color: "bg-green-500"
-  }, {
-    step: "06",
-    title: "Evaluation and Finalization",
-    description: "Multiple variants assessed using proprietary evaluation service for clarity and completeness.",
-    icon: Award,
-    color: "bg-orange-500"
-  }];
+
+  const processSteps = [
+    {
+      step: "01",
+      title: "Advisor Interface and Data Ingestion",
+      description: "Advisors select recorded client calls through a user-friendly web interface for secure processing.",
+      icon: Users,
+      color: "bg-blue-500"
+    },
+    {
+      step: "02", 
+      title: "Audio Chunking for Scalable Processing",
+      description: "Audio is segmented into manageable chunks for efficient processing of extended conversations.",
+      icon: Zap,
+      color: "bg-indigo-500"
+    },
+    {
+      step: "03",
+      title: "Diarization and Structured Transcription", 
+      description: "Advanced transcription with speaker diarization preserves numerical precision and context.",
+      icon: Shield,
+      color: "bg-purple-500"
+    },
+    {
+      step: "04",
+      title: "Automated Fact Extraction",
+      description: "AI identifies and extracts client-specific data like investment objectives and risk appetite.",
+      icon: TrendingUp,
+      color: "bg-blue-600"
+    },
+    {
+      step: "05",
+      title: "Tailored Summary Generation",
+      description: "Generates multilingual summaries customized to documentation fields with regulatory compliance.",
+      icon: CheckCircle,
+      color: "bg-green-500"
+    },
+    {
+      step: "06",
+      title: "Evaluation and Finalization", 
+      description: "Multiple variants assessed using proprietary evaluation service for clarity and completeness.",
+      icon: Award,
+      color: "bg-orange-500"
+    }
+  ];
+
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
@@ -121,22 +154,27 @@ const CaseStudyDetail = ({
       });
     }
   };
+
   const handleDownload = () => {
     // Simulate PDF download
     window.open('#', '_blank');
   };
-  return <article className="min-h-screen bg-white relative">
+
+  return (
+    <article className="min-h-screen bg-white relative">
       {/* Reading Progress Bar */}
-      <div className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-300" style={{
-      width: `${readingProgress}%`
-    }} />
+      <div 
+        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-300" 
+        style={{ width: `${readingProgress}%` }} 
+      />
 
       {/* Hero Section */}
       <section className="relative min-h-[70vh] w-full overflow-hidden">
         <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-cover bg-center" style={{
-          backgroundImage: `url('${caseStudy.image}')`
-        }} />
+          <div 
+            className="absolute inset-0 bg-cover bg-center" 
+            style={{ backgroundImage: `url('${caseStudy.image}')` }} 
+          />
           <div className="absolute inset-0 bg-gradient-to-br from-blue-900/85 via-blue-800/90 to-blue-900/95"></div>
         </div>
         
@@ -153,7 +191,12 @@ const CaseStudyDetail = ({
               </Link>
               
               <div className="flex gap-2">
-                <Button variant="outline" size="sm" onClick={() => setIsLiked(!isLiked)} className={`bg-white/10 border-white/30 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 ${isLiked ? 'text-red-400' : 'text-white'}`}>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  onClick={() => setIsLiked(!isLiked)} 
+                  className={`bg-white/10 border-white/30 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 ${isLiked ? 'text-blue-400' : 'text-white'}`}
+                >
                   <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
                 </Button>
                 <Button variant="outline" size="sm" onClick={handleShare} className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm">
@@ -166,36 +209,24 @@ const CaseStudyDetail = ({
             </div>
             
             {/* Meta Info */}
-            <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
-            animationDelay: '0.2s'
-          }}>
+            <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
               <Badge className="bg-blue-500/20 text-blue-200 border-blue-400/30 hover:bg-blue-500/30 transition-colors cursor-pointer">
                 <Building2 className="h-3 w-3 mr-1" />
                 {caseStudy.industry}
               </Badge>
             </div>
             
-            {/* Fixed Title Styling */}
-            <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
-            animationDelay: '0.4s'
-          }}>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-5xl">
-                {caseStudy.title}
-              </h1>
-              <p className="text-lg md:text-xl text-blue-200 font-medium max-w-3xl">
-                {caseStudy.subtitle}
-              </p>
-              
-              {/* Quick Metrics Preview */}
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl">
-                {caseStudy.metrics.map((metric, index) => {
-                const IconComponent = metric.icon;
-                return <div key={index} className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer transform hover:scale-105">
-                      <IconComponent className="h-6 w-6 text-blue-300 mb-2" />
-                      <div className="text-2xl font-bold text-white">{metric.value}</div>
-                      <div className="text-sm text-blue-200">{metric.label}</div>
-                    </div>;
-              })}
+            {/* Hero Title - Improved Styling */}
+            <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
+              <div className="space-y-4">
+                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-5xl">
+                  <span className="block">Transforming Financial</span>
+                  <span className="block text-blue-300">Advisory Workflows</span>
+                  <span className="block">with Gen AI</span>
+                </h1>
+                <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-3xl leading-relaxed">
+                  {caseStudy.subtitle}
+                </p>
               </div>
             </div>
           </div>
@@ -205,8 +236,8 @@ const CaseStudyDetail = ({
       {/* Overview Section */}
       <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div className="space-y-8">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
                 Project Overview
               </h2>
@@ -215,31 +246,53 @@ const CaseStudyDetail = ({
               </p>
               
               {/* Enhanced Key Results */}
-              <div className="space-y-4">
-                <h3 className="text-xl font-bold text-slate-800">Key Achievements</h3>
-                {caseStudy.keyResults.map((result, index) => <Card key={index} className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02]">
-                    <CardContent className="p-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-start gap-3">
-                          <CheckCircle className="h-6 w-6 text-blue-500 mt-0.5 flex-shrink-0" />
-                          <span className="text-slate-700 font-medium">{result.text}</span>
+              <div className="space-y-6">
+                <h3 className="text-2xl font-bold text-slate-800">Key Achievements</h3>
+                <div className="grid gap-4">
+                  {caseStudy.keyResults.map((result, index) => (
+                    <Card key={index} className="group border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02] bg-gradient-to-r from-white to-blue-50/30">
+                      <CardContent className="p-6">
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="flex items-start gap-4">
+                            <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                              <CheckCircle className="h-6 w-6 text-blue-600" />
+                            </div>
+                            <div className="flex-1">
+                              <h4 className="text-lg font-semibold text-slate-800 mb-2">{result.text}</h4>
+                              <p className="text-sm text-slate-600">{result.description}</p>
+                            </div>
+                          </div>
+                          <Badge className="bg-blue-100 text-blue-800 border-blue-200 text-sm font-semibold px-3 py-1">
+                            {result.impact}
+                          </Badge>
                         </div>
-                        <Badge variant="secondary" className="bg-blue-50 text-blue-700">
-                          {result.impact}
-                        </Badge>
-                      </div>
-                    </CardContent>
-                  </Card>)}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
               </div>
             </div>
             
-            {/* Interactive Technologies */}
+            {/* Enhanced Technologies */}
             <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg">
-              <h3 className="text-xl font-bold text-slate-800 mb-6">Technologies Used</h3>
-              <div className="grid grid-cols-2 gap-4">
-                {caseStudy.technologies.map((tech, index) => <div key={index} className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border border-blue-200 hover:from-blue-100 hover:to-blue-200 transition-all duration-300 cursor-pointer transform hover:scale-105">
-                    <div className="text-sm font-semibold text-blue-800">{tech}</div>
-                  </div>)}
+              <h3 className="text-2xl font-bold text-slate-800 mb-6">Technologies Used</h3>
+              <div className="space-y-4">
+                {caseStudy.technologies.map((tech, index) => {
+                  const IconComponent = tech.icon;
+                  return (
+                    <div key={index} className="group p-5 bg-gradient-to-br from-blue-50 to-blue-100/70 rounded-xl border border-blue-200 hover:from-blue-100 hover:to-blue-200/70 hover:shadow-md transition-all duration-300 cursor-pointer transform hover:scale-[1.02]">
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center group-hover:bg-blue-600 transition-colors">
+                          <IconComponent className="h-6 w-6 text-white" />
+                        </div>
+                        <div>
+                          <h4 className="text-lg font-semibold text-blue-900 mb-1">{tech.name}</h4>
+                          <p className="text-sm text-blue-700">{tech.description}</p>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -252,7 +305,7 @@ const CaseStudyDetail = ({
           <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
             The Challenge: Manual Documentation Bottlenecks
           </h2>
-          <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+          <div className="bg-slate-50 border-l-4 border-slate-500 p-6 rounded-lg">
             <p className="text-lg text-slate-700 leading-relaxed">
               Financial advisors in the corporate banking sector are required to meticulously document each client interaction, particularly when offering investment guidance. This manual process—often involving hours spent listening to recordings, extracting key data, and formatting advisory summaries—significantly limited advisors' ability to focus on client engagement. It introduced inefficiencies, inconsistencies, and potential compliance risks.
             </p>
@@ -267,8 +320,8 @@ const CaseStudyDetail = ({
             <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
               The Honest AI Solution: End-to-End Automation with Gen AI
             </h2>
-            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-              To address these challenges, Honest AI implemented a robust multi-stage generative AI system. Designed with scalability and accuracy in mind, the system leveraged long-context multimodal AI capabilities to automate and streamline the entire advisory documentation workflow.
+            <p className="text-lg text-slate-600 max-w-4xl mx-auto leading-relaxed">
+              To address these challenges, Honest AI developed a comprehensive six-stage generative AI system designed for scalability, accuracy, and seamless integration with existing financial workflows. The solution leverages state-of-the-art long-context multimodal AI capabilities to transform manual documentation processes into intelligent, automated workflows that maintain the highest standards of regulatory compliance while dramatically improving operational efficiency.
             </p>
           </div>
           
@@ -276,42 +329,70 @@ const CaseStudyDetail = ({
           <div className="relative">
             {/* Progress Line */}
             <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-slate-200"></div>
-            <div className="absolute left-8 top-0 w-0.5 bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-1000" style={{
-            height: `${(activeStep + 1) / 6 * 100}%`
-          }}></div>
+            <div 
+              className="absolute left-8 top-0 w-0.5 bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-1000" 
+              style={{ height: `${(activeStep + 1) / 6 * 100}%` }}
+            ></div>
             
             <div className="space-y-8">
               {processSteps.map((step, index) => {
-              const IconComponent = step.icon;
-              const isActive = index === activeStep;
-              const isCompleted = index < activeStep;
-              return <div key={index} className={`relative flex items-start gap-6 p-6 rounded-xl transition-all duration-500 cursor-pointer ${isActive ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 shadow-lg transform scale-105' : isCompleted ? 'bg-slate-50 border border-slate-200' : 'bg-white border border-slate-100 hover:bg-slate-50'}`} onClick={() => setActiveStep(index)}>
+                const IconComponent = step.icon;
+                const isActive = index === activeStep;
+                const isCompleted = index < activeStep;
+                
+                return (
+                  <div 
+                    key={index} 
+                    className={`relative flex items-start gap-6 p-6 rounded-xl transition-all duration-500 cursor-pointer ${
+                      isActive 
+                        ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 shadow-lg transform scale-105' 
+                        : isCompleted 
+                          ? 'bg-slate-50 border border-slate-200' 
+                          : 'bg-white border border-slate-100 hover:bg-slate-50'
+                    }`}
+                    onClick={() => setActiveStep(index)}
+                  >
                     {/* Step Indicator */}
-                    <div className={`relative z-10 flex items-center justify-center w-16 h-16 rounded-full border-4 transition-all duration-300 ${isActive ? 'bg-blue-500 border-blue-300 text-white shadow-lg' : isCompleted ? 'bg-blue-500 border-blue-300 text-white' : 'bg-white border-slate-300 text-slate-600'}`}>
+                    <div className={`relative z-10 flex items-center justify-center w-16 h-16 rounded-full border-4 transition-all duration-300 ${
+                      isActive 
+                        ? 'bg-blue-500 border-blue-300 text-white shadow-lg' 
+                        : isCompleted 
+                          ? 'bg-blue-500 border-blue-300 text-white' 
+                          : 'bg-white border-slate-300 text-slate-600'
+                    }`}>
                       <IconComponent className="h-6 w-6" />
                     </div>
                     
                     {/* Content */}
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
-                        <span className={`text-sm font-bold px-2 py-1 rounded ${isActive ? 'bg-blue-500 text-white' : 'bg-slate-200 text-slate-600'}`}>
+                        <span className={`text-sm font-bold px-2 py-1 rounded ${
+                          isActive ? 'bg-blue-500 text-white' : 'bg-slate-200 text-slate-600'
+                        }`}>
                           Step {step.step}
                         </span>
-                        <h3 className={`text-lg font-bold transition-colors ${isActive ? 'text-blue-800' : 'text-slate-800'}`}>
+                        <h3 className={`text-lg font-bold transition-colors ${
+                          isActive ? 'text-blue-800' : 'text-slate-800'
+                        }`}>
                           {step.title}
                         </h3>
                       </div>
-                      <p className={`text-sm leading-relaxed transition-colors ${isActive ? 'text-blue-700' : 'text-slate-600'}`}>
+                      <p className={`text-sm leading-relaxed transition-colors ${
+                        isActive ? 'text-blue-700' : 'text-slate-600'
+                      }`}>
                         {step.description}
                       </p>
                     </div>
                     
                     {/* Active Indicator */}
-                    {isActive && <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+                    {isActive && (
+                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                         <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-                      </div>}
-                  </div>;
-            })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -331,8 +412,9 @@ const CaseStudyDetail = ({
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {caseStudy.metrics.map((metric, index) => {
-            const IconComponent = metric.icon;
-            return <Card key={index} className="text-center p-6 hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105 bg-gradient-to-br from-white to-blue-50">
+              const IconComponent = metric.icon;
+              return (
+                <Card key={index} className="text-center p-6 hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105 bg-gradient-to-br from-white to-blue-50">
                   <CardContent className="p-0">
                     <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                       <IconComponent className="h-8 w-8 text-blue-600" />
@@ -340,8 +422,9 @@ const CaseStudyDetail = ({
                     <div className="text-3xl font-bold text-blue-600 mb-2">{metric.value}</div>
                     <div className="text-sm font-medium text-slate-600">{metric.label}</div>
                   </CardContent>
-                </Card>;
-          })}
+                </Card>
+              );
+            })}
           </div>
 
           {/* Key Results Details */}
@@ -396,8 +479,8 @@ const CaseStudyDetail = ({
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-        }}></div>
+            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+          }}></div>
         </div>
         
         <div className="container mx-auto px-6 text-center relative z-10">
@@ -415,13 +498,15 @@ const CaseStudyDetail = ({
               </Button>
             </a>
             <Link to="/case-studies">
-              <Button size="lg" variant="outline" className="border-white hover:bg-white/10 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 text-gray-950">
+              <Button size="lg" variant="outline" className="border-white hover:bg-white/10 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 text-white">
                 View More Case Studies
               </Button>
             </Link>
           </div>
         </div>
       </section>
-    </article>;
+    </article>
+  );
 };
+
 export default CaseStudyDetail;
