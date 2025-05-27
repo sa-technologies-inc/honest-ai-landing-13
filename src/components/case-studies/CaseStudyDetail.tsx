@@ -1,21 +1,19 @@
-
 import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ChevronDown, ExternalLink, Share2, Download, Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 interface CaseStudyDetailProps {
   caseStudyId?: string;
 }
-
-const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
+const CaseStudyDetail = ({
+  caseStudyId
+}: CaseStudyDetailProps) => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [isLiked, setIsLiked] = useState(false);
   const [readingProgress, setReadingProgress] = useState(0);
-
   useEffect(() => {
     setIsVisible(true);
     window.scrollTo(0, 0);
@@ -23,10 +21,9 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
     // Reading progress indicator
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = (window.scrollY / totalHeight) * 100;
+      const progress = window.scrollY / totalHeight * 100;
       setReadingProgress(Math.min(progress, 100));
     };
-
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -34,11 +31,10 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
   // Auto-advance process steps
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveStep((prev) => (prev + 1) % 6);
+      setActiveStep(prev => (prev + 1) % 6);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
-
   const caseStudy = {
     id: "financial-advisory-gen-ai",
     title: "Transforming Financial Advisory Workflows with Gen AI",
@@ -47,95 +43,100 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
     industry: "Financial Services",
     image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
     overview: "In today's dynamic financial environment, staying competitive means embracing technology that improves speed, accuracy, and productivity. A prominent financial institution, seeking to modernize its corporate advisory operations, partnered with Honest AI to automate labor-intensive documentation processes using cutting-edge generative AI.",
-    keyResults: [
-      { text: "Reduced documentation time from hours to minutes", impact: "90% time reduction" },
-      { text: "Increased advisor productivity significantly", impact: "40% boost" },
-      { text: "Enhanced regulatory compliance confidence", impact: "99.9% accuracy" },
-      { text: "Enabled strategic refocus on client engagement", impact: "60% more client time" }
-    ],
+    keyResults: [{
+      text: "Reduced documentation time from hours to minutes",
+      impact: "90% time reduction"
+    }, {
+      text: "Increased advisor productivity significantly",
+      impact: "40% boost"
+    }, {
+      text: "Enhanced regulatory compliance confidence",
+      impact: "99.9% accuracy"
+    }, {
+      text: "Enabled strategic refocus on client engagement",
+      impact: "60% more client time"
+    }],
     technologies: ["Generative AI", "Long-context Multimodal AI", "Speaker Diarization", "Cloud Infrastructure"],
-    metrics: [
-      { label: "Time Saved", value: "90%", icon: Clock },
-      { label: "Accuracy Rate", value: "99.9%", icon: Target },
-      { label: "Client Satisfaction", value: "95%", icon: Star },
-      { label: "ROI Increase", value: "300%", icon: TrendingUp }
-    ]
+    metrics: [{
+      label: "Time Saved",
+      value: "90%",
+      icon: Clock
+    }, {
+      label: "Accuracy Rate",
+      value: "99.9%",
+      icon: Target
+    }, {
+      label: "Client Satisfaction",
+      value: "95%",
+      icon: Star
+    }, {
+      label: "ROI Increase",
+      value: "300%",
+      icon: TrendingUp
+    }]
   };
-
-  const processSteps = [
-    {
-      step: "01",
-      title: "Advisor Interface and Data Ingestion",
-      description: "Advisors select recorded client calls through a user-friendly web interface for secure processing.",
-      icon: Users,
-      color: "bg-blue-500"
-    },
-    {
-      step: "02", 
-      title: "Audio Chunking for Scalable Processing",
-      description: "Audio is segmented into manageable chunks for efficient processing of extended conversations.",
-      icon: Zap,
-      color: "bg-indigo-500"
-    },
-    {
-      step: "03",
-      title: "Diarization and Structured Transcription", 
-      description: "Advanced transcription with speaker diarization preserves numerical precision and context.",
-      icon: Shield,
-      color: "bg-purple-500"
-    },
-    {
-      step: "04",
-      title: "Automated Fact Extraction",
-      description: "AI identifies and extracts client-specific data like investment objectives and risk appetite.",
-      icon: TrendingUp,
-      color: "bg-blue-600"
-    },
-    {
-      step: "05",
-      title: "Tailored Summary Generation", 
-      description: "Generates multilingual summaries customized to documentation fields with regulatory compliance.",
-      icon: CheckCircle,
-      color: "bg-green-500"
-    },
-    {
-      step: "06",
-      title: "Evaluation and Finalization",
-      description: "Multiple variants assessed using proprietary evaluation service for clarity and completeness.",
-      icon: Award,
-      color: "bg-orange-500"
-    }
-  ];
-
+  const processSteps = [{
+    step: "01",
+    title: "Advisor Interface and Data Ingestion",
+    description: "Advisors select recorded client calls through a user-friendly web interface for secure processing.",
+    icon: Users,
+    color: "bg-blue-500"
+  }, {
+    step: "02",
+    title: "Audio Chunking for Scalable Processing",
+    description: "Audio is segmented into manageable chunks for efficient processing of extended conversations.",
+    icon: Zap,
+    color: "bg-indigo-500"
+  }, {
+    step: "03",
+    title: "Diarization and Structured Transcription",
+    description: "Advanced transcription with speaker diarization preserves numerical precision and context.",
+    icon: Shield,
+    color: "bg-purple-500"
+  }, {
+    step: "04",
+    title: "Automated Fact Extraction",
+    description: "AI identifies and extracts client-specific data like investment objectives and risk appetite.",
+    icon: TrendingUp,
+    color: "bg-blue-600"
+  }, {
+    step: "05",
+    title: "Tailored Summary Generation",
+    description: "Generates multilingual summaries customized to documentation fields with regulatory compliance.",
+    icon: CheckCircle,
+    color: "bg-green-500"
+  }, {
+    step: "06",
+    title: "Evaluation and Finalization",
+    description: "Multiple variants assessed using proprietary evaluation service for clarity and completeness.",
+    icon: Award,
+    color: "bg-orange-500"
+  }];
   const handleShare = () => {
     if (navigator.share) {
       navigator.share({
         title: caseStudy.title,
         text: caseStudy.subtitle,
-        url: window.location.href,
+        url: window.location.href
       });
     }
   };
-
   const handleDownload = () => {
     // Simulate PDF download
     window.open('#', '_blank');
   };
-
-  return (
-    <article className="min-h-screen bg-white relative">
+  return <article className="min-h-screen bg-white relative">
       {/* Reading Progress Bar */}
-      <div 
-        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-300"
-        style={{ width: `${readingProgress}%` }}
-      />
+      <div className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-300" style={{
+      width: `${readingProgress}%`
+    }} />
 
       {/* Hero Section */}
       <section className="relative min-h-[70vh] w-full overflow-hidden">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-cover bg-center" style={{
-            backgroundImage: `url('${caseStudy.image}')`
-          }} />
+          backgroundImage: `url('${caseStudy.image}')`
+        }} />
           <div className="absolute inset-0 bg-gradient-to-br from-blue-900/85 via-blue-800/90 to-blue-900/95"></div>
         </div>
         
@@ -152,35 +153,22 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               </Link>
               
               <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setIsLiked(!isLiked)}
-                  className={`bg-white/10 border-white/30 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 ${isLiked ? 'text-red-400' : 'text-white'}`}
-                >
+                <Button variant="outline" size="sm" onClick={() => setIsLiked(!isLiked)} className={`bg-white/10 border-white/30 hover:bg-white/20 backdrop-blur-sm transition-all duration-300 ${isLiked ? 'text-red-400' : 'text-white'}`}>
                   <Heart className={`h-4 w-4 ${isLiked ? 'fill-current' : ''}`} />
                 </Button>
-                <Button
-                  variant="outline" 
-                  size="sm"
-                  onClick={handleShare}
-                  className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm"
-                >
+                <Button variant="outline" size="sm" onClick={handleShare} className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm">
                   <Share2 className="h-4 w-4" />
                 </Button>
-                <Button
-                  variant="outline"
-                  size="sm" 
-                  onClick={handleDownload}
-                  className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm"
-                >
+                <Button variant="outline" size="sm" onClick={handleDownload} className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm">
                   <Download className="h-4 w-4" />
                 </Button>
               </div>
             </div>
             
             {/* Meta Info */}
-            <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+            <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
+            animationDelay: '0.2s'
+          }}>
               <Badge className="bg-blue-500/20 text-blue-200 border-blue-400/30 hover:bg-blue-500/30 transition-colors cursor-pointer">
                 <Building2 className="h-3 w-3 mr-1" />
                 {caseStudy.industry}
@@ -188,7 +176,9 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
             </div>
             
             {/* Fixed Title Styling */}
-            <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
+            <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
+            animationDelay: '0.4s'
+          }}>
               <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-5xl">
                 {caseStudy.title}
               </h1>
@@ -199,18 +189,13 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               {/* Quick Metrics Preview */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl">
                 {caseStudy.metrics.map((metric, index) => {
-                  const IconComponent = metric.icon;
-                  return (
-                    <div
-                      key={index}
-                      className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer transform hover:scale-105"
-                    >
+                const IconComponent = metric.icon;
+                return <div key={index} className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer transform hover:scale-105">
                       <IconComponent className="h-6 w-6 text-blue-300 mb-2" />
                       <div className="text-2xl font-bold text-white">{metric.value}</div>
                       <div className="text-sm text-blue-200">{metric.label}</div>
-                    </div>
-                  );
-                })}
+                    </div>;
+              })}
               </div>
             </div>
           </div>
@@ -232,11 +217,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               {/* Enhanced Key Results */}
               <div className="space-y-4">
                 <h3 className="text-xl font-bold text-slate-800">Key Achievements</h3>
-                {caseStudy.keyResults.map((result, index) => (
-                  <Card
-                    key={index}
-                    className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02]"
-                  >
+                {caseStudy.keyResults.map((result, index) => <Card key={index} className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02]">
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between">
                         <div className="flex items-start gap-3">
@@ -248,8 +229,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                         </Badge>
                       </div>
                     </CardContent>
-                  </Card>
-                ))}
+                  </Card>)}
               </div>
             </div>
             
@@ -257,14 +237,9 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
             <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg">
               <h3 className="text-xl font-bold text-slate-800 mb-6">Technologies Used</h3>
               <div className="grid grid-cols-2 gap-4">
-                {caseStudy.technologies.map((tech, index) => (
-                  <div
-                    key={index}
-                    className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border border-blue-200 hover:from-blue-100 hover:to-blue-200 transition-all duration-300 cursor-pointer transform hover:scale-105"
-                  >
+                {caseStudy.technologies.map((tech, index) => <div key={index} className="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg border border-blue-200 hover:from-blue-100 hover:to-blue-200 transition-all duration-300 cursor-pointer transform hover:scale-105">
                     <div className="text-sm font-semibold text-blue-800">{tech}</div>
-                  </div>
-                ))}
+                  </div>)}
               </div>
             </div>
           </div>
@@ -301,37 +276,18 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
           <div className="relative">
             {/* Progress Line */}
             <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-slate-200"></div>
-            <div 
-              className="absolute left-8 top-0 w-0.5 bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-1000"
-              style={{ height: `${((activeStep + 1) / 6) * 100}%` }}
-            ></div>
+            <div className="absolute left-8 top-0 w-0.5 bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-1000" style={{
+            height: `${(activeStep + 1) / 6 * 100}%`
+          }}></div>
             
             <div className="space-y-8">
               {processSteps.map((step, index) => {
-                const IconComponent = step.icon;
-                const isActive = index === activeStep;
-                const isCompleted = index < activeStep;
-                
-                return (
-                  <div
-                    key={index}
-                    className={`relative flex items-start gap-6 p-6 rounded-xl transition-all duration-500 cursor-pointer ${
-                      isActive 
-                        ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 shadow-lg transform scale-105' 
-                        : isCompleted
-                        ? 'bg-slate-50 border border-slate-200'
-                        : 'bg-white border border-slate-100 hover:bg-slate-50'
-                    }`}
-                    onClick={() => setActiveStep(index)}
-                  >
+              const IconComponent = step.icon;
+              const isActive = index === activeStep;
+              const isCompleted = index < activeStep;
+              return <div key={index} className={`relative flex items-start gap-6 p-6 rounded-xl transition-all duration-500 cursor-pointer ${isActive ? 'bg-gradient-to-r from-blue-50 to-blue-100 border-2 border-blue-300 shadow-lg transform scale-105' : isCompleted ? 'bg-slate-50 border border-slate-200' : 'bg-white border border-slate-100 hover:bg-slate-50'}`} onClick={() => setActiveStep(index)}>
                     {/* Step Indicator */}
-                    <div className={`relative z-10 flex items-center justify-center w-16 h-16 rounded-full border-4 transition-all duration-300 ${
-                      isActive 
-                        ? 'bg-blue-500 border-blue-300 text-white shadow-lg' 
-                        : isCompleted
-                        ? 'bg-blue-500 border-blue-300 text-white'
-                        : 'bg-white border-slate-300 text-slate-600'
-                    }`}>
+                    <div className={`relative z-10 flex items-center justify-center w-16 h-16 rounded-full border-4 transition-all duration-300 ${isActive ? 'bg-blue-500 border-blue-300 text-white shadow-lg' : isCompleted ? 'bg-blue-500 border-blue-300 text-white' : 'bg-white border-slate-300 text-slate-600'}`}>
                       <IconComponent className="h-6 w-6" />
                     </div>
                     
@@ -351,14 +307,11 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                     </div>
                     
                     {/* Active Indicator */}
-                    {isActive && (
-                      <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
+                    {isActive && <div className="absolute right-4 top-1/2 transform -translate-y-1/2">
                         <div className="w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-                      </div>
-                    )}
-                  </div>
-                );
-              })}
+                      </div>}
+                  </div>;
+            })}
             </div>
           </div>
         </div>
@@ -378,9 +331,8 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
             {caseStudy.metrics.map((metric, index) => {
-              const IconComponent = metric.icon;
-              return (
-                <Card key={index} className="text-center p-6 hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105 bg-gradient-to-br from-white to-blue-50">
+            const IconComponent = metric.icon;
+            return <Card key={index} className="text-center p-6 hover:shadow-xl transition-all duration-300 cursor-pointer transform hover:scale-105 bg-gradient-to-br from-white to-blue-50">
                   <CardContent className="p-0">
                     <div className="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
                       <IconComponent className="h-8 w-8 text-blue-600" />
@@ -388,9 +340,8 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                     <div className="text-3xl font-bold text-blue-600 mb-2">{metric.value}</div>
                     <div className="text-sm font-medium text-slate-600">{metric.label}</div>
                   </CardContent>
-                </Card>
-              );
-            })}
+                </Card>;
+          })}
           </div>
 
           {/* Key Results Details */}
@@ -445,8 +396,8 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
         {/* Background Pattern */}
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
-          }}></div>
+          backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`
+        }}></div>
         </div>
         
         <div className="container mx-auto px-6 text-center relative z-10">
@@ -464,15 +415,13 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               </Button>
             </a>
             <Link to="/case-studies">
-              <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300">
+              <Button size="lg" variant="outline" className="border-white hover:bg-white/10 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 text-gray-950">
                 View More Case Studies
               </Button>
             </Link>
           </div>
         </div>
       </section>
-    </article>
-  );
+    </article>;
 };
-
 export default CaseStudyDetail;
