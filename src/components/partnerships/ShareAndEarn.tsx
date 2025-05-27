@@ -87,29 +87,29 @@ const ShareAndEarn = () => {
               </div>
             </div>
             
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300">
+            <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300">
               <div className="flex items-start gap-4">
-                <div className="bg-primary/10 w-14 h-14 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                  <Star className="text-primary h-7 w-7" />
+                <div className="bg-primary/10 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center mr-0 md:mr-4 flex-shrink-0">
+                  <Star className="text-primary h-6 w-6 md:h-7 md:w-7" />
                 </div>
-                <div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-800">
+                <div className="flex-1">
+                  <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
                     Track your growth
                   </h3>
-                  <p className="text-muted-foreground text-lg">
+                  <p className="text-muted-foreground text-base md:text-lg">
                     Know exactly how much you're earning in real time. See insights into what's 
                     driving your success so you can maximize your growth.
                   </p>
                 </div>
               </div>
               
-              <div className="mt-4 pl-[4.5rem]">
-                <div className="flex items-center gap-4">
-                  <div className="flex-1 bg-gray-100 h-12 rounded-md p-3 flex items-center justify-between">
+              <div className="mt-4 pl-0 md:pl-[4.5rem]">
+                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
+                  <div className="flex-1 bg-gray-100 h-12 rounded-md p-3 flex items-center justify-between min-w-0">
                     <span className="text-sm font-medium">Total clicks</span>
                     <span className="font-bold text-primary">1,428</span>
                   </div>
-                  <div className="flex-1 bg-gray-100 h-12 rounded-md p-3 flex items-center justify-between">
+                  <div className="flex-1 bg-gray-100 h-12 rounded-md p-3 flex items-center justify-between min-w-0">
                     <span className="text-sm font-medium">Conversions</span>
                     <span className="font-bold text-primary">152</span>
                   </div>

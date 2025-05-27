@@ -46,16 +46,16 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-24 bg-background">
+    <section id="services" className="py-24 bg-[#051836]">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto text-center mb-16">
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
             Why Choose Us
           </span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-white">
             AI Solutions That Actually Deliver
           </h2>
-          <p className="text-lg text-muted-foreground">
+          <p className="text-lg text-gray-300">
             As a results-focused AI agency, we help businesses and government agencies achieve meaningful outcomes with AI. Here's how we're different.
           </p>
         </div>
