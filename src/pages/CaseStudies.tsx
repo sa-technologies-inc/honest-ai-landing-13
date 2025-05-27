@@ -5,6 +5,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CaseStudiesHero from '@/components/case-studies/CaseStudiesHero';
 import CaseStudiesGrid from '@/components/case-studies/CaseStudiesGrid';
+import CaseStudiesStats from '@/components/case-studies/CaseStudiesStats';
 
 const CaseStudies = () => {
   const location = useLocation();
@@ -38,6 +39,7 @@ const CaseStudies = () => {
         <Navbar />
       </div>
       <CaseStudiesHero />
+      <CaseStudiesStats />
       <CaseStudiesGrid />
       <Footer />
     </main>
