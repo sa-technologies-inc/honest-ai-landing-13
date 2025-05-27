@@ -65,6 +65,21 @@ const CaseStudiesGrid = () => {
       tags: ['Conversational AI', 'Virtual Assistant', 'Banking'],
       readTime: '6 min read',
       path: '/case-studies/virtual-assistant-banking'
+    },
+    {
+      id: 'manufacturing-data-integration',
+      title: 'Bridging IT and OT Data in Manufacturing with AI-Powered Integration',
+      industry: 'Manufacturing',
+      excerpt: 'Enabling unified visibility across factory and enterprise by integrating operational technology with information systems.',
+      image: '/lovable-uploads/photo-1531297484001-80022131f5a1',
+      metrics: [
+        { label: 'System Integration', value: '100%' },
+        { label: 'Real-time Processing', value: '24/7' },
+        { label: 'Efficiency Gain', value: '35%' }
+      ],
+      tags: ['Data Integration', 'Manufacturing', 'Predictive Analytics'],
+      readTime: '9 min read',
+      path: '/case-studies/manufacturing-data-integration'
     }
   ];
 
