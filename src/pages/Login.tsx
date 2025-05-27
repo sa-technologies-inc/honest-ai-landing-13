@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Lock, LogIn } from 'lucide-react';
+import { Lock, LogIn, Menu, X } from 'lucide-react';
 import { signInWithEmail, isAuthenticated } from '@/auth/clientAuth';
 import Footer from '@/components/Footer';
 import Navbar from '@/components/Navbar';
@@ -14,6 +14,7 @@ const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const { toast } = useToast();
 
@@ -82,13 +83,80 @@ const Login = () => {
     }
   };
 
+  const handleMobileNavigation = (path: string) => {
+    setIsMobileMenuOpen(false);
+    navigate(path);
+  };
+
   return (
     <div className="flex flex-col min-h-screen" id="login-hero">
-      {/* Added Navbar component */}
-      <Navbar />
+      {/* Desktop Navbar - Hidden on Mobile */}
+      <div className="hidden md:block">
+        <Navbar />
+      </div>
 
-      {/* Main Content - pushed down to account for fixed navbar */}
-      <div className="flex-grow flex items-center justify-center bg-background px-4 py-12 pt-24">
+      {/* Mobile Navigation Header - Only visible on mobile */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#051836] px-4 py-3">
+        <div className="flex items-center justify-between">
+          <Link to="/" className="text-2xl font-display font-bold tracking-tighter text-white">
+            honest<span className="text-primary">AI</span>
+          </Link>
+          
+          <button 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="text-white hover:text-primary transition-colors"
+          >
+            {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+      </div>
+
+      {/* Mobile Menu Overlay - Only visible when menu is open */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 top-16 z-40 bg-[#051836]/95 backdrop-blur-md">
+          <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleMobileNavigation('/')}
+            >
+              Home
+            </button>
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleMobileNavigation('/partnerships')}
+            >
+              Partner Program
+            </button>
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleMobileNavigation('/blogs')}
+            >
+              Blogs
+            </button>
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleMobileNavigation('/case-studies')}
+            >
+              Case Studies
+            </button>
+            <button 
+              className="text-lg font-medium text-primary transition-colors" 
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              Client Login
+            </button>
+            <button
+              className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
+              onClick={() => handleMobileNavigation('/contact')}
+            >
+              Get Started
+            </button>
+          </nav>
+        </div>
+      )}
+
+      {/* Main Content - Adjusted padding for mobile */}
+      <div className="flex-grow flex items-center justify-center bg-background px-4 py-12 pt-20 md:pt-24">
         <div className="w-full max-w-md space-y-6">
           <div className="text-center">
             <h1 className="text-3xl font-bold tracking-tight">Client Portal</h1>
