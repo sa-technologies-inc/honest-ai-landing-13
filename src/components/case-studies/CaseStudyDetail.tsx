@@ -45,7 +45,6 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
     subtitle: "Enabling Intelligent Efficiency in Financial Services",
     client: "Prominent Financial Institution",
     industry: "Financial Services",
-    timeline: "6 weeks",
     image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
     overview: "In today's dynamic financial environment, staying competitive means embracing technology that improves speed, accuracy, and productivity. A prominent financial institution, seeking to modernize its corporate advisory operations, partnered with Honest AI to automate labor-intensive documentation processes using cutting-edge generative AI.",
     keyResults: [
@@ -180,24 +179,20 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
               </div>
             </div>
             
-            {/* Meta Info with hover effects */}
+            {/* Meta Info */}
             <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
               <Badge className="bg-blue-500/20 text-blue-200 border-blue-400/30 hover:bg-blue-500/30 transition-colors cursor-pointer">
                 <Building2 className="h-3 w-3 mr-1" />
                 {caseStudy.industry}
               </Badge>
-              <Badge className="bg-green-500/20 text-green-200 border-green-400/30 hover:bg-green-500/30 transition-colors cursor-pointer">
-                <Clock className="h-3 w-3 mr-1" />
-                {caseStudy.timeline}
-              </Badge>
             </div>
             
-            {/* Enhanced Title with Gradient */}
-            <div className={`space-y-6 ${isVisible ? 'animate-slide-up' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight">
+            {/* Fixed Title Styling */}
+            <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
+              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight max-w-5xl">
                 {caseStudy.title}
               </h1>
-              <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-4xl">
+              <p className="text-lg md:text-xl text-blue-200 font-medium max-w-3xl">
                 {caseStudy.subtitle}
               </p>
               
@@ -209,7 +204,6 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                     <div
                       key={index}
                       className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 hover:bg-white/15 transition-all duration-300 cursor-pointer transform hover:scale-105"
-                      style={{ animationDelay: `${(index + 5) * 100}ms` }}
                     >
                       <IconComponent className="h-6 w-6 text-blue-300 mb-2" />
                       <div className="text-2xl font-bold text-white">{metric.value}</div>
@@ -223,7 +217,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
         </div>
       </section>
 
-      {/* Interactive Overview Section */}
+      {/* Overview Section */}
       <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -242,7 +236,6 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                   <Card
                     key={index}
                     className="border-l-4 border-l-blue-500 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02]"
-                    style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <CardContent className="p-4">
                       <div className="flex items-center justify-between">
@@ -278,15 +271,29 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
         </div>
       </section>
 
-      {/* Interactive Process Steps */}
+      {/* The Challenge Section */}
       <section className="py-16 bg-white">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
+            The Challenge: Manual Documentation Bottlenecks
+          </h2>
+          <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-lg">
+            <p className="text-lg text-slate-700 leading-relaxed">
+              Financial advisors in the corporate banking sector are required to meticulously document each client interaction, particularly when offering investment guidance. This manual process—often involving hours spent listening to recordings, extracting key data, and formatting advisory summaries—significantly limited advisors' ability to focus on client engagement. It introduced inefficiencies, inconsistencies, and potential compliance risks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Interactive Process Steps */}
+      <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
-              Our AI-Driven Process
+              The Honest AI Solution: End-to-End Automation with Gen AI
             </h2>
             <p className="text-lg text-slate-600 max-w-3xl mx-auto">
-              A sophisticated multi-stage system designed for scalability and accuracy
+              To address these challenges, Honest AI implemented a robust multi-stage generative AI system. Designed with scalability and accuracy in mind, the system leveraged long-context multimodal AI capabilities to automate and streamline the entire advisory documentation workflow.
             </p>
           </div>
           
@@ -332,7 +339,7 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-2">
                         <span className={`text-sm font-bold px-2 py-1 rounded ${isActive ? 'bg-blue-500 text-white' : 'bg-slate-200 text-slate-600'}`}>
-                          {step.step}
+                          Step {step.step}
                         </span>
                         <h3 className={`text-lg font-bold transition-colors ${isActive ? 'text-blue-800' : 'text-slate-800'}`}>
                           {step.title}
@@ -357,15 +364,15 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
         </div>
       </section>
 
-      {/* Enhanced Results Section */}
-      <section className="py-16 bg-gradient-to-br from-slate-50 via-blue-50 to-slate-50">
+      {/* Results Section */}
+      <section className="py-16 bg-white">
         <div className="container mx-auto px-6 max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
-              Measurable Impact & Results
+              The Results: Efficiency and Strategic Refocus
             </h2>
             <p className="text-lg text-slate-600">
-              Transforming workflows with quantifiable improvements
+              By adopting Honest AI's automation solution, the financial institution realized significant time savings and productivity improvements.
             </p>
           </div>
           
@@ -384,6 +391,51 @@ const CaseStudyDetail = ({ caseStudyId }: CaseStudyDetailProps) => {
                 </Card>
               );
             })}
+          </div>
+
+          {/* Key Results Details */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="space-y-6">
+              <h3 className="text-xl font-bold text-slate-800">Key Results Included:</h3>
+              <ul className="space-y-4">
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700"><strong>Reduced Documentation Time:</strong> What once took over an hour per client session can now be completed in minutes.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700"><strong>Increased Advisor Productivity:</strong> With less time spent on administrative work, advisors redirected their focus toward strategic client engagement.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="h-6 w-6 text-green-500 mt-0.5 flex-shrink-0" />
+                  <span className="text-slate-700"><strong>Regulatory Confidence:</strong> Structured and explainable outputs support compliance and internal audit processes.</span>
+                </li>
+              </ul>
+            </div>
+            <div className="bg-blue-50 rounded-lg p-6">
+              <h4 className="text-lg font-bold text-blue-800 mb-4">Impact Summary</h4>
+              <p className="text-blue-700 leading-relaxed">
+                The successful implementation transformed how the financial institution approaches client documentation, 
+                creating a more efficient, accurate, and compliant workflow that allows advisors to focus on what matters most: serving their clients.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Looking Ahead Section */}
+      <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-8 text-center">
+            Looking Ahead: Scaling Innovation
+          </h2>
+          <div className="bg-gradient-to-r from-blue-50 to-blue-100 border border-blue-200 p-8 rounded-xl">
+            <p className="text-lg text-slate-700 leading-relaxed mb-6">
+              The successful rollout of this AI-driven documentation solution laid the groundwork for broader automation initiatives. The institution is now exploring additional applications of Honest AI's capabilities across other departments, including compliance, customer service, and risk analysis.
+            </p>
+            <p className="text-lg text-slate-700 leading-relaxed">
+              This case study underscores the potential of generative AI to transform traditional workflows and empower professionals to focus on value-added tasks. Honest AI continues to lead the charge in delivering scalable, secure, and intelligent automation solutions for forward-thinking enterprises.
+            </p>
           </div>
         </div>
       </section>
