@@ -137,11 +137,14 @@ const caseStudies = [
                   isVisible ? "animate-fade-in" : "opacity-0"
                 }`}
               >
-                <img
-                  src={study.image}
-                  alt={study.title}
-                  className="w-full h-52 object-cover"
-                />
+                <div className="w-full h-52 overflow-hidden">
+                  <img
+                    src={study.image}
+                    alt={study.title}
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    loading="lazy"
+                  />
+                </div>
                 <CardContent className="p-6 flex flex-col flex-grow">
                   <div className="flex items-center justify-between mb-3">
                     <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
