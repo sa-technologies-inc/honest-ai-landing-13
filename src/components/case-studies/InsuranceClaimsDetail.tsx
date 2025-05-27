@@ -199,7 +199,7 @@ const InsuranceClaimsDetail = ({ caseStudyId }: InsuranceClaimsDetailProps) => {
             className="absolute inset-0 bg-cover bg-center" 
             style={{ backgroundImage: `url('${caseStudy.image}')` }} 
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/90 via-slate-800/95 to-slate-900/90"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-900/95 via-slate-800/95 to-blue-900/95"></div>
         </div>
         
         <div className="relative z-10 container mx-auto px-6 py-12 min-h-[70vh] flex items-center">
@@ -300,49 +300,49 @@ const InsuranceClaimsDetail = ({ caseStudyId }: InsuranceClaimsDetailProps) => {
       {/* Overview Section */}
       <section className="py-16 bg-gradient-to-b from-slate-50 to-white">
         <div className="container mx-auto px-6 max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div className="space-y-8">
+          <div className="space-y-12">
+            <div className="text-center">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-6">
                 Project Overview
               </h2>
-              <p className="text-lg text-slate-600 leading-relaxed">
+              <p className="text-lg text-slate-600 leading-relaxed max-w-4xl mx-auto">
                 {caseStudy.overview}
               </p>
-              
-              {/* Customer Quote */}
-              <div className="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-lg">
-                <blockquote className="text-lg text-slate-700 italic leading-relaxed">
-                  "Filing a claim is a defining moment for a customer. Especially for small and mid-sized businesses, it can mean everything. We had to deliver a frictionless, fast, and transparent experience — and Honest AI helped us do exactly that."
-                </blockquote>
-              </div>
-              
-              {/* Key Results */}
-              <div className="space-y-6">
-                <h3 className="text-2xl font-bold text-slate-800">Key Achievements</h3>
-                <div className="grid gap-4">
-                  {caseStudy.keyResults.map((result, index) => (
-                    <Card key={index} className="group border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02] bg-gradient-to-r from-white to-blue-50/30">
-                      <CardContent className="p-6">
-                        <div className="flex items-start gap-4">
-                          <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-200 transition-colors">
-                            <CheckCircle className="h-6 w-6 text-blue-600" />
-                          </div>
-                          <div className="flex-1">
-                            <h4 className="text-lg font-semibold text-slate-800 mb-2">{result.text}</h4>
-                            <p className="text-sm text-slate-600">{result.description}</p>
-                          </div>
+            </div>
+            
+            {/* Customer Quote */}
+            <div className="bg-blue-50 border-l-4 border-blue-400 p-6 rounded-lg max-w-4xl mx-auto">
+              <blockquote className="text-lg text-slate-700 italic leading-relaxed">
+                "Filing a claim is a defining moment for a customer. Especially for small and mid-sized businesses, it can mean everything. We had to deliver a frictionless, fast, and transparent experience — and Honest AI helped us do exactly that."
+              </blockquote>
+            </div>
+            
+            {/* Key Results */}
+            <div className="space-y-8">
+              <h3 className="text-2xl font-bold text-slate-800 text-center">Key Achievements</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                {caseStudy.keyResults.map((result, index) => (
+                  <Card key={index} className="group border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02] bg-gradient-to-r from-white to-blue-50/30">
+                    <CardContent className="p-6">
+                      <div className="flex items-start gap-4">
+                        <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                          <CheckCircle className="h-6 w-6 text-blue-600" />
                         </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
+                        <div className="flex-1">
+                          <h4 className="text-lg font-semibold text-slate-800 mb-2">{result.text}</h4>
+                          <p className="text-sm text-slate-600">{result.description}</p>
+                        </div>
+                      </div>
+                    </CardContent>
+                  </Card>
+                ))}
               </div>
             </div>
             
             {/* Technologies */}
-            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg">
-              <h3 className="text-2xl font-bold text-slate-800 mb-6">Technologies Used</h3>
-              <div className="space-y-4">
+            <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-lg max-w-4xl mx-auto">
+              <h3 className="text-2xl font-bold text-slate-800 mb-6 text-center">Technologies Used</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {caseStudy.technologies.map((tech, index) => {
                   const IconComponent = tech.icon;
                   return (
