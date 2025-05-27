@@ -27,19 +27,13 @@ const CaseStudiesHero = () => {
           
           {/* Headline */}
           <div className={`space-y-4 ${isVisible ? 'animate-slide-up' : 'opacity-0'}`}>
-            <div className="flex items-center justify-center gap-2 mb-4">
-              <BookOpen className="h-8 w-8 text-blue-400" />
-              <span className="text-blue-400 text-lg font-medium">Case Studies</span>
-            </div>
-            
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
               Real Solutions,{" "}
               <span className="text-blue-400 glow-text">Real Results</span>
             </h1>
             
             <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium max-w-3xl mx-auto transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-              Discover how we've helped businesses transform with honest AI solutions. 
-              From concept to deployment in 4 weeks, guaranteed.
+              Discover how we've helped businesses transform with honest AI solutions.
             </p>
           </div>
           

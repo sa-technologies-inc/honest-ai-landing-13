@@ -5,8 +5,6 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, Building2, Zap, TrendingUp, Shield } from 'lucide-react';
 
 const CaseStudiesGrid = () => {
-  const [selectedCategory, setSelectedCategory] = useState('All');
-
   // Sample case studies data - you can replace this with real data
   const caseStudies = [
     {
@@ -59,12 +57,6 @@ const CaseStudiesGrid = () => {
     }
   ];
 
-  const categories = ['All', 'Automation', 'Analytics', 'Document Processing', 'Recommendations'];
-
-  const filteredCaseStudies = selectedCategory === 'All' 
-    ? caseStudies 
-    : caseStudies.filter(study => study.category === selectedCategory);
-
   const getIndustryIcon = (industry: string) => {
     switch (industry) {
       case 'Technology': return Building2;
@@ -87,29 +79,11 @@ const CaseStudiesGrid = () => {
           <p className="text-lg text-slate-600 max-w-3xl mx-auto mb-8">
             Explore how we've helped businesses across industries achieve remarkable results with our AI solutions
           </p>
-          
-          {/* Category Filter */}
-          <div className="flex flex-wrap justify-center gap-3">
-            {categories.map((category) => (
-              <Button
-                key={category}
-                variant={selectedCategory === category ? "default" : "outline"}
-                onClick={() => setSelectedCategory(category)}
-                className={`transition-all duration-300 ${
-                  selectedCategory === category 
-                    ? "bg-primary text-white" 
-                    : "hover:bg-primary/10 hover:border-primary"
-                }`}
-              >
-                {category}
-              </Button>
-            ))}
-          </div>
         </div>
 
         {/* Case Studies Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
-          {filteredCaseStudies.map((study, index) => {
+          {caseStudies.map((study, index) => {
             const IndustryIcon = getIndustryIcon(study.industry);
             
             return (
