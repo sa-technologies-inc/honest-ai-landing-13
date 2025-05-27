@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -174,7 +173,7 @@ const Contact = () => {
                   <span className="text-sm">LinkedIn</span>
                 </a>
                 <a 
-                  href="https://www.instagram.com/honestaicompany/" 
+                  href="https://www.instagram.com/honestai.us/profilecard/?igsh=OGV4eTQ0YnBkN201" 
                   target="_blank" 
                   rel="noopener noreferrer" 
                   className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
