@@ -125,6 +125,7 @@ const Footer = () => {
               <h3 className="font-semibold mb-4 text-white">Resources</h3>
               <ul className="space-y-2">
                 <li><a href="/blogs" onClick={(e) => handlePageHeroLink(e, "/blogs", "blogs-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</a></li>
+                <li><Link to="/case-studies" className="text-gray-300 hover:text-primary transition-colors hover-underline">Case Studies</Link></li>
               </ul>
               
               {/* Partner Program as a separate heading */}

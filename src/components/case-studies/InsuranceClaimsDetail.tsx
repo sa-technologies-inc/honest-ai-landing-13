@@ -567,7 +567,7 @@ const InsuranceClaimsDetail = ({ caseStudyId }: InsuranceClaimsDetailProps) => {
             <a href="https://outlook.office.com/bookwithme/user/ca9c5873b47d432993c5ec2306eef937%40satechglobal.us?anonymous" target="_blank" rel="noopener noreferrer">
               <Button size="lg" className="bg-white text-blue-900 hover:bg-blue-50 px-8 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-xl">
                 <ExternalLink className="h-5 w-5 mr-2" />
-                Schedule a Consultation
+                Get in Touch
               </Button>
             </a>
             <Link to="/case-studies">
