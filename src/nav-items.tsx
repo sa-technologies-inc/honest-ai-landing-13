@@ -13,6 +13,7 @@ import CaseStudyDetail from "./pages/CaseStudyDetail";
 import InsuranceClaimsDetail from "./pages/InsuranceClaimsDetail";
 import VirtualAssistantDetail from "./pages/VirtualAssistantDetail";
 import ManufacturingDataDetail from "./pages/ManufacturingDataDetail";
+import RetailMLOpsDetail from "./pages/RetailMLOpsDetail";
 
 export const navItems = [
   {
@@ -87,5 +88,10 @@ export const navItems = [
     title: "Manufacturing Data Detail",
     to: "/case-studies/manufacturing-data-integration",
     page: <ManufacturingDataDetail />,
+  },
+  {
+    title: "Retail MLOps Detail",
+    to: "/case-studies/retail-mlops-platform",
+    page: <RetailMLOpsDetail />,
   },
 ];

@@ -1,184 +1,142 @@
-
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Clock } from 'lucide-react';
+import { BookOpen, FileText, Code, Rocket, BrainCircuit, ShoppingBag } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const CaseStudiesGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeFilter, setActiveFilter] = useState('All');
 
   useEffect(() => {
     setIsVisible(true);
   }, []);
 
-  const industries = [
-    'All',
-    'Financial Services',
-    'Manufacturing',
-    'Retail'
-  ];
+const caseStudies = [
+  // Financial services case studies
+  {
+    id: "financial-advisory-gen-ai",
+    title: "Transforming Financial Advisory Workflows",
+    excerpt: "Automating documentation with generative AI to improve efficiency and compliance.",
+    image: "/lovable-uploads/5343d4e5-77a6-4c6b-8c60-8b57bb199345.png",
+    category: "financial services",
+    readTime: "7 min read",
+    tags: ["Financial Services", "GenAI", "Automation"],
+    link: "/case-studies/financial-advisory-gen-ai"
+  },
 
-  const caseStudies = [
-    {
-      id: 'financial-advisory-gen-ai',
-      title: 'Transforming Financial Advisory Workflows with Gen AI',
-      industry: 'Financial Services',
-      excerpt: 'How we helped a prominent financial institution automate documentation processes and reduce processing time by 90%.',
-      image: '/lovable-uploads/photo-1581091226825-a6a2a5aee158',
-      metrics: [
-        { label: 'Time Saved', value: '90%' },
-        { label: 'Accuracy Rate', value: '99.9%' },
-        { label: 'ROI Increase', value: '300%' }
-      ],
-      tags: ['AI Automation', 'Document Processing', 'Financial Services'],
-      readTime: '8 min read',
-      path: '/case-studies/financial-advisory-gen-ai'
-    },
-    {
-      id: 'insurance-claims-automation',
-      title: 'Can AI Eliminate Manual Processing for Insurance Claims?',
-      industry: 'Financial Services',
-      excerpt: 'Revolutionizing insurance claims processing with AI-powered document verification and real-time automation.',
-      image: '/lovable-uploads/photo-1518770660439-4636190af475',
-      metrics: [
-        { label: 'Processing Speed', value: 'Real-time' },
-        { label: 'Extraction Accuracy', value: '95%+' },
-        { label: 'Cost Reduction', value: '50%' }
-      ],
-      tags: ['Claims Processing', 'Document AI', 'Insurance'],
-      readTime: '7 min read',
-      path: '/case-studies/insurance-claims-automation'
-    },
-    {
-      id: 'virtual-assistant-banking',
-      title: 'Transforming Customer Engagement with a Virtual Assistant',
-      industry: 'Financial Services',
-      excerpt: 'Building an AI-powered virtual assistant that achieved 98% accuracy, handled 1.4M+ queries annually and slashed costs by half.',
-      image: '/lovable-uploads/photo-1486312338219-ce68d2c6f44d',
-      metrics: [
-        { label: 'Answer Accuracy', value: '98%' },
-        { label: 'Annual Queries', value: '1.4M+' },
-        { label: 'Cost Savings', value: '50%' }
-      ],
-      tags: ['Conversational AI', 'Virtual Assistant', 'Banking'],
-      readTime: '6 min read',
-      path: '/case-studies/virtual-assistant-banking'
-    },
-    {
-      id: 'manufacturing-data-integration',
-      title: 'Bridging IT and OT Data in Manufacturing with AI-Powered Integration',
-      industry: 'Manufacturing',
-      excerpt: 'Enabling unified visibility across factory and enterprise by integrating operational technology with information systems.',
-      image: '/lovable-uploads/photo-1531297484001-80022131f5a1',
-      metrics: [
-        { label: 'System Integration', value: '100%' },
-        { label: 'Real-time Processing', value: '24/7' },
-        { label: 'Efficiency Gain', value: '35%' }
-      ],
-      tags: ['Data Integration', 'Manufacturing', 'Predictive Analytics'],
-      readTime: '9 min read',
-      path: '/case-studies/manufacturing-data-integration'
-    }
-  ];
+  // Healthcare case studies
+  {
+    id: "insurance-claims-automation",
+    title: "AI-Powered Insurance Claims Processing",
+    excerpt: "Transforming claims processing with intelligent automation and fraud detection capabilities.",
+    image: "/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png",
+    category: "healthcare",
+    readTime: "8 min read",
+    tags: ["Healthcare", "Automation", "AI"],
+    link: "/case-studies/insurance-claims-automation"
+  },
+  {
+    id: "virtual-assistant-banking",
+    title: "Intelligent Virtual Assistant for Banking",
+    excerpt: "Enhancing customer service with AI-powered conversational banking solutions.",
+    image: "/lovable-uploads/bd18c473-dde7-48f7-9b31-f75003748341.png",
+    category: "healthcare",
+    readTime: "6 min read",
+    tags: ["Banking", "Virtual Assistant", "AI"],
+    link: "/case-studies/virtual-assistant-banking"
+  },
 
-  const filteredCaseStudies = activeFilter === 'All' 
-    ? caseStudies 
-    : caseStudies.filter(study => study.industry === activeFilter);
+  // Manufacturing case studies  
+  {
+    id: "manufacturing-data-integration",
+    title: "Bridging IT and OT Data in Manufacturing",
+    excerpt: "Enabling unified visibility across the factory and enterprise with AI-powered integration.",
+    image: "/lovable-uploads/360c0bac-caee-4412-bdaa-dd3471804225.png",
+    category: "manufacturing",
+    readTime: "10 min read",
+    tags: ["Manufacturing", "Data Integration", "IoT"],
+    link: "/case-studies/manufacturing-data-integration"
+  },
+
+  // Retail case studies
+  {
+    id: "retail-mlops-platform",
+    title: "Building a Scalable, Modular MLOps Platform",
+    excerpt: "Empowering teams with a flexible, high-impact AI deployment platform for consumer innovation.",
+    image: "/lovable-uploads/ce793cea-f337-4bde-a52f-4b648eac0ef7.png",
+    category: "retail",
+    readTime: "12 min read",
+    tags: ["Retail", "MLOps", "Platform", "AI"],
+    link: "/case-studies/retail-mlops-platform"
+  }
+];
+
+  const categoryIcons: { [key: string]: any } = {
+    "financial services": FileText,
+    healthcare: BookOpen,
+    manufacturing: Code,
+    retail: ShoppingBag,
+  };
 
   return (
     <section className="py-20 bg-white">
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
             Explore Our Case Studies
           </h2>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Discover how we've helped businesses transform with honest AI solutions that deliver real, measurable results.
+          <p className="text-gray-600 text-lg">
+            Learn how we've helped companies across various industries achieve
+            their goals with AI-powered solutions.
           </p>
         </div>
 
-        {/* Industry Filter Tags */}
-        <div className="flex flex-wrap justify-center gap-4 mb-12">
-          {industries.map((industry) => (
-            <button
-              key={industry}
-              onClick={() => setActiveFilter(industry)}
-              className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${
-                activeFilter === industry
-                  ? 'bg-blue-600 text-white shadow-lg'
-                  : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-              }`}
-            >
-              {industry}
-            </button>
-          ))}
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {filteredCaseStudies.map((study, index) => (
-            <Card 
-              key={study.id} 
-              className={`group relative overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-[1.02] flex flex-col ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}
-              style={{ animationDelay: `${index * 150}ms` }}
-            >
-              {/* Image Section */}
-              <div className="relative h-48 overflow-hidden">
-                <div
-                  className="absolute inset-0 bg-cover bg-center transform scale-100 transition-transform duration-700 group-hover:scale-110"
-                  style={{ backgroundImage: `url('${study.image}')` }}
-                ></div>
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent"></div>
-                
-                {/* Industry Badge */}
-                <div className="absolute top-4 left-4">
-                  <Badge className="bg-blue-600 text-white border-0 hover:bg-blue-700 transition-colors">
-                    {study.industry}
-                  </Badge>
-                </div>
-                
-                {/* Read Time */}
-                <div className="absolute bottom-4 right-4 text-white/90 text-sm flex items-center">
-                  <Clock className="h-4 w-4 mr-1" />
-                  {study.readTime}
-                </div>
-              </div>
-              
-              <CardContent className="p-6 flex-1 flex flex-col">
-                {/* Title */}
-                <h3 className="text-xl font-bold text-slate-800 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
-                  {study.title}
-                </h3>
-                
-                {/* Excerpt */}
-                <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3 flex-1">
-                  {study.excerpt}
-                </p>
-                
-                {/* Metrics */}
-                <div className="grid grid-cols-3 gap-4 mb-6">
-                  {study.metrics.map((metric, index) => (
-                    <div key={index} className="text-center">
-                      <div className="text-lg font-bold text-blue-600">{metric.value}</div>
-                      <div className="text-xs text-slate-500 leading-tight">{metric.label}</div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* CTA - Fixed positioning */}
-                <div className="mt-auto">
-                  <Link 
-                    to={study.path}
-                    className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors group/link"
-                  >
-                    Read Case Study
-                    <ArrowRight className="h-4 w-4 ml-1 group-hover/link:translate-x-1 transition-transform" />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {caseStudies.map((study) => {
+            const IconComponent = categoryIcons[study.category] || BrainCircuit;
+            return (
+              <Card
+                key={study.id}
+                className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 ${
+                  isVisible ? "animate-fade-in" : "opacity-0"
+                }`}
+              >
+                <img
+                  src={study.image}
+                  alt={study.title}
+                  className="w-full h-52 object-cover"
+                />
+                <CardContent className="p-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
+                      <IconComponent className="h-4 w-4 mr-1" />
+                      {study.category}
+                    </Badge>
+                    <span className="text-gray-500 text-sm">{study.readTime}</span>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                    {study.title}
+                  </h3>
+                  <p className="text-gray-600 mb-4">{study.excerpt}</p>
+                  <div className="flex flex-wrap gap-2">
+                    {study.tags.map((tag) => (
+                      <Badge
+                        key={tag}
+                        className="bg-gray-100 text-gray-700 border-0 rounded-full px-2 py-0.5 text-xs font-medium"
+                      >
+                        {tag}
+                      </Badge>
+                    ))}
+                  </div>
+                  <Link to={study.link}>
+                    <span className="inline-block mt-4 text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
+                      Read More &rarr;
+                    </span>
                   </Link>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </div>
     </section>
