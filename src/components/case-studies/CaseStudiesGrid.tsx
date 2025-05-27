@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Building2, Zap, TrendingUp, Shield } from 'lucide-react';
+import { ArrowRight, Building2, Zap, TrendingUp, Shield, FileText } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CaseStudiesGrid = () => {
@@ -21,7 +21,19 @@ const CaseStudiesGrid = () => {
       technologies: ["Generative AI", "Long-context Multimodal AI", "Speaker Diarization"]
     },
     {
-      id: 2,
+      id: "insurance-claims-automation",
+      title: "Can AI Eliminate Manual Processing for Insurance Claims?",
+      client: "Forward-Thinking Insurance Technology Provider",
+      industry: "Insurance Technology",
+      category: "Automation",
+      image: "/lovable-uploads/468840ba-1c25-4bd8-832b-4668dbd5e533.png",
+      description: "Revolutionized insurance claims processing with AI-powered document verification, achieving near real-time processing and 95%+ extraction accuracy.",
+      results: ["Near real-time processing", "95%+ extraction accuracy", "90% error reduction"],
+      timeline: "4 weeks",
+      technologies: ["Smart Document Classification", "Context-Aware Data Extraction", "Generative AI"]
+    },
+    {
+      id: 3,
       title: "AI-Powered Customer Service Automation",
       client: "TechCorp Solutions",
       industry: "Technology",
@@ -31,18 +43,6 @@ const CaseStudiesGrid = () => {
       results: ["80% faster response time", "95% customer satisfaction", "60% cost reduction"],
       timeline: "3 weeks",
       technologies: ["Natural Language Processing", "Machine Learning", "API Integration"]
-    },
-    {
-      id: 3,
-      title: "Predictive Analytics for Supply Chain",
-      client: "GlobalManufacturing Inc.",
-      industry: "Manufacturing",
-      category: "Analytics",
-      image: "/lovable-uploads/468840ba-1c25-4bd8-832b-4668dbd5e533.png",
-      description: "Implemented predictive models that reduced inventory costs by 35% and improved delivery accuracy by 90%.",
-      results: ["35% inventory cost reduction", "90% delivery accuracy", "50% waste reduction"],
-      timeline: "4 weeks",
-      technologies: ["Predictive Modeling", "Data Analytics", "Real-time Processing"]
     },
     {
       id: 4,
@@ -63,6 +63,7 @@ const CaseStudiesGrid = () => {
       case 'Technology': return Building2;
       case 'Manufacturing': return Zap;
       case 'Financial Services': return Shield;
+      case 'Insurance Technology': return FileText;
       case 'Retail': return TrendingUp;
       default: return Building2;
     }
