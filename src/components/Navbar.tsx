@@ -91,6 +91,18 @@ const Navbar = () => {
                           </p>
                         </Link>
                       </li>
+                      <li className="row-span-1">
+                        <Link 
+                          to="/case-studies" 
+                          onClick={() => handleNavigation('/case-studies', 'case-studies-hero')}
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                        >
+                          <div className="text-sm font-medium leading-none">Case Studies</div>
+                          <p className="line-clamp-2 text-xs text-muted-foreground">
+                            Explore our successful AI implementations
+                          </p>
+                        </Link>
+                      </li>
                     </ul>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
@@ -141,6 +153,12 @@ const Navbar = () => {
               onClick={() => handleNavigation('/blogs', 'blogs-hero')}
             >
               Blogs
+            </button>
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleNavigation('/case-studies', 'case-studies-hero')}
+            >
+              Case Studies
             </button>
             
             {/* Client Login Link for Mobile */}
