@@ -1,8 +1,9 @@
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, Clock, TrendingUp } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 
 const CaseStudiesGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -60,63 +61,75 @@ const CaseStudiesGrid = () => {
   ];
 
   return (
-    <section className="py-12 bg-white">
+    <section className="py-20 bg-white">
       <div className="container mx-auto px-6">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">
             Explore Our Case Studies
           </h2>
-          <p className="text-lg text-slate-600">
-            Discover how we've helped businesses transform with honest AI solutions.
+          <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+            Discover how we've helped businesses transform with honest AI solutions that deliver real, measurable results.
           </p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {caseStudies.map((study) => (
-            <Card key={study.id} className={`group relative overflow-hidden bg-white border border-slate-200 rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 transform hover:scale-[1.02] ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
-              {/* Image Overlay */}
-              <div className="relative overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+          {caseStudies.map((study, index) => (
+            <Card 
+              key={study.id} 
+              className={`group relative overflow-hidden bg-white border border-slate-200 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:scale-[1.02] ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}
+              style={{ animationDelay: `${index * 150}ms` }}
+            >
+              {/* Image Section */}
+              <div className="relative h-48 overflow-hidden">
                 <div
-                  className="absolute inset-0 bg-cover bg-center transform scale-100 transition-transform duration-500 group-hover:scale-110"
+                  className="absolute inset-0 bg-cover bg-center transform scale-100 transition-transform duration-700 group-hover:scale-110"
                   style={{ backgroundImage: `url('${study.image}')` }}
                 ></div>
-                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-slate-800/50 to-slate-900/80"></div>
-              </div>
-              
-              <CardContent className="relative p-6 flex flex-col h-full">
-                {/* Meta Info */}
-                <div className="mb-4">
-                  <Badge className="bg-blue-500/20 text-blue-200 border-blue-400/30 hover:bg-blue-500/30 transition-colors cursor-pointer">
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/40 to-transparent"></div>
+                
+                {/* Industry Badge */}
+                <div className="absolute top-4 left-4">
+                  <Badge className="bg-blue-600 text-white border-0 hover:bg-blue-700 transition-colors">
                     {study.industry}
                   </Badge>
                 </div>
                 
-                {/* Title and Excerpt */}
-                <h3 className="text-xl font-semibold text-white mb-2 mt-auto">
+                {/* Read Time */}
+                <div className="absolute bottom-4 right-4 text-white/90 text-sm flex items-center">
+                  <Clock className="h-4 w-4 mr-1" />
+                  {study.readTime}
+                </div>
+              </div>
+              
+              <CardContent className="p-6">
+                {/* Title */}
+                <h3 className="text-xl font-bold text-slate-800 mb-3 line-clamp-2 group-hover:text-blue-600 transition-colors">
                   {study.title}
                 </h3>
-                <p className="text-sm text-slate-300 leading-relaxed mb-4">
+                
+                {/* Excerpt */}
+                <p className="text-slate-600 text-sm leading-relaxed mb-6 line-clamp-3">
                   {study.excerpt}
                 </p>
                 
                 {/* Metrics */}
-                <div className="grid grid-cols-3 gap-2 mb-4">
+                <div className="grid grid-cols-3 gap-4 mb-6">
                   {study.metrics.map((metric, index) => (
                     <div key={index} className="text-center">
-                      <div className="text-lg font-bold text-blue-300">{metric.value}</div>
-                      <div className="text-xs text-slate-400">{metric.label}</div>
+                      <div className="text-lg font-bold text-blue-600">{metric.value}</div>
+                      <div className="text-xs text-slate-500 leading-tight">{metric.label}</div>
                     </div>
                   ))}
                 </div>
 
-                {/* Read Time and CTA */}
-                <div className="flex items-center justify-between mt-auto">
-                  <div className="text-xs text-slate-400">
-                    <Clock className="inline-block h-3 w-3 mr-1 align-middle" />
-                    {study.readTime}
-                  </div>
-                  <Link to={study.path}>
-                    <ArrowRight className="h-4 w-4 text-blue-300 group-hover:text-blue-400 transition-colors duration-300" />
+                {/* CTA */}
+                <div className="flex items-center justify-between">
+                  <Link 
+                    to={study.path}
+                    className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium text-sm transition-colors group/link"
+                  >
+                    Read Case Study
+                    <ArrowRight className="h-4 w-4 ml-1 group-hover/link:translate-x-1 transition-transform" />
                   </Link>
                 </div>
               </CardContent>
