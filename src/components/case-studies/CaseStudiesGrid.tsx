@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -23,14 +24,12 @@ const caseStudies = [
     tags: ["Financial Services", "GenAI", "Automation"],
     link: "/case-studies/financial-advisory-gen-ai"
   },
-
-  // Healthcare case studies
   {
     id: "insurance-claims-automation",
     title: "AI-Powered Insurance Claims Processing",
     excerpt: "Transforming claims processing with intelligent automation and fraud detection capabilities.",
     image: "/lovable-uploads/88a1c993-cbae-4e22-b941-171e8c2bbbb2.png",
-    category: "healthcare",
+    category: "financial services",
     readTime: "8 min read",
     tags: ["Healthcare", "Automation", "AI"],
     link: "/case-studies/insurance-claims-automation"
@@ -40,7 +39,7 @@ const caseStudies = [
     title: "Intelligent Virtual Assistant for Banking",
     excerpt: "Enhancing customer service with AI-powered conversational banking solutions.",
     image: "/lovable-uploads/bd18c473-dde7-48f7-9b31-f75003748341.png",
-    category: "healthcare",
+    category: "financial services",
     readTime: "6 min read",
     tags: ["Banking", "Virtual Assistant", "AI"],
     link: "/case-studies/virtual-assistant-banking"
@@ -73,10 +72,24 @@ const caseStudies = [
 
   const categoryIcons: { [key: string]: any } = {
     "financial services": FileText,
-    healthcare: BookOpen,
     manufacturing: Code,
     retail: ShoppingBag,
   };
+
+  const industryNames: { [key: string]: string } = {
+    "financial services": "Financial Services",
+    manufacturing: "Manufacturing", 
+    retail: "Retail"
+  };
+
+  // Group case studies by category
+  const groupedCaseStudies = caseStudies.reduce((acc, study) => {
+    if (!acc[study.category]) {
+      acc[study.category] = [];
+    }
+    acc[study.category].push(study);
+    return acc;
+  }, {} as { [key: string]: typeof caseStudies });
 
   return (
     <section className="py-20 bg-white">
@@ -91,53 +104,64 @@ const caseStudies = [
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {caseStudies.map((study) => {
-            const IconComponent = categoryIcons[study.category] || BrainCircuit;
-            return (
-              <Card
-                key={study.id}
-                className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 ${
-                  isVisible ? "animate-fade-in" : "opacity-0"
-                }`}
-              >
-                <img
-                  src={study.image}
-                  alt={study.title}
-                  className="w-full h-52 object-cover"
-                />
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
-                      <IconComponent className="h-4 w-4 mr-1" />
-                      {study.category}
-                    </Badge>
-                    <span className="text-gray-500 text-sm">{study.readTime}</span>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                    {study.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4">{study.excerpt}</p>
-                  <div className="flex flex-wrap gap-2">
-                    {study.tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        className="bg-gray-100 text-gray-700 border-0 rounded-full px-2 py-0.5 text-xs font-medium"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                  <Link to={study.link}>
-                    <span className="inline-block mt-4 text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
-                      Read More &rarr;
-                    </span>
-                  </Link>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
+        {Object.entries(groupedCaseStudies).map(([category, studies]) => {
+          const IconComponent = categoryIcons[category] || BrainCircuit;
+          return (
+            <div key={category} className="mb-16 last:mb-0">
+              <div className="flex items-center mb-8">
+                <IconComponent className="h-6 w-6 mr-3 text-primary" />
+                <h3 className="text-2xl font-bold text-gray-800">
+                  {industryNames[category] || category}
+                </h3>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {studies.map((study) => (
+                  <Card
+                    key={study.id}
+                    className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 h-full flex flex-col ${
+                      isVisible ? "animate-fade-in" : "opacity-0"
+                    }`}
+                  >
+                    <img
+                      src={study.image}
+                      alt={study.title}
+                      className="w-full h-52 object-cover"
+                    />
+                    <CardContent className="p-6 flex-1 flex flex-col">
+                      <div className="flex items-center justify-between mb-3">
+                        <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
+                          <IconComponent className="h-4 w-4 mr-1" />
+                          {industryNames[study.category]}
+                        </Badge>
+                        <span className="text-gray-500 text-sm">{study.readTime}</span>
+                      </div>
+                      <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                        {study.title}
+                      </h3>
+                      <p className="text-gray-600 mb-4 flex-1">{study.excerpt}</p>
+                      <div className="flex flex-wrap gap-2 mb-4">
+                        {study.tags.map((tag) => (
+                          <Badge
+                            key={tag}
+                            className="bg-gray-100 text-gray-700 border-0 rounded-full px-2 py-0.5 text-xs font-medium"
+                          >
+                            {tag}
+                          </Badge>
+                        ))}
+                      </div>
+                      <Link to={study.link} className="mt-auto">
+                        <span className="inline-block text-blue-500 hover:text-blue-700 font-medium transition-colors duration-200">
+                          Read More &rarr;
+                        </span>
+                      </Link>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

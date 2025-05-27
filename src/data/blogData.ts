@@ -6,7 +6,7 @@ export const blogPosts = {
     date: 'April 25, 2025',
     readTime: '5 min read',
     category: 'AI Development',
-    image: '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png',
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=600',
     content: [
       {
         type: "heading",
@@ -297,7 +297,7 @@ export const blogPosts = {
     date: 'April 28, 2025',
     readTime: '6 min read',
     category: 'AI Consulting',
-    image: '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png',
+    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&h=600',
     content: [
       {
         type: "heading",
@@ -473,7 +473,7 @@ export const blogPosts = {
     date: 'May 5, 2025',
     readTime: '8 min read',
     category: 'AI Development',
-    image: 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&h=600',
+    image: 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1200&h=600',
     content: [
       {
         type: "heading",
