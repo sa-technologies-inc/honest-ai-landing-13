@@ -95,46 +95,46 @@ const Login = () => {
         <Navbar />
       </div>
 
-      {/* Mobile Navigation Header - Only visible on mobile */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-[#051836] px-4 py-3">
+      {/* Mobile Navigation Header - Only visible on mobile with white background */}
+      <div className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200 px-4 py-3 shadow-sm">
         <div className="flex items-center justify-between">
-          <Link to="/" className="text-2xl font-display font-bold tracking-tighter text-white">
+          <Link to="/" className="text-2xl font-display font-bold tracking-tighter text-gray-900">
             honest<span className="text-primary">AI</span>
           </Link>
           
           <button 
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="text-white hover:text-primary transition-colors"
+            className="text-gray-900 hover:text-primary transition-colors"
           >
             {isMobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu Overlay - Only visible when menu is open */}
+      {/* Mobile Menu Overlay - Only visible when menu is open with white background */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-16 z-40 bg-[#051836]/95 backdrop-blur-md">
+        <div className="md:hidden fixed inset-0 top-16 z-40 bg-white">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
             <button 
-              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              className="text-lg font-medium hover:text-primary transition-colors text-gray-900" 
               onClick={() => handleMobileNavigation('/')}
             >
               Home
             </button>
             <button 
-              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              className="text-lg font-medium hover:text-primary transition-colors text-gray-900" 
               onClick={() => handleMobileNavigation('/partnerships')}
             >
               Partner Program
             </button>
             <button 
-              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              className="text-lg font-medium hover:text-primary transition-colors text-gray-900" 
               onClick={() => handleMobileNavigation('/blogs')}
             >
               Blogs
             </button>
             <button 
-              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              className="text-lg font-medium hover:text-primary transition-colors text-gray-900" 
               onClick={() => handleMobileNavigation('/case-studies')}
             >
               Case Studies
