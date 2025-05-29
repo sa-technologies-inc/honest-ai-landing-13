@@ -680,7 +680,7 @@ export const blogPosts = {
     date: 'May 10, 2025',
     readTime: '7 min read',
     category: 'Generative AI',
-    image: 'https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?auto=format&fit=crop&w=600&h=400',
+    image: '/lovable-uploads/9aef7f37-5a8c-4ef9-9c96-e8636a92df99.png',
     content: [
       {
         type: "paragraph",
@@ -828,7 +828,7 @@ export const blogPosts = {
     date: 'May 12, 2025',
     readTime: '6 min read',
     category: 'AI Chatbots',
-    image: 'https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=600&h=400',
+    image: '/lovable-uploads/2569c63e-065f-443c-a557-d3c098bac8a0.png',
     content: [
       {
         type: "paragraph",
@@ -966,7 +966,7 @@ export const blogPosts = {
     date: 'May 15, 2025',
     readTime: '8 min read',
     category: 'Document AI',
-    image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=600&h=400',
+    image: '/lovable-uploads/0286b032-5574-449a-b5d5-d5087d254926.png',
     content: [
       {
         type: "paragraph",
