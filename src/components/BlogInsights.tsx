@@ -6,11 +6,11 @@ import { Card, CardContent } from '@/components/ui/card';
 import { blogPosts } from '@/data/blogData';
 
 const BlogInsights = () => {
-  // Select 3 blog posts to display
+  // Select 4 blog posts to display (updated from 3 to 4)
   const featuredPosts = Object.entries(blogPosts).map(([slug, post]) => ({
     slug,
     ...post,
-  })).slice(0, 3);
+  })).slice(0, 4);
 
   return (
     <section id="blog-insights" className="py-20 bg-slate-50">
@@ -27,7 +27,7 @@ const BlogInsights = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {featuredPosts.map((post, index) => (
             <motion.div
               key={post.slug}
