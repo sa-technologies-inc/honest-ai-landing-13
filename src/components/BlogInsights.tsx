@@ -6,11 +6,11 @@ import { Card, CardContent } from '@/components/ui/card';
 import { blogPosts } from '@/data/blogData';
 
 const BlogInsights = () => {
-  // Select 6 blog posts to display (updated from 5 to 6)
+  // Select all blog posts to display
   const featuredPosts = Object.entries(blogPosts).map(([slug, post]) => ({
     slug,
     ...post,
-  })).slice(0, 6);
+  }));
 
   return (
     <section id="blog-insights" className="py-20 bg-slate-50">
@@ -38,11 +38,16 @@ const BlogInsights = () => {
             >
               <Link to={`/blogs/${post.slug}`} className="block h-full">
                 <Card className="overflow-hidden h-full hover:shadow-lg transition-shadow duration-300">
-                  <div className="aspect-w-16 aspect-h-9 w-full">
+                  <div className="relative w-full h-48 bg-gray-100">
                     <img 
                       src={post.image} 
                       alt={post.title}
-                      className="w-full h-48 object-cover"
+                      className="w-full h-full object-cover"
+                      onLoad={() => console.log(`Image loaded for ${post.slug}: ${post.image}`)}
+                      onError={(e) => {
+                        console.error(`Image failed to load for ${post.slug}: ${post.image}`);
+                        e.currentTarget.src = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&h=400';
+                      }}
                     />
                     <div className="absolute top-4 right-4 bg-blue-600 text-white py-1 px-3 rounded-md text-xs font-medium">
                       {post.category}

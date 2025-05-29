@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -27,21 +28,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
     setRetryCount(0);
   }, [post.slug]);
   
-  // Use specific images for each blog post with consistent paths
-  const getImageUrl = () => {
-    if (post.slug === 'choosing-right-ai-consulting-services') {
-      return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
-    } else if (post.slug === 'hiring-ai-agent-development-company') {
-      // Using a reliable Unsplash image for the problematic post
-      return 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&h=400';
-    } else if (post.slug === 'custom-ai-solutions-4-week-mvp') {
-      return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
-    }
-    // Fallback image for safety
-    return 'https://placehold.co/600x400?text=HonestAI+Blog';
-  };
-  
-  const imageUrl = getImageUrl();
+  const imageUrl = post.image;
   
   // Handle retry loading
   const handleRetry = () => {
@@ -59,7 +46,7 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
   return (
     <Link to={`/blogs/${post.slug}`} className="group">
       <div className="overflow-hidden rounded-lg border border-border hover:border-primary/40 transition-all duration-300 bg-card shadow-sm hover:shadow-md h-full flex flex-col">
-        <div className="relative h-48 overflow-hidden">
+        <div className="relative h-48 overflow-hidden bg-gray-100">
           {/* Loading Skeleton */}
           {!imageLoaded && !imageError && (
             <Skeleton className="absolute inset-0" />
@@ -90,12 +77,17 @@ const BlogCard = ({ post }: { post: typeof blogPostsArray[0] }) => {
             alt={post.title} 
             className={`object-cover w-full h-full transition-transform duration-300 group-hover:scale-105 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
             onLoad={() => {
-              console.log(`Image loaded successfully for card: ${post.slug}`);
+              console.log(`Card image loaded successfully for: ${post.slug}: ${imageUrl}`);
               setImageLoaded(true);
             }}
             onError={(e) => {
-              console.error(`Image failed to load for card: ${post.slug} - Path: ${imageUrl}`);
-              setImageError(true);
+              console.error(`Card image failed to load for: ${post.slug} - Path: ${imageUrl}`);
+              // Try fallback image
+              if (!imageUrl.includes('unsplash')) {
+                e.currentTarget.src = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=600&h=400';
+              } else {
+                setImageError(true);
+              }
             }}
           />
           <span className="absolute top-3 right-3 bg-primary/90 text-white px-2 py-1 text-xs font-medium rounded">

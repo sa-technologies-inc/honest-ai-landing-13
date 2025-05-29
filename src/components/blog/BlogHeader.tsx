@@ -27,21 +27,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
     setRetryCount(0);
   }, [image]);
   
-  // Get the correct image URL based on the blog post
-  const getImageUrl = () => {
-    // Fixed reliable images from Unsplash
-    if (slug === 'hiring-ai-agent-development-company') {
-      return 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&h=600';
-    } else if (slug === 'choosing-right-ai-consulting-services') {
-      return '/lovable-uploads/ce582cec-fec5-4e96-8206-62af0e9534c7.png';
-    } else if (slug === 'custom-ai-solutions-4-week-mvp') {
-      return '/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png';
-    }
-    // Fallback image if somehow the specific paths don't match
-    return image || 'https://placehold.co/1200x600?text=HonestAI+Blog';
-  };
-  
-  const imageUrl = getImageUrl();
+  const imageUrl = image;
   
   // Handle retry loading
   const handleRetry = () => {
@@ -110,12 +96,17 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
           alt={title} 
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
-            console.log(`Image loaded successfully for ${slug}!`);
+            console.log(`Header image loaded successfully for ${slug}: ${imageUrl}`);
             setImageLoaded(true);
           }}
           onError={(e) => {
-            console.error(`Image failed to load for ${slug}: ${imageUrl}`);
-            setImageError(true);
+            console.error(`Header image failed to load for ${slug}: ${imageUrl}`);
+            // Try fallback image
+            if (!imageUrl.includes('unsplash')) {
+              e.currentTarget.src = 'https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&h=600';
+            } else {
+              setImageError(true);
+            }
           }}
         />
       </div>
