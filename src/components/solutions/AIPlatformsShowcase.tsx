@@ -102,7 +102,7 @@ const AIPlatformsShowcase = () => {
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12 md:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-white">
-            AI-Enabled <span className="text-primary">Platforms</span> in Action
+            <span className="text-primary">AI-Enabled</span> Platforms in Action
           </h2>
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
             See how our custom AI solutions transform operations across industries with real-time insights and intelligent automation.

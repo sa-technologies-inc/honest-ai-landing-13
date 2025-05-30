@@ -121,6 +121,7 @@ const Footer = () => {
                 <li><a href="#" onClick={(e) => handleSectionLink(e, "process")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Our Method</a></li>
                 <li><a href="#" onClick={(e) => handleSectionLink(e, "ceo-corner")} className="text-gray-300 hover:text-primary transition-colors hover-underline">CEO Corner</a></li>
                 <li><a href="#" onClick={(e) => handleSectionLink(e, "testimonials")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Client Feedback</a></li>
+                <li><a href="#" onClick={(e) => handlePageHeroLink(e, "/solutions", "solutions-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Our Solutions</a></li>
                 <li><Link to="/contact" className="text-gray-300 hover:text-primary transition-colors hover-underline">Contact Us</Link></li>
                 <li><Link to="/login" className="text-gray-300 hover:text-primary transition-colors hover-underline">Client Login</Link></li>
               </ul>

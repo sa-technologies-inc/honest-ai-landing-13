@@ -1,7 +1,15 @@
 
-import { Building2, Users, HeadphonesIcon, Briefcase, Shield } from 'lucide-react';
+import { Building2, Users, HeadphonesIcon, Briefcase, Shield, ArrowRight } from 'lucide-react';
+import { Button } from "@/components/ui/button";
+import { useNavigate } from 'react-router-dom';
 
 const WhereWeDeliver = () => {
+  const navigate = useNavigate();
+
+  const handleGetInTouch = () => {
+    navigate('/contact');
+  };
+
   const impacts = [
     {
       icon: Building2,
@@ -64,6 +72,18 @@ const WhereWeDeliver = () => {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Get in Touch CTA */}
+        <div className="text-center mt-12 md:mt-16">
+          <Button 
+            onClick={handleGetInTouch}
+            size="lg" 
+            className="bg-primary hover:bg-primary/90 text-white rounded-full px-8"
+          >
+            Get in Touch
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
         </div>
       </div>
     </section>

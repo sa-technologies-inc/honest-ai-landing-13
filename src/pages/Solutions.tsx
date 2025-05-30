@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { ArrowRight } from 'lucide-react';
@@ -18,11 +18,20 @@ const Solutions = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isMobile = useIsMobile();
   const location = useLocation();
+  const navigate = useNavigate();
   
   useEffect(() => {
     // Always scroll to top when the solutions page is loaded
     window.scrollTo(0, 0);
   }, [location]);
+
+  const handleTalkToExpert = () => {
+    window.open('https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/', '_blank');
+  };
+
+  const handleExploreUseCases = () => {
+    navigate('/case-studies');
+  };
   
   return (
     <main className="min-h-screen bg-background" id="solutions-hero">
@@ -57,11 +66,20 @@ const Solutions = () => {
               Let's discuss how our AI agents can transform your workflows and deliver measurable results.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="rounded-full px-8">
+              <Button 
+                onClick={handleTalkToExpert}
+                size="lg" 
+                className="rounded-full px-8"
+              >
                 Talk to an Expert
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
-              <Button variant="outline" size="lg" className="rounded-full px-8">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                onClick={handleExploreUseCases}
+                className="rounded-full px-8"
+              >
                 Explore Use Cases
               </Button>
             </div>
