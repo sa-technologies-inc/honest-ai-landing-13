@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const AIPlatformsShowcase = () => {
-  const [currentImageIndexes, setCurrentImageIndexes] = useState<number[]>([0, 0]);
+  const [currentImageIndexes, setCurrentImageIndexes] = useState<number[]>([0, 0, 0]);
 
   const platforms = [
     {
@@ -47,6 +47,25 @@ const AIPlatformsShowcase = () => {
         "Care Plan Optimization: Recommend adjustments based on historical outcomes, compliance patterns, and resident progress—powered by continuous learning."
       ],
       layout: "imageRight"
+    },
+    {
+      title: "Smart Support Portal",
+      subtitle: "AI-Powered Ticket Management",
+      images: [
+        "/lovable-uploads/f988ea94-7c4e-4d1f-917c-c65564976cc0.png",
+        "/lovable-uploads/7a587735-366b-4546-bdfe-8504fa2ca9c5.png",
+        "/lovable-uploads/236111dc-9952-4d99-9901-4c6212334e61.png",
+        "/lovable-uploads/23789b05-d365-4ec1-ad2b-91584cbf8bd6.png"
+      ],
+      features: [
+        "Smart Ticket Routing: AI auto-assigns tickets based on category, workload, and historical patterns—eliminating manual triage delays.",
+        "Response Time Optimization: Predictive insights and workload balancing help maintain SLAs and improve resolution speed across departments.",
+        "Priority Detection: NLP-based classifiers flag urgent or critical issues based on content, not just manual tagging.",
+        "Personalized Dashboards: Role-specific views for employees, managers, and support teams—with real-time ticket statuses and progress tracking.",
+        "Automated Follow-Ups: Intelligent reminders and escalation triggers ensure no ticket gets overlooked or stalled.",
+        "Insights & Reports: AI-driven analytics on ticket trends, agent performance, and recurring issues to support continuous improvement."
+      ],
+      layout: "imageLeft"
     }
   ];
 
