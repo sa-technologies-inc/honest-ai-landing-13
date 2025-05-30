@@ -4,7 +4,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Send, ArrowRight, Instagram, Linkedin } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const Contact = () => {
   const [name, setName] = useState('');
@@ -14,9 +14,14 @@ const Contact = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
   const location = useLocation();
+  const navigate = useNavigate();
 
   // Check if we're on the contact page or elsewhere (homepage)
   const isContactPage = location.pathname === '/contact';
+
+  const handleGetInTouch = () => {
+    navigate('/contact', { state: { scrollToId: 'contact-hero' } });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -52,12 +57,10 @@ const Contact = () => {
             <p className="text-lg text-muted-foreground mb-8">
               Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
             </p>
-            <Link to="/contact#contact-hero">
-              <Button size="lg" className="rounded-full px-8">
-                Get in Touch
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Button>
-            </Link>
+            <Button size="lg" className="rounded-full px-8" onClick={handleGetInTouch}>
+              Get in Touch
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
           </div>
         </div>
       </section>
