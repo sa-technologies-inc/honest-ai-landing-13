@@ -3,7 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { ArrowRight, FileText, MessageCircle, TrendingUp, Edit3, Workflow, Building2, Users, HeadphonesIcon, Briefcase, Shield } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from '@/hooks/use-mobile';
 
@@ -12,6 +12,7 @@ import SolutionsHero from '@/components/solutions/SolutionsHero';
 import WhatWeBuild from '@/components/solutions/WhatWeBuild';
 import WhereWeDeliver from '@/components/solutions/WhereWeDeliver';
 import WhyItWorks from '@/components/solutions/WhyItWorks';
+import AIPlatformsShowcase from '@/components/solutions/AIPlatformsShowcase';
 
 const Solutions = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -41,6 +42,9 @@ const Solutions = () => {
       
       {/* Why It Works */}
       <WhyItWorks />
+      
+      {/* AI Platforms Showcase */}
+      <AIPlatformsShowcase />
       
       {/* Final CTA */}
       <section className="py-16 md:py-24 bg-primary/5 text-center">
