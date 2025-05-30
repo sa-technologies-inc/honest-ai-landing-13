@@ -53,10 +53,10 @@ const Features = () => {
             Features
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            No-BS Approach
+            Straightforward AI Development
           </h2>
           <p className="text-lg text-muted-foreground">
-            Clear communication and honest feedback at every step of the development process.
+            We focus on practicality and results, not buzzwords and hype. Here's what makes our service different.
           </p>
         </div>
 

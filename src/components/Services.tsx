@@ -20,7 +20,7 @@ const Services = () => {
     },
     {
       icon: <Clock className="h-6 w-6" />,
-      title: "Rapid Deployment, Built for Momentum",
+      title: "Rapid Deployment",
       description: "We move fast—turning approved concepts into production-ready AI agents in record time. No bottlenecks, no bloated cycles—just focused execution that keeps your project moving forward."
     },
     {
