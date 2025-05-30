@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 
 const AIPlatformsShowcase = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndexes, setCurrentImageIndexes] = useState<number[]>([0, 0]);
 
   const platforms = [
     {
@@ -26,19 +26,56 @@ const AIPlatformsShowcase = () => {
         "Built on ELT Platform: Unified data sources, pipelines, and transformations for scalable insights."
       ],
       layout: "imageLeft"
+    },
+    {
+      title: "SeniorCare EHR",
+      subtitle: "Resident Intelligence Hub",
+      images: [
+        "/lovable-uploads/07800abc-4e93-4c3a-8877-655245588faf.png",
+        "/lovable-uploads/afc62720-22c4-442d-9c6a-2d4387be71e6.png",
+        "/lovable-uploads/3ce4b769-c964-4553-ae17-406acde6b08e.png",
+        "/lovable-uploads/7193b0b2-e651-4534-bfcf-94b8e3cae824.png",
+        "/lovable-uploads/dda7e461-fc7b-4a24-bb78-9e5b7fd75ab4.png",
+        "/lovable-uploads/f774357b-7efd-434d-87de-12547f7c41a9.png"
+      ],
+      features: [
+        "Resident Intelligence Hub: Instantly surface relevant health context, chronic conditions, and care trends—AI-curated for each resident profile.",
+        "Predictive Alerts & Risk Detection: Get ahead of potential issues with AI-driven alerts for medication conflicts, missed observations, and high-risk conditions.",
+        "Dynamic Task Prioritization: Intelligent algorithms reorder nursing tasks based on urgency, workload, and historical patterns—reducing decision fatigue.",
+        "Medication Assistant: AI verifies med schedules, flags inconsistencies, and provides smart reminders to ensure safe administration.",
+        "Charting with AI Assistance: Reduce documentation burden with context-aware suggestions, pre-filled fields, and natural-language charting support.",
+        "Care Plan Optimization: Recommend adjustments based on historical outcomes, compliance patterns, and resident progress—powered by continuous learning."
+      ],
+      layout: "imageRight"
     }
   ];
 
-  const handlePrevImage = () => {
-    setCurrentImageIndex((prev) => 
-      prev === 0 ? platforms[0].images.length - 1 : prev - 1
-    );
+  const handlePrevImage = (platformIndex: number) => {
+    setCurrentImageIndexes(prev => {
+      const newIndexes = [...prev];
+      const currentIndex = newIndexes[platformIndex];
+      const platform = platforms[platformIndex];
+      newIndexes[platformIndex] = currentIndex === 0 ? platform.images.length - 1 : currentIndex - 1;
+      return newIndexes;
+    });
   };
 
-  const handleNextImage = () => {
-    setCurrentImageIndex((prev) => 
-      prev === platforms[0].images.length - 1 ? 0 : prev + 1
-    );
+  const handleNextImage = (platformIndex: number) => {
+    setCurrentImageIndexes(prev => {
+      const newIndexes = [...prev];
+      const currentIndex = newIndexes[platformIndex];
+      const platform = platforms[platformIndex];
+      newIndexes[platformIndex] = currentIndex === platform.images.length - 1 ? 0 : currentIndex + 1;
+      return newIndexes;
+    });
+  };
+
+  const setImageIndex = (platformIndex: number, imageIndex: number) => {
+    setCurrentImageIndexes(prev => {
+      const newIndexes = [...prev];
+      newIndexes[platformIndex] = imageIndex;
+      return newIndexes;
+    });
   };
 
   return (
@@ -62,8 +99,8 @@ const AIPlatformsShowcase = () => {
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
                   <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-white">
                     <img 
-                      src={platform.images[currentImageIndex]}
-                      alt={`${platform.title} screenshot ${currentImageIndex + 1}`}
+                      src={platform.images[currentImageIndexes[platformIndex]]}
+                      alt={`${platform.title} screenshot ${currentImageIndexes[platformIndex] + 1}`}
                       className="w-full h-full object-contain transition-all duration-300"
                     />
                     
@@ -71,7 +108,7 @@ const AIPlatformsShowcase = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={handlePrevImage}
+                      onClick={() => handlePrevImage(platformIndex)}
                       className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white border-0 text-gray-800 h-10 w-10"
                     >
                       <ChevronLeft className="h-5 w-5" />
@@ -80,7 +117,7 @@ const AIPlatformsShowcase = () => {
                     <Button
                       variant="outline"
                       size="icon"
-                      onClick={handleNextImage}
+                      onClick={() => handleNextImage(platformIndex)}
                       className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white border-0 text-gray-800 h-10 w-10"
                     >
                       <ChevronRight className="h-5 w-5" />
@@ -92,9 +129,9 @@ const AIPlatformsShowcase = () => {
                     {platform.images.map((_, index) => (
                       <button
                         key={index}
-                        onClick={() => setCurrentImageIndex(index)}
+                        onClick={() => setImageIndex(platformIndex, index)}
                         className={`w-2 h-2 rounded-full transition-colors ${
-                          index === currentImageIndex ? 'bg-primary' : 'bg-white/40'
+                          index === currentImageIndexes[platformIndex] ? 'bg-primary' : 'bg-white/40'
                         }`}
                       />
                     ))}
@@ -105,9 +142,14 @@ const AIPlatformsShowcase = () => {
               {/* Content Section */}
               <div className="w-full lg:w-1/2">
                 <div className="h-full flex flex-col justify-center">
-                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-6 text-white">
+                  <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold mb-2 text-white">
                     {platform.title}
                   </h3>
+                  {platform.subtitle && (
+                    <h4 className="text-lg md:text-xl text-primary mb-6 font-semibold">
+                      {platform.subtitle}
+                    </h4>
+                  )}
                   
                   <div className="space-y-4">
                     {platform.features.map((feature, index) => (
