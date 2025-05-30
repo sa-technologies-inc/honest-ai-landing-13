@@ -40,7 +40,7 @@ const Benefits = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {benefits.map((benefit, index) => (
             <div
               key={index}
@@ -58,18 +58,6 @@ const Benefits = () => {
               </p>
             </div>
           ))}
-        </div>
-
-        {/* Book a Meeting CTA */}
-        <div className="text-center">
-          <a 
-            href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
-          >
-            Book a Meeting
-          </a>
         </div>
       </div>
     </section>
