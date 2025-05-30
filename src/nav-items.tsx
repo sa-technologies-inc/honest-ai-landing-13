@@ -1,11 +1,12 @@
 
-import { HomeIcon, BookOpen, Users, Phone, FileText, Building2 } from "lucide-react";
+import { HomeIcon, BookOpen, Users, Phone, FileText, Building2, Lightbulb } from "lucide-react";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
 import ContactUs from "./pages/ContactUs";
 import Blogs from "./pages/Blogs";
 import Teams from "./pages/Teams";
 import Partnerships from "./pages/Partnerships";
+import Solutions from "./pages/Solutions";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import BlogPost from "./pages/BlogPost";
@@ -21,6 +22,12 @@ export const navItems = [
     to: "/",
     icon: <HomeIcon className="h-4 w-4" />,
     page: <Index />,
+  },
+  {
+    title: "Solutions",
+    to: "/solutions",
+    icon: <Lightbulb className="h-4 w-4" />,
+    page: <Solutions />,
   },
   {
     title: "Case Studies",

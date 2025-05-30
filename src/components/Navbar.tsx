@@ -61,7 +61,16 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Partnership Link - First */}
+            {/* Our Solutions Link - First */}
+            <Link 
+              to="/solutions" 
+              onClick={() => handleNavigation('/solutions', 'solutions-hero')}
+              className="text-sm font-medium hover:text-primary transition-colors hover:scale-105 transform duration-200 text-white"
+            >
+              Our Solutions
+            </Link>
+            
+            {/* Partnership Link - Second */}
             <Link 
               to="/partnerships" 
               onClick={() => handleNavigation('/partnerships', 'partnerships-hero')}
@@ -70,7 +79,7 @@ const Navbar = () => {
               Partner Program
             </Link>
             
-            {/* Resources Dropdown Menu - Second */}
+            {/* Resources Dropdown Menu - Third */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -109,7 +118,7 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
-            {/* Client Login Link - Ensure it's clearly visible */}
+            {/* Client Login Link - Fourth */}
             <Link 
               to="/login" 
               onClick={() => handleNavigation('/login', 'login-hero')}
@@ -118,7 +127,7 @@ const Navbar = () => {
               Client Login
             </Link>
             
-            {/* Updated Contact link to navigate to contact hero */}
+            {/* Get Started CTA - Fifth */}
             <button
               onClick={() => handleNavigation('/contact', 'contact-hero')}
               className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
@@ -140,7 +149,13 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            {/* Updated mobile links */}
+            {/* Updated mobile links in the correct order */}
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleNavigation('/solutions', 'solutions-hero')}
+            >
+              Our Solutions
+            </button>
             <button 
               className="text-lg font-medium hover:text-primary transition-colors text-white" 
               onClick={() => handleNavigation('/partnerships', 'partnerships-hero')}
@@ -168,7 +183,7 @@ const Navbar = () => {
               Client Login
             </button>
             
-            {/* Updated contact button to navigate to contact hero */}
+            {/* Get Started button */}
             <button
               className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               onClick={() => handleNavigation('/contact', 'contact-hero')}
