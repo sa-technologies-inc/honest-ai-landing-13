@@ -15,33 +15,33 @@ const Features = () => {
   const features = [
     {
       icon: <Bot className="h-6 w-6" />,
-      title: "Custom AI Agents",
-      description: "Tailored AI solutions built specifically for your business operations, whether it's document automation, decision support, or AI chatbots."
+      title: "Designed Around Your Workflow",
+      description: "We don't believe in generic solutions. Every AI agent is built to fit naturally into your operations, reducing friction and maximizing usability."
     },
     {
       icon: <Calendar className="h-6 w-6" />,
-      title: "4-Week Development",
-      description: "We follow an agile, time-boxed model to deliver your solution within 4 weeks—without compromising on quality or functionality."
-    },
-    {
-      icon: <Shield className="h-6 w-6" />,
-      title: "Enterprise-Grade Security",
-      description: "Rigorous protocols in data protection, model reliability, and compliance for organizations with elevated security standards."
+      title: "Outcome-Oriented Engineering",
+      description: "We start with your business goals and work backwards—ensuring that every feature has purpose, and every integration serves a real function."
     },
     {
       icon: <Zap className="h-6 w-6" />,
-      title: "Practical Generative AI",
-      description: "Apply generative AI solutions where they drive value, such as summarizing documents, drafting content, or improving customer service."
+      title: "Agile, Collaborative Process",
+      description: "You're not left in the dark. We work in sprints, share frequent updates, and adjust quickly based on feedback, so the final product meets your expectations."
     },
     {
       icon: <Code className="h-6 w-6" />,
-      title: "Document Automation",
-      description: "Intelligent systems that process, analyze and extract data from documents to streamline your business operations."
+      title: "Real-World Readiness",
+      description: "Our agents are tested in real use cases, under real conditions—so you get a solution that works from day one, not just in theory."
     },
     {
       icon: <LineChart className="h-6 w-6" />,
-      title: "Conversational Interfaces",
-      description: "Custom AI chatbots and virtual assistants that handle customer inquiries and internal support efficiently."
+      title: "Built by Specialists",
+      description: "From data infrastructure to model tuning, every step is handled by experts with deep technical know-how and proven delivery experience."
+    },
+    {
+      icon: <Shield className="h-6 w-6" />,
+      title: "Ongoing Optimization & Support",
+      description: "Deployment isn't the end. We continue to refine performance, monitor results, and support your team long after go-live."
     }
   ];
 
@@ -53,10 +53,10 @@ const Features = () => {
             Features
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Why Choose Our AI Solutions
+            No-BS Approach
           </h2>
           <p className="text-lg text-muted-foreground">
-            Comprehensive AI development services designed to deliver measurable business value.
+            Clear communication and honest feedback at every step of the development process.
           </p>
         </div>
 

@@ -1,73 +1,62 @@
 
-import { CheckCircle, Clock, Shield, Zap, Users, Target } from 'lucide-react';
-
-const BenefitCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
-  <div className="group p-6 rounded-2xl bg-card border border-border transition-all duration-300 hover:shadow-md hover:border-primary/20 animate-fade-in">
-    <div className="rounded-full bg-primary/10 w-12 h-12 flex items-center justify-center mb-4 text-primary transition-all duration-300 group-hover:bg-primary group-hover:text-white">
-      {icon}
-    </div>
-    <h3 className="text-xl font-semibold mb-2">{title}</h3>
-    <p className="text-muted-foreground">{description}</p>
-  </div>
-);
+import { CheckCircle, Clock, Shield, Zap } from 'lucide-react';
 
 const Benefits = () => {
   const benefits = [
     {
-      icon: <Target className="h-6 w-6" />,
-      title: "Custom AI Agents",
-      description: "Tailored AI solutions designed specifically for your business needs and processes."
+      icon: <CheckCircle className="h-8 w-8 text-primary" />,
+      title: "No False Promises",
+      description: "We tell you exactly what we can deliver and stick to it. No overpromising, no underdelivering."
     },
     {
-      icon: <Clock className="h-6 w-6" />,
+      icon: <Clock className="h-8 w-8 text-primary" />,
       title: "4-Week Delivery",
-      description: "Get your functional AI agent up and running in just 4 weeks, not months."
+      description: "Your custom AI agent will be built and deployed within 4 weeks, guaranteed."
     },
     {
-      icon: <Users className="h-6 w-6" />,
-      title: "Expert Development",
-      description: "Built by specialists who know how to create AI agents that deliver real results."
+      icon: <Shield className="h-8 w-8 text-primary" />,
+      title: "Enterprise Security",
+      description: "Built with enterprise-grade security standards from day one."
     },
     {
-      icon: <CheckCircle className="h-6 w-6" />,
-      title: "No-BS Approach",
-      description: "Clear communication and honest feedback at every step of the development process."
-    },
-    {
-      icon: <Zap className="h-6 w-6" />,
-      title: "Proven Results",
-      description: "Data-driven development with measurable outcomes and performance metrics."
-    },
-    {
-      icon: <Shield className="h-6 w-6" />,
-      title: "Secure & Reliable",
-      description: "Enterprise-grade security with continuous monitoring and support."
+      icon: <Zap className="h-8 w-8 text-primary" />,
+      title: "Practical AI",
+      description: "We focus on AI that actually works for your business, not just impressive demos."
     }
   ];
 
   return (
-    <section id="benefits" className="py-24 bg-background">
+    <section id="benefits" className="py-24 bg-white md:bg-white mobile:bg-[#051836]">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto text-center mb-16">
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
-            Benefits
+            Why Choose Us
           </span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Practical AI
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6 text-gray-800 md:text-gray-800 mobile:text-white">
+            Honest AI Development
           </h2>
-          <p className="text-lg text-muted-foreground">
-            We focus on AI that actually works for your business, not just impressive demos.
+          <p className="text-lg text-gray-600 md:text-gray-600 mobile:text-gray-200">
+            We believe in straightforward communication and delivering exactly what we promise.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {benefits.map((benefit, index) => (
-            <BenefitCard
+            <div
               key={index}
-              icon={benefit.icon}
-              title={benefit.title}
-              description={benefit.description}
-            />
+              className="text-center p-6 rounded-xl bg-gray-50 md:bg-gray-50 mobile:bg-white/10 mobile:backdrop-blur-sm mobile:border mobile:border-white/20 hover:shadow-lg transition-shadow duration-300 animate-fade-in"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <div className="mb-4 flex justify-center">
+                {benefit.icon}
+              </div>
+              <h3 className="text-xl font-semibold mb-3 text-gray-800 md:text-gray-800 mobile:text-white">
+                {benefit.title}
+              </h3>
+              <p className="text-gray-600 md:text-gray-600 mobile:text-gray-200">
+                {benefit.description}
+              </p>
+            </div>
           ))}
         </div>
       </div>
