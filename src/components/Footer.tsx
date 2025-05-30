@@ -43,6 +43,22 @@ const Footer = () => {
     }
   };
   
+  // Handle navigation to partnerships page with proper scrolling
+  const handlePartnershipsLink = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault();
+    
+    // If we're already on the partnerships page, just scroll to top
+    if (location.pathname === '/partnerships') {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    } else {
+      // Navigate to the partnerships page - it will handle scrolling to top automatically
+      navigate('/partnerships');
+    }
+  };
+  
   // Handle navigation to page hero sections
   const handlePageHeroLink = (e: React.MouseEvent<HTMLAnchorElement>, path: string, heroId: string) => {
     e.preventDefault();
@@ -132,7 +148,7 @@ const Footer = () => {
               {/* Partner Program as a separate heading */}
               <h3 className="font-semibold mb-4 mt-6 text-white">Partner Program</h3>
               <ul className="space-y-2">
-                <li><a href="/partnerships" onClick={(e) => handlePageHeroLink(e, "/partnerships", "partnerships-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Join Our Partnership</a></li>
+                <li><a href="#" onClick={handlePartnershipsLink} className="text-gray-300 hover:text-primary transition-colors hover-underline">Join Our Partnership</a></li>
               </ul>
             </div>
           </div>

@@ -1,5 +1,6 @@
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
@@ -18,6 +19,12 @@ const Partnerships = () => {
   // For form validation
   const [isSubmitting, setIsSubmitting] = useState(false);
   const isMobile = useIsMobile();
+  const location = useLocation();
+  
+  useEffect(() => {
+    // Always scroll to top when the partnerships page is loaded
+    window.scrollTo(0, 0);
+  }, [location]);
   
   return <main className="min-h-screen bg-background" id="partnerships-hero">
       {/* Fixed navbar with dark background for better visibility */}
