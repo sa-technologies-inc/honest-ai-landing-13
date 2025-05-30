@@ -20,8 +20,8 @@ const Benefits = () => {
     },
     {
       icon: <Zap className="h-8 w-8 text-primary" />,
-      title: "Practical AI",
-      description: "We focus on AI that actually works for your business, not just impressive demos."
+      title: "No-BS Approach",
+      description: "Clear communication and honest feedback at every step of the development process."
     }
   ];
 
