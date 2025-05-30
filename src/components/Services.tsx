@@ -1,5 +1,5 @@
 
-import { Bot, Clock, ShieldCheck, Lightbulb, FileText, MessageCircle, Activity } from 'lucide-react';
+import { Bot, Clock, ShieldCheck, Lightbulb, FileText, MessageCircle } from 'lucide-react';
 
 const ServiceCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
   <div className="group p-6 rounded-2xl bg-slate-800/50 border border-slate-700/50 transition-all duration-300 hover:shadow-md hover:border-primary/20 animate-fade-in backdrop-blur-sm">
@@ -15,33 +15,33 @@ const Services = () => {
   const services = [
     {
       icon: <Bot className="h-6 w-6" />,
-      title: "Custom AI Agents",
-      description: "Tailored AI solutions built specifically for your business operations, whether it's document automation, decision support, or AI chatbots."
+      title: "Business-First, Always",
+      description: "We focus on AI that solves specific operational challenges—like document automation, decision support, and service augmentation—with measurable business outcomes."
     },
     {
       icon: <Clock className="h-6 w-6" />,
-      title: "4-Week Development",
-      description: "We follow an agile, time-boxed model to deliver your solution within 4 weeks—without compromising on quality or functionality."
+      title: "Rapid Deployment, Built for Momentum",
+      description: "We move fast—turning approved concepts into production-ready AI agents in record time. No bottlenecks, no bloated cycles—just focused execution that keeps your project moving forward."
     },
     {
       icon: <ShieldCheck className="h-6 w-6" />,
-      title: "Enterprise-Grade Security",
-      description: "Rigorous protocols in data protection, model reliability, and compliance for organizations with elevated security standards."
+      title: "Seamless System Integration",
+      description: "Our agents are designed to work within your existing infrastructure. That means no rip-and-replace, no proprietary dependencies—just AI that fits."
     },
     {
       icon: <Lightbulb className="h-6 w-6" />,
-      title: "Practical Generative AI",
-      description: "Apply generative AI solutions where they drive value, such as summarizing documents, drafting content, or improving customer service."
+      title: "Transparent, Collaborative Process",
+      description: "We prioritize clear communication and accountability. You'll always know what's being built, why it matters, and what to expect next."
     },
     {
       icon: <FileText className="h-6 w-6" />,
-      title: "Document Automation",
-      description: "Intelligent systems that process, analyze and extract data from documents to streamline your business operations."
+      title: "User-Ready by Design",
+      description: "We design for adoption from day one. Interfaces are intuitive, outputs are explainable, and your team is never left guessing."
     },
     {
       icon: <MessageCircle className="h-6 w-6" />,
-      title: "Conversational Interfaces",
-      description: "Custom AI chatbots and virtual assistants that handle customer inquiries and internal support efficiently."
+      title: "You Own Everything",
+      description: "From code to documentation, it's all yours. No vendor lock-in, no black-box components—just full control over your AI solutions."
     }
   ];
 

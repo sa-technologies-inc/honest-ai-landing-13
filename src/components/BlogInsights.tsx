@@ -3,14 +3,17 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { blogPosts } from '@/data/blogData';
 
 const BlogInsights = () => {
-  // Select all blog posts to display
-  const featuredPosts = Object.entries(blogPosts).map(([slug, post]) => ({
-    slug,
-    ...post,
-  }));
+  // Select only the first 3 blog posts to display
+  const featuredPosts = Object.entries(blogPosts)
+    .map(([slug, post]) => ({
+      slug,
+      ...post,
+    }))
+    .slice(0, 3);
 
   return (
     <section id="blog-insights" className="py-20 bg-slate-50">
@@ -27,7 +30,7 @@ const BlogInsights = () => {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
           {featuredPosts.map((post, index) => (
             <motion.div
               key={post.slug}
@@ -73,6 +76,15 @@ const BlogInsights = () => {
               </Link>
             </motion.div>
           ))}
+        </div>
+
+        {/* Read More Blogs CTA */}
+        <div className="text-center">
+          <Link to="/blogs">
+            <Button size="lg" className="px-8 py-3">
+              Read More Blogs
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

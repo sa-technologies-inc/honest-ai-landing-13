@@ -15,33 +15,33 @@ const Features = () => {
   const features = [
     {
       icon: <Bot className="h-6 w-6" />,
-      title: "Custom AI Agents",
-      description: "Tailored AI solutions designed specifically for your business needs and processes."
+      title: "Designed Around Your Workflow",
+      description: "We don't believe in generic solutions. Every AI agent is built to fit naturally into your operations, reducing friction and maximizing usability."
     },
     {
       icon: <Calendar className="h-6 w-6" />,
-      title: "4-Week Delivery",
-      description: "Get your functional AI agent up and running in just 4 weeks, not months."
+      title: "Outcome-Oriented Engineering",
+      description: "We start with your business goals and work backwards—ensuring that every feature has purpose, and every integration serves a real function."
     },
     {
       icon: <Zap className="h-6 w-6" />,
-      title: "No-BS Approach",
-      description: "Clear communication and honest feedback at every step of the development process."
+      title: "Agile, Collaborative Process",
+      description: "You're not left in the dark. We work in sprints, share frequent updates, and adjust quickly based on feedback, so the final product meets your expectations."
     },
     {
       icon: <Code className="h-6 w-6" />,
-      title: "Expert Development",
-      description: "Built by specialists who know how to create AI agents that deliver real results."
+      title: "Real-World Readiness",
+      description: "Our agents are tested in real use cases, under real conditions—so you get a solution that works from day one, not just in theory."
     },
     {
       icon: <LineChart className="h-6 w-6" />,
-      title: "Proven Results",
-      description: "Data-driven development with measurable outcomes and performance metrics."
+      title: "Built by Specialists",
+      description: "From data infrastructure to model tuning, every step is handled by experts with deep technical know-how and proven delivery experience."
     },
     {
       icon: <Shield className="h-6 w-6" />,
-      title: "Secure & Reliable",
-      description: "Enterprise-grade security with continuous monitoring and support."
+      title: "Ongoing Optimization & Support",
+      description: "Deployment isn't the end. We continue to refine performance, monitor results, and support your team long after go-live."
     }
   ];
 
@@ -53,10 +53,10 @@ const Features = () => {
             Features
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Straightforward AI Development
+            No-BS Approach
           </h2>
           <p className="text-lg text-muted-foreground">
-            We focus on practicality and results, not buzzwords and hype. Here's what makes our service different.
+            Clear communication and honest feedback at every step of the development process.
           </p>
         </div>
 
