@@ -1,12 +1,14 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { blogPosts } from '@/data/blogData';
 
 const BlogInsights = () => {
+  const navigate = useNavigate();
+  
   // Select only the first 3 blog posts to display
   const featuredPosts = Object.entries(blogPosts)
     .map(([slug, post]) => ({
@@ -14,6 +16,10 @@ const BlogInsights = () => {
       ...post,
     }))
     .slice(0, 3);
+
+  const handleReadMoreBlogs = () => {
+    navigate('/blogs', { state: { scrollToId: 'blogs-hero' } });
+  };
 
   return (
     <section id="blog-insights" className="py-20 bg-slate-50">
@@ -80,11 +86,9 @@ const BlogInsights = () => {
 
         {/* Read More Blogs CTA */}
         <div className="text-center">
-          <Link to="/blogs">
-            <Button size="lg" className="px-8 py-3">
-              Read More Blogs
-            </Button>
-          </Link>
+          <Button size="lg" className="px-8 py-3" onClick={handleReadMoreBlogs}>
+            Read More Blogs
+          </Button>
         </div>
       </div>
     </section>

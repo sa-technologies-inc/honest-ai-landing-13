@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -118,14 +117,13 @@ const Navbar = () => {
               Client Login
             </Link>
             
-            {/* Updated Contact link */}
-            <Link 
-              to="/contact"
+            {/* Updated Contact link to scroll to contact hero */}
+            <button
               onClick={() => handleNavigation('/contact', 'contact-hero')}
               className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
             >
               Get Started
-            </Link>
+            </button>
           </nav>
 
           {/* Mobile Menu Button */}
@@ -169,7 +167,7 @@ const Navbar = () => {
               Client Login
             </button>
             
-            {/* Updated contact button */}
+            {/* Updated contact button to scroll to contact hero */}
             <button
               className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-medium text-primary-foreground shadow-sm transition-colors hover:bg-primary/90"
               onClick={() => handleNavigation('/contact', 'contact-hero')}
