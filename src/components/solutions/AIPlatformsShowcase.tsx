@@ -60,11 +60,11 @@ const AIPlatformsShowcase = () => {
               {/* Image Section */}
               <div className="w-full lg:w-1/2">
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
-                  <div className="relative h-[400px] md:h-[500px] overflow-hidden rounded-lg">
+                  <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-white">
                     <img 
                       src={platform.images[currentImageIndex]}
                       alt={`${platform.title} screenshot ${currentImageIndex + 1}`}
-                      className="w-full h-full object-cover transition-all duration-300"
+                      className="w-full h-full object-contain transition-all duration-300"
                     />
                     
                     {/* Navigation Arrows */}
