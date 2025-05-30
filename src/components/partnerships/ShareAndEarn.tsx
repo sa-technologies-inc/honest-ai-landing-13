@@ -1,5 +1,6 @@
 
-import { Link as LinkIcon, CheckCircle, Star, TrendingUp } from 'lucide-react';
+import { Link as LinkIcon, CheckCircle, Star, TrendingUp, ArrowRight } from 'lucide-react';
+import { Button } from "@/components/ui/button";
 import { useIsMobile } from '@/hooks/use-mobile';
 
 const ShareAndEarn = () => {
@@ -115,6 +116,16 @@ const ShareAndEarn = () => {
                   </div>
                 </div>
               </div>
+            </div>
+            
+            {/* Apply Now CTA */}
+            <div className="text-center pt-4">
+              <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
+                <Button size="lg" className="rounded-full px-8">
+                  Apply Now
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Button>
+              </a>
             </div>
           </div>
         </div>
