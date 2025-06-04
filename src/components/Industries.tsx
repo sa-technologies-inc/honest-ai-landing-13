@@ -1,11 +1,12 @@
 
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, Building2, Shield, Users, Factory, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Industries = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -28,6 +29,10 @@ const Industries = () => {
       }
     };
   }, []);
+
+  const handleLearnMore = (industryPath: string) => {
+    navigate(industryPath);
+  };
 
   const industries = [
     {
@@ -111,12 +116,15 @@ const Industries = () => {
                     </p>
                   </div>
                   <div className="text-left mt-auto">
-                    <Link to={industry.link}>
-                      <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
-                        Learn More
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
+                      onClick={() => handleLearnMore(industry.link)}
+                    >
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -151,12 +159,15 @@ const Industries = () => {
                       </p>
                     </div>
                     <div className="text-left mt-auto">
-                      <Link to={industry.link}>
-                        <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
-                          Learn More
-                          <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                        </Button>
-                      </Link>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
+                        onClick={() => handleLearnMore(industry.link)}
+                      >
+                        Learn More
+                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -194,12 +205,15 @@ const Industries = () => {
                     </p>
                   </div>
                   <div className="text-left mt-auto">
-                    <Link to={industry.link}>
-                      <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
-                        Learn More
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
+                      onClick={() => handleLearnMore(industry.link)}
+                    >
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -230,12 +244,15 @@ const Industries = () => {
                     </p>
                   </div>
                   <div className="text-left mt-auto">
-                    <Link to={industries[4].link}>
-                      <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
-                        Learn More
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
+                      onClick={() => handleLearnMore(industries[4].link)}
+                    >
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -270,12 +287,15 @@ const Industries = () => {
                   </p>
                 </div>
                 <div className="text-left">
-                  <Link to={industry.link}>
-                    <Button variant="outline" size="sm" className="group/btn w-full border-primary/20 hover:border-primary hover:bg-primary/10">
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="group/btn w-full border-primary/20 hover:border-primary hover:bg-primary/10"
+                    onClick={() => handleLearnMore(industry.link)}
+                  >
+                    Learn More
+                    <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                  </Button>
                 </div>
               </div>
             </div>

@@ -74,20 +74,12 @@ const Footer = () => {
     }
   };
 
-  // Handle navigation to industry pages - Updated to scroll to top instead of specific hero ID
+  // Handle navigation to industry pages - Fixed to properly navigate to top
   const handleIndustryLink = (e: React.MouseEvent<HTMLAnchorElement>, industryPath: string) => {
     e.preventDefault();
     
-    // If we're already on the target industry page, just scroll to top
-    if (location.pathname === industryPath) {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth'
-      });
-    } else {
-      // Navigate to the industry page - it will automatically scroll to top
-      navigate(industryPath);
-    }
+    // Always navigate to the industry page and let it handle scrolling to top
+    navigate(industryPath);
   };
   
   return (
