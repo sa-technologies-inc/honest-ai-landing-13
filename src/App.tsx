@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { navItems } from "./nav-items";
 import RetailMLOpsDetailPage from "./pages/RetailMLOpsDetail";
 import InsuranceClaimsDetailPage from "./pages/InsuranceClaimsDetail";
+import ManufacturingDataDetailPage from "./pages/ManufacturingDataDetail";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +23,7 @@ const App = () => (
           ))}
           <Route path="/retail-mlops-detail" element={<RetailMLOpsDetailPage />} />
           <Route path="/insurance-claims-detail" element={<InsuranceClaimsDetailPage />} />
+          <Route path="/manufacturing-data-detail" element={<ManufacturingDataDetailPage />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
