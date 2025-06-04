@@ -33,7 +33,7 @@ const Testimonials = () => {
   };
 
   return (
-    <section id="testimonials" className="py-12 md:py-16 lg:py-20 bg-gradient-to-br from-[#1e3a8a] via-[#1e40af] to-[#2563eb]">
+    <section id="testimonials" className="py-12 md:py-16 lg:py-20 bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
       <div className="container mx-auto px-4 md:px-6">
         <div className="max-w-3xl mx-auto text-center mb-8 md:mb-16">
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-blue-200 rounded-full bg-white/10">

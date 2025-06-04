@@ -43,6 +43,15 @@ const Navbar = () => {
     }
   };
 
+  // Industries data
+  const industries = [
+    { title: "Retail", url: "/industries/retail" },
+    { title: "Banking", url: "/industries/banking" },
+    { title: "Insurance", url: "/industries/insurance" },
+    { title: "Manufacturing", url: "/industries/manufacturing" },
+    { title: "Government", url: "/industries/government" }
+  ];
+
   // Determine whether we're on homepage or another page
   const isHomePage = currentPath === '/';
   
@@ -61,7 +70,35 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Our Solutions Link - First */}
+            {/* Industries Dropdown - First */}
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200 text-white">
+                    Industries
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid gap-3 p-4 w-48">
+                      {industries.map((industry) => (
+                        <li key={industry.title} className="row-span-1">
+                          <Link 
+                            to={industry.url}
+                            onClick={() => handleNavigation(industry.url, `${industry.title.toLowerCase()}-hero`)}
+                            className={`block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground ${
+                              industry.title === 'Government' ? 'bg-primary/10 font-semibold' : ''
+                            }`}
+                          >
+                            <div className="text-sm font-medium leading-none">{industry.title}</div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+            
+            {/* Our Solutions Link - Second */}
             <Link 
               to="/solutions" 
               onClick={() => handleNavigation('/solutions', 'solutions-hero')}
@@ -70,7 +107,7 @@ const Navbar = () => {
               Our Solutions
             </Link>
             
-            {/* Partnership Link - Second */}
+            {/* Partnership Link - Third */}
             <Link 
               to="/partnerships" 
               onClick={() => handleNavigation('/partnerships', 'partnerships-hero')}
@@ -79,7 +116,7 @@ const Navbar = () => {
               Partner Program
             </Link>
             
-            {/* Resources Dropdown Menu - Third */}
+            {/* Resources Dropdown Menu - Fourth */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -118,7 +155,7 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
-            {/* Client Login Link - Fourth */}
+            {/* Client Login Link - Fifth */}
             <Link 
               to="/login" 
               onClick={() => handleNavigation('/login', 'login-hero')}
@@ -127,7 +164,7 @@ const Navbar = () => {
               Client Login
             </Link>
             
-            {/* Get Started CTA - Fifth */}
+            {/* Get Started CTA - Sixth */}
             <button
               onClick={() => handleNavigation('/contact', 'contact-hero')}
               className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
@@ -149,6 +186,22 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
+            {/* Industries for Mobile */}
+            <div className="flex flex-col items-center space-y-4">
+              <span className="text-lg font-medium text-white">Industries</span>
+              {industries.map((industry) => (
+                <button 
+                  key={industry.title}
+                  className={`text-base font-medium hover:text-primary transition-colors text-white ${
+                    industry.title === 'Government' ? 'text-primary font-semibold' : ''
+                  }`}
+                  onClick={() => handleNavigation(industry.url, `${industry.title.toLowerCase()}-hero`)}
+                >
+                  {industry.title}
+                </button>
+              ))}
+            </div>
+            
             {/* Updated mobile links in the correct order */}
             <button 
               className="text-lg font-medium hover:text-primary transition-colors text-white" 

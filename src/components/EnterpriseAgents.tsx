@@ -86,9 +86,9 @@ const EnterpriseAgents = () => {
                 
                 {/* Challenge & Result */}
                 <div className="mb-8 space-y-4">
-                  <div className="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg">
-                    <p className="text-sm font-semibold text-red-800 mb-1">Challenge:</p>
-                    <p className="text-sm text-red-700">{study.challenge}</p>
+                  <div className="bg-gray-50 border-l-4 border-gray-400 p-4 rounded-r-lg">
+                    <p className="text-sm font-semibold text-gray-700 mb-1">Challenge:</p>
+                    <p className="text-sm text-gray-600">{study.challenge}</p>
                   </div>
                   <div className="bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
                     <p className="text-sm font-semibold text-green-800 mb-1">Result:</p>
@@ -140,9 +140,9 @@ const EnterpriseAgents = () => {
                 
                 {/* Challenge & Result - Mobile */}
                 <div className="mb-6 space-y-3">
-                  <div className="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-lg">
-                    <p className="text-xs font-semibold text-red-800 mb-1">Challenge:</p>
-                    <p className="text-xs text-red-700">{study.challenge}</p>
+                  <div className="bg-gray-50 border-l-4 border-gray-400 p-3 rounded-r-lg">
+                    <p className="text-xs font-semibold text-gray-700 mb-1">Challenge:</p>
+                    <p className="text-xs text-gray-600">{study.challenge}</p>
                   </div>
                   <div className="bg-green-50 border-l-4 border-green-400 p-3 rounded-r-lg">
                     <p className="text-xs font-semibold text-green-800 mb-1">Result:</p>
