@@ -64,9 +64,10 @@ const Banking = () => {
   ];
 
   const caseStudyResults = [
-    { metric: "$12.4M", description: "in potential fraud blocked in 6 months" },
-    { metric: "73%", description: "reduction in average loan approval time" },
-    { metric: "26 points", description: "improvement in NPS score" }
+    { metric: "98%", description: "answer accuracy achieved" },
+    { metric: "1.4M+", description: "queries handled annually" },
+    { metric: "25%", description: "increase in customer satisfaction" },
+    { metric: "50%", description: "projected cost savings by 2025" }
   ];
 
   const benefits = [
@@ -317,10 +318,10 @@ const Banking = () => {
             <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                  Case Study: Mid-Sized Consumer Bank
+                  Case Study: Leading Digital-First Bank
                 </h2>
                 <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Transforming fraud detection and loan processing with intelligent automation
+                  Transforming customer engagement with an intelligent AI-powered virtual assistant
                 </p>
                 <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
               </div>
@@ -329,14 +330,14 @@ const Banking = () => {
                 <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
                   <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
                   <p className="text-slate-600">
-                    Fraudulent activity slipping through manual detection and sluggish loan approvals.
+                    Generic chatbot tools with limited query responses and lack of contextual learning causing customer frustration.
                   </p>
                 </div>
                 
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
                   <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
                   <p className="text-blue-700">
-                    Honest AI deployed Fraud Detection and Loan Processing Agents with core banking API integration.
+                    Honest AI deployed an intelligent virtual assistant with Dialogflow NLP and TextMagic self-learning engine.
                   </p>
                 </div>
                 
@@ -355,9 +356,9 @@ const Banking = () => {
               </div>
               
               <div className="text-center">
-                <Link to="/case-studies" className="inline-block group">
+                <Link to="/virtual-assistant-detail" className="inline-block group">
                   <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                    View More Case Studies
+                    Read Full Case Study
                     <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
                   </Button>
                 </Link>
