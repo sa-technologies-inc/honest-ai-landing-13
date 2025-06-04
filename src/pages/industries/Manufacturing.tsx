@@ -64,9 +64,9 @@ const Manufacturing = () => {
   ];
 
   const caseStudyResults = [
-    { metric: "32%", description: "scrap reduction" },
-    { metric: "96.5%", description: "line uptime achieved" },
-    { metric: "$6.7M", description: "in annual savings" }
+    { metric: "100%", description: "unified OT and IT data streams" },
+    { metric: "24/7", description: "real-time processing" },
+    { metric: "99.5%", description: "data accuracy achieved" }
   ];
 
   const benefits = [
@@ -317,10 +317,10 @@ const Manufacturing = () => {
             <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                  Case Study: Global Automotive Supplier
+                  Case Study: Bridging IT and OT Data in Manufacturing
                 </h2>
                 <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Transforming manufacturing operations with predictive maintenance and quality control AI across three major facilities
+                  Enabling unified visibility across the factory and enterprise with AI-powered integration
                 </p>
                 <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
               </div>
@@ -329,14 +329,14 @@ const Manufacturing = () => {
                 <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
                   <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
                   <p className="text-slate-600">
-                    Scrap losses and frequent stoppages were driving costs and warranty risks.
+                    Bridging the divide between operational technology (OT) on the factory floor and information technology (IT) across the enterprise.
                   </p>
                 </div>
                 
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
                   <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
                   <p className="text-blue-700">
-                    Predictive Maintenance AI and Quality Control AI deployed at three major facilities with edge and cloud sync.
+                    AI-powered integration platform unifying factory telemetry with ERP, supply chain, and customer data into a single intelligent platform.
                   </p>
                 </div>
                 
