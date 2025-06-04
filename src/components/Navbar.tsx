@@ -8,6 +8,7 @@ import { NavigationMenu, NavigationMenuContent, NavigationMenuItem, NavigationMe
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileIndustriesOpen, setIsMobileIndustriesOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const currentPath = location.pathname;
@@ -30,6 +31,7 @@ const Navbar = () => {
   // Updated navigation handler to ensure it navigates to the hero section
   const handleNavigation = (path: string, sectionId: string) => {
     setIsMobileMenuOpen(false);
+    setIsMobileIndustriesOpen(false);
     
     if (location.pathname === path) {
       // If we're already on the correct page, just scroll to the section
@@ -186,20 +188,30 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
-            {/* Industries for Mobile */}
-            <div className="flex flex-col items-center space-y-4">
-              <span className="text-lg font-medium text-white">Industries</span>
-              {industries.map((industry) => (
-                <button 
-                  key={industry.title}
-                  className={`text-base font-medium hover:text-primary transition-colors text-white ${
-                    industry.title === 'Government' ? 'text-primary font-semibold' : ''
-                  }`}
-                  onClick={() => handleNavigation(industry.url, `${industry.title.toLowerCase()}-hero`)}
-                >
-                  {industry.title}
-                </button>
-              ))}
+            {/* Industries Dropdown for Mobile */}
+            <div className="flex flex-col items-center">
+              <button 
+                className="text-lg font-medium text-white flex items-center gap-2"
+                onClick={() => setIsMobileIndustriesOpen(!isMobileIndustriesOpen)}
+              >
+                Industries
+                <ChevronDown className={`h-4 w-4 transition-transform ${isMobileIndustriesOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileIndustriesOpen && (
+                <div className="flex flex-col items-center space-y-3 mt-4">
+                  {industries.map((industry) => (
+                    <button 
+                      key={industry.title}
+                      className={`text-base font-medium hover:text-primary transition-colors text-white ${
+                        industry.title === 'Government' ? 'text-primary font-semibold' : ''
+                      }`}
+                      onClick={() => handleNavigation(industry.url, `${industry.title.toLowerCase()}-hero`)}
+                    >
+                      {industry.title}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
             
             {/* Updated mobile links in the correct order */}
