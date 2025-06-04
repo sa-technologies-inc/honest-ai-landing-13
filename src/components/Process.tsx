@@ -24,9 +24,9 @@ const Process = () => {
               1
             </div>
             <Search className="h-10 w-10 text-primary mb-4" />
-            <h3 className="text-xl font-semibold mb-3">Discovery</h3>
+            <h3 className="text-xl font-semibold mb-3">Discovery & Design</h3>
             <p className="text-muted-foreground mb-4">
-              We identify your AI needs, requirements and specific use cases to ensure our solution delivers the right value.
+              Requirements analysis, technical architecture design, and Google Agentic Studio setup
             </p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 1
@@ -39,9 +39,9 @@ const Process = () => {
               2
             </div>
             <Code className="h-10 w-10 text-primary mb-4" />
-            <h3 className="text-xl font-semibold mb-3">Development</h3>
+            <h3 className="text-xl font-semibold mb-3">Development & Testing</h3>
             <p className="text-muted-foreground mb-4">
-              Our expert AI developers build a customized solution aligned with your business goals and technical requirements.
+              Core agent development using Genkit for streamlined testing and prompt optimization
             </p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Weeks 2-3
@@ -54,9 +54,9 @@ const Process = () => {
               3
             </div>
             <BarChart3 className="h-10 w-10 text-primary mb-4" />
-            <h3 className="text-xl font-semibold mb-3">Testing</h3>
+            <h3 className="text-xl font-semibold mb-3">Integration & QA</h3>
             <p className="text-muted-foreground mb-4">
-              We rigorously test the AI solution in real-world scenarios to validate performance, accuracy and security.
+              System integration, comprehensive testing, and performance optimization
             </p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 4
@@ -69,9 +69,9 @@ const Process = () => {
               4
             </div>
             <CalendarCheck className="h-10 w-10 text-primary mb-4" />
-            <h3 className="text-xl font-semibold mb-3">Delivery</h3>
+            <h3 className="text-xl font-semibold mb-3">Deployment & Handover</h3>
             <p className="text-muted-foreground mb-4">
-              We deliver a production-ready AI solution with documentation and recommendations for future improvements.
+              Production deployment on Google Cloud with full documentation and training
             </p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> End of Week 4

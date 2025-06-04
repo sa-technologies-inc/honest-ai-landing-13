@@ -68,7 +68,7 @@ const Industries = () => {
   ];
 
   return (
-    <section id="industries" className="py-20 bg-muted/30">
+    <section id="industries" className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="container mx-auto px-6">
         <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
@@ -89,28 +89,35 @@ const Industries = () => {
             {industries.slice(0, 3).map((industry, index) => (
               <div
                 key={index}
-                className="bg-background rounded-lg p-6 shadow-sm border border-border hover:shadow-lg transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group"
               >
-                <div className="flex justify-center mb-4">
-                  {industry.icon}
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-center">{industry.title}</h3>
-                <p className="text-muted-foreground mb-4 text-center text-sm">
-                  {industry.description}
-                </p>
-                <div className="mb-6">
-                  <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                  <p className="text-sm text-muted-foreground">
-                    {industry.solutions.join(", ")}
+                {/* Background gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10">
+                  <div className="flex justify-center mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                      {industry.icon}
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                    {industry.description}
                   </p>
-                </div>
-                <div className="text-center">
-                  <Link to={industry.link}>
-                    <Button variant="outline" size="sm" className="group">
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
+                  <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                    <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {industry.solutions.join(", ")}
+                    </p>
+                  </div>
+                  <div className="text-left">
+                    <Link to={industry.link}>
+                      <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
+                        Learn More
+                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -122,28 +129,35 @@ const Industries = () => {
               {industries.slice(3).map((industry, index) => (
                 <div
                   key={index + 3}
-                  className="bg-background rounded-lg p-6 shadow-sm border border-border hover:shadow-lg transition-all duration-300 hover:scale-105"
+                  className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group"
                 >
-                  <div className="flex justify-center mb-4">
-                    {industry.icon}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-center">{industry.title}</h3>
-                  <p className="text-muted-foreground mb-4 text-center text-sm">
-                    {industry.description}
-                  </p>
-                  <div className="mb-6">
-                    <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                    <p className="text-sm text-muted-foreground">
-                      {industry.solutions.join(", ")}
+                  {/* Background gradient overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  
+                  <div className="relative z-10">
+                    <div className="flex justify-center mb-4">
+                      <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                        {industry.icon}
+                      </div>
+                    </div>
+                    <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
+                    <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                      {industry.description}
                     </p>
-                  </div>
-                  <div className="text-center">
-                    <Link to={industry.link}>
-                      <Button variant="outline" size="sm" className="group">
-                        Learn More
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                      </Button>
-                    </Link>
+                    <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                      <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {industry.solutions.join(", ")}
+                      </p>
+                    </div>
+                    <div className="text-left">
+                      <Link to={industry.link}>
+                        <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
+                          Learn More
+                          <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                        </Button>
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -158,28 +172,35 @@ const Industries = () => {
             {industries.slice(0, 4).map((industry, index) => (
               <div
                 key={index}
-                className="bg-background rounded-lg p-6 shadow-sm border border-border hover:shadow-lg transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group"
               >
-                <div className="flex justify-center mb-4">
-                  {industry.icon}
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-center">{industry.title}</h3>
-                <p className="text-muted-foreground mb-4 text-center text-sm">
-                  {industry.description}
-                </p>
-                <div className="mb-6">
-                  <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                  <p className="text-sm text-muted-foreground">
-                    {industry.solutions.join(", ")}
+                {/* Background gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10">
+                  <div className="flex justify-center mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                      {industry.icon}
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                    {industry.description}
                   </p>
-                </div>
-                <div className="text-center">
-                  <Link to={industry.link}>
-                    <Button variant="outline" size="sm" className="group">
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
+                  <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                    <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {industry.solutions.join(", ")}
+                    </p>
+                  </div>
+                  <div className="text-left">
+                    <Link to={industry.link}>
+                      <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
+                        Learn More
+                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
@@ -188,27 +209,34 @@ const Industries = () => {
           {/* Last industry centered */}
           <div className="flex justify-center">
             <div className="max-w-sm w-full">
-              <div className="bg-background rounded-lg p-6 shadow-sm border border-border hover:shadow-lg transition-all duration-300 hover:scale-105">
-                <div className="flex justify-center mb-4">
-                  {industries[4].icon}
-                </div>
-                <h3 className="text-xl font-semibold mb-3 text-center">{industries[4].title}</h3>
-                <p className="text-muted-foreground mb-4 text-center text-sm">
-                  {industries[4].description}
-                </p>
-                <div className="mb-6">
-                  <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                  <p className="text-sm text-muted-foreground">
-                    {industries[4].solutions.join(", ")}
+              <div className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group">
+                {/* Background gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10">
+                  <div className="flex justify-center mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                      {industries[4].icon}
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industries[4].title}</h3>
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                    {industries[4].description}
                   </p>
-                </div>
-                <div className="text-center">
-                  <Link to={industries[4].link}>
-                    <Button variant="outline" size="sm" className="group">
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                    </Button>
-                  </Link>
+                  <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                    <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {industries[4].solutions.join(", ")}
+                    </p>
+                  </div>
+                  <div className="text-left">
+                    <Link to={industries[4].link}>
+                      <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
+                        Learn More
+                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                      </Button>
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
@@ -220,28 +248,35 @@ const Industries = () => {
           {industries.map((industry, index) => (
             <div
               key={index}
-              className="bg-background rounded-lg p-6 shadow-sm border border-border hover:shadow-lg transition-all duration-300"
+              className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:border-primary/30 relative overflow-hidden group"
             >
-              <div className="flex justify-center mb-4">
-                {industry.icon}
-              </div>
-              <h3 className="text-xl font-semibold mb-3 text-center">{industry.title}</h3>
-              <p className="text-muted-foreground mb-4 text-center">
-                {industry.description}
-              </p>
-              <div className="mb-6">
-                <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                <p className="text-sm text-muted-foreground">
-                  {industry.solutions.join(", ")}
+              {/* Background gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+              
+              <div className="relative z-10">
+                <div className="flex justify-center mb-4">
+                  <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                    {industry.icon}
+                  </div>
+                </div>
+                <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
+                <p className="text-muted-foreground mb-6 text-center leading-relaxed">
+                  {industry.description}
                 </p>
-              </div>
-              <div className="text-center">
-                <Link to={industry.link}>
-                  <Button variant="outline" size="sm" className="group w-full">
-                    Learn More
-                    <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
-                  </Button>
-                </Link>
+                <div className="mb-6">
+                  <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {industry.solutions.join(", ")}
+                  </p>
+                </div>
+                <div className="text-left">
+                  <Link to={industry.link}>
+                    <Button variant="outline" size="sm" className="group/btn w-full border-primary/20 hover:border-primary hover:bg-primary/10">
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
           ))}
