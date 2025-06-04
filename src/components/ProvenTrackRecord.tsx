@@ -68,40 +68,52 @@ const ProvenTrackRecord = () => {
           </h2>
         </div>
 
-        {/* Desktop Layout - Single horizontal line with better spacing */}
+        {/* Desktop Layout - Single horizontal line with consistent height and alignment */}
         <div className={`hidden lg:grid grid-cols-7 gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.3s' }}>
           {achievements.map((achievement, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-5 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform min-h-[140px] flex flex-col justify-center"
+              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-5 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col"
             >
-              <div className="text-center space-y-3">
-                <div className="text-xl font-black text-blue-400 leading-tight">
-                  {achievement.highlight}
+              <div className="flex flex-col h-full">
+                {/* Blue highlighted content - fixed height container */}
+                <div className="flex items-center justify-center h-16 mb-4">
+                  <div className="text-xl font-black text-blue-400 leading-tight text-center">
+                    {achievement.highlight}
+                  </div>
                 </div>
-                <div className="text-sm text-gray-700 leading-relaxed font-medium">
-                  {achievement.description}
+                {/* Black description content - flexible height */}
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="text-sm text-gray-700 leading-relaxed font-medium text-center">
+                    {achievement.description}
+                  </div>
                 </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Tablet Layout - 2 rows with better distribution */}
+        {/* Tablet Layout - 2 rows with consistent alignment */}
         <div className={`hidden md:block lg:hidden ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.3s' }}>
           {/* First row - 4 items */}
           <div className="grid grid-cols-4 gap-4 mb-6">
             {achievements.slice(0, 4).map((achievement, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform min-h-[120px] flex flex-col justify-center"
+                className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[140px] flex flex-col"
               >
-                <div className="text-center space-y-2">
-                  <div className="text-lg font-black text-blue-400 leading-tight">
-                    {achievement.highlight}
+                <div className="flex flex-col h-full">
+                  {/* Blue highlighted content - fixed height container */}
+                  <div className="flex items-center justify-center h-12 mb-3">
+                    <div className="text-lg font-black text-blue-400 leading-tight text-center">
+                      {achievement.highlight}
+                    </div>
                   </div>
-                  <div className="text-xs text-gray-700 leading-relaxed font-medium">
-                    {achievement.description}
+                  {/* Black description content - flexible height */}
+                  <div className="flex-1 flex items-center justify-center">
+                    <div className="text-xs text-gray-700 leading-relaxed font-medium text-center">
+                      {achievement.description}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -114,14 +126,20 @@ const ProvenTrackRecord = () => {
               {achievements.slice(4).map((achievement, index) => (
                 <div
                   key={index + 4}
-                  className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform min-h-[120px] flex flex-col justify-center"
+                  className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[140px] flex flex-col"
                 >
-                  <div className="text-center space-y-2">
-                    <div className="text-lg font-black text-blue-400 leading-tight">
-                      {achievement.highlight}
+                  <div className="flex flex-col h-full">
+                    {/* Blue highlighted content - fixed height container */}
+                    <div className="flex items-center justify-center h-12 mb-3">
+                      <div className="text-lg font-black text-blue-400 leading-tight text-center">
+                        {achievement.highlight}
+                      </div>
                     </div>
-                    <div className="text-xs text-gray-700 leading-relaxed font-medium">
-                      {achievement.description}
+                    {/* Black description content - flexible height */}
+                    <div className="flex-1 flex items-center justify-center">
+                      <div className="text-xs text-gray-700 leading-relaxed font-medium text-center">
+                        {achievement.description}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -130,19 +148,25 @@ const ProvenTrackRecord = () => {
           </div>
         </div>
 
-        {/* Mobile Layout - Single column */}
+        {/* Mobile Layout - Single column with consistent alignment */}
         <div className={`md:hidden space-y-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.3s' }}>
           {achievements.map((achievement, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform"
+              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[120px] flex flex-col"
             >
-              <div className="text-center space-y-3">
-                <div className="text-xl font-black text-blue-400 leading-tight">
-                  {achievement.highlight}
+              <div className="flex flex-col h-full">
+                {/* Blue highlighted content - fixed height container */}
+                <div className="flex items-center justify-center h-10 mb-3">
+                  <div className="text-xl font-black text-blue-400 leading-tight text-center">
+                    {achievement.highlight}
+                  </div>
                 </div>
-                <div className="text-sm text-gray-700 leading-relaxed font-medium">
-                  {achievement.description}
+                {/* Black description content - flexible height */}
+                <div className="flex-1 flex items-center justify-center">
+                  <div className="text-sm text-gray-700 leading-relaxed font-medium text-center">
+                    {achievement.description}
+                  </div>
                 </div>
               </div>
             </div>

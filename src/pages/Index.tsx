@@ -46,11 +46,11 @@ const Index = () => {
         <Navbar />
       </div>
       <Hero />
+      <ProvenTrackRecord />
       <Benefits />
       <Features />
       <Services />
       <Process />
-      <ProvenTrackRecord />
       <CEOCorner />
       <Testimonials />
       <BlogInsights />
