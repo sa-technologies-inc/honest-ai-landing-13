@@ -6,6 +6,7 @@ import Hero from '@/components/Hero';
 import Benefits from '@/components/Benefits';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
+import ProvenTrackRecord from '@/components/ProvenTrackRecord';
 import Testimonials from '@/components/Testimonials';
 import CEOCorner from '@/components/CEOCorner';
 import BlogInsights from '@/components/BlogInsights';
@@ -49,6 +50,7 @@ const Index = () => {
       <Features />
       <Services />
       <Process />
+      <ProvenTrackRecord />
       <CEOCorner />
       <Testimonials />
       <BlogInsights />

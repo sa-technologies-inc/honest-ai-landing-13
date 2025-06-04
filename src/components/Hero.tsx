@@ -78,16 +78,7 @@ const Hero = () => {
             animationDelay: '1.2s'
           }}>
                 <p className="text-lg text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                  No false promises. No marketing hype. Just honest AI solutions built to your specifications in 4 weeks, guaranteed.
-                </p>
-              </div>
-              
-              {/* Supportive Statement */}
-              <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-6 shadow-lg transform transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-blue-400/15 animate-fade-in glow-box" style={{
-            animationDelay: '1.5s'
-          }}>
-                <p className="text-base text-white font-medium leading-relaxed">
-                  For businesses with <span className="text-blue-300 font-bold">enterprise-grade security requirements.</span>
+                  Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
                 </p>
               </div>
             </div>
@@ -102,9 +93,9 @@ const Hero = () => {
                 </Button>
               </a>
               
-              <Link to="/login" className="inline-block group">
+              <Link to="/case-studies" className="inline-block group">
                 <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full text-white group-hover:border-blue-300 hover:glow-white">
-                  <span className="relative z-10 text-zinc-950">Client Login</span>
+                  <span className="relative z-10 text-zinc-950">View Portfolio & Case Studies</span>
                 </Button>
               </Link>
             </div>
@@ -162,16 +153,7 @@ const Hero = () => {
                   <div className="space-y-5 animate-fade-in" style={{
                 animationDelay: '0.9s'
               }}>
-                    <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">No false promises. No marketing hype. Just honest AI solutions built to your specifications in weeks, guaranteed.</p>
-                  </div>
-                  
-                  {/* Supportive Statement */}
-                  <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-6 shadow-lg transform transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-blue-400/15 animate-fade-in glow-box" style={{
-                animationDelay: '1.2s'
-              }}>
-                    <p className="text-base md:text-lg text-white font-medium leading-relaxed">
-                      For businesses with <span className="text-blue-300 font-bold">enterprise-grade security requirements.</span>
-                    </p>
+                    <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.</p>
                   </div>
                   
                   {/* CTAs - iPad portrait */}
@@ -184,9 +166,9 @@ const Hero = () => {
                       </Button>
                     </a>
                     
-                    <Link to="/login" className="inline-block group">
+                    <Link to="/case-studies" className="inline-block group">
                       <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300 hover:glow-white">
-                        <span className="relative z-10 text-zinc-950">Client Login</span>
+                        <span className="relative z-10 text-zinc-950">View Portfolio & Case Studies</span>
                       </Button>
                     </Link>
                   </div>
@@ -213,16 +195,7 @@ const Hero = () => {
               animationDelay: '0.9s'
             }}>
                   <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                    No false promises. No marketing hype. Just honest AI solutions built to your specifications in 4 weeks, guaranteed.
-                  </p>
-                </div>
-                
-                {/* Supportive Statement */}
-                <div className="bg-gradient-to-r from-blue-500/15 to-blue-400/10 backdrop-blur-sm border border-blue-400/25 rounded-xl p-6 shadow-lg transform transition-all duration-500 hover:shadow-2xl hover:scale-105 hover:bg-gradient-to-r hover:from-blue-500/20 hover:to-blue-400/15 animate-fade-in glow-box" style={{
-              animationDelay: '1.2s'
-            }}>
-                  <p className="text-base md:text-lg text-white font-medium leading-relaxed">
-                    For businesses with <span className="text-blue-300 font-bold">enterprise-grade security requirements.</span>
+                    Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
                   </p>
                 </div>
                 
@@ -236,9 +209,9 @@ const Hero = () => {
                     </Button>
                   </a>
                   
-                  <Link to="/login" className="inline-block group">
+                  <Link to="/case-studies" className="inline-block group">
                     <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300 hover:glow-white">
-                      <span className="relative z-10 text-zinc-950">Client Login</span>
+                      <span className="relative z-10 text-zinc-950">View Portfolio & Case Studies</span>
                     </Button>
                   </Link>
                 </div>
