@@ -326,16 +326,16 @@ const Retail = () => {
               </div>
               
               <div className="grid lg:grid-cols-3 gap-8 mb-8">
-                <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-red-200">
-                  <h3 className="text-xl font-bold text-red-700 mb-3">Challenge</h3>
-                  <p className="text-red-800">
+                <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
+                  <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
+                  <p className="text-slate-600">
                     Need for a modular MLOps platform capable of supporting rapid AI experimentation, collaboration across teams, and reliable, scalable deployment workflows.
                   </p>
                 </div>
                 
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
                   <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
-                  <p className="text-blue-800">
+                  <p className="text-blue-700">
                     Honest AI created an end-to-end MLOps platform with containerized ML workflows, modular pipeline architecture, and CI/CD integration for consistent deployment.
                   </p>
                 </div>
@@ -346,8 +346,8 @@ const Retail = () => {
                     {caseStudyResults.map((result, index) => (
                       <div key={index} className="flex items-center space-x-2">
                         <CheckCircle className="h-5 w-5 text-green-600" />
-                        <span className="font-semibold text-green-800">{result.metric}</span>
-                        <span className="text-green-700 text-sm">{result.description}</span>
+                        <span className="font-semibold text-green-700">{result.metric}</span>
+                        <span className="text-green-600 text-sm">{result.description}</span>
                       </div>
                     ))}
                   </div>
