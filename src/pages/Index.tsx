@@ -3,10 +3,11 @@ import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import Benefits from '@/components/Benefits';
+import ProvenTrackRecord from '@/components/ProvenTrackRecord';
+import Industries from '@/components/Industries';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
-import ProvenTrackRecord from '@/components/ProvenTrackRecord';
+import EnterpriseAgents from '@/components/EnterpriseAgents';
 import Testimonials from '@/components/Testimonials';
 import CEOCorner from '@/components/CEOCorner';
 import BlogInsights from '@/components/BlogInsights';
@@ -47,10 +48,11 @@ const Index = () => {
       </div>
       <Hero />
       <ProvenTrackRecord />
-      <Benefits />
       <Features />
+      <Industries />
       <Services />
       <Process />
+      <EnterpriseAgents />
       <CEOCorner />
       <Testimonials />
       <BlogInsights />

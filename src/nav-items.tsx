@@ -15,6 +15,11 @@ import InsuranceClaimsDetail from "./pages/InsuranceClaimsDetail";
 import VirtualAssistantDetail from "./pages/VirtualAssistantDetail";
 import ManufacturingDataDetail from "./pages/ManufacturingDataDetail";
 import RetailMLOpsDetail from "./pages/RetailMLOpsDetail";
+import Retail from "./pages/industries/Retail";
+import Banking from "./pages/industries/Banking";
+import Insurance from "./pages/industries/Insurance";
+import Government from "./pages/industries/Government";
+import Manufacturing from "./pages/industries/Manufacturing";
 
 export const navItems = [
   {
@@ -100,5 +105,30 @@ export const navItems = [
     title: "Retail MLOps Detail",
     to: "/case-studies/retail-mlops-platform",
     page: <RetailMLOpsDetail />,
+  },
+  {
+    title: "Retail Industry",
+    to: "/industries/retail",
+    page: <Retail />,
+  },
+  {
+    title: "Banking Industry",
+    to: "/industries/banking",
+    page: <Banking />,
+  },
+  {
+    title: "Insurance Industry",
+    to: "/industries/insurance",
+    page: <Insurance />,
+  },
+  {
+    title: "Government Industry",
+    to: "/industries/government",
+    page: <Government />,
+  },
+  {
+    title: "Manufacturing Industry",
+    to: "/industries/manufacturing",
+    page: <Manufacturing />,
   },
 ];
