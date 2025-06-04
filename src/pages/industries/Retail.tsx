@@ -22,37 +22,37 @@ const Retail = () => {
       icon: Bot,
       title: "Customer Service AI",
       description: "Resolve over 80% of routine customer queries with natural language agents that operate across chat, email, and voice.",
-      color: "bg-blue-500"
+      color: "from-blue-500 to-blue-600"
     },
     {
       icon: BarChart3,
       title: "Inventory Optimizer",
       description: "Forecast demand by product, store, and season with AI that dynamically adjusts stocking to prevent overstock and outages.",
-      color: "bg-green-500"
+      color: "from-green-500 to-green-600"
     },
     {
       icon: Target,
       title: "Personalization Engine",
       description: "Increase conversion and retention with tailored product recommendations based on behavior, preferences, and real-time context.",
-      color: "bg-purple-500"
+      color: "from-purple-500 to-purple-600"
     },
     {
       icon: TrendingUp,
       title: "Dynamic Pricing Agent",
       description: "Adapt pricing strategies to real-time market signals, competitor movements, and customer segments.",
-      color: "bg-orange-500"
+      color: "from-orange-500 to-orange-600"
     },
     {
       icon: RotateCcw,
       title: "Returns Prediction AI",
       description: "Predict return likelihood at the point of checkout and apply proactive interventions to reduce return rates.",
-      color: "bg-red-500"
+      color: "from-red-500 to-red-600"
     },
     {
       icon: Eye,
       title: "Shelf Vision AI",
       description: "Use computer vision to monitor shelf health, ensure planogram compliance, and trigger restocks.",
-      color: "bg-indigo-500"
+      color: "from-indigo-500 to-indigo-600"
     }
   ];
 
@@ -235,11 +235,11 @@ const Retail = () => {
       </section>
 
       {/* AI Agents Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-50 to-white">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16 animate-fade-in">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
                 AI Agents Tailored for Retail
               </h2>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
@@ -253,27 +253,25 @@ const Retail = () => {
                 return (
                   <Card 
                     key={index}
-                    className={`group relative overflow-hidden border-0 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 ${
+                    className={`group relative overflow-hidden border border-gray-200 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 bg-white ${
                       hoveredCard === index ? 'scale-105' : 'hover:scale-105'
                     }`}
                     onMouseEnter={() => setHoveredCard(index)}
                     onMouseLeave={() => setHoveredCard(null)}
                   >
-                    <div className="absolute inset-0 bg-gradient-to-br from-white to-gray-50 opacity-90"></div>
-                    <CardHeader className="relative z-10 pb-4">
-                      <div className={`w-14 h-14 rounded-xl ${agent.color} flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all duration-300`}>
+                    <CardHeader className="pb-4">
+                      <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${agent.color} flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all duration-300`}>
                         <IconComponent className="h-7 w-7 text-white" />
                       </div>
                       <CardTitle className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
                         {agent.title}
                       </CardTitle>
                     </CardHeader>
-                    <CardContent className="relative z-10 pt-0">
+                    <CardContent className="pt-0">
                       <CardDescription className="text-gray-600 leading-relaxed text-base">
                         {agent.description}
                       </CardDescription>
                     </CardContent>
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-blue-100/50 to-transparent rounded-full -translate-y-16 translate-x-16 group-hover:scale-150 transition-transform duration-500"></div>
                   </Card>
                 );
               })}
@@ -282,8 +280,8 @@ const Retail = () => {
         </div>
       </section>
 
-      {/* What You Can Achieve Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-700">
+      {/* What You Can Achieve Section - Updated background to match homepage */}
+      <section className="py-20 bg-[#051836]">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto text-center">
             <h2 className="text-4xl md:text-5xl font-bold text-white mb-16 animate-fade-in">
@@ -294,12 +292,12 @@ const Retail = () => {
               {achievements.map((achievement, index) => (
                 <div 
                   key={index}
-                  className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20"
+                  className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl"
                 >
-                  <div className="text-4xl md:text-5xl font-bold text-white mb-4 group-hover:text-yellow-300 transition-colors duration-300">
+                  <div className="text-4xl md:text-5xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors duration-300">
                     {achievement.metric}
                   </div>
-                  <p className="text-gray-200 leading-relaxed">
+                  <p className="text-gray-200 leading-relaxed group-hover:text-white transition-colors duration-300">
                     {achievement.description}
                   </p>
                 </div>
@@ -310,10 +308,10 @@ const Retail = () => {
       </section>
 
       {/* Case Study Section */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
-            <div className="bg-gradient-to-br from-gray-50 to-blue-50 rounded-3xl p-8 md:p-12 shadow-xl">
+            <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
                   Case Study: Fashion Retail Giant
@@ -322,28 +320,28 @@ const Retail = () => {
               </div>
               
               <div className="grid lg:grid-cols-3 gap-8 mb-8">
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <h3 className="text-xl font-bold text-red-600 mb-3">Challenge</h3>
-                  <p className="text-gray-700">
+                <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-red-200">
+                  <h3 className="text-xl font-bold text-red-700 mb-3">Challenge</h3>
+                  <p className="text-red-800">
                     High customer support volumes and excess inventory leading to eroded margins.
                   </p>
                 </div>
                 
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <h3 className="text-xl font-bold text-blue-600 mb-3">Solution</h3>
-                  <p className="text-gray-700">
+                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
+                  <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
+                  <p className="text-blue-800">
                     Honest AI deployed Customer Service AI and Inventory Optimizer integrated with Shopify and in-store POS systems.
                   </p>
                 </div>
                 
-                <div className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                  <h3 className="text-xl font-bold text-green-600 mb-3">Results</h3>
+                <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-green-200">
+                  <h3 className="text-xl font-bold text-green-700 mb-3">Results</h3>
                   <div className="space-y-3">
                     {caseStudyResults.map((result, index) => (
                       <div key={index} className="flex items-center space-x-2">
-                        <CheckCircle className="h-5 w-5 text-green-500" />
-                        <span className="font-semibold text-green-700">{result.metric}</span>
-                        <span className="text-gray-600 text-sm">{result.description}</span>
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-800">{result.metric}</span>
+                        <span className="text-green-700 text-sm">{result.description}</span>
                       </div>
                     ))}
                   </div>
@@ -355,10 +353,10 @@ const Retail = () => {
       </section>
 
       {/* Why Honest AI Section */}
-      <section className="py-20 bg-gradient-to-br from-gray-900 to-blue-900">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16">
               Why Honest AI for Retail?
             </h2>
             
@@ -366,11 +364,11 @@ const Retail = () => {
               {benefits.map((benefit, index) => (
                 <div 
                   key={index}
-                  className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20"
+                  className="group bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 hover:from-blue-100 hover:to-purple-100 transition-all duration-300 hover:scale-105 border border-blue-200 shadow-lg hover:shadow-xl"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full group-hover:scale-150 transition-transform duration-300"></div>
-                    <p className="text-gray-200 text-lg font-medium group-hover:text-white transition-colors duration-300">
+                    <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
+                    <p className="text-gray-800 text-lg font-medium group-hover:text-blue-800 transition-colors duration-300">
                       {benefit}
                     </p>
                   </div>
@@ -381,15 +379,15 @@ const Retail = () => {
         </div>
       </section>
 
-      {/* Final CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-blue-600 to-purple-700">
+      {/* Final CTA Section - Removed background color */}
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-6 text-center">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
+            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
               Ready to unlock next-gen retail operations with AI?
             </h2>
             <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-2xl transform">
+              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-2xl transform shadow-lg">
                 <Zap className="h-5 w-5 mr-2" />
                 <span className="relative z-10">Book a Strategy Call</span>
               </Button>
