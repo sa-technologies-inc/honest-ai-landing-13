@@ -317,10 +317,10 @@ const Insurance = () => {
             <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                  Case Study: National Auto Insurer
+                  Case Study: AI-Powered Insurance Claims Processing
                 </h2>
                 <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Transforming insurance operations with intelligent AI-powered claims processing and underwriting automation
+                  Bringing Speed, Accuracy, and Simplicity to Insurance Claims with near real-time processing and 95%+ extraction confidence
                 </p>
                 <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
               </div>
@@ -329,14 +329,14 @@ const Insurance = () => {
                 <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
                   <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
                   <p className="text-slate-600">
-                    Manual underwriting bottlenecks and slow claims resolution causing customer frustration and operational inefficiencies.
+                    Manual claims processing with 30-60 minute settlement times, error-prone document verification, and frustrated policyholders.
                   </p>
                 </div>
                 
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
                   <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
                   <p className="text-blue-700">
-                    Honest AI deployed Claims Processing and Underwriting Agents integrated with Guidewire and legacy systems.
+                    Honest AI deployed Smart Document Classification, Context-Aware Data Extraction, and Generative AI Processing.
                   </p>
                 </div>
                 
@@ -355,7 +355,7 @@ const Insurance = () => {
               </div>
               
               <div className="text-center">
-                <Link to="/case-studies/insurance-claims-automation" className="inline-block group">
+                <Link to="/insurance-claims-detail" className="inline-block group">
                   <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
                     Read Full Case Study
                     <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
