@@ -1,4 +1,3 @@
-
 import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -75,19 +74,19 @@ const Footer = () => {
     }
   };
 
-  // Handle navigation to industry pages
+  // Handle navigation to industry pages - Updated to scroll to top instead of specific hero ID
   const handleIndustryLink = (e: React.MouseEvent<HTMLAnchorElement>, industryPath: string) => {
     e.preventDefault();
     
-    // If we're already on the target industry page, just scroll to hero
+    // If we're already on the target industry page, just scroll to top
     if (location.pathname === industryPath) {
-      const heroElement = document.getElementById('hero');
-      if (heroElement) {
-        heroElement.scrollIntoView({ behavior: 'smooth' });
-      }
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
     } else {
-      // Navigate to the industry page with instruction to scroll to hero
-      navigate(industryPath, { state: { scrollToId: 'hero' } });
+      // Navigate to the industry page - it will automatically scroll to top
+      navigate(industryPath);
     }
   };
   
@@ -129,7 +128,7 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-8">
             <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
               <h3 className="font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
