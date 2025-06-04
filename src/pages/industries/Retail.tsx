@@ -28,31 +28,31 @@ const Retail = () => {
       icon: BarChart3,
       title: "Inventory Optimizer",
       description: "Forecast demand by product, store, and season with AI that dynamically adjusts stocking to prevent overstock and outages.",
-      color: "from-green-500 to-green-600"
+      color: "from-blue-500 to-blue-600"
     },
     {
       icon: Target,
       title: "Personalization Engine",
       description: "Increase conversion and retention with tailored product recommendations based on behavior, preferences, and real-time context.",
-      color: "from-purple-500 to-purple-600"
+      color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Dynamic Pricing Agent",
       description: "Adapt pricing strategies to real-time market signals, competitor movements, and customer segments.",
-      color: "from-orange-500 to-orange-600"
+      color: "from-blue-500 to-blue-600"
     },
     {
       icon: RotateCcw,
       title: "Returns Prediction AI",
       description: "Predict return likelihood at the point of checkout and apply proactive interventions to reduce return rates.",
-      color: "from-red-500 to-red-600"
+      color: "from-blue-500 to-blue-600"
     },
     {
       icon: Eye,
       title: "Shelf Vision AI",
       description: "Use computer vision to monitor shelf health, ensure planogram compliance, and trigger restocks.",
-      color: "from-indigo-500 to-indigo-600"
+      color: "from-blue-500 to-blue-600"
     }
   ];
 
@@ -64,9 +64,9 @@ const Retail = () => {
   ];
 
   const caseStudyResults = [
-    { metric: "21%", description: "reduction in support headcount needs" },
-    { metric: "$1.8M", description: "saved via optimized inventory flow" },
-    { metric: "27 points", description: "CX scores improved" }
+    { metric: "3x", description: "cost reduction through efficient model training and artifact reuse" },
+    { metric: "95%", description: "pipeline efficiency with streamlined workflows" },
+    { metric: "99.9%", description: "model reliability and system transparency" }
   ];
 
   const benefits = [
@@ -253,25 +253,28 @@ const Retail = () => {
                 return (
                   <Card 
                     key={index}
-                    className={`group relative overflow-hidden border border-gray-200 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 bg-white ${
-                      hoveredCard === index ? 'scale-105' : 'hover:scale-105'
+                    className={`group relative overflow-hidden border border-blue-200 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 bg-gradient-to-br from-white to-blue-50/30 hover:from-blue-50 hover:to-blue-100/50 ${
+                      hoveredCard === index ? 'scale-105 shadow-2xl border-blue-300' : 'hover:scale-105'
                     }`}
                     onMouseEnter={() => setHoveredCard(index)}
                     onMouseLeave={() => setHoveredCard(null)}
                   >
                     <CardHeader className="pb-4">
-                      <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${agent.color} flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all duration-300`}>
+                      <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${agent.color} flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}>
                         <IconComponent className="h-7 w-7 text-white" />
                       </div>
-                      <CardTitle className="text-xl font-bold text-gray-800 group-hover:text-blue-600 transition-colors duration-300">
+                      <CardTitle className="text-xl font-bold text-gray-800 group-hover:text-blue-700 transition-colors duration-300">
                         {agent.title}
                       </CardTitle>
                     </CardHeader>
                     <CardContent className="pt-0">
-                      <CardDescription className="text-gray-600 leading-relaxed text-base">
+                      <CardDescription className="text-gray-600 leading-relaxed text-base group-hover:text-blue-600 transition-colors duration-300">
                         {agent.description}
                       </CardDescription>
                     </CardContent>
+                    
+                    {/* Hover effect overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                   </Card>
                 );
               })}
@@ -307,30 +310,33 @@ const Retail = () => {
         </div>
       </section>
 
-      {/* Case Study Section */}
+      {/* Case Study Section - Updated with MLOps Platform content */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto">
             <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
               <div className="text-center mb-12">
                 <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                  Case Study: Fashion Retail Giant
+                  Case Study: Building a Scalable, Modular MLOps Platform
                 </h2>
-                <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"></div>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Empowering Teams with a Flexible, High-Impact AI Deployment Platform for a Leading Global Consumer Innovation Organization
+                </p>
+                <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
               </div>
               
               <div className="grid lg:grid-cols-3 gap-8 mb-8">
                 <div className="bg-gradient-to-br from-red-50 to-red-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-red-200">
                   <h3 className="text-xl font-bold text-red-700 mb-3">Challenge</h3>
                   <p className="text-red-800">
-                    High customer support volumes and excess inventory leading to eroded margins.
+                    Need for a modular MLOps platform capable of supporting rapid AI experimentation, collaboration across teams, and reliable, scalable deployment workflows.
                   </p>
                 </div>
                 
                 <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
                   <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
                   <p className="text-blue-800">
-                    Honest AI deployed Customer Service AI and Inventory Optimizer integrated with Shopify and in-store POS systems.
+                    Honest AI created an end-to-end MLOps platform with containerized ML workflows, modular pipeline architecture, and CI/CD integration for consistent deployment.
                   </p>
                 </div>
                 
@@ -347,16 +353,25 @@ const Retail = () => {
                   </div>
                 </div>
               </div>
+              
+              <div className="text-center">
+                <Link to="/retail-mlops-detail" className="inline-block group">
+                  <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                    Read Full Case Study
+                    <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Why Honest AI Section */}
-      <section className="py-20 bg-white">
+      {/* Why Honest AI Section - Updated background to match What You Can Achieve */}
+      <section className="py-20 bg-[#051836]">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-16">
               Why Honest AI for Retail?
             </h2>
             
@@ -364,11 +379,11 @@ const Retail = () => {
               {benefits.map((benefit, index) => (
                 <div 
                   key={index}
-                  className="group bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 hover:from-blue-100 hover:to-purple-100 transition-all duration-300 hover:scale-105 border border-blue-200 shadow-lg hover:shadow-xl"
+                  className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl"
                 >
                   <div className="flex items-center space-x-4">
-                    <div className="w-3 h-3 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
-                    <p className="text-gray-800 text-lg font-medium group-hover:text-blue-800 transition-colors duration-300">
+                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
+                    <p className="text-white text-lg font-medium group-hover:text-blue-200 transition-colors duration-300">
                       {benefit}
                     </p>
                   </div>
