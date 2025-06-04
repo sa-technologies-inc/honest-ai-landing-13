@@ -33,12 +33,16 @@ const EnterpriseAgents = () => {
     {
       title: "Transforming Financial Advisory Workflows",
       description: "Automating documentation with generative AI to improve efficiency and compliance.",
+      challenge: "Manual documentation processes taking 4+ hours per client",
+      result: "85% reduction in documentation time, 99.2% accuracy rate",
       link: "/case-studies/virtual-assistant-banking",
       icon: <Cloud className="h-8 w-8 text-primary" />
     },
     {
       title: "AI-Powered Insurance Claims Processing",
       description: "Transforming claims processing with intelligent automation and fraud detection capabilities.",
+      challenge: "Processing 10,000+ claims monthly with 3-week average turnaround",
+      result: "70% faster processing, $2.3M annual savings, 95% fraud detection accuracy",
       link: "/case-studies/insurance-claims-automation",
       icon: <Zap className="h-8 w-8 text-primary" />
     }
@@ -76,9 +80,21 @@ const EnterpriseAgents = () => {
                   </h3>
                 </div>
                 
-                <p className="text-muted-foreground mb-8 leading-relaxed text-lg">
+                <p className="text-muted-foreground mb-6 leading-relaxed text-lg">
                   {study.description}
                 </p>
+                
+                {/* Challenge & Result */}
+                <div className="mb-8 space-y-4">
+                  <div className="bg-red-50 border-l-4 border-red-400 p-4 rounded-r-lg">
+                    <p className="text-sm font-semibold text-red-800 mb-1">Challenge:</p>
+                    <p className="text-sm text-red-700">{study.challenge}</p>
+                  </div>
+                  <div className="bg-green-50 border-l-4 border-green-400 p-4 rounded-r-lg">
+                    <p className="text-sm font-semibold text-green-800 mb-1">Result:</p>
+                    <p className="text-sm text-green-700">{study.result}</p>
+                  </div>
+                </div>
                 
                 <Link to={study.link} className="inline-block">
                   <Button 
@@ -118,9 +134,21 @@ const EnterpriseAgents = () => {
                   </h3>
                 </div>
                 
-                <p className="text-muted-foreground mb-6 leading-relaxed">
+                <p className="text-muted-foreground mb-4 leading-relaxed">
                   {study.description}
                 </p>
+                
+                {/* Challenge & Result - Mobile */}
+                <div className="mb-6 space-y-3">
+                  <div className="bg-red-50 border-l-4 border-red-400 p-3 rounded-r-lg">
+                    <p className="text-xs font-semibold text-red-800 mb-1">Challenge:</p>
+                    <p className="text-xs text-red-700">{study.challenge}</p>
+                  </div>
+                  <div className="bg-green-50 border-l-4 border-green-400 p-3 rounded-r-lg">
+                    <p className="text-xs font-semibold text-green-800 mb-1">Result:</p>
+                    <p className="text-xs text-green-700">{study.result}</p>
+                  </div>
+                </div>
                 
                 <Link to={study.link} className="inline-block">
                   <Button 

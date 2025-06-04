@@ -89,28 +89,28 @@ const Industries = () => {
             {industries.slice(0, 3).map((industry, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group"
+                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
               >
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col h-full">
                   <div className="flex justify-center mb-4">
                     <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
                       {industry.icon}
                     </div>
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
-                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
                     {industry.description}
                   </p>
-                  <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                  <div className="mb-6 h-16 flex flex-col justify-start">
                     <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {industry.solutions.join(", ")}
                     </p>
                   </div>
-                  <div className="text-left">
+                  <div className="text-left mt-auto">
                     <Link to={industry.link}>
                       <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
                         Learn More
@@ -129,28 +129,28 @@ const Industries = () => {
               {industries.slice(3).map((industry, index) => (
                 <div
                   key={index + 3}
-                  className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group"
+                  className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
                 >
                   {/* Background gradient overlay */}
                   <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   
-                  <div className="relative z-10">
+                  <div className="relative z-10 flex flex-col h-full">
                     <div className="flex justify-center mb-4">
                       <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
                         {industry.icon}
                       </div>
                     </div>
                     <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
-                    <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                    <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
                       {industry.description}
                     </p>
-                    <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                    <div className="mb-6 h-16 flex flex-col justify-start">
                       <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
                       <p className="text-sm text-muted-foreground leading-relaxed">
                         {industry.solutions.join(", ")}
                       </p>
                     </div>
-                    <div className="text-left">
+                    <div className="text-left mt-auto">
                       <Link to={industry.link}>
                         <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
                           Learn More
@@ -172,28 +172,28 @@ const Industries = () => {
             {industries.slice(0, 4).map((industry, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group"
+                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
               >
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col h-full">
                   <div className="flex justify-center mb-4">
                     <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
                       {industry.icon}
                     </div>
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
-                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
                     {industry.description}
                   </p>
-                  <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                  <div className="mb-6 h-16 flex flex-col justify-start">
                     <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {industry.solutions.join(", ")}
                     </p>
                   </div>
-                  <div className="text-left">
+                  <div className="text-left mt-auto">
                     <Link to={industry.link}>
                       <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
                         Learn More
@@ -209,27 +209,27 @@ const Industries = () => {
           {/* Last industry centered */}
           <div className="flex justify-center">
             <div className="max-w-sm w-full">
-              <div className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group">
+              <div className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col">
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col h-full">
                   <div className="flex justify-center mb-4">
                     <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
                       {industries[4].icon}
                     </div>
                   </div>
                   <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industries[4].title}</h3>
-                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed">
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
                     {industries[4].description}
                   </p>
-                  <div className="mb-6 min-h-[60px] flex flex-col justify-start">
+                  <div className="mb-6 h-16 flex flex-col justify-start">
                     <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
                     <p className="text-sm text-muted-foreground leading-relaxed">
                       {industries[4].solutions.join(", ")}
                     </p>
                   </div>
-                  <div className="text-left">
+                  <div className="text-left mt-auto">
                     <Link to={industries[4].link}>
                       <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10">
                         Learn More

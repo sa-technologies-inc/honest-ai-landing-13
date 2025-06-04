@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
@@ -74,13 +73,13 @@ const Hero = () => {
             <div className={`text-center space-y-6 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`} style={{
               animationDelay: '0.6s'
             }}>
-              {/* Headline - Updated */}
+              {/* Headline - Updated for mobile to fix line breaks */}
               <div className="space-y-3">
                 <h1 className="text-4xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                  <span className="block">Custom AI Agents by</span>
-                  <span className="block animate-fade-in glow-text text-blue-400" style={{
+                  <span className="block">Custom AI Agents</span>
+                  <span className="block animate-fade-in glow-text" style={{
                     animationDelay: '0.9s'
-                  }}>Honest AI</span>
+                  }}>by <span className="text-blue-400">Honest AI</span></span>
                 </h1>
               </div>
               
@@ -159,7 +158,7 @@ const Hero = () => {
                 }}>
                   {/* Headline - Updated */}
                   <div className="space-y-3">
-                    <h1 className="text-4xl md:text-5xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
+                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
                       Custom AI Agents by <span style={{
                         animationDelay: '0.3s'
                       }} className="animate-fade-in glow-text text-blue-400">Honest AI</span>
