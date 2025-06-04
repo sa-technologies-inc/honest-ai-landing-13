@@ -87,7 +87,7 @@ const Manufacturing = () => {
         {/* Background with manufacturing-specific image and enhanced blue overlay */}
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1565003615167-1b7dfeae0059?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`
+            backgroundImage: `url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`
           }} />
           {/* Enhanced blue overlay for better content visibility */}
           <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
