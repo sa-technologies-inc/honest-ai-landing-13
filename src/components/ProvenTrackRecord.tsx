@@ -73,20 +73,18 @@ const ProvenTrackRecord = () => {
           {achievements.map((achievement, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-5 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col"
+              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[180px] flex flex-col justify-between"
             >
-              <div className="flex flex-col h-full">
-                {/* Blue highlighted content - fixed height container */}
-                <div className="flex items-center justify-center h-16 mb-4">
-                  <div className="text-xl font-black text-blue-400 leading-tight text-center">
-                    {achievement.highlight}
-                  </div>
+              {/* Blue highlighted content - fixed height container */}
+              <div className="flex items-center justify-center h-[60px] mb-3">
+                <div className="text-lg font-black text-blue-300 leading-tight text-center">
+                  {achievement.highlight}
                 </div>
-                {/* Black description content - flexible height */}
-                <div className="flex-1 flex items-center justify-center">
-                  <div className="text-sm text-gray-700 leading-relaxed font-medium text-center">
-                    {achievement.description}
-                  </div>
+              </div>
+              {/* Black description content - fixed height container */}
+              <div className="flex items-center justify-center h-[80px]">
+                <div className="text-sm text-gray-700 leading-tight font-medium text-center">
+                  {achievement.description}
                 </div>
               </div>
             </div>
@@ -100,20 +98,18 @@ const ProvenTrackRecord = () => {
             {achievements.slice(0, 4).map((achievement, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[140px] flex flex-col"
+                className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col justify-between"
               >
-                <div className="flex flex-col h-full">
-                  {/* Blue highlighted content - fixed height container */}
-                  <div className="flex items-center justify-center h-12 mb-3">
-                    <div className="text-lg font-black text-blue-400 leading-tight text-center">
-                      {achievement.highlight}
-                    </div>
+                {/* Blue highlighted content - fixed height container */}
+                <div className="flex items-center justify-center h-[50px] mb-3">
+                  <div className="text-lg font-black text-blue-300 leading-tight text-center">
+                    {achievement.highlight}
                   </div>
-                  {/* Black description content - flexible height */}
-                  <div className="flex-1 flex items-center justify-center">
-                    <div className="text-xs text-gray-700 leading-relaxed font-medium text-center">
-                      {achievement.description}
-                    </div>
+                </div>
+                {/* Black description content - fixed height container */}
+                <div className="flex items-center justify-center h-[70px]">
+                  <div className="text-xs text-gray-700 leading-tight font-medium text-center">
+                    {achievement.description}
                   </div>
                 </div>
               </div>
@@ -126,20 +122,18 @@ const ProvenTrackRecord = () => {
               {achievements.slice(4).map((achievement, index) => (
                 <div
                   key={index + 4}
-                  className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[140px] flex flex-col"
+                  className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col justify-between"
                 >
-                  <div className="flex flex-col h-full">
-                    {/* Blue highlighted content - fixed height container */}
-                    <div className="flex items-center justify-center h-12 mb-3">
-                      <div className="text-lg font-black text-blue-400 leading-tight text-center">
-                        {achievement.highlight}
-                      </div>
+                  {/* Blue highlighted content - fixed height container */}
+                  <div className="flex items-center justify-center h-[50px] mb-3">
+                    <div className="text-lg font-black text-blue-300 leading-tight text-center">
+                      {achievement.highlight}
                     </div>
-                    {/* Black description content - flexible height */}
-                    <div className="flex-1 flex items-center justify-center">
-                      <div className="text-xs text-gray-700 leading-relaxed font-medium text-center">
-                        {achievement.description}
-                      </div>
+                  </div>
+                  {/* Black description content - fixed height container */}
+                  <div className="flex items-center justify-center h-[70px]">
+                    <div className="text-xs text-gray-700 leading-tight font-medium text-center">
+                      {achievement.description}
                     </div>
                   </div>
                 </div>
@@ -153,20 +147,18 @@ const ProvenTrackRecord = () => {
           {achievements.map((achievement, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[120px] flex flex-col"
+              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[140px] flex flex-col justify-between"
             >
-              <div className="flex flex-col h-full">
-                {/* Blue highlighted content - fixed height container */}
-                <div className="flex items-center justify-center h-10 mb-3">
-                  <div className="text-xl font-black text-blue-400 leading-tight text-center">
-                    {achievement.highlight}
-                  </div>
+              {/* Blue highlighted content - fixed height container */}
+              <div className="flex items-center justify-center h-[40px] mb-3">
+                <div className="text-xl font-black text-blue-300 leading-tight text-center">
+                  {achievement.highlight}
                 </div>
-                {/* Black description content - flexible height */}
-                <div className="flex-1 flex items-center justify-center">
-                  <div className="text-sm text-gray-700 leading-relaxed font-medium text-center">
-                    {achievement.description}
-                  </div>
+              </div>
+              {/* Black description content - fixed height container */}
+              <div className="flex items-center justify-center h-[60px]">
+                <div className="text-sm text-gray-700 leading-tight font-medium text-center">
+                  {achievement.description}
                 </div>
               </div>
             </div>
