@@ -1,18 +1,10 @@
+
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { useToast } from '@/hooks/use-toast';
-import { Send, ArrowRight, Instagram, Linkedin } from 'lucide-react';
+import { ArrowRight, Instagram, Linkedin } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 const Contact = () => {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [company, setCompany] = useState('');
-  const [message, setMessage] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { toast } = useToast();
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -21,25 +13,6 @@ const Contact = () => {
 
   const handleGetInTouch = () => {
     navigate('/contact', { state: { scrollToId: 'contact-hero' } });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast({
-      title: "Message Sent",
-      description: "Thank you! We'll get back to you shortly.",
-    });
-    
-    setName('');
-    setEmail('');
-    setCompany('');
-    setMessage('');
-    setIsSubmitting(false);
   };
 
   // If not on contact page, show the CTA section
@@ -67,7 +40,7 @@ const Contact = () => {
     );
   }
 
-  // If on contact page, show the full form
+  // If on contact page, show the iframe form
   return (
     <section id="contact" className="py-24 bg-background">
       <div className="container mx-auto px-6">
@@ -84,125 +57,56 @@ const Contact = () => {
             </p>
           </div>
           
-          <form className="space-y-6" onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label htmlFor="name" className="text-sm font-medium">
-                  Name
-                </label>
-                <Input 
-                  id="name" 
-                  placeholder="Your name" 
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
+          {/* Zoho Form iframe */}
+          <div className="mb-8">
+            <iframe 
+              aria-label='HonestAI' 
+              frameBorder="0" 
+              style={{height:'500px', width:'100%', border:'none'}} 
+              src='https://forms.zohopublic.in/satechsoftwareipvtltd/form/HonestAI/formperma/_7RGf2K9KRDNdUguBH0jxSwkA3TQqCTxSZXhoT23MAQ'
+            />
+          </div>
+          
+          {/* Social Media Links - Below the form for better visibility */}
+          <div className="mt-8 pt-6 border-t border-border">
+            <p className="text-center font-medium mb-4">Connect With Us</p>
+            <div className="flex justify-center gap-8">
+              <a 
+                href="https://www.linkedin.com/company/honest-aiagents/" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="h-8 w-8 mb-2" />
+                <span className="text-sm">LinkedIn</span>
+              </a>
+              <a 
+                href="https://www.instagram.com/honestai.us/profilecard/?igsh=OGV4eTQ0YnBkN201" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                aria-label="Instagram"
+              >
+                <Instagram className="h-8 w-8 mb-2" />
+                <span className="text-sm">Instagram</span>
+              </a>
+              <a 
+                href="https://api.whatsapp.com/send/?phone=917058188896&text&type=phone_number&app_absent=0" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
+                aria-label="WhatsApp"
+              >
+                <img 
+                  src="/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png" 
+                  alt="WhatsApp" 
+                  className="h-8 w-8 mb-2" 
                 />
-              </div>
-              
-              <div className="space-y-2">
-                <label htmlFor="email" className="text-sm font-medium">
-                  Email
-                </label>
-                <Input 
-                  id="email" 
-                  type="email" 
-                  placeholder="Your email" 
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
+                <span className="text-sm">WhatsApp</span>
+              </a>
             </div>
-            
-            <div className="space-y-2">
-              <label htmlFor="company" className="text-sm font-medium">
-                Company
-              </label>
-              <Input 
-                id="company" 
-                placeholder="Your company name" 
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <label htmlFor="message" className="text-sm font-medium">
-                Message
-              </label>
-              <Textarea 
-                id="message" 
-                placeholder="Tell us about your project or ask us a question" 
-                rows={5}
-                value={message}
-                onChange={(e) => setMessage(e.target.value)}
-                required
-              />
-            </div>
-            
-            <Button 
-              type="submit" 
-              className="w-full rounded-full"
-              disabled={isSubmitting}
-            >
-              {isSubmitting ? (
-                <span className="flex items-center gap-2">
-                  <svg className="animate-spin h-4 w-4 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
-                  </svg>
-                  Sending...
-                </span>
-              ) : (
-                <span className="flex items-center gap-2">
-                  <Send className="h-4 w-4" />
-                  Send Message
-                </span>
-              )}
-            </Button>
-            
-            {/* Social Media Links - Below the form for better visibility */}
-            <div className="mt-8 pt-6 border-t border-border">
-              <p className="text-center font-medium mb-4">Connect With Us</p>
-              <div className="flex justify-center gap-8">
-                <a 
-                  href="https://www.linkedin.com/company/honest-aiagents/" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin className="h-8 w-8 mb-2" />
-                  <span className="text-sm">LinkedIn</span>
-                </a>
-                <a 
-                  href="https://www.instagram.com/honestai.us/profilecard/?igsh=OGV4eTQ0YnBkN201" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
-                  aria-label="Instagram"
-                >
-                  <Instagram className="h-8 w-8 mb-2" />
-                  <span className="text-sm">Instagram</span>
-                </a>
-                <a 
-                  href="https://api.whatsapp.com/send/?phone=917058188896&text&type=phone_number&app_absent=0" 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110"
-                  aria-label="WhatsApp"
-                >
-                  {/* Revert back to the original WhatsApp icon */}
-                  <img 
-                    src="/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png" 
-                    alt="WhatsApp" 
-                    className="h-8 w-8 mb-2" 
-                  />
-                  <span className="text-sm">WhatsApp</span>
-                </a>
-              </div>
-            </div>
-          </form>
+          </div>
         </div>
       </div>
     </section>

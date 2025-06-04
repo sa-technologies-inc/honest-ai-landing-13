@@ -74,6 +74,22 @@ const Footer = () => {
       navigate(path, { state: { scrollToId: heroId } });
     }
   };
+
+  // Handle navigation to industry pages
+  const handleIndustryLink = (e: React.MouseEvent<HTMLAnchorElement>, industryPath: string) => {
+    e.preventDefault();
+    
+    // If we're already on the target industry page, just scroll to hero
+    if (location.pathname === industryPath) {
+      const heroElement = document.getElementById('hero');
+      if (heroElement) {
+        heroElement.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Navigate to the industry page with instruction to scroll to hero
+      navigate(industryPath, { state: { scrollToId: 'hero' } });
+    }
+  };
   
   return (
     <footer className="bg-[#051836] py-12 border-t border-border/20 relative">
@@ -113,7 +129,7 @@ const Footer = () => {
             </div>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
             <div className="animate-fade-in" style={{ animationDelay: "100ms" }}>
               <h3 className="font-semibold mb-4 text-white">Quick Links</h3>
               <ul className="space-y-2">
@@ -136,6 +152,17 @@ const Footer = () => {
                 <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Practical Generative AI</a></li>
                 <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Document Automation</a></li>
                 <li><a href="#" onClick={(e) => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Conversational Interfaces</a></li>
+              </ul>
+            </div>
+
+            <div className="animate-fade-in" style={{ animationDelay: "250ms" }}>
+              <h3 className="font-semibold mb-4 text-white">Industries</h3>
+              <ul className="space-y-2">
+                <li><a href="#" onClick={(e) => handleIndustryLink(e, "/industries/retail")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Retail</a></li>
+                <li><a href="#" onClick={(e) => handleIndustryLink(e, "/industries/banking")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Banking</a></li>
+                <li><a href="#" onClick={(e) => handleIndustryLink(e, "/industries/insurance")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Insurance</a></li>
+                <li><a href="#" onClick={(e) => handleIndustryLink(e, "/industries/government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Government</a></li>
+                <li><a href="#" onClick={(e) => handleIndustryLink(e, "/industries/manufacturing")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Manufacturing</a></li>
               </ul>
             </div>
             
