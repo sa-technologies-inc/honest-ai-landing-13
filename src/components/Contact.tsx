@@ -1,8 +1,8 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Instagram, Linkedin } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
+
 const Contact = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -57,7 +57,7 @@ const Contact = () => {
             <iframe 
               aria-label='HonestAI' 
               frameBorder="0" 
-              className="w-full border-none h-[500px] md:h-[800px]"
+              className="w-full border-none h-[500px] md:h-[650px]"
               src='https://forms.zohopublic.in/satechsoftwareipvtltd/form/HonestAI/formperma/_7RGf2K9KRDNdUguBH0jxSwkA3TQqCTxSZXhoT23MAQ' 
             />
           </div>
@@ -84,4 +84,5 @@ const Contact = () => {
       </div>
     </section>;
 };
+
 export default Contact;
