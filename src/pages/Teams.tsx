@@ -1,3 +1,4 @@
+
 import { SidebarProvider, Sidebar, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarTrigger, SidebarInset } from '@/components/ui/sidebar';
 import { LogOut, Users, LayoutDashboard, MessageSquare, CreditCard, Clock, Sliders } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -5,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useNavigate } from 'react-router-dom';
 import TeamsPanel from '@/components/teams/TeamsPanel';
 import { signOut } from '@/auth/clientAuth';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const Teams = () => {
   const navigate = useNavigate();

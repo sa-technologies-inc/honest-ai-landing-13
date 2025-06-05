@@ -1,8 +1,14 @@
+
 import { BlogPostLayout } from '@/components/blog/BlogPostLayout';
 import { BlogPostContent } from '@/components/blog/BlogPostContent';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
+import { useBlogPost } from '@/hooks/useBlogPost';
+import { useParams } from 'react-router-dom';
 
 const BlogPost = () => {
+  const { post } = useBlogPost();
+  const { slug } = useParams();
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",

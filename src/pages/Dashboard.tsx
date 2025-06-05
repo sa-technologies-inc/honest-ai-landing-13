@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarTrigger, SidebarInset } from '@/components/ui/sidebar';
@@ -10,7 +11,7 @@ import MessagesPanel from '@/components/dashboard/MessagesPanel';
 import BillingPanel from '@/components/dashboard/BillingPanel';
 import TimesheetsPanel from '@/components/dashboard/TimesheetsPanel';
 import { signOut } from '@/auth/clientAuth';
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 const Dashboard = () => {
   const [activePanel, setActivePanel] = useState('projects');

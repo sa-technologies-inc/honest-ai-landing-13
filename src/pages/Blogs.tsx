@@ -6,7 +6,7 @@ import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
-import { Helmet } from 'react-helmet';
+import { Helmet } from 'react-helmet-async';
 
 // Convert blog data from object to array for easier rendering
 const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
