@@ -78,6 +78,22 @@ const Insurance = () => {
     { metric: "45%", description: "increase in customer satisfaction scores" }
   ];
 
+  const caseStudyResults = [
+    { metric: "2-3 mins", description: "processing time" },
+    { metric: "95%+", description: "extraction confidence" },
+    { metric: "60%", description: "cost reduction" },
+    { metric: "24/7", description: "automated processing" }
+  ];
+
+  const benefits = [
+    "Insurance-grade security and regulatory compliance",
+    "Seamless integration with existing policy management systems",
+    "Real-time claims processing with advanced fraud detection",
+    "Comprehensive analytics and reporting dashboards",
+    "24/7 automated customer service capabilities",
+    "Scalable architecture handling thousands of claims daily"
+  ];
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",

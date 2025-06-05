@@ -78,6 +78,22 @@ const Banking = () => {
     { metric: "40%", description: "increase in cross-selling success" }
   ];
 
+  const caseStudyResults = [
+    { metric: "85%", description: "query resolution automation" },
+    { metric: "40%", description: "reduction in response time" },
+    { metric: "60%", description: "increase in customer satisfaction" },
+    { metric: "30%", description: "cost reduction in operations" }
+  ];
+
+  const benefits = [
+    "Banking-grade security and compliance standards",
+    "Seamless integration with core banking systems",
+    "Real-time processing with 99.9% uptime guarantee",
+    "Regulatory compliance across all major jurisdictions",
+    "24/7 monitoring and instant incident response",
+    "Scalable architecture handling millions of transactions"
+  ];
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",

@@ -78,6 +78,22 @@ const Government = () => {
     { metric: "40%", description: "reduction in operational costs" }
   ];
 
+  const caseStudyResults = [
+    { metric: "75%", description: "reduction in processing time" },
+    { metric: "90%", description: "improvement in accuracy" },
+    { metric: "60%", description: "cost savings achieved" },
+    { metric: "24/7", description: "availability for citizens" }
+  ];
+
+  const benefits = [
+    "Government-grade security and data protection standards",
+    "Full compliance with regulatory requirements and auditing",
+    "Seamless integration with existing legacy systems",
+    "Scalable solutions designed for public sector workloads",
+    "24/7 citizen service capabilities with multilingual support",
+    "Comprehensive analytics and transparency reporting"
+  ];
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
