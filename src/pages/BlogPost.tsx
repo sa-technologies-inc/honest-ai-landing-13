@@ -13,7 +13,7 @@ const BlogPost = () => {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post?.title || "Blog Post",
-    "description": post?.excerpt || "AI insights and industry expertise from Honest AI",
+    "description": post?.description || "AI insights and industry expertise from Honest AI",
     "author": {
       "@type": "Organization",
       "name": "Honest AI",
@@ -41,18 +41,18 @@ const BlogPost = () => {
     <>
       <Helmet>
         <title>{post?.title ? `${post.title} | Honest AI Blog` : 'Blog Post | Honest AI'}</title>
-        <meta name="description" content={post?.excerpt || "AI insights and industry expertise from Honest AI"} />
+        <meta name="description" content={post?.description || "AI insights and industry expertise from Honest AI"} />
         <meta name="keywords" content={`${post?.category || 'AI'}, artificial intelligence, technology insights, ${post?.title || 'blog'}`} />
         
         <meta property="og:title" content={post?.title || "Blog Post | Honest AI"} />
-        <meta property="og:description" content={post?.excerpt || "AI insights and industry expertise from Honest AI"} />
+        <meta property="og:description" content={post?.description || "AI insights and industry expertise from Honest AI"} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://honestai.lovable.app/blog/${slug}`} />
         <meta property="og:image" content={post?.image || "/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"} />
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={post?.title || "Blog Post | Honest AI"} />
-        <meta name="twitter:description" content={post?.excerpt || "AI insights and industry expertise from Honest AI"} />
+        <meta name="twitter:description" content={post?.description || "AI insights and industry expertise from Honest AI"} />
         <meta name="twitter:image" content={post?.image || "/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"} />
         
         <meta name="robots" content="index, follow" />

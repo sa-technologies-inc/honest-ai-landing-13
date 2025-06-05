@@ -1,11 +1,10 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { PartnershipHero } from '@/components/partnerships/PartnershipHero';
-import { ShareAndEarn } from '@/components/partnerships/ShareAndEarn';
-import { AffiliateSteps } from '@/components/partnerships/AffiliateSteps';
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check, ArrowRight } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
