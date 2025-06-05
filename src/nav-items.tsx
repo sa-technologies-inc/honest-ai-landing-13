@@ -85,7 +85,7 @@ export const navItems = [
   },
   {
     title: "Blog Post",
-    to: "/blog/:slug",
+    to: "/blogs/:slug",
     page: <BlogPost />,
   },
   {
