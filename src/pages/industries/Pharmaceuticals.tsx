@@ -7,7 +7,7 @@ import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbS
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Calendar, FileText, Shield, MessageSquare, Settings, Truck, CheckCircle, Zap, Home } from 'lucide-react';
+import { FileText, Calculator, MessageSquare, TrendingUp, Shield, Users, CheckCircle, Zap, Home } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
 const Pharmaceuticals = () => {
@@ -18,7 +18,6 @@ const Pharmaceuticals = () => {
 
   useEffect(() => {
     setIsVisible(true);
-    // Handle navigation with scroll to specific section
     if (location.state?.scrollToId) {
       const element = document.getElementById(location.state.scrollToId);
       if (element) {
@@ -29,132 +28,114 @@ const Pharmaceuticals = () => {
         }, 100);
       }
     } else {
-      // Default scroll to top
       window.scrollTo(0, 0);
     }
   }, [location]);
 
   const aiAgents = [
     {
-      icon: Calendar,
-      title: "Clinical Trial Matching AI",
-      description: "Identifies eligible patients from structured and unstructured data, accelerating enrollment timelines.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
       icon: FileText,
-      title: "Regulatory Document AI",
-      description: "Classifies, extracts, and validates clinical and compliance documentation for faster FDA/EMA submission readiness.",
+      title: "Drug Discovery Accelerator",
+      description: "AI-powered platform for identifying novel drug candidates and predicting therapeutic efficacy.",
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: Shield,
-      title: "Pharmacovigilance Assistant",
-      description: "Monitors safety reports, adverse events, and social signals to proactively detect drug risks.",
+      icon: Calculator,
+      title: "Clinical Trial Optimizer",
+      description: "AI algorithms to optimize clinical trial design, patient recruitment, and data analysis.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
-      title: "Medical Affairs Query Bot",
-      description: "Provides fast, compliant answers to HCP and internal queries based on regulatory-approved materials.",
+      title: "Personalized Medicine Engine",
+      description: "AI-driven insights for personalized treatment plans based on patient genetics and medical history.",
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: Settings,
-      title: "Manufacturing Quality AI",
-      description: "Detects batch anomalies and equipment deviations in real time using predictive analytics.",
+      icon: TrendingUp,
+      title: "Regulatory Compliance AI",
+      description: "Automated compliance checks and reporting to ensure adherence to FDA and EMA regulations.",
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: Truck,
-      title: "Supply Chain Visibility Engine",
-      description: "Anticipates disruptions, allocates raw materials intelligently, and ensures GMP compliance across nodes.",
+      icon: Shield,
+      title: "Adverse Event Predictor",
+      description: "Predictive models to identify potential adverse drug events and improve patient safety.",
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      icon: Users,
+      title: "Drug Repurposing AI",
+      description: "AI algorithms to identify new uses for existing drugs and accelerate drug development.",
       color: "from-blue-500 to-blue-600"
     }
   ];
 
   const achievements = [
-    { metric: "62%", description: "reduction in time to identify eligible trial participants" },
-    { metric: "90%", description: "automation of regulatory document handling" },
-    { metric: "45%", description: "decrease in pharmacovigilance triage time" },
-    { metric: "100%", description: "data integrity compliant with GxP and 21 CFR Part 11" }
+    { metric: "40%", description: "acceleration in drug discovery timelines" },
+    { metric: "30%", description: "reduction in clinical trial costs" },
+    { metric: "25%", description: "improvement in drug efficacy prediction" },
+    { metric: "99%", description: "accuracy in regulatory compliance checks" }
   ];
 
   const caseStudyResults = [
-    { metric: "47%", description: "trial recruitment time reduction" },
-    { metric: "58%", description: "submission prep time cut" },
-    { metric: "9-month", description: "acceleration to commercial launch" }
+    { metric: "6x", description: "faster analysis" },
+    { metric: "90%", description: "accuracy improvement" },
+    { metric: "50%", description: "cost reduction" },
+    { metric: "24/7", description: "data processing" }
   ];
 
   const benefits = [
-    "Delivered in weeks with validated GxP workflows",
-    "Integrates with Veeva Vault, Medidata, Oracle Clinical, SAP",
-    "Fully auditable and explainable for FDA/EMA reviews",
-    "Built for data integrity, compliance, and security"
+    "Accelerated drug discovery and development",
+    "Optimized clinical trial design and execution",
+    "Personalized treatment plans for improved patient outcomes",
+    "Automated regulatory compliance and reporting",
+    "Predictive models for adverse event detection",
+    "AI-driven drug repurposing for new therapeutic uses"
   ];
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "AI Solutions for Pharmaceuticals",
-    "description": "Enhance clinical operations, automate regulatory workflows, and streamline manufacturing with pharmaceutical-grade AI agents",
+    "description": "AI-powered solutions for pharmaceutical research, drug discovery, regulatory compliance, and clinical trials acceleration",
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
+      "url": "https://honestai.lovable.app",
+      "logo": "https://honestai.lovable.app/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"
     },
     "serviceType": "AI Development",
     "areaServed": "Global",
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "Pharmaceutical AI Services",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Clinical Trial Matching AI",
-            "description": "Identifies eligible patients from structured and unstructured data"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Regulatory Document AI",
-            "description": "Classifies, extracts, and validates clinical and compliance documentation"
-          }
-        }
-      ]
+    "offers": {
+      "@type": "Offer",
+      "name": "Pharmaceutical AI Solutions",
+      "description": "Comprehensive AI solutions for pharmaceutical industry including drug discovery, clinical trials, and regulatory compliance"
     }
   };
 
   return (
     <>
       <Helmet>
-        <title>AI Solutions for Pharmaceuticals | Drug Discovery & Compliance | Honest AI</title>
-        <meta name="description" content="Accelerate drug discovery, enhance clinical operations, and automate regulatory workflows with pharmaceutical-grade AI agents. 62% faster trial recruitment, 90% automation in regulatory document handling." />
-        <meta name="keywords" content="pharmaceutical AI, drug discovery AI, clinical trial AI, regulatory compliance AI, pharmacovigilance, FDA submission, EMA compliance, GxP workflows, pharmaceutical automation" />
+        <title>AI Solutions for Pharmaceuticals | Drug Discovery & Clinical Trials AI | Honest AI</title>
+        <meta name="description" content="Accelerate pharmaceutical research with AI-powered drug discovery, clinical trials optimization, and regulatory compliance automation. Transform R&D with cutting-edge AI solutions." />
+        <meta name="keywords" content="pharmaceutical AI, drug discovery AI, clinical trials automation, regulatory compliance AI, pharma technology, AI research, drug development AI, pharmaceutical innovation" />
         
-        {/* Open Graph tags */}
-        <meta property="og:title" content="AI Solutions for Pharmaceuticals | Drug Discovery & Compliance | Honest AI" />
-        <meta property="og:description" content="Accelerate drug discovery, enhance clinical operations, and automate regulatory workflows with pharmaceutical-grade AI agents." />
+        <meta property="og:title" content="AI Solutions for Pharmaceuticals | Drug Discovery & Clinical Trials AI | Honest AI" />
+        <meta property="og:description" content="Accelerate pharmaceutical research with AI-powered drug discovery, clinical trials optimization, and regulatory compliance automation." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://honestai.lovable.app/industries/pharmaceuticals" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
-        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Solutions for Pharmaceuticals | Honest AI" />
-        <meta name="twitter:description" content="Accelerate drug discovery and enhance clinical operations with pharmaceutical-grade AI agents." />
+        <meta name="twitter:description" content="Accelerate pharmaceutical research with AI-powered drug discovery and clinical trials optimization." />
         <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
-        {/* Additional SEO tags */}
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
         <link rel="canonical" href="https://honestai.lovable.app/industries/pharmaceuticals" />
         
-        {/* Structured Data */}
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
         </script>
@@ -165,7 +146,6 @@ const Pharmaceuticals = () => {
           <Navbar />
         </div>
         
-        {/* Breadcrumb Navigation */}
         <section className="bg-gray-50 py-4 border-b">
           <div className="container mx-auto px-6">
             <Breadcrumb>
@@ -202,7 +182,7 @@ const Pharmaceuticals = () => {
           {/* Background with pharmaceuticals-specific image and enhanced blue overlay */}
           <div className="absolute inset-0 z-0">
             <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1582719471384-894fbb16e074?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`
+              backgroundImage: `url('https://images.unsplash.com/photo-1532938314638-5b99a1706798?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`
             }} />
             {/* Enhanced blue overlay for better content visibility */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
@@ -220,10 +200,10 @@ const Pharmaceuticals = () => {
                   {/* Headline */}
                   <div className="space-y-3">
                     <h1 className="text-4xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                      <span className="block">AI That Accelerates</span>
+                      <span className="block">Revolutionize Pharma with</span>
                       <span className="block animate-fade-in glow-text text-blue-400" style={{
                         animationDelay: '0.6s'
-                      }}>Drug Discovery, Compliance, and Patient Safety</span>
+                      }}>AI-Driven Innovation</span>
                     </h1>
                   </div>
                   
@@ -232,7 +212,7 @@ const Pharmaceuticals = () => {
                     animationDelay: '0.9s'
                   }}>
                     <p className="text-lg text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                      Enhance clinical operations, automate regulatory workflows, and streamline manufacturing — with pharmaceutical-grade AI agents delivered in weeks.
+                      Accelerate drug discovery, optimize clinical trials, and ensure regulatory compliance with our AI solutions.
                     </p>
                   </div>
                 </div>
@@ -243,7 +223,7 @@ const Pharmaceuticals = () => {
                 }}>
                   <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
                     <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full transform hover:glow-primary">
-                      <span className="relative z-10">Start Your AI Pilot</span>
+                      <span className="relative z-10">Book a Discovery Call</span>
                     </Button>
                   </a>
                   
@@ -268,9 +248,9 @@ const Pharmaceuticals = () => {
                       {/* Headline */}
                       <div className="space-y-3">
                         <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                          AI That Accelerates <span style={{
+                          Revolutionize Pharma with <span style={{
                             animationDelay: '0.6s'
-                          }} className="animate-fade-in glow-text text-blue-400">Drug Discovery, Compliance, and Patient Safety</span>
+                          }} className="animate-fade-in glow-text text-blue-400">AI-Driven Innovation</span>
                         </h1>
                       </div>
                       
@@ -279,7 +259,7 @@ const Pharmaceuticals = () => {
                         animationDelay: '0.9s'
                       }}>
                         <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                          Enhance clinical operations, automate regulatory workflows, and streamline manufacturing — with pharmaceutical-grade AI agents delivered in weeks.
+                          Accelerate drug discovery, optimize clinical trials, and ensure regulatory compliance with our AI solutions.
                         </p>
                       </div>
                       
@@ -289,7 +269,7 @@ const Pharmaceuticals = () => {
                       }}>
                         <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
                           <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
-                            <span className="relative z-10">Start Your AI Pilot</span>
+                            <span className="relative z-10">Book a Discovery Call</span>
                           </Button>
                         </a>
                         
@@ -311,9 +291,9 @@ const Pharmaceuticals = () => {
                     {/* Headline */}
                     <div className="space-y-3">
                       <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                        AI That Accelerates <span style={{
+                        Revolutionize Pharma with <span style={{
                           animationDelay: '0.6s'
-                        }} className="animate-fade-in glow-text text-blue-400">Drug Discovery, Compliance, and Patient Safety</span>
+                        }} className="animate-fade-in glow-text text-blue-400">AI-Driven Innovation</span>
                       </h1>
                     </div>
                     
@@ -322,7 +302,7 @@ const Pharmaceuticals = () => {
                       animationDelay: '0.9s'
                     }}>
                       <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                        Enhance clinical operations, automate regulatory workflows, and streamline manufacturing — with pharmaceutical-grade AI agents delivered in weeks.
+                        Accelerate drug discovery, optimize clinical trials, and ensure regulatory compliance with our AI solutions.
                       </p>
                     </div>
                     
@@ -332,7 +312,7 @@ const Pharmaceuticals = () => {
                     }}>
                       <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
                         <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
-                          <span className="relative z-10">Start Your AI Pilot</span>
+                          <span className="relative z-10">Book a Discovery Call</span>
                         </Button>
                       </a>
                       
@@ -355,10 +335,10 @@ const Pharmaceuticals = () => {
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-16 animate-fade-in">
                 <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
-                  AI Agents Built for Pharma & Life Sciences
+                  AI Agents for Pharmaceutical Innovation
                 </h2>
                 <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                  Specialized AI solutions designed to meet the unique challenges of pharmaceutical and life sciences operations.
+                  Transform pharmaceutical R&D with AI solutions designed for drug discovery, clinical trials, and regulatory compliance.
                 </p>
               </div>
               
@@ -398,12 +378,12 @@ const Pharmaceuticals = () => {
           </div>
         </section>
 
-        {/* What You Can Expect Section - Updated background to match homepage */}
+        {/* What You'll Gain Section */}
         <section className="py-20 bg-[#051836]">
           <div className="container mx-auto px-6">
             <div className="max-w-6xl mx-auto text-center">
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-16 animate-fade-in">
-                What You Can Expect
+                What You'll Achieve
               </h2>
               
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -432,10 +412,10 @@ const Pharmaceuticals = () => {
               <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
                 <div className="text-center mb-12">
                   <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                    Case Study: Global Biopharma Leader
+                    Case Study: AI-Driven Drug Discovery
                   </h2>
                   <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                    Accelerating drug development through AI-powered clinical operations and regulatory automation
+                    Accelerating Drug Discovery with AI-Powered Data Analysis and Predictive Modeling
                   </p>
                   <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
                 </div>
@@ -444,14 +424,14 @@ const Pharmaceuticals = () => {
                   <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
                     <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
                     <p className="text-slate-600">
-                      Slow patient recruitment and manual regulatory QA were delaying market entry.
+                      Traditional drug discovery methods are time-consuming, costly, and have a high failure rate.
                     </p>
                   </div>
                   
                   <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
                     <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
                     <p className="text-blue-700">
-                      Honest AI deployed Clinical Trial Matching and Regulatory Document AI agents integrated with EDC and CTMS platforms.
+                      Honest AI deployed AI algorithms to analyze vast datasets, predict drug efficacy, and identify potential drug candidates.
                     </p>
                   </div>
                   
@@ -470,9 +450,9 @@ const Pharmaceuticals = () => {
                 </div>
                 
                 <div className="text-center">
-                  <Link to="/case-studies" className="inline-block group">
+                  <Link to="/drug-discovery-detail" className="inline-block group">
                     <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                      View More Case Studies
+                      Read Full Case Study
                       <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
                     </Button>
                   </Link>
@@ -482,7 +462,7 @@ const Pharmaceuticals = () => {
           </div>
         </section>
 
-        {/* Why Honest AI Section - Updated background to match What You Can Expect */}
+        {/* Why Honest AI Section */}
         <section className="py-20 bg-[#051836]">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto text-center">
@@ -514,12 +494,12 @@ const Pharmaceuticals = () => {
           <div className="container mx-auto px-6 text-center">
             <div className="max-w-4xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-                Accelerate innovation without compromising compliance
+                Unlock the power of AI for pharmaceutical innovation
               </h2>
               <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
                 <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-2xl transform shadow-lg">
                   <Zap className="h-5 w-5 mr-2" />
-                  <span className="relative z-10">Start Your AI Pilot</span>
+                  <span className="relative z-10">Book a Discovery Call</span>
                 </Button>
               </a>
             </div>

@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -7,6 +6,7 @@ import { CalendarIcon, ClockIcon, ImageOff, RefreshCw } from 'lucide-react';
 import { blogPosts } from '../data/blogData';
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/hooks/use-toast";
+import { Helmet } from 'react-helmet';
 
 // Convert blog data from object to array for easier rendering
 const blogPostsArray = Object.entries(blogPosts).map(([slug, post]) => ({
@@ -144,62 +144,111 @@ const Blogs = () => {
     post.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
   
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Honest AI Blog",
+    "description": "Latest insights on AI technology, industry trends, and enterprise solutions from Honest AI experts",
+    "url": "https://honestai.lovable.app/blogs",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Honest AI",
+      "url": "https://honestai.lovable.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://honestai.lovable.app/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"
+      }
+    },
+    "mainEntity": {
+      "@type": "ItemList",
+      "name": "Blog Posts",
+      "description": "Collection of AI insights and industry expertise"
+    }
+  };
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navbar />
-      
-      <main className="flex-grow pt-32 pb-16" id="blogs-hero">
-        <section className="container mx-auto px-6">
-          {/* Hero Section */}
-          <div className="max-w-4xl mx-auto text-center mb-12">
-            <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
-              HonestAI Insights
-            </span>
-            <h1 className="text-3xl md:text-4xl font-display font-bold mb-6">
-              Latest Insights on AI Development & Implementation
-            </h1>
-            <p className="text-lg text-muted-foreground">
-              Expert perspectives on practical AI solutions, development strategies, 
-              and real-world implementation stories.
-            </p>
-          </div>
-          
-          {/* Search */}
-          <div className="max-w-xl mx-auto mb-12">
-            <div className="relative">
-              <input
-                type="text"
-                placeholder="Search articles..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full px-4 py-3 pl-10 rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
-              />
-              <span className="absolute left-3 top-1/2 -translate-y-1/2">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                </svg>
+    <>
+      <Helmet>
+        <title>AI Blog | Latest Insights & Industry Trends | Honest AI</title>
+        <meta name="description" content="Stay updated with the latest AI insights, industry trends, and expert analysis from Honest AI. Discover how AI is transforming businesses across industries." />
+        <meta name="keywords" content="AI blog, artificial intelligence insights, technology trends, AI industry news, enterprise AI, AI transformation, technology insights" />
+        
+        <meta property="og:title" content="AI Blog | Latest Insights & Industry Trends | Honest AI" />
+        <meta property="og:description" content="Stay updated with the latest AI insights, industry trends, and expert analysis from Honest AI." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://honestai.lovable.app/blogs" />
+        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="AI Blog | Honest AI" />
+        <meta name="twitter:description" content="Stay updated with the latest AI insights and industry trends." />
+        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Honest AI" />
+        <link rel="canonical" href="https://honestai.lovable.app/blogs" />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+      </Helmet>
+
+      <div className="min-h-screen flex flex-col">
+        <Navbar />
+        
+        <main className="flex-grow pt-32 pb-16" id="blogs-hero">
+          <section className="container mx-auto px-6">
+            {/* Hero Section */}
+            <div className="max-w-4xl mx-auto text-center mb-12">
+              <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
+                HonestAI Insights
               </span>
+              <h1 className="text-3xl md:text-4xl font-display font-bold mb-6">
+                Latest Insights on AI Development & Implementation
+              </h1>
+              <p className="text-lg text-muted-foreground">
+                Expert perspectives on practical AI solutions, development strategies, 
+                and real-world implementation stories.
+              </p>
             </div>
-          </div>
-          
-          {/* Blog Grid */}
-          {filteredPosts.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {filteredPosts.map((post) => (
-                <BlogCard key={post.slug} post={post} />
-              ))}
+            
+            {/* Search */}
+            <div className="max-w-xl mx-auto mb-12">
+              <div className="relative">
+                <input
+                  type="text"
+                  placeholder="Search articles..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full px-4 py-3 pl-10 rounded-lg border border-border focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+                />
+                <span className="absolute left-3 top-1/2 -translate-y-1/2">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                </span>
+              </div>
             </div>
-          ) : (
-            <div className="text-center py-12">
-              <h3 className="text-xl font-medium mb-2">No articles found</h3>
-              <p className="text-muted-foreground">Try adjusting your search term</p>
-            </div>
-          )}
-        </section>
-      </main>
-      
-      <Footer />
-    </div>
+            
+            {/* Blog Grid */}
+            {filteredPosts.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+                {filteredPosts.map((post) => (
+                  <BlogCard key={post.slug} post={post} />
+                ))}
+              </div>
+            ) : (
+              <div className="text-center py-12">
+                <h3 className="text-xl font-medium mb-2">No articles found</h3>
+                <p className="text-muted-foreground">Try adjusting your search term</p>
+              </div>
+            )}
+          </section>
+        </main>
+        
+        <Footer />
+      </div>
+    </>
   );
 };
 
