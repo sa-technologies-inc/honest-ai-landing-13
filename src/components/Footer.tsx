@@ -1,6 +1,7 @@
 import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [showScrollTop, setShowScrollTop] = useState(false);
@@ -144,7 +145,7 @@ const Footer = () => {
               <h3 className="font-semibold mb-4 text-white">Why Choose Us</h3>
               <ul className="space-y-2">
                 <li><a href="#" onClick={e => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Custom AI Agents</a></li>
-                <li><a href="#" onClick={e => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">4-Week Development</a></li>
+                <li><a href="#" onClick={e => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Delivery in Weeks</a></li>
                 <li><a href="#" onClick={e => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Enterprise-Grade Security</a></li>
                 <li><a href="#" onClick={e => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Practical Generative AI</a></li>
                 <li><a href="#" onClick={e => handleSectionLink(e, "services")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Document Automation</a></li>
@@ -198,4 +199,5 @@ const Footer = () => {
       </div>
     </footer>;
 };
+
 export default Footer;
