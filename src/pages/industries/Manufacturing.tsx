@@ -159,9 +159,12 @@ const Manufacturing = () => {
         <section id="manufacturing-hero" className="relative min-h-[81vh] w-full overflow-hidden pt-20">
           {/* Background with manufacturing-specific image and enhanced blue overlay */}
           <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1617327415440-3549644df08a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`
-            }} />
+            <div 
+              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" 
+              style={{
+                backgroundImage: `url('/lovable-uploads/photo-1518770660439-4636190af475')`
+              }} 
+            />
             {/* Enhanced blue overlay for better content visibility */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
           </div>
@@ -306,7 +309,7 @@ const Manufacturing = () => {
             )}
           </div>
         </section>
-
+        
         {/* AI Agents Section */}
         <section className="py-20 bg-white">
           <div className="container mx-auto px-6">
