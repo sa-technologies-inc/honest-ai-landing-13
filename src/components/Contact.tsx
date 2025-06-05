@@ -45,9 +45,7 @@ const Contact = () => {
             <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
               Contact Us
             </span>
-            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-              Ready to Build Your AI Solution in 4 Weeks?
-            </h2>
+            <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Ready to Build Your AI Solution in Weeks?</h2>
             <p className="text-lg text-muted-foreground mb-6">
               Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
             </p>
