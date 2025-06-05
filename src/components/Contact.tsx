@@ -1,3 +1,4 @@
+
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Instagram, Linkedin } from 'lucide-react';
@@ -53,11 +54,12 @@ const Contact = () => {
           
           {/* Zoho Form iframe */}
           <div className="mb-8">
-            <iframe aria-label='HonestAI' frameBorder="0" style={{
-            height: '500px',
-            width: '100%',
-            border: 'none'
-          }} src='https://forms.zohopublic.in/satechsoftwareipvtltd/form/HonestAI/formperma/_7RGf2K9KRDNdUguBH0jxSwkA3TQqCTxSZXhoT23MAQ' />
+            <iframe 
+              aria-label='HonestAI' 
+              frameBorder="0" 
+              className="w-full border-none h-[500px] md:h-[800px]"
+              src='https://forms.zohopublic.in/satechsoftwareipvtltd/form/HonestAI/formperma/_7RGf2K9KRDNdUguBH0jxSwkA3TQqCTxSZXhoT23MAQ' 
+            />
           </div>
           
           {/* Social Media Links - Below the form for better visibility */}
