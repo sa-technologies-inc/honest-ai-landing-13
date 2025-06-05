@@ -181,9 +181,12 @@ const Pharmaceuticals = () => {
         <section id="pharmaceuticals-hero" className="relative min-h-[81vh] w-full overflow-hidden pt-20">
           {/* Background with pharmaceuticals-specific image and enhanced blue overlay */}
           <div className="absolute inset-0 z-0">
-            <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-              backgroundImage: `url('https://images.unsplash.com/photo-1532938314638-5b99a1706798?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`
-            }} />
+            <div 
+              className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" 
+              style={{
+                backgroundImage: `url('https://images.unsplash.com/photo-1559757148-5c350d0d3c56?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80')`
+              }} 
+            />
             {/* Enhanced blue overlay for better content visibility */}
             <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
           </div>

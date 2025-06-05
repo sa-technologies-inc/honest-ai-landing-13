@@ -162,7 +162,7 @@ const Manufacturing = () => {
             <div 
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" 
               style={{
-                backgroundImage: `url('/lovable-uploads/photo-1518770660439-4636190af475')`
+                backgroundImage: `url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`
               }} 
             />
             {/* Enhanced blue overlay for better content visibility */}
