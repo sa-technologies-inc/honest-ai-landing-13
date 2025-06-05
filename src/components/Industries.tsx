@@ -2,37 +2,31 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, Building2, Shield, Users, Factory, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-
 const Industries = () => {
   const [isVisible, setIsVisible] = useState(false);
   const navigate = useNavigate();
-
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
+      }
+    }, {
+      threshold: 0.1
+    });
     const element = document.getElementById('industries');
     if (element) {
       observer.observe(element);
     }
-
     return () => {
       if (element) {
         observer.unobserve(element);
       }
     };
   }, []);
-
   const handleLearnMore = (industryPath: string) => {
     // Navigate to the industry page and ensure it scrolls to top
     navigate(industryPath);
-    
+
     // Add a small delay to ensure navigation is complete, then scroll to top
     setTimeout(() => {
       window.scrollTo({
@@ -41,62 +35,50 @@ const Industries = () => {
       });
     }, 100);
   };
-
-  const industries = [
-    {
-      icon: <ShoppingCart className="h-8 w-8 text-primary" />,
-      title: "Retail",
-      description: "Customer service automation, inventory optimization, and personalized shopping experiences.",
-      solutions: ["AI Chatbots", "Demand Forecasting", "Recommendation Engines"],
-      link: "/industries/retail"
-    },
-    {
-      icon: <Building2 className="h-8 w-8 text-primary" />,
-      title: "Banking",
-      description: "Fraud detection, loan processing automation, and intelligent customer support systems.",
-      solutions: ["Risk Assessment", "Document Processing", "Compliance Monitoring"],
-      link: "/industries/banking"
-    },
-    {
-      icon: <Shield className="h-8 w-8 text-primary" />,
-      title: "Insurance",
-      description: "Claims processing, risk evaluation, and automated underwriting solutions.",
-      solutions: ["Claims Automation", "Risk Analysis", "Customer Onboarding"],
-      link: "/industries/insurance"
-    },
-    {
-      icon: <Users className="h-8 w-8 text-primary" />,
-      title: "Government",
-      description: "Citizen service automation, document processing, and administrative efficiency.",
-      solutions: ["Public Service Bots", "Form Processing", "Data Analytics"],
-      link: "/industries/government"
-    },
-    {
-      icon: <Factory className="h-8 w-8 text-primary" />,
-      title: "Manufacturing",
-      description: "Quality control, predictive maintenance, and supply chain optimization.",
-      solutions: ["Predictive Analytics", "Quality Assurance", "Process Optimization"],
-      link: "/industries/manufacturing"
-    },
-    {
-      icon: <Shield className="h-8 w-8 text-primary" />,
-      title: "Pharmaceuticals",
-      description: "Drug discovery acceleration, regulatory compliance, and clinical trial optimization.",
-      solutions: ["Clinical Trial AI", "Regulatory Document Processing", "Pharmacovigilance"],
-      link: "/industries/pharmaceuticals"
-    }
-  ];
-
-  return (
-    <section id="industries" className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50">
+  const industries = [{
+    icon: <ShoppingCart className="h-8 w-8 text-primary" />,
+    title: "Retail",
+    description: "Customer service automation, inventory optimization, and personalized shopping experiences.",
+    solutions: ["AI Chatbots", "Demand Forecasting", "Recommendation Engines"],
+    link: "/industries/retail"
+  }, {
+    icon: <Building2 className="h-8 w-8 text-primary" />,
+    title: "Banking",
+    description: "Fraud detection, loan processing automation, and intelligent customer support systems.",
+    solutions: ["Risk Assessment", "Document Processing", "Compliance Monitoring"],
+    link: "/industries/banking"
+  }, {
+    icon: <Shield className="h-8 w-8 text-primary" />,
+    title: "Insurance",
+    description: "Claims processing, risk evaluation, and automated underwriting solutions.",
+    solutions: ["Claims Automation", "Risk Analysis", "Customer Onboarding"],
+    link: "/industries/insurance"
+  }, {
+    icon: <Users className="h-8 w-8 text-primary" />,
+    title: "Government",
+    description: "Citizen service automation, document processing, and administrative efficiency.",
+    solutions: ["Public Service Bots", "Form Processing", "Data Analytics"],
+    link: "/industries/government"
+  }, {
+    icon: <Factory className="h-8 w-8 text-primary" />,
+    title: "Manufacturing",
+    description: "Quality control, predictive maintenance, and supply chain optimization.",
+    solutions: ["Predictive Analytics", "Quality Assurance", "Process Optimization"],
+    link: "/industries/manufacturing"
+  }, {
+    icon: <Shield className="h-8 w-8 text-primary" />,
+    title: "Pharmaceuticals",
+    description: "Drug discovery acceleration, regulatory compliance, and clinical trial optimization.",
+    solutions: ["Clinical Trial AI", "Regulatory Document Processing", "Pharmacovigilance"],
+    link: "/industries/pharmaceuticals"
+  }];
+  return <section id="industries" className="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50">
       <div className="container mx-auto px-6">
         <div className={`max-w-3xl mx-auto text-center mb-16 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
             Industries We Serve
           </span>
-          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-            Industries we serve
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Industries We Serve</h2>
           <p className="text-lg text-muted-foreground">
             Trusted by organizations across critical sectors to deliver production-ready AI solutions.
           </p>
@@ -105,12 +87,10 @@ const Industries = () => {
         {/* Desktop Layout - Two rows of 3 industries each */}
         <div className="hidden lg:block max-w-6xl mx-auto">
           {/* First row - 3 industries */}
-          <div className={`grid grid-cols-3 gap-8 mb-8 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-            {industries.slice(0, 3).map((industry, index) => (
-              <div
-                key={index}
-                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
-              >
+          <div className={`grid grid-cols-3 gap-8 mb-8 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
+          animationDelay: '0.2s'
+        }}>
+            {industries.slice(0, 3).map((industry, index) => <div key={index} className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col">
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
@@ -131,28 +111,20 @@ const Industries = () => {
                     </p>
                   </div>
                   <div className="text-left mt-auto">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
-                      onClick={() => handleLearnMore(industry.link)}
-                    >
+                    <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10" onClick={() => handleLearnMore(industry.link)}>
                       Learn More
                       <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                     </Button>
                   </div>
                 </div>
-              </div>
-            ))}
+              </div>)}
           </div>
           
           {/* Second row - 3 industries */}
-          <div className={`grid grid-cols-3 gap-8 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
-            {industries.slice(3, 6).map((industry, index) => (
-              <div
-                key={index + 3}
-                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
-              >
+          <div className={`grid grid-cols-3 gap-8 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
+          animationDelay: '0.4s'
+        }}>
+            {industries.slice(3, 6).map((industry, index) => <div key={index + 3} className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col">
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
@@ -173,30 +145,22 @@ const Industries = () => {
                     </p>
                   </div>
                   <div className="text-left mt-auto">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
-                      onClick={() => handleLearnMore(industry.link)}
-                    >
+                    <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10" onClick={() => handleLearnMore(industry.link)}>
                       Learn More
                       <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                     </Button>
                   </div>
                 </div>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
 
         {/* Tablet Layout - 2x3 grid */}
-        <div className={`hidden md:block lg:hidden max-w-4xl mx-auto transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
+        <div className={`hidden md:block lg:hidden max-w-4xl mx-auto transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
+        animationDelay: '0.2s'
+      }}>
           <div className="grid grid-cols-2 gap-6">
-            {industries.map((industry, index) => (
-              <div
-                key={index}
-                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
-              >
+            {industries.map((industry, index) => <div key={index} className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col">
                 {/* Background gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
@@ -217,29 +181,21 @@ const Industries = () => {
                     </p>
                   </div>
                   <div className="text-left mt-auto">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
-                      onClick={() => handleLearnMore(industry.link)}
-                    >
+                    <Button variant="outline" size="sm" className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10" onClick={() => handleLearnMore(industry.link)}>
                       Learn More
                       <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                     </Button>
                   </div>
                 </div>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
 
         {/* Mobile Layout - Single column */}
-        <div className={`md:hidden space-y-6 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-          {industries.map((industry, index) => (
-            <div
-              key={index}
-              className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:border-primary/30 relative overflow-hidden group"
-            >
+        <div className={`md:hidden space-y-6 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
+        animationDelay: '0.2s'
+      }}>
+          {industries.map((industry, index) => <div key={index} className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:border-primary/30 relative overflow-hidden group">
               {/* Background gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               
@@ -260,23 +216,15 @@ const Industries = () => {
                   </p>
                 </div>
                 <div className="text-left">
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="group/btn w-full border-primary/20 hover:border-primary hover:bg-primary/10"
-                    onClick={() => handleLearnMore(industry.link)}
-                  >
+                  <Button variant="outline" size="sm" className="group/btn w-full border-primary/20 hover:border-primary hover:bg-primary/10" onClick={() => handleLearnMore(industry.link)}>
                     Learn More
                     <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
                   </Button>
                 </div>
               </div>
-            </div>
-          ))}
+            </div>)}
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Industries;
