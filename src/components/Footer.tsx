@@ -162,6 +162,7 @@ const Footer = () => {
                 <li><a href="#" onClick={e => handleIndustryLink(e, "/industries/insurance")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Insurance</a></li>
                 <li><a href="#" onClick={e => handleIndustryLink(e, "/industries/government")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Government</a></li>
                 <li><a href="#" onClick={e => handleIndustryLink(e, "/industries/manufacturing")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Manufacturing</a></li>
+                <li><a href="#" onClick={e => handleIndustryLink(e, "/industries/pharmaceuticals")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Pharmaceuticals</a></li>
               </ul>
             </div>
             

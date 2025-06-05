@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -45,13 +44,14 @@ const Navbar = () => {
     }
   };
 
-  // Industries data
+  // Industries data - Updated to include Pharmaceuticals
   const industries = [
     { title: "Retail", url: "/industries/retail" },
     { title: "Banking", url: "/industries/banking" },
     { title: "Insurance", url: "/industries/insurance" },
     { title: "Manufacturing", url: "/industries/manufacturing" },
-    { title: "Government", url: "/industries/government" }
+    { title: "Government", url: "/industries/government" },
+    { title: "Pharmaceuticals", url: "/industries/pharmaceuticals" }
   ];
 
   // Determine whether we're on homepage or another page

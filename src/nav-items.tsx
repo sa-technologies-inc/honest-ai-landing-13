@@ -1,4 +1,3 @@
-
 import { HomeIcon, BookOpen, Users, Phone, FileText, Building2, Lightbulb } from "lucide-react";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
@@ -20,6 +19,7 @@ import Banking from "./pages/industries/Banking";
 import Insurance from "./pages/industries/Insurance";
 import Government from "./pages/industries/Government";
 import Manufacturing from "./pages/industries/Manufacturing";
+import Pharmaceuticals from "./pages/industries/Pharmaceuticals";
 
 export const navItems = [
   {
@@ -130,5 +130,10 @@ export const navItems = [
     title: "Manufacturing Industry",
     to: "/industries/manufacturing",
     page: <Manufacturing />,
+  },
+  {
+    title: "Pharmaceuticals Industry",
+    to: "/industries/pharmaceuticals",
+    page: <Pharmaceuticals />,
   },
 ];

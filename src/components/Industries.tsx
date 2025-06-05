@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ShoppingCart, Building2, Shield, Users, Factory, ArrowRight } from 'lucide-react';
@@ -78,6 +77,13 @@ const Industries = () => {
       description: "Quality control, predictive maintenance, and supply chain optimization.",
       solutions: ["Predictive Analytics", "Quality Assurance", "Process Optimization"],
       link: "/industries/manufacturing"
+    },
+    {
+      icon: <Shield className="h-8 w-8 text-primary" />,
+      title: "Pharmaceuticals",
+      description: "Drug discovery acceleration, regulatory compliance, and clinical trial optimization.",
+      solutions: ["Clinical Trial AI", "Regulatory Document Processing", "Pharmacovigilance"],
+      link: "/industries/pharmaceuticals"
     }
   ];
 
@@ -96,7 +102,7 @@ const Industries = () => {
           </p>
         </div>
 
-        {/* Desktop Layout - First 3 industries in one row, last 2 centered */}
+        {/* Desktop Layout - Two rows of 3 industries each */}
         <div className="hidden lg:block max-w-6xl mx-auto">
           {/* First row - 3 industries */}
           <div className={`grid grid-cols-3 gap-8 mb-8 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
@@ -140,56 +146,53 @@ const Industries = () => {
             ))}
           </div>
           
-          {/* Second row - 2 industries centered */}
-          <div className={`flex justify-center transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
-            <div className="grid grid-cols-2 gap-8 max-w-2xl w-full">
-              {industries.slice(3).map((industry, index) => (
-                <div
-                  key={index + 3}
-                  className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
-                >
-                  {/* Background gradient overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  
-                  <div className="relative z-10 flex flex-col h-full">
-                    <div className="flex justify-center mb-4">
-                      <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
-                        {industry.icon}
-                      </div>
-                    </div>
-                    <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
-                    <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
-                      {industry.description}
-                    </p>
-                    <div className="mb-6 h-16 flex flex-col justify-start">
-                      <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                      <p className="text-sm text-muted-foreground leading-relaxed">
-                        {industry.solutions.join(", ")}
-                      </p>
-                    </div>
-                    <div className="text-left mt-auto">
-                      <Button 
-                        variant="outline" 
-                        size="sm" 
-                        className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
-                        onClick={() => handleLearnMore(industry.link)}
-                      >
-                        Learn More
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                      </Button>
+          {/* Second row - 3 industries */}
+          <div className={`grid grid-cols-3 gap-8 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
+            {industries.slice(3, 6).map((industry, index) => (
+              <div
+                key={index + 3}
+                className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
+              >
+                {/* Background gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10 flex flex-col h-full">
+                  <div className="flex justify-center mb-4">
+                    <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
+                      {industry.icon}
                     </div>
                   </div>
+                  <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industry.title}</h3>
+                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
+                    {industry.description}
+                  </p>
+                  <div className="mb-6 h-16 flex flex-col justify-start">
+                    <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {industry.solutions.join(", ")}
+                    </p>
+                  </div>
+                  <div className="text-left mt-auto">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
+                      onClick={() => handleLearnMore(industry.link)}
+                    >
+                      Learn More
+                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
+                    </Button>
+                  </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Tablet Layout - 2x2 grid + 1 centered */}
+        {/* Tablet Layout - 2x3 grid */}
         <div className={`hidden md:block lg:hidden max-w-4xl mx-auto transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-          {/* First two rows - 2x2 grid */}
-          <div className="grid grid-cols-2 gap-6 mb-6">
-            {industries.slice(0, 4).map((industry, index) => (
+          <div className="grid grid-cols-2 gap-6">
+            {industries.map((industry, index) => (
               <div
                 key={index}
                 className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col"
@@ -227,45 +230,6 @@ const Industries = () => {
                 </div>
               </div>
             ))}
-          </div>
-          
-          {/* Last industry centered */}
-          <div className="flex justify-center">
-            <div className="max-w-sm w-full">
-              <div className="bg-gradient-to-br from-white via-blue-50/30 to-purple-50/30 rounded-xl p-6 shadow-lg border border-blue-100 hover:shadow-xl transition-all duration-300 hover:scale-105 hover:border-primary/30 relative overflow-hidden group h-full flex flex-col">
-                {/* Background gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                
-                <div className="relative z-10 flex flex-col h-full">
-                  <div className="flex justify-center mb-4">
-                    <div className="bg-primary/10 p-3 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
-                      {industries[4].icon}
-                    </div>
-                  </div>
-                  <h3 className="text-xl font-semibold mb-3 text-center group-hover:text-primary transition-colors duration-300">{industries[4].title}</h3>
-                  <p className="text-muted-foreground mb-6 text-center text-sm leading-relaxed flex-grow">
-                    {industries[4].description}
-                  </p>
-                  <div className="mb-6 h-16 flex flex-col justify-start">
-                    <p className="text-sm font-medium text-foreground mb-2">Key Solutions:</p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {industries[4].solutions.join(", ")}
-                    </p>
-                  </div>
-                  <div className="text-left mt-auto">
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      className="group/btn border-primary/20 hover:border-primary hover:bg-primary/10"
-                      onClick={() => handleLearnMore(industries[4].link)}
-                    >
-                      Learn More
-                      <ArrowRight className="ml-2 h-4 w-4 group-hover/btn:translate-x-1 transition-transform" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
