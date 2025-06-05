@@ -76,16 +76,16 @@ const ProvenTrackRecord = () => {
           {achievements.map((achievement, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[200px] flex flex-col"
+              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[180px] flex flex-col"
             >
               {/* Blue highlighted content - fixed height container */}
-              <div className="flex items-center justify-center h-[80px] mb-4">
+              <div className="flex items-center justify-center h-[60px] mb-2">
                 <div className="text-lg font-black text-blue-600 leading-tight text-center">
                   {achievement.highlight}
                 </div>
               </div>
               {/* Black description content - fixed height container */}
-              <div className="flex items-center justify-center h-[80px] flex-grow">
+              <div className="flex items-center justify-center h-[90px] flex-grow">
                 <div className="text-sm text-gray-700 leading-tight font-medium text-center">
                   {achievement.description}
                 </div>
@@ -101,16 +101,16 @@ const ProvenTrackRecord = () => {
             {achievements.slice(0, 4).map((achievement, index) => (
               <div
                 key={index}
-                className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[180px] flex flex-col"
+                className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col"
               >
                 {/* Blue highlighted content - fixed height container */}
-                <div className="flex items-center justify-center h-[70px] mb-3">
+                <div className="flex items-center justify-center h-[50px] mb-2">
                   <div className="text-lg font-black text-blue-600 leading-tight text-center">
                     {achievement.highlight}
                   </div>
                 </div>
                 {/* Black description content - fixed height container */}
-                <div className="flex items-center justify-center h-[70px] flex-grow">
+                <div className="flex items-center justify-center h-[80px] flex-grow">
                   <div className="text-xs text-gray-700 leading-tight font-medium text-center">
                     {achievement.description}
                   </div>
@@ -125,16 +125,16 @@ const ProvenTrackRecord = () => {
               {achievements.slice(4).map((achievement, index) => (
                 <div
                   key={index + 4}
-                  className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[180px] flex flex-col"
+                  className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-4 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col"
                 >
                   {/* Blue highlighted content - fixed height container */}
-                  <div className="flex items-center justify-center h-[70px] mb-3">
+                  <div className="flex items-center justify-center h-[50px] mb-2">
                     <div className="text-lg font-black text-blue-600 leading-tight text-center">
                       {achievement.highlight}
                     </div>
                   </div>
                   {/* Black description content - fixed height container */}
-                  <div className="flex items-center justify-center h-[70px] flex-grow">
+                  <div className="flex items-center justify-center h-[80px] flex-grow">
                     <div className="text-xs text-gray-700 leading-tight font-medium text-center">
                       {achievement.description}
                     </div>
@@ -150,10 +150,10 @@ const ProvenTrackRecord = () => {
           {achievements.map((achievement, index) => (
             <div
               key={index}
-              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[160px] flex flex-col"
+              className="bg-gradient-to-br from-gray-50 to-white border border-gray-200 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 transform h-[140px] flex flex-col"
             >
               {/* Blue highlighted content - fixed height container */}
-              <div className="flex items-center justify-center h-[60px] mb-3">
+              <div className="flex items-center justify-center h-[50px] mb-2">
                 <div className="text-xl font-black text-blue-600 leading-tight text-center">
                   {achievement.highlight}
                 </div>
