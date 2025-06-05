@@ -31,7 +31,16 @@ const Industries = () => {
   }, []);
 
   const handleLearnMore = (industryPath: string) => {
+    // Navigate to the industry page and ensure it scrolls to top
     navigate(industryPath);
+    
+    // Add a small delay to ensure navigation is complete, then scroll to top
+    setTimeout(() => {
+      window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+      });
+    }, 100);
   };
 
   const industries = [
