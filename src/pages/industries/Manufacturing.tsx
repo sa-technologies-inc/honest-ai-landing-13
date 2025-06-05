@@ -1,161 +1,277 @@
-
 import { useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
 import { Link } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Factory, Cog, TrendingUp, Eye, Truck, Zap, Shield, CheckCircle, Target, BarChart3 } from 'lucide-react';
+import { Settings, TrendingUp, Shield, Wrench, BarChart3, Truck, CheckCircle, Zap, Home } from 'lucide-react';
+import { Helmet } from 'react-helmet-async';
 
 const Manufacturing = () => {
+  const location = useLocation();
   const [isVisible, setIsVisible] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
   const isMobile = useIsMobile();
 
   useEffect(() => {
     setIsVisible(true);
-  }, []);
+    if (location.state?.scrollToId) {
+      const element = document.getElementById(location.state.scrollToId);
+      if (element) {
+        setTimeout(() => {
+          element.scrollIntoView({
+            behavior: 'smooth'
+          });
+        }, 100);
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [location]);
 
   const aiAgents = [
     {
-      icon: Cog,
+      icon: Settings,
       title: "Predictive Maintenance AI",
-      description: "Forecasts machine failures using sensor and operational data to reduce unplanned downtime.",
+      description: "Advanced sensor analysis and machine learning to predict equipment failures before they occur.",
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: Eye,
-      title: "Quality Control AI",
-      description: "Detects defects in real time via computer vision models integrated into your production line.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
-      icon: Truck,
-      title: "Supply Chain Optimizer",
-      description: "Anticipates disruptions, recommends procurement adjustments, and balances just-in-time inventory.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
-      icon: Factory,
-      title: "Production Scheduler AI",
-      description: "Reschedules jobs dynamically based on shift data, machine availability, and throughput targets.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
-      icon: Zap,
-      title: "Energy Efficiency Analyzer",
-      description: "Monitors energy patterns to suggest process optimizations and reduce utility overhead.",
+      icon: TrendingUp,
+      title: "Production Optimization Engine",
+      description: "Real-time optimization of production schedules, resource allocation, and workflow efficiency.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
-      title: "Workplace Safety Monitor",
-      description: "Analyzes live feeds and sensor input to detect non-compliance and risky behavior.",
+      title: "Quality Control Intelligence",
+      description: "Computer vision and AI-powered inspection systems for automated quality assurance and defect detection.",
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      icon: Wrench,
+      title: "Process Automation Hub",
+      description: "Intelligent automation of repetitive tasks and workflow orchestration across production lines.",
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      icon: BarChart3,
+      title: "Performance Analytics Platform",
+      description: "Real-time monitoring and analysis of KPIs, OEE, and production metrics with actionable insights.",
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      icon: Truck,
+      title: "Supply Chain Intelligence",
+      description: "AI-driven supply chain optimization, demand forecasting, and vendor performance management.",
       color: "from-blue-500 to-blue-600"
     }
   ];
 
   const achievements = [
-    { metric: "43%", description: "reduction in unplanned downtime" },
-    { metric: "28%", description: "improvement in first-pass yield" },
-    { metric: "$7M", description: "in annualized supply chain savings" },
-    { metric: "Weeks", description: "deployment with ROI in months" }
+    { metric: "30%", description: "reduction in unplanned downtime" },
+    { metric: "25%", description: "increase in overall equipment effectiveness" },
+    { metric: "40%", description: "improvement in quality control accuracy" },
+    { metric: "20%", description: "reduction in production costs" }
   ];
 
-  const caseStudyResults = [
-    { metric: "100%", description: "unified OT and IT data streams" },
-    { metric: "24/7", description: "real-time processing" },
-    { metric: "99.5%", description: "data accuracy achieved" }
-  ];
-
-  const benefits = [
-    "Delivered in weeks, tested for harsh factory environments",
-    "Compatible with SCADA, MES, ERP, PLC systems",
-    "Edge deployments with full audit trails",
-    "Transparent models, explainable AI for compliance"
-  ];
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "AI Solutions for Manufacturing",
+    "description": "Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization",
+    "provider": {
+      "@type": "Organization",
+      "name": "Honest AI",
+      "url": "https://honestai.lovable.app"
+    },
+    "serviceType": "AI Development",
+    "areaServed": "Global"
+  };
 
   return (
-    <main className="min-h-screen">
-      <div className="bg-[#051836] w-full">
-        <Navbar />
-      </div>
-      
-      {/* Hero Section */}
-      <section id="manufacturing-hero" className="relative min-h-[81vh] w-full overflow-hidden pt-20">
-        {/* Background with manufacturing-specific image and enhanced blue overlay */}
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-            backgroundImage: `url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`
-          }} />
-          {/* Enhanced blue overlay for better content visibility */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
+    <>
+      <Helmet>
+        <title>AI Solutions for Manufacturing | Predictive Maintenance & Quality Control | Honest AI</title>
+        <meta name="description" content="Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization. 30% reduction in downtime, 25% increase in OEE." />
+        <meta name="keywords" content="manufacturing AI, predictive maintenance, quality control AI, production optimization, Industry 4.0, smart manufacturing, automation AI, supply chain AI" />
+        
+        <meta property="og:title" content="AI Solutions for Manufacturing | Predictive Maintenance & Quality Control | Honest AI" />
+        <meta property="og:description" content="Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://honestai.lovable.app/industries/manufacturing" />
+        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="AI Solutions for Manufacturing | Honest AI" />
+        <meta name="twitter:description" content="Optimize manufacturing operations with AI-powered predictive maintenance and quality control." />
+        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Honest AI" />
+        <link rel="canonical" href="https://honestai.lovable.app/industries/manufacturing" />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
+      </Helmet>
+
+      <main className="min-h-screen">
+        <div className="bg-[#051836] w-full">
+          <Navbar />
         </div>
         
-        {/* Main Hero Content */}
-        <div className="relative z-10 container mx-auto px-6 py-12 min-h-[calc(81vh-5rem)] flex items-center">
-          {isMobile ? (
-            /* Mobile Layout: Centered content */
-            <div className="w-full space-y-8">
-              {/* Mobile: Content section */}
-              <div className={`text-center space-y-6 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`} style={{
-                animationDelay: '0.3s'
-              }}>
-                {/* Headline */}
-                <div className="space-y-3">
-                  <h1 className="text-4xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                    <span className="block">Operational Intelligence for the</span>
-                    <span className="block animate-fade-in glow-text text-blue-400" style={{
-                      animationDelay: '0.6s'
-                    }}>Smart Factory Era</span>
-                  </h1>
-                </div>
-                
-                {/* Subheading */}
-                <div className="space-y-5 animate-fade-in" style={{
-                  animationDelay: '0.9s'
+        <section className="bg-gray-50 py-4 border-b">
+          <div className="container mx-auto px-6">
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/" className="flex items-center gap-1 text-blue-600 hover:text-blue-800">
+                      <Home className="h-4 w-4" />
+                      Home
+                    </Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbLink asChild>
+                    <Link to="/#industries" className="text-blue-600 hover:text-blue-800">
+                      Industries
+                    </Link>
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-gray-600 font-medium">
+                    Manufacturing
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </section>
+        
+        {/* Hero Section */}
+        <section id="manufacturing-hero" className="relative min-h-[81vh] w-full overflow-hidden pt-20">
+          {/* Background with manufacturing-specific image and enhanced blue overlay */}
+          <div className="absolute inset-0 z-0">
+            <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
+              backgroundImage: `url('https://images.unsplash.com/photo-1617327415440-3549644df08a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2340&q=80')`
+            }} />
+            {/* Enhanced blue overlay for better content visibility */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
+          </div>
+          
+          {/* Main Hero Content */}
+          <div className="relative z-10 container mx-auto px-6 py-12 min-h-[calc(81vh-5rem)] flex items-center">
+            {isMobile ? (
+              /* Mobile Layout: Centered content */
+              <div className="w-full space-y-8">
+                {/* Mobile: Content section */}
+                <div className={`text-center space-y-6 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`} style={{
+                  animationDelay: '0.3s'
                 }}>
-                  <p className="text-lg text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                    Prevent downtime, improve product quality, and optimize supply chains — with industrial AI agents deployed in real-world environments in weeks.
-                  </p>
+                  {/* Headline */}
+                  <div className="space-y-3">
+                    <h1 className="text-4xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
+                      <span className="block">AI That Optimizes</span>
+                      <span className="block animate-fade-in glow-text text-blue-400" style={{
+                        animationDelay: '0.6s'
+                      }}>Manufacturing, Quality, and Uptime</span>
+                    </h1>
+                  </div>
+                  
+                  {/* Subheading */}
+                  <div className="space-y-5 animate-fade-in" style={{
+                    animationDelay: '0.9s'
+                  }}>
+                    <p className="text-lg text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
+                      Enhance production, predict equipment failures, and ensure quality — with manufacturing-grade AI agents delivered in weeks.
+                    </p>
+                  </div>
+                </div>
+
+                {/* Mobile: CTAs */}
+                <div className="flex flex-col gap-5 animate-fade-in" style={{
+                  animationDelay: '1.2s'
+                }}>
+                  <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full transform hover:glow-primary">
+                      <span className="relative z-10">Start Your AI Pilot</span>
+                    </Button>
+                  </a>
+                  
+                  <Link to="/case-studies" className="inline-block group">
+                    <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full text-white group-hover:border-blue-300 hover:glow-white">
+                      <span className="relative z-10 text-zinc-950">View Case Studies</span>
+                    </Button>
+                  </Link>
                 </div>
               </div>
-
-              {/* Mobile: CTAs */}
-              <div className="flex flex-col gap-5 animate-fade-in" style={{
-                animationDelay: '1.2s'
-              }}>
-                <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full transform hover:glow-primary">
-                    <span className="relative z-10">Start Your AI Pilot</span>
-                  </Button>
-                </a>
+            ) : (
+              /* Desktop Layout */
+              <div className={`w-full items-center`}>
                 
-                <Link to="/case-studies" className="inline-block group">
-                  <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full text-white group-hover:border-blue-300 hover:glow-white">
-                    <span className="relative z-10 text-zinc-950">View Case Studies</span>
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          ) : (
-            /* Desktop Layout */
-            <div className={`w-full items-center`}>
-              
-              {/* iPad Portrait & 968x2376 specific layout */}
-              <div className="hidden md:block xl:hidden">
-                <div className="w-full space-y-8">
-                  {/* Content section for iPad portrait */}
-                  <div className={`text-center space-y-8 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`} style={{
-                    animationDelay: '0.3s'
-                  }}>
+                {/* iPad Portrait & 968x2376 specific layout */}
+                <div className="hidden md:block xl:hidden">
+                  <div className="w-full space-y-8">
+                    {/* Content section for iPad portrait */}
+                    <div className={`text-center space-y-8 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`} style={{
+                      animationDelay: '0.3s'
+                    }}>
+                      {/* Headline */}
+                      <div className="space-y-3">
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
+                          AI That Optimizes <span style={{
+                            animationDelay: '0.6s'
+                          }} className="animate-fade-in glow-text text-blue-400">Manufacturing, Quality, and Uptime</span>
+                        </h1>
+                      </div>
+                      
+                      {/* Subheading */}
+                      <div className="space-y-5 animate-fade-in" style={{
+                        animationDelay: '0.9s'
+                      }}>
+                        <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
+                          Enhance production, predict equipment failures, and ensure quality — with manufacturing-grade AI agents delivered in weeks.
+                        </p>
+                      </div>
+                      
+                      {/* CTAs - iPad portrait */}
+                      <div className="flex flex-col sm:flex-row gap-5 pt-3 animate-fade-in justify-center" style={{
+                        animationDelay: '1.2s'
+                      }}>
+                        <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
+                            <span className="relative z-10">Start Your AI Pilot</span>
+                          </Button>
+                        </a>
+                        
+                        <Link to="/case-studies" className="inline-block group">
+                          <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300 hover:glow-white">
+                            <span className="relative z-10 text-zinc-950">View Case Studies</span>
+                          </Button>
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Desktop Layout */}
+                <div className="hidden xl:flex xl:justify-center xl:items-center w-full">
+                  
+                  {/* Centered Content (Desktop) */}
+                  <div className={`text-center space-y-10 max-w-4xl ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`}>
                     {/* Headline */}
                     <div className="space-y-3">
                       <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                        Operational Intelligence for the <span style={{
+                        AI That Optimizes <span style={{
                           animationDelay: '0.6s'
-                        }} className="animate-fade-in glow-text text-blue-400">Smart Factory Era</span>
+                        }} className="animate-fade-in glow-text text-blue-400">Manufacturing, Quality, and Uptime</span>
                       </h1>
                     </div>
                     
@@ -164,12 +280,12 @@ const Manufacturing = () => {
                       animationDelay: '0.9s'
                     }}>
                       <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                        Prevent downtime, improve product quality, and optimize supply chains — with industrial AI agents deployed in real-world environments in weeks.
+                        Enhance production, predict equipment failures, and ensure quality — with manufacturing-grade AI agents delivered in weeks.
                       </p>
                     </div>
                     
-                    {/* CTAs - iPad portrait */}
-                    <div className="flex flex-col sm:flex-row gap-5 pt-3 animate-fade-in justify-center" style={{
+                    {/* CTAs - Desktop */}
+                    <div className="flex flex-row gap-5 pt-3 animate-fade-in justify-center" style={{
                       animationDelay: '1.2s'
                     }}>
                       <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
@@ -187,232 +303,220 @@ const Manufacturing = () => {
                   </div>
                 </div>
               </div>
+            )}
+          </div>
+        </section>
 
-              {/* Desktop Layout */}
-              <div className="hidden xl:flex xl:justify-center xl:items-center w-full">
-                
-                {/* Centered Content (Desktop) */}
-                <div className={`text-center space-y-10 max-w-4xl ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`}>
-                  {/* Headline */}
-                  <div className="space-y-3">
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
-                      Operational Intelligence for the <span style={{
-                        animationDelay: '0.6s'
-                      }} className="animate-fade-in glow-text text-blue-400">Smart Factory Era</span>
-                    </h1>
+        {/* AI Agents Section */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16 animate-fade-in">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                  AI Agents Built for Manufacturing
+                </h2>
+                <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                  Specialized AI solutions designed to meet the unique challenges of manufacturing operations.
+                </p>
+              </div>
+              
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                {aiAgents.map((agent, index) => {
+                  const IconComponent = agent.icon;
+                  return (
+                    <Card 
+                      key={index}
+                      className={`group relative overflow-hidden border border-blue-200 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 bg-gradient-to-br from-white to-blue-50/30 hover:from-blue-50 hover:to-blue-100/50 ${
+                        hoveredCard === index ? 'scale-105 shadow-2xl border-blue-300' : 'hover:scale-105'
+                      }`}
+                      onMouseEnter={() => setHoveredCard(index)}
+                      onMouseLeave={() => setHoveredCard(null)}
+                    >
+                      <CardHeader className="pb-4">
+                        <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${agent.color} flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}>
+                          <IconComponent className="h-7 w-7 text-white" />
+                        </div>
+                        <CardTitle className="text-xl font-bold text-gray-800 group-hover:text-blue-700 transition-colors duration-300">
+                          {agent.title}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <CardDescription className="text-gray-600 leading-relaxed text-base group-hover:text-blue-600 transition-colors duration-300">
+                          {agent.description}
+                        </CardDescription>
+                      </CardContent>
+                      
+                      {/* Hover effect overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+                    </Card>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* What You Can Expect Section - Updated background to match homepage */}
+        <section className="py-20 bg-[#051836]">
+          <div className="container mx-auto px-6">
+            <div className="max-w-6xl mx-auto text-center">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-16 animate-fade-in">
+                What You Can Expect
+              </h2>
+              
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {achievements.map((achievement, index) => (
+                  <div 
+                    key={index}
+                    className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl"
+                  >
+                    <div className="text-4xl md:text-5xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors duration-300">
+                      {achievement.metric}
+                    </div>
+                    <p className="text-gray-200 leading-relaxed group-hover:text-white transition-colors duration-300">
+                      {achievement.description}
+                    </p>
                   </div>
-                  
-                  {/* Subheading */}
-                  <div className="space-y-5 animate-fade-in" style={{
-                    animationDelay: '0.9s'
-                  }}>
-                    <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                      Prevent downtime, improve product quality, and optimize supply chains — with industrial AI agents deployed in real-world environments in weeks.
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Case Study Section */}
+        <section className="py-20 bg-gray-50">
+          <div className="container mx-auto px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
+                <div className="text-center mb-12">
+                  <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+                    Case Study: Global Automotive Manufacturer
+                  </h2>
+                  <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Enhancing production efficiency and quality control through AI-powered solutions
+                  </p>
+                  <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
+                </div>
+                
+                <div className="grid lg:grid-cols-3 gap-8 mb-8">
+                  <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
+                    <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
+                    <p className="text-slate-600">
+                      High rates of unplanned downtime and defects were impacting production targets.
                     </p>
                   </div>
                   
-                  {/* CTAs - Desktop */}
-                  <div className="flex flex-row gap-5 pt-3 animate-fade-in justify-center" style={{
-                    animationDelay: '1.2s'
-                  }}>
-                    <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
-                      <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
-                        <span className="relative z-10">Start Your AI Pilot</span>
-                      </Button>
-                    </a>
-                    
-                    <Link to="/case-studies" className="inline-block group">
-                      <Button variant="outline" size="lg" className="border-white hover:bg-white hover:text-slate-900 px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl w-full sm:w-auto text-white group-hover:border-blue-300 hover:glow-white">
-                        <span className="relative z-10 text-zinc-950">View Case Studies</span>
-                      </Button>
-                    </Link>
+                  <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
+                    <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
+                    <p className="text-blue-700">
+                      Honest AI deployed Predictive Maintenance and Quality Control AI agents integrated with existing MES and ERP systems.
+                    </p>
                   </div>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* AI Agents Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16 animate-fade-in">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
-                AI Agents for Industrial Efficiency
-              </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                Purpose-built AI solutions designed to optimize every aspect of your manufacturing operations
-              </p>
-            </div>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {aiAgents.map((agent, index) => {
-                const IconComponent = agent.icon;
-                return (
-                  <Card 
-                    key={index}
-                    className={`group relative overflow-hidden border border-blue-200 shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 bg-gradient-to-br from-white to-blue-50/30 hover:from-blue-50 hover:to-blue-100/50 ${
-                      hoveredCard === index ? 'scale-105 shadow-2xl border-blue-300' : 'hover:scale-105'
-                    }`}
-                    onMouseEnter={() => setHoveredCard(index)}
-                    onMouseLeave={() => setHoveredCard(null)}
-                  >
-                    <CardHeader className="pb-4">
-                      <div className={`w-14 h-14 rounded-xl bg-gradient-to-r ${agent.color} flex items-center justify-center mb-4 shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:scale-110`}>
-                        <IconComponent className="h-7 w-7 text-white" />
-                      </div>
-                      <CardTitle className="text-xl font-bold text-gray-800 group-hover:text-blue-700 transition-colors duration-300">
-                        {agent.title}
-                      </CardTitle>
-                    </CardHeader>
-                    <CardContent className="pt-0">
-                      <CardDescription className="text-gray-600 leading-relaxed text-base group-hover:text-blue-600 transition-colors duration-300">
-                        {agent.description}
-                      </CardDescription>
-                    </CardContent>
-                    
-                    {/* Hover effect overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-blue-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
-                  </Card>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* What You Can Expect Section */}
-      <section className="py-20 bg-[#051836]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-16 animate-fade-in">
-              What You Can Expect
-            </h2>
-            
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              {achievements.map((achievement, index) => (
-                <div 
-                  key={index}
-                  className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl"
-                >
-                  <div className="text-4xl md:text-5xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors duration-300">
-                    {achievement.metric}
-                  </div>
-                  <p className="text-gray-200 leading-relaxed group-hover:text-white transition-colors duration-300">
-                    {achievement.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Case Study Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-6">
-          <div className="max-w-6xl mx-auto">
-            <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-200">
-              <div className="text-center mb-12">
-                <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-                  Case Study: Bridging IT and OT Data in Manufacturing
-                </h2>
-                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Enabling unified visibility across the factory and enterprise with AI-powered integration
-                </p>
-                <div className="w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full mt-4"></div>
-              </div>
-              
-              <div className="grid lg:grid-cols-3 gap-8 mb-8">
-                <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-slate-200">
-                  <h3 className="text-xl font-bold text-slate-700 mb-3">Challenge</h3>
-                  <p className="text-slate-600">
-                    Bridging the divide between operational technology (OT) on the factory floor and information technology (IT) across the enterprise.
-                  </p>
-                </div>
-                
-                <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-blue-200">
-                  <h3 className="text-xl font-bold text-blue-700 mb-3">Solution</h3>
-                  <p className="text-blue-700">
-                    AI-powered integration platform unifying factory telemetry with ERP, supply chain, and customer data into a single intelligent platform.
-                  </p>
-                </div>
-                
-                <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-green-200">
-                  <h3 className="text-xl font-bold text-green-700 mb-3">Results</h3>
-                  <div className="space-y-3">
-                    {caseStudyResults.map((result, index) => (
-                      <div key={index} className="flex items-center space-x-2">
+                  
+                  <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300 border border-green-200">
+                    <h3 className="text-xl font-bold text-green-700 mb-3">Results</h3>
+                    <div className="space-y-3">
+                      <div className="flex items-center space-x-2">
                         <CheckCircle className="h-5 w-5 text-green-600" />
-                        <span className="font-semibold text-green-700">{result.metric}</span>
-                        <span className="text-green-600 text-sm">{result.description}</span>
+                        <span className="font-semibold text-green-700">30%</span>
+                        <span className="text-green-600 text-sm">reduction in unplanned downtime</span>
                       </div>
-                    ))}
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-700">25%</span>
+                        <span className="text-green-600 text-sm">increase in overall equipment effectiveness</span>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <CheckCircle className="h-5 w-5 text-green-600" />
+                        <span className="font-semibold text-green-700">40%</span>
+                        <span className="text-green-600 text-sm">improvement in quality control accuracy</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              <div className="text-center">
-                <Link to="/manufacturing-data-detail" className="inline-block group">
-                  <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
-                    Read Full Case Study
-                    <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
-                  </Button>
-                </Link>
+                
+                <div className="text-center">
+                  <Link to="/case-studies" className="inline-block group">
+                    <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
+                      View More Case Studies
+                      <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
+                    </Button>
+                  </Link>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Why Honest AI Section */}
-      <section className="py-20 bg-[#051836]">
-        <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-16">
-              Why Honest AI for Manufacturing?
-            </h2>
-            
-            <div className="grid md:grid-cols-2 gap-6">
-              {benefits.map((benefit, index) => (
-                <div 
-                  key={index}
-                  className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl"
-                >
+        {/* Why Honest AI Section - Updated background to match What You Can Expect */}
+        <section className="py-20 bg-[#051836]">
+          <div className="container mx-auto px-6">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-4xl md:text-5xl font-bold text-white mb-16">
+                Why Honest AI for Manufacturing?
+              </h2>
+              
+              <div className="grid md:grid-cols-2 gap-6">
+                <div className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl">
                   <div className="flex items-center space-x-4">
                     <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
                     <p className="text-white text-lg font-medium group-hover:text-blue-200 transition-colors duration-300">
-                      {benefit}
+                      Delivered in weeks with validated manufacturing workflows
                     </p>
                   </div>
                 </div>
-              ))}
+                
+                <div className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
+                    <p className="text-white text-lg font-medium group-hover:text-blue-200 transition-colors duration-300">
+                      Integrates with Siemens, SAP, Rockwell, and OSIsoft
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
+                    <p className="text-white text-lg font-medium group-hover:text-blue-200 transition-colors duration-300">
+                      Fully auditable and explainable for compliance reviews
+                    </p>
+                  </div>
+                </div>
+                
+                <div className="group bg-white/10 backdrop-blur-lg rounded-2xl p-8 hover:bg-white/20 transition-all duration-300 hover:scale-105 border border-white/20 shadow-lg hover:shadow-2xl">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-3 h-3 bg-gradient-to-r from-blue-400 to-blue-500 rounded-full group-hover:scale-150 transition-transform duration-300 shadow-md"></div>
+                    <p className="text-white text-lg font-medium group-hover:text-blue-200 transition-colors duration-300">
+                      Built for data integrity, security, and scalability
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Final CTA Section */}
-      <section className="py-20 bg-white">
-        <div className="container mx-auto px-6 text-center">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-              Build your intelligent factory, one agent at a time
-            </h2>
-            <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
-              <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-2xl transform shadow-lg">
-                <Factory className="h-5 w-5 mr-2" />
-                <span className="relative z-10">Start Your AI Pilot</span>
-              </Button>
-            </a>
+        {/* Final CTA Section */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-6 text-center">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+                Transform your manufacturing operations with AI
+              </h2>
+              <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                <Button size="lg" className="bg-blue-600 text-white hover:bg-blue-700 px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-2xl transform shadow-lg">
+                  <Zap className="h-5 w-5 mr-2" />
+                  <span className="relative z-10">Start Your AI Pilot</span>
+                </Button>
+              </a>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      <Footer />
-    </main>
+        <Footer />
+      </main>
+    </>
   );
 };
 

@@ -1,3 +1,4 @@
+
 import { HomeIcon, BookOpen, Users, Phone, FileText, Building2, Lightbulb } from "lucide-react";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
@@ -20,6 +21,7 @@ import Insurance from "./pages/industries/Insurance";
 import Government from "./pages/industries/Government";
 import Manufacturing from "./pages/industries/Manufacturing";
 import Pharmaceuticals from "./pages/industries/Pharmaceuticals";
+import Sitemap from "./components/Sitemap";
 
 export const navItems = [
   {
@@ -63,6 +65,11 @@ export const navItems = [
     to: "/contact",
     icon: <Phone className="h-4 w-4" />,
     page: <ContactUs />,
+  },
+  {
+    title: "Sitemap",
+    to: "/sitemap",
+    page: <Sitemap />,
   },
   {
     title: "Dashboard",
