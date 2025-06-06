@@ -1,118 +1,135 @@
-import { useEffect, useState } from 'react';
+
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useIsMobile } from "@/hooks/use-mobile";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
+import { Home, Factory, Settings, BarChart3, Shield, Cog, CheckCircle, Zap } from 'lucide-react';
+import { useIsMobile } from "@/hooks/use-mobile";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Settings, TrendingUp, Shield, Wrench, BarChart3, Truck, CheckCircle, Zap, Home } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
 const Manufacturing = () => {
   const location = useLocation();
+  const initialRender = useRef(true);
+  const isMobile = useIsMobile();
   const [isVisible, setIsVisible] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     setIsVisible(true);
-    if (location.state?.scrollToId) {
-      const element = document.getElementById(location.state.scrollToId);
+  }, []);
+
+  useEffect(() => {
+    if (location.state && location.state.scrollToId) {
+      const sectionId = location.state.scrollToId;
+      const element = document.getElementById(sectionId);
+      
       if (element) {
         setTimeout(() => {
-          element.scrollIntoView({
-            behavior: 'smooth'
-          });
+          element.scrollIntoView({ behavior: 'smooth' });
         }, 100);
       }
-    } else {
+      
+      window.history.replaceState({}, document.title);
+    } else if (initialRender.current) {
       window.scrollTo(0, 0);
+      initialRender.current = false;
     }
   }, [location]);
 
   const aiAgents = [
     {
+      title: "Predictive Maintenance Agent",
+      description: "Analyze sensor data and equipment performance to predict failures before they occur, reducing downtime and maintenance costs.",
       icon: Settings,
-      title: "Predictive Maintenance AI",
-      description: "Advanced sensor analysis and machine learning to predict equipment failures before they occur.",
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: TrendingUp,
-      title: "Production Optimization Engine",
-      description: "Real-time optimization of production schedules, resource allocation, and workflow efficiency.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
+      title: "Quality Control Inspector",
+      description: "Automated visual inspection and defect detection using computer vision to ensure consistent product quality.",
       icon: Shield,
-      title: "Quality Control Intelligence",
-      description: "Computer vision and AI-powered inspection systems for automated quality assurance and defect detection.",
-      color: "from-blue-500 to-blue-600"
+      color: "from-green-500 to-green-600"
     },
     {
-      icon: Wrench,
-      title: "Process Automation Hub",
-      description: "Intelligent automation of repetitive tasks and workflow orchestration across production lines.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
+      title: "Production Analytics Agent",
+      description: "Monitor and optimize production metrics, identifying bottlenecks and efficiency opportunities in real-time.",
       icon: BarChart3,
-      title: "Performance Analytics Platform",
-      description: "Real-time monitoring and analysis of KPIs, OEE, and production metrics with actionable insights.",
-      color: "from-blue-500 to-blue-600"
+      color: "from-purple-500 to-purple-600"
     },
     {
-      icon: Truck,
-      title: "Supply Chain Intelligence",
-      description: "AI-driven supply chain optimization, demand forecasting, and vendor performance management.",
-      color: "from-blue-500 to-blue-600"
+      title: "Supply Chain Monitor",
+      description: "Track inventory levels, supplier performance, and logistics to optimize supply chain operations.",
+      icon: Factory,
+      color: "from-orange-500 to-orange-600"
+    },
+    {
+      title: "Safety Compliance Agent",
+      description: "Monitor workplace safety conditions and ensure compliance with manufacturing regulations and standards.",
+      icon: Shield,
+      color: "from-red-500 to-red-600"
+    },
+    {
+      title: "Process Optimization Agent",
+      description: "Continuously analyze production processes to identify improvements and automate workflow adjustments.",
+      icon: Cog,
+      color: "from-indigo-500 to-indigo-600"
     }
   ];
 
   const achievements = [
-    { metric: "30%", description: "reduction in unplanned downtime" },
-    { metric: "25%", description: "increase in overall equipment effectiveness" },
-    { metric: "40%", description: "improvement in quality control accuracy" },
-    { metric: "20%", description: "reduction in production costs" }
+    {
+      metric: "30%",
+      description: "Reduction in unplanned downtime"
+    },
+    {
+      metric: "25%",
+      description: "Increase in overall equipment effectiveness"
+    },
+    {
+      metric: "40%",
+      description: "Improvement in quality control accuracy"
+    },
+    {
+      metric: "20%",
+      description: "Reduction in maintenance costs"
+    }
   ];
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "AI Solutions for Manufacturing",
-    "description": "Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization",
+    "name": "AI Solutions for Manufacturing Industry",
+    "description": "Custom AI agents for manufacturing automation, predictive maintenance, and operations optimization",
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
       "url": "https://honestai.lovable.app"
     },
-    "serviceType": "AI Development",
-    "areaServed": "Global"
+    "serviceType": "AI Development for Manufacturing"
   };
 
   return (
     <>
       <Helmet>
-        <title>AI Solutions for Manufacturing | Predictive Maintenance & Quality Control | Honest AI</title>
-        <meta name="description" content="Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization. 30% reduction in downtime, 25% increase in OEE." />
-        <meta name="keywords" content="manufacturing AI, predictive maintenance, quality control AI, production optimization, Industry 4.0, smart manufacturing, automation AI, supply chain AI" />
+        <title>AI Agents for Manufacturing | Predictive Maintenance & Operations Automation | Honest AI</title>
+        <meta name="description" content="Enhance factory and logistics operations with custom AI agents for predictive maintenance, quality inspection, anomaly detection, and production analytics." />
+        <link rel="canonical" href="https://www.honestai.us/industries/manufacturing" />
         
-        <meta property="og:title" content="AI Solutions for Manufacturing | Predictive Maintenance & Quality Control | Honest AI" />
-        <meta property="og:description" content="Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization." />
+        <meta property="og:title" content="AI Agents for Manufacturing | Predictive Maintenance & Operations Automation" />
+        <meta property="og:description" content="Honest AI builds domain-specific agents to optimize production, quality control, supply chain monitoring, and predictive analytics in manufacturing." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/manufacturing" />
-        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:url" content="https://www.honestai.us/industries/manufacturing" />
         
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Solutions for Manufacturing | Honest AI" />
-        <meta name="twitter:description" content="Optimize manufacturing operations with AI-powered predictive maintenance and quality control." />
-        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="AI Agents for Manufacturing | Predictive Maintenance & Operations Automation" />
+        <meta name="twitter:description" content="Deploy custom AI agents that automate plant operations, detect anomalies, and boost manufacturing efficiency with Honest AI." />
         
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/manufacturing" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

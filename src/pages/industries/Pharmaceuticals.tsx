@@ -1,140 +1,157 @@
-import { useEffect, useState } from 'react';
+
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { useIsMobile } from "@/hooks/use-mobile";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
+import { Home, Microscope, FileText, Shield, Database, BarChart3, CheckCircle, Zap } from 'lucide-react';
+import { useIsMobile } from "@/hooks/use-mobile";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { FileText, Calculator, MessageSquare, TrendingUp, Shield, Users, CheckCircle, Zap, Home } from 'lucide-react';
 import { Helmet } from 'react-helmet-async';
 
 const Pharmaceuticals = () => {
   const location = useLocation();
+  const initialRender = useRef(true);
+  const isMobile = useIsMobile();
   const [isVisible, setIsVisible] = useState(false);
   const [hoveredCard, setHoveredCard] = useState<number | null>(null);
-  const isMobile = useIsMobile();
 
   useEffect(() => {
     setIsVisible(true);
-    if (location.state?.scrollToId) {
-      const element = document.getElementById(location.state.scrollToId);
+  }, []);
+
+  useEffect(() => {
+    if (location.state && location.state.scrollToId) {
+      const sectionId = location.state.scrollToId;
+      const element = document.getElementById(sectionId);
+      
       if (element) {
         setTimeout(() => {
-          element.scrollIntoView({
-            behavior: 'smooth'
-          });
+          element.scrollIntoView({ behavior: 'smooth' });
         }, 100);
       }
-    } else {
+      
+      window.history.replaceState({}, document.title);
+    } else if (initialRender.current) {
       window.scrollTo(0, 0);
+      initialRender.current = false;
     }
   }, [location]);
 
   const aiAgents = [
     {
-      icon: FileText,
-      title: "Drug Discovery Accelerator",
-      description: "AI-powered platform for identifying novel drug candidates and predicting therapeutic efficacy.",
+      title: "Drug Discovery Agent",
+      description: "Accelerate compound identification and molecular design using AI-powered analysis of chemical databases and research literature.",
+      icon: Microscope,
       color: "from-blue-500 to-blue-600"
     },
     {
-      icon: Calculator,
-      title: "Clinical Trial Optimizer",
-      description: "AI algorithms to optimize clinical trial design, patient recruitment, and data analysis.",
-      color: "from-blue-500 to-blue-600"
+      title: "Clinical Trial Monitor",
+      description: "Optimize patient recruitment, monitor trial progress, and analyze safety data to ensure regulatory compliance.",
+      icon: BarChart3,
+      color: "from-green-500 to-green-600"
     },
     {
-      icon: MessageSquare,
-      title: "Personalized Medicine Engine",
-      description: "AI-driven insights for personalized treatment plans based on patient genetics and medical history.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
-      icon: TrendingUp,
-      title: "Regulatory Compliance AI",
-      description: "Automated compliance checks and reporting to ensure adherence to FDA and EMA regulations.",
-      color: "from-blue-500 to-blue-600"
-    },
-    {
+      title: "Regulatory Compliance Agent",
+      description: "Automate document review, ensure submission compliance, and track regulatory requirements across multiple jurisdictions.",
       icon: Shield,
-      title: "Adverse Event Predictor",
-      description: "Predictive models to identify potential adverse drug events and improve patient safety.",
-      color: "from-blue-500 to-blue-600"
+      color: "from-purple-500 to-purple-600"
     },
     {
-      icon: Users,
-      title: "Drug Repurposing AI",
-      description: "AI algorithms to identify new uses for existing drugs and accelerate drug development.",
-      color: "from-blue-500 to-blue-600"
+      title: "Pharmacovigilance Agent",
+      description: "Monitor adverse events, analyze safety signals, and generate regulatory reports for post-market surveillance.",
+      icon: Database,
+      color: "from-orange-500 to-orange-600"
+    },
+    {
+      title: "Research Literature Agent",
+      description: "Extract insights from scientific publications, patents, and research databases to support decision-making.",
+      icon: FileText,
+      color: "from-red-500 to-red-600"
+    },
+    {
+      title: "Manufacturing QC Agent",
+      description: "Monitor production quality, analyze batch records, and ensure compliance with Good Manufacturing Practices.",
+      icon: Shield,
+      color: "from-indigo-500 to-indigo-600"
     }
   ];
 
   const achievements = [
-    { metric: "40%", description: "acceleration in drug discovery timelines" },
-    { metric: "30%", description: "reduction in clinical trial costs" },
-    { metric: "25%", description: "improvement in drug efficacy prediction" },
-    { metric: "99%", description: "accuracy in regulatory compliance checks" }
+    {
+      metric: "40%",
+      description: "Faster drug discovery timelines"
+    },
+    {
+      metric: "60%",
+      description: "Reduction in regulatory review time"
+    },
+    {
+      metric: "35%",
+      description: "Improvement in clinical trial efficiency"
+    },
+    {
+      metric: "50%",
+      description: "Faster pharmacovigilance reporting"
+    }
   ];
 
   const caseStudyResults = [
-    { metric: "6x", description: "faster analysis" },
-    { metric: "90%", description: "accuracy improvement" },
-    { metric: "50%", description: "cost reduction" },
-    { metric: "24/7", description: "data processing" }
+    {
+      metric: "6 months",
+      description: "faster compound identification"
+    },
+    {
+      metric: "25%",
+      description: "reduction in development costs"
+    },
+    {
+      metric: "99%",
+      description: "regulatory submission accuracy"
+    }
   ];
 
   const benefits = [
-    "Accelerated drug discovery and development",
-    "Optimized clinical trial design and execution",
-    "Personalized treatment plans for improved patient outcomes",
-    "Automated regulatory compliance and reporting",
-    "Predictive models for adverse event detection",
-    "AI-driven drug repurposing for new therapeutic uses"
+    "Delivered in weeks with validated pharmaceutical workflows",
+    "Integrates with existing R&D and clinical systems", 
+    "Fully auditable and compliant with FDA/EMA guidelines",
+    "Built for data integrity, security, and regulatory compliance"
   ];
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "AI Solutions for Pharmaceuticals",
-    "description": "AI-powered solutions for pharmaceutical research, drug discovery, regulatory compliance, and clinical trials acceleration",
+    "name": "AI Solutions for Pharmaceuticals Industry",
+    "description": "Custom AI agents for pharmaceutical R&D, compliance, and operations automation",
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app",
-      "logo": "https://honestai.lovable.app/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"
+      "url": "https://honestai.lovable.app"
     },
-    "serviceType": "AI Development",
-    "areaServed": "Global",
-    "offers": {
-      "@type": "Offer",
-      "name": "Pharmaceutical AI Solutions",
-      "description": "Comprehensive AI solutions for pharmaceutical industry including drug discovery, clinical trials, and regulatory compliance"
-    }
+    "serviceType": "AI Development for Pharmaceuticals"
   };
 
   return (
     <>
       <Helmet>
-        <title>AI Solutions for Pharmaceuticals | Drug Discovery & Clinical Trials AI | Honest AI</title>
-        <meta name="description" content="Accelerate pharmaceutical research with AI-powered drug discovery, clinical trials optimization, and regulatory compliance automation. Transform R&D with cutting-edge AI solutions." />
-        <meta name="keywords" content="pharmaceutical AI, drug discovery AI, clinical trials automation, regulatory compliance AI, pharma technology, AI research, drug development AI, pharmaceutical innovation" />
+        <title>AI Agents for Pharmaceuticals | Accelerate R&D, Compliance & Operations | Honest AI</title>
+        <meta name="description" content="Deploy custom AI agents for regulatory support, clinical research, pharmacovigilance, and operational automation. Built for pharmaceutical enterprises." />
+        <link rel="canonical" href="https://www.honestai.us/industries/pharmaceuticals" />
         
-        <meta property="og:title" content="AI Solutions for Pharmaceuticals | Drug Discovery & Clinical Trials AI | Honest AI" />
-        <meta property="og:description" content="Accelerate pharmaceutical research with AI-powered drug discovery, clinical trials optimization, and regulatory compliance automation." />
+        <meta property="og:title" content="AI Agents for Pharmaceuticals | Accelerate R&D, Compliance & Operations" />
+        <meta property="og:description" content="Honest AI helps pharmaceutical organizations deploy agents for trial data review, document summarization, safety alerts, and inventory control." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/pharmaceuticals" />
-        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:url" content="https://www.honestai.us/industries/pharmaceuticals" />
         
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Solutions for Pharmaceuticals | Honest AI" />
-        <meta name="twitter:description" content="Accelerate pharmaceutical research with AI-powered drug discovery and clinical trials optimization." />
-        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="AI Agents for Pharmaceuticals | Accelerate R&D, Compliance & Operations" />
+        <meta name="twitter:description" content="Boost pharma productivity with AI agents built for research, compliance, supply chain, and medical affairs — delivered by Honest AI." />
         
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/pharmaceuticals" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

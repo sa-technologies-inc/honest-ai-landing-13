@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -48,7 +49,7 @@ const Partnerships = () => {
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
         
         <meta property="og:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
-        <meta property="og:description" content="You serve the clients. We build the AI. Partner with Honest AI to offer tailored AI agent solutions without needing AI capabilities in-house." />
+        <meta property="og:description" content="You serve the clients. We build the AI. Partner with Honest AI to offer tailored AI agent solutions without needing internal AI development teams." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/partnerships" />
         <meta property="og:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />

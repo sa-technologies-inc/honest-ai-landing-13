@@ -1,4 +1,3 @@
-
 import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -119,7 +118,7 @@ const Footer = () => {
                 <Linkedin className="h-6 w-6" />
               </a>
               <a href="https://api.whatsapp.com/send/?phone=917058188896&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="text-gray-300 hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
-                <img src="https://www.honestai.us/80687013-2006-484e-bcf6-d6a09458a1d6.png" alt="WhatsApp" className="h-6 w-6" />
+                <img src="/lovable-uploads/80687013-2006-484e-bcf6-d6a09458a1d6.png" alt="WhatsApp" className="h-6 w-6" />
               </a>
             </div>
           </div>
