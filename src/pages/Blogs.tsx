@@ -171,16 +171,16 @@ const Blogs = () => {
     <>
       <Helmet>
         <title>AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI</title>
-        <meta name="description" content="Stay ahead with expert insights on enterprise AI trends, implementation strategies, real-world case analyses, and cutting-edge AI development techniques from industry practitioners." />
+        <meta name="description" content="Stay ahead with expert insights on enterprise AI trends, implementation strategies, real-world case analyses, and cutting-edge AI development techniques from seasoned industry practitioners and thought leaders." />
         <link rel="canonical" href="https://www.honestai.us/blogs" />
         <meta property="og:title" content="AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI" />
-        <meta property="og:description" content="Expert insights on enterprise AI trends, implementation strategies, and real-world case analyses from seasoned AI practitioners and industry leaders." />
+        <meta property="og:description" content="Expert insights on enterprise AI trends, implementation strategies, and real-world case analyses from seasoned AI practitioners and industry leaders. Stay informed on the latest AI developments." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/blogs" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-blog.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI" />
-        <meta name="twitter:description" content="Expert insights on enterprise AI trends and implementation strategies from industry practitioners." />
+        <meta name="twitter:description" content="Expert insights on enterprise AI trends and implementation strategies from industry practitioners. Latest AI development techniques and case analyses." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-blog.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         

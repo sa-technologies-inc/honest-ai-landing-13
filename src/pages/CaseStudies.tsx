@@ -48,16 +48,16 @@ const CaseStudies = () => {
     <>
       <Helmet>
         <title>Proven AI Success Stories | Real Implementation Case Studies | Honest AI</title>
-        <meta name="description" content="See real results from our AI implementations. Detailed case studies showing ROI, performance metrics, and transformation outcomes across insurance, manufacturing, retail, and banking." />
+        <meta name="description" content="See real results from our AI implementations. Detailed case studies showing ROI, performance metrics, and transformation outcomes across insurance, manufacturing, retail, and banking sectors with measurable business impact." />
         <link rel="canonical" href="https://www.honestai.us/case-studies" />
         <meta property="og:title" content="Proven AI Success Stories | Real Implementation Case Studies | Honest AI" />
-        <meta property="og:description" content="Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom agents." />
+        <meta property="og:description" content="Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom AI agents across multiple industries." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/case-studies" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-case-studies.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Proven AI Success Stories | Real Implementation Case Studies | Honest AI" />
-        <meta name="twitter:description" content="Real AI implementation results with measurable ROI. See transformation outcomes across industries." />
+        <meta name="twitter:description" content="Real AI implementation results with measurable ROI. See transformation outcomes across industries with detailed performance metrics." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-case-studies.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
