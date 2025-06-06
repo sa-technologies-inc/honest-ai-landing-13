@@ -43,7 +43,7 @@ const Index = () => {
     "@type": "Organization",
     "name": "Honest AI",
     "url": "https://www.honestai.us",
-    "description": "Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.",
+    "description": "Enterprise AI development company specializing in custom AI agents with guaranteed delivery timelines",
     "serviceType": "AI Development",
     "areaServed": "Global",
     "hasOfferCatalog": {
@@ -73,19 +73,19 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Honest AI | Custom AI agents delivered in weeks</title>
-        <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta name="keywords" content="enterprise AI, custom AI agents, AI solutions, business automation, AI development, artificial intelligence, AI transformation, AI consulting" />
+        <title>Enterprise AI Development | Custom AI Agents in Weeks | Honest AI</title>
+        <meta name="description" content="Transform your business with custom AI agents delivered in weeks, not months. Honest AI specializes in enterprise AI solutions with guaranteed delivery for Fortune 500 companies." />
+        <meta name="keywords" content="enterprise AI, custom AI agents, AI development, business automation, AI transformation, Fortune 500 AI solutions" />
         
-        <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        <meta property="og:title" content="Enterprise AI Development | Custom AI Agents in Weeks | Honest AI" />
+        <meta property="og:description" content="Transform your business with custom AI agents delivered in weeks. Proven enterprise AI solutions for Fortune 500 companies with guaranteed delivery timelines." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        <meta name="twitter:title" content="Enterprise AI Development | Custom AI Agents in Weeks | Honest AI" />
+        <meta name="twitter:description" content="Transform your business with custom AI agents delivered in weeks. Proven enterprise AI solutions with guaranteed delivery." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
         
         <meta name="robots" content="index, follow" />

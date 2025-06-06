@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -46,17 +47,17 @@ const CaseStudies = () => {
   return (
     <>
       <Helmet>
-        <title>Real AI Success Stories | Case Studies & Results | Honest AI</title>
-        <meta name="description" content="Explore proven AI implementations across industries. See real results, ROI metrics, and transformation stories from our successful client projects." />
+        <title>Proven AI Success Stories | Real Implementation Case Studies | Honest AI</title>
+        <meta name="description" content="See real results from our AI implementations. Detailed case studies showing ROI, performance metrics, and transformation outcomes across insurance, manufacturing, retail, and banking." />
         <link rel="canonical" href="https://www.honestai.us/case-studies" />
-        <meta property="og:title" content="Real AI Success Stories | Case Studies & Results | Honest AI" />
-        <meta property="og:description" content="Discover how businesses achieved measurable success with custom AI agents. Real case studies with proven results and ROI." />
+        <meta property="og:title" content="Proven AI Success Stories | Real Implementation Case Studies | Honest AI" />
+        <meta property="og:description" content="Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom agents." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/case-studies" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-case-studies.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Real AI Success Stories | Case Studies & Results | Honest AI" />
-        <meta name="twitter:description" content="Discover how businesses achieved measurable success with custom AI agents. Real case studies with proven results and ROI." />
+        <meta name="twitter:title" content="Proven AI Success Stories | Real Implementation Case Studies | Honest AI" />
+        <meta name="twitter:description" content="Real AI implementation results with measurable ROI. See transformation outcomes across industries." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-case-studies.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         

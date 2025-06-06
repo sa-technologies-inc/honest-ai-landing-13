@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -32,7 +33,7 @@ const ContactUs = () => {
     "@context": "https://schema.org",
     "@type": "ContactPage",
     "name": "Contact Honest AI",
-    "description": "Have a question or want to explore AI agents for your business? Contact Honest AI to discuss custom solutions tailored to your industry",
+    "description": "Get started with custom AI agent development. Contact our enterprise AI experts for consultation and project planning",
     "mainEntity": {
       "@type": "Organization",
       "name": "Honest AI",
@@ -43,16 +44,16 @@ const ContactUs = () => {
   return (
     <>
       <Helmet>
-        <title>Contact Us | Get Started with AI Solutions | Honest AI</title>
-        <meta name="description" content="Ready to transform your business with AI? Contact Honest AI for custom agent development, consultations, and enterprise solutions." />
+        <title>Contact Our AI Experts | Free Consultation | Honest AI</title>
+        <meta name="description" content="Ready to transform your business with AI? Contact Honest AI for a free consultation on custom AI agent development, enterprise solutions, and implementation planning." />
         <link rel="canonical" href="https://www.honestai.us/contact" />
-        <meta property="og:title" content="Contact Us | Get Started with AI Solutions | Honest AI" />
-        <meta property="og:description" content="Connect with Honest AI experts to discuss your AI project requirements and discover custom solutions for your business." />
+        <meta property="og:title" content="Contact Our AI Experts | Free Consultation | Honest AI" />
+        <meta property="og:description" content="Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your custom agent requirements." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/contact" />
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Contact Us | Get Started with AI Solutions | Honest AI" />
-        <meta name="twitter:description" content="Connect with Honest AI experts to discuss your AI project requirements and discover custom solutions for your business." />
+        <meta name="twitter:title" content="Contact Our AI Experts | Free Consultation | Honest AI" />
+        <meta name="twitter:description" content="Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists." />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <script type="application/ld+json">

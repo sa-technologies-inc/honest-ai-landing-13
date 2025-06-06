@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -43,17 +44,17 @@ const Partnerships = () => {
   return (
     <>
       <Helmet>
-        <title>Partner Program | Earn with AI Referrals | Honest AI</title>
-        <meta name="description" content="Join our partner program and earn commissions by referring clients to Honest AI. Strategic partnerships available for agencies, consultants, and technology providers." />
+        <title>Earn 10% Commission | AI Affiliate Partner Program | Honest AI</title>
+        <meta name="description" content="Join our lucrative affiliate program and earn 10% commission for 3 months on every referral. Partner with Honest AI to offer enterprise AI solutions to your network and clients." />
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
-        <meta property="og:title" content="Partner Program | Earn with AI Referrals | Honest AI" />
-        <meta property="og:description" content="Join our partner program and earn commissions by referring clients to Honest AI. Strategic partnerships available for agencies and consultants." />
+        <meta property="og:title" content="Earn 10% Commission | AI Affiliate Partner Program | Honest AI" />
+        <meta property="og:description" content="Lucrative affiliate program with 10% commission for 3 months. Partner with leading enterprise AI company and earn from every successful referral." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/partnerships" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-partnerships.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Partner Program | Earn with AI Referrals | Honest AI" />
-        <meta name="twitter:description" content="Join our partner program and earn commissions by referring clients to Honest AI. Strategic partnerships available for agencies and consultants." />
+        <meta name="twitter:title" content="Earn 10% Commission | AI Affiliate Partner Program | Honest AI" />
+        <meta name="twitter:description" content="Lucrative affiliate program with 10% commission. Partner with leading enterprise AI company." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-partnerships.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         

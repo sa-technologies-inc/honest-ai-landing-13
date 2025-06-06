@@ -92,16 +92,16 @@ const Login = () => {
   return (
     <>
       <Helmet>
-        <title>Client Login | Access Your AI Dashboard | Honest AI</title>
-        <meta name="description" content="Sign in to your Honest AI client portal to manage your custom AI agents, view project progress, and access support resources." />
+        <title>Secure Client Portal Login | Access Your AI Projects | Honest AI</title>
+        <meta name="description" content="Secure login for Honest AI clients. Access your personalized dashboard, view AI project progress, manage integrations, and connect with your dedicated development team." />
         <link rel="canonical" href="https://www.honestai.us/login" />
-        <meta property="og:title" content="Client Login | Access Your AI Dashboard | Honest AI" />
-        <meta property="og:description" content="Secure login portal for Honest AI clients to access their personalized dashboard and AI solutions." />
+        <meta property="og:title" content="Secure Client Portal Login | Access Your AI Projects | Honest AI" />
+        <meta property="og:description" content="Enterprise-grade secure login portal for Honest AI clients to access project dashboards, progress tracking, and team collaboration tools." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/login" />
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Client Login | Access Your AI Dashboard | Honest AI" />
-        <meta name="twitter:description" content="Secure login portal for Honest AI clients to access their personalized dashboard and AI solutions." />
+        <meta name="twitter:title" content="Secure Client Portal Login | Access Your AI Projects | Honest AI" />
+        <meta name="twitter:description" content="Enterprise-grade secure login portal for Honest AI clients to access project dashboards and collaboration tools." />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
