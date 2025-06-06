@@ -38,6 +38,9 @@ const Index = () => {
     }
   }, [location]);
 
+  // Dynamic canonical URL
+  const canonicalUrl = `https://www.honestai.us${location.pathname}${location.search}`;
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -75,11 +78,11 @@ const Index = () => {
       <Helmet>
         <title>Honest AI | Custom AI agents delivered in weeks</title>
         <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <link rel="canonical" href="https://www.honestai.us/" />
+        <link rel="canonical" href={canonicalUrl} />
         <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
         <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.honestai.us/" />
+        <meta property="og:url" content={canonicalUrl} />
         <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
