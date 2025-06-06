@@ -1,8 +1,12 @@
-import { useEffect, useRef } from 'react';
+
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
-import { Home } from 'lucide-react';
+import { Home, Microscope, FileText, Shield, Database, BarChart3, CheckCircle, Zap } from 'lucide-react';
+import { useIsMobile } from "@/hooks/use-mobile";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Helmet } from 'react-helmet-async';
@@ -10,6 +14,13 @@ import { Helmet } from 'react-helmet-async';
 const Pharmaceuticals = () => {
   const location = useLocation();
   const initialRender = useRef(true);
+  const isMobile = useIsMobile();
+  const [isVisible, setIsVisible] = useState(false);
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
 
   useEffect(() => {
     if (location.state && location.state.scrollToId) {
@@ -28,6 +39,86 @@ const Pharmaceuticals = () => {
       initialRender.current = false;
     }
   }, [location]);
+
+  const aiAgents = [
+    {
+      title: "Drug Discovery Agent",
+      description: "Accelerate compound identification and molecular design using AI-powered analysis of chemical databases and research literature.",
+      icon: Microscope,
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      title: "Clinical Trial Monitor",
+      description: "Optimize patient recruitment, monitor trial progress, and analyze safety data to ensure regulatory compliance.",
+      icon: BarChart3,
+      color: "from-green-500 to-green-600"
+    },
+    {
+      title: "Regulatory Compliance Agent",
+      description: "Automate document review, ensure submission compliance, and track regulatory requirements across multiple jurisdictions.",
+      icon: Shield,
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      title: "Pharmacovigilance Agent",
+      description: "Monitor adverse events, analyze safety signals, and generate regulatory reports for post-market surveillance.",
+      icon: Database,
+      color: "from-orange-500 to-orange-600"
+    },
+    {
+      title: "Research Literature Agent",
+      description: "Extract insights from scientific publications, patents, and research databases to support decision-making.",
+      icon: FileText,
+      color: "from-red-500 to-red-600"
+    },
+    {
+      title: "Manufacturing QC Agent",
+      description: "Monitor production quality, analyze batch records, and ensure compliance with Good Manufacturing Practices.",
+      icon: Shield,
+      color: "from-indigo-500 to-indigo-600"
+    }
+  ];
+
+  const achievements = [
+    {
+      metric: "40%",
+      description: "Faster drug discovery timelines"
+    },
+    {
+      metric: "60%",
+      description: "Reduction in regulatory review time"
+    },
+    {
+      metric: "35%",
+      description: "Improvement in clinical trial efficiency"
+    },
+    {
+      metric: "50%",
+      description: "Faster pharmacovigilance reporting"
+    }
+  ];
+
+  const caseStudyResults = [
+    {
+      metric: "6 months",
+      description: "faster compound identification"
+    },
+    {
+      metric: "25%",
+      description: "reduction in development costs"
+    },
+    {
+      metric: "99%",
+      description: "regulatory submission accuracy"
+    }
+  ];
+
+  const benefits = [
+    "Delivered in weeks with validated pharmaceutical workflows",
+    "Integrates with existing R&D and clinical systems", 
+    "Fully auditable and compliant with FDA/EMA guidelines",
+    "Built for data integrity, security, and regulatory compliance"
+  ];
 
   const structuredData = {
     "@context": "https://schema.org",

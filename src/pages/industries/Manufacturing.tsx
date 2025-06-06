@@ -1,8 +1,12 @@
-import { useEffect, useRef } from 'react';
+
+import { useState, useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
+import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Link } from 'react-router-dom';
-import { Home } from 'lucide-react';
+import { Home, Factory, Settings, BarChart3, Shield, Cog, CheckCircle, Zap } from 'lucide-react';
+import { useIsMobile } from "@/hooks/use-mobile";
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Helmet } from 'react-helmet-async';
@@ -10,6 +14,13 @@ import { Helmet } from 'react-helmet-async';
 const Manufacturing = () => {
   const location = useLocation();
   const initialRender = useRef(true);
+  const isMobile = useIsMobile();
+  const [isVisible, setIsVisible] = useState(false);
+  const [hoveredCard, setHoveredCard] = useState<number | null>(null);
+
+  useEffect(() => {
+    setIsVisible(true);
+  }, []);
 
   useEffect(() => {
     if (location.state && location.state.scrollToId) {
@@ -28,6 +39,64 @@ const Manufacturing = () => {
       initialRender.current = false;
     }
   }, [location]);
+
+  const aiAgents = [
+    {
+      title: "Predictive Maintenance Agent",
+      description: "Analyze sensor data and equipment performance to predict failures before they occur, reducing downtime and maintenance costs.",
+      icon: Settings,
+      color: "from-blue-500 to-blue-600"
+    },
+    {
+      title: "Quality Control Inspector",
+      description: "Automated visual inspection and defect detection using computer vision to ensure consistent product quality.",
+      icon: Shield,
+      color: "from-green-500 to-green-600"
+    },
+    {
+      title: "Production Analytics Agent",
+      description: "Monitor and optimize production metrics, identifying bottlenecks and efficiency opportunities in real-time.",
+      icon: BarChart3,
+      color: "from-purple-500 to-purple-600"
+    },
+    {
+      title: "Supply Chain Monitor",
+      description: "Track inventory levels, supplier performance, and logistics to optimize supply chain operations.",
+      icon: Factory,
+      color: "from-orange-500 to-orange-600"
+    },
+    {
+      title: "Safety Compliance Agent",
+      description: "Monitor workplace safety conditions and ensure compliance with manufacturing regulations and standards.",
+      icon: Shield,
+      color: "from-red-500 to-red-600"
+    },
+    {
+      title: "Process Optimization Agent",
+      description: "Continuously analyze production processes to identify improvements and automate workflow adjustments.",
+      icon: Cog,
+      color: "from-indigo-500 to-indigo-600"
+    }
+  ];
+
+  const achievements = [
+    {
+      metric: "30%",
+      description: "Reduction in unplanned downtime"
+    },
+    {
+      metric: "25%",
+      description: "Increase in overall equipment effectiveness"
+    },
+    {
+      metric: "40%",
+      description: "Improvement in quality control accuracy"
+    },
+    {
+      metric: "20%",
+      description: "Reduction in maintenance costs"
+    }
+  ];
 
   const structuredData = {
     "@context": "https://schema.org",
