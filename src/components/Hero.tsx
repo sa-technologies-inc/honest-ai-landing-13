@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
@@ -24,7 +23,7 @@ const Hero = () => {
       {/* Background with AI chip image and enhanced blue overlay */}
       <div className="absolute inset-0 z-0">
         <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" style={{
-          backgroundImage: `url('https://www.honestai.us/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
+          backgroundImage: `url('/lovable-uploads/981aedf5-8cd9-4539-8c47-280bcd683c27.png')`
         }} />
         {/* Enhanced blue overlay for better content visibility */}
         <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
