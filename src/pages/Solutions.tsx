@@ -38,14 +38,12 @@ const Solutions = () => {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
-    "name": "AI Solutions & Platforms",
-    "description": "Enterprise AI solutions including custom AI agents, automation platforms, and intelligent workflows",
+    "name": "Custom AI Agent Development",
+    "description": "Custom-built AI agents designed for legal, finance, manufacturing, customer ops, and more",
     "provider": {
       "@type": "Organization",
-      "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
-    },
-    "serviceType": "AI Development"
+      "name": "Honest AI"
+    }
   };
 
   return (
