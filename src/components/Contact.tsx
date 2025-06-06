@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Instagram, Linkedin } from 'lucide-react';
@@ -76,7 +75,7 @@ const Contact = () => {
                 <span className="text-sm">Instagram</span>
               </a>
               <a href="https://api.whatsapp.com/send/?phone=917058188896&text&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center text-muted-foreground hover:text-primary transition-all duration-300 hover:scale-110" aria-label="WhatsApp">
-                <img src="https://www.honestai.us/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png" alt="WhatsApp" className="h-8 w-8 mb-2" />
+                <img src="/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png" alt="WhatsApp" className="h-8 w-8 mb-2" />
                 <span className="text-sm">WhatsApp</span>
               </a>
             </div>

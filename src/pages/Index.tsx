@@ -42,8 +42,8 @@ const Index = () => {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "Honest AI",
-    "url": "https://www.honestai.us",
-    "description": "Custom AI agent development with a guarantee of delivery in weeks",
+    "url": "https://honestai.lovable.app",
+    "description": "Enterprise AI solutions and custom AI agents for businesses across industries",
     "serviceType": "AI Development",
     "areaServed": "Global",
     "hasOfferCatalog": {
@@ -73,25 +73,24 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Honest AI | Custom AI agents delivered in weeks</title>
-        <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        <title>Honest AI | Enterprise AI Solutions & Custom AI Agents</title>
+        <meta name="description" content="Transform your business with enterprise AI solutions and custom AI agents. Proven track record across retail, banking, insurance, manufacturing, and government sectors." />
         <meta name="keywords" content="enterprise AI, custom AI agents, AI solutions, business automation, AI development, artificial intelligence, AI transformation, AI consulting" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
-        <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        <meta property="og:title" content="Honest AI | Enterprise AI Solutions & Custom AI Agents" />
+        <meta property="og:description" content="Transform your business with enterprise AI solutions and custom AI agents across industries." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.honestai.us/" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
+        <meta property="og:url" content="https://honestai.lovable.app" />
+        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
+        <meta name="twitter:title" content="Honest AI | Enterprise AI Solutions" />
+        <meta name="twitter:description" content="Transform your business with enterprise AI solutions and custom AI agents." />
+        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://www.honestai.us/" />
+        <link rel="canonical" href="https://honestai.lovable.app" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
