@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -44,24 +43,24 @@ const Partnerships = () => {
   return (
     <>
       <Helmet>
-        <title>Partner Program | Earn Commissions | Honest AI</title>
-        <meta name="description" content="Join the Honest AI Partner Program and earn commissions by referring clients to our AI solutions. Exclusive benefits for partners." />
-        <meta name="keywords" content="AI partner program, affiliate program, referral commissions, AI partnerships, technology partnerships, business partnerships" />
+        <title>Strategic AI Partnerships for Client-Serving Businesses | Honest AI</title>
+        <meta name="description" content="Serve your clients with powerful AI solutions without building in-house expertise. Partner with Honest AI to co-deliver custom AI agents across industries." />
+        <link rel="canonical" href="https://www.honestai.us/partnerships" />
         
-        <meta property="og:title" content="Partner Program | Earn Commissions | Honest AI" />
-        <meta property="og:description" content="Join the Honest AI Partner Program and earn commissions by referring clients to our AI solutions." />
+        <meta property="og:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
+        <meta property="og:description" content="You serve the clients. We build the AI. Partner with Honest AI to offer tailored AI agent solutions without needing AI capabilities in-house." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/partnerships" />
-        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:url" content="https://www.honestai.us/partnerships" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Partner Program | Honest AI" />
-        <meta name="twitter:description" content="Join the Honest AI Partner Program and earn commissions." />
-        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
+        <meta name="twitter:description" content="Expand your service offering with AI. Honest AI enables you to deliver advanced, custom agents to your clients—without needing AI capabilities in-house." />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/partnerships" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
