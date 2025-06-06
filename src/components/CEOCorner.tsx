@@ -17,7 +17,7 @@ const CEOCorner = () => {
         <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-8 items-center md:items-start">
           <div className="flex flex-col items-center md:min-w-[240px]">
             <Avatar className="h-48 w-48 rounded-full border-4 border-primary/10 mb-6 shadow-xl">
-              <AvatarImage src="/lovable-uploads/a37f63f3-2a7a-4d36-b171-bafde8788804.png" alt="Manoj Joshi" />
+              <AvatarImage src="https://www.honestai.us/a37f63f3-2a7a-4d36-b171-bafde8788804.png" alt="Manoj Joshi" />
               <AvatarFallback className="text-4xl">MJ</AvatarFallback>
             </Avatar>
             <h3 className="text-2xl font-semibold mb-1">Manoj Joshi</h3>

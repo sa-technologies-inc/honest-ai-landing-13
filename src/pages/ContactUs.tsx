@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -43,22 +44,24 @@ const ContactUs = () => {
   return (
     <>
       <Helmet>
-        <title>Let's Talk AI | Contact Honest AI for Custom Solutions</title>
-        <meta name="description" content="Have a question or want to explore AI agents for your business? Contact Honest AI to discuss custom solutions tailored to your industry." />
-        <link rel="canonical" href="https://www.honestai.us/contact" />
+        <title>Contact Us | Get in Touch with AI Experts | Honest AI</title>
+        <meta name="description" content="Get in touch with our AI experts to discuss your project requirements and explore AI solutions for your business. Schedule a consultation or reach out with questions." />
+        <meta name="keywords" content="contact AI experts, AI consultation, AI project inquiry, enterprise AI contact, AI solutions consultation, get in touch" />
         
-        <meta property="og:title" content="Let's Talk AI | Contact Honest AI for Custom Solutions" />
-        <meta property="og:description" content="Reach out to Honest AI to start a conversation about domain-specific AI agents, automation, and operational efficiency." />
+        <meta property="og:title" content="Contact Us | Get in Touch with AI Experts | Honest AI" />
+        <meta property="og:description" content="Get in touch with our AI experts to discuss your project requirements and explore AI solutions for your business." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.honestai.us/contact" />
+        <meta property="og:url" content="https://honestai.lovable.app/contact" />
+        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Let's Talk AI | Contact Honest AI for Custom Solutions" />
-        <meta name="twitter:description" content="Have a project or idea? Get in touch with Honest AI to explore tailored AI solutions for your business." />
+        <meta name="twitter:title" content="Contact Us | Honest AI" />
+        <meta name="twitter:description" content="Get in touch with our AI experts to discuss your project requirements." />
+        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
+        <link rel="canonical" href="https://honestai.lovable.app/contact" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

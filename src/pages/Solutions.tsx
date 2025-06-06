@@ -51,24 +51,24 @@ const Solutions = () => {
   return (
     <>
       <Helmet>
-        <title>Custom AI Agents for Real-World Business Needs | Honest AI</title>
-        <meta name="description" content="Explore Honest AI's custom-built AI agents designed for legal, finance, manufacturing, customer ops, and more—powered by real-world examples and screenshots." />
-        <link rel="canonical" href="https://www.honestai.us/solutions" />
+        <title>AI Solutions & Platforms | Custom AI Agents & Automation | Honest AI</title>
+        <meta name="description" content="Discover enterprise AI solutions including custom AI agents, automation platforms, and intelligent workflows. Transform your business operations with cutting-edge AI technology." />
+        <meta name="keywords" content="AI solutions, custom AI agents, automation platforms, enterprise AI, AI development, intelligent workflows, business automation, AI platforms" />
         
-        <meta property="og:title" content="Explore Our AI Agent Portfolio | Honest AI Solutions" />
-        <meta property="og:description" content="See how Honest AI delivers powerful, domain-specific agents—from research and retrieval bots to automation and anomaly detection. With real screenshots." />
+        <meta property="og:title" content="AI Solutions & Platforms | Custom AI Agents & Automation | Honest AI" />
+        <meta property="og:description" content="Discover enterprise AI solutions including custom AI agents, automation platforms, and intelligent workflows." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.honestai.us/solutions" />
-        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+        <meta property="og:url" content="https://honestai.lovable.app/solutions" />
+        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Explore Our AI Agent Portfolio | Honest AI Solutions" />
-        <meta name="twitter:description" content="Discover real AI agents we've built for legal, retail, finance, and government workflows. Visual examples included." />
-        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+        <meta name="twitter:title" content="AI Solutions & Platforms | Honest AI" />
+        <meta name="twitter:description" content="Discover enterprise AI solutions including custom AI agents and automation platforms." />
+        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
+        <link rel="canonical" href="https://honestai.lovable.app/solutions" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
