@@ -92,21 +92,18 @@ const Login = () => {
   return (
     <>
       <Helmet>
-        <title>Login to Your Honest AI Account</title>
-        <meta name="description" content="Access your Honest AI dashboard to manage custom agents, monitor usage, and explore solutions tailored to your business needs." />
-        <meta name="robots" content="noindex, nofollow" />
-        
-        <meta property="og:title" content="Login | Honest AI Client Portal" />
-        <meta property="og:description" content="Sign in to your Honest AI workspace to manage your AI agents and access your solutions." />
+        <title>Client Login | Access Your AI Dashboard | Honest AI</title>
+        <meta name="description" content="Sign in to your Honest AI client portal to manage your custom AI agents, view project progress, and access support resources." />
+        <link rel="canonical" href="https://www.honestai.us/login" />
+        <meta property="og:title" content="Client Login | Access Your AI Dashboard | Honest AI" />
+        <meta property="og:description" content="Secure login portal for Honest AI clients to access their personalized dashboard and AI solutions." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/login" />
-        
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="Login | Honest AI Client Portal" />
-        <meta name="twitter:description" content="Secure login to your Honest AI dashboard and tools." />
-        
+        <meta name="twitter:title" content="Client Login | Access Your AI Dashboard | Honest AI" />
+        <meta name="twitter:description" content="Secure login portal for Honest AI clients to access their personalized dashboard and AI solutions." />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="canonical" href="https://www.honestai.us/login" />
+        <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
       <div className="flex flex-col min-h-screen" id="login-hero">

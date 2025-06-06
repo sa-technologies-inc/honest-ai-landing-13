@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -170,25 +169,19 @@ const Blogs = () => {
   return (
     <>
       <Helmet>
-        <title>AI Strategy & Industry Insights Blog | Honest AI</title>
-        <meta name="description" content="Read insights, use cases, and strategic guidance on AI adoption. Explore how Honest AI is transforming industries through domain-specific AI agents." />
-        <meta name="keywords" content="AI blog, artificial intelligence insights, technology trends, AI industry news, enterprise AI, AI transformation, technology insights" />
-        
-        <meta property="og:title" content="AI Strategy & Industry Insights Blog | Honest AI" />
-        <meta property="og:description" content="Discover articles on AI agent use cases, deployment strategies, and industry-specific innovation. Updated regularly by the team at Honest AI." />
+        <title>AI Insights & Expert Articles | Industry Blog | Honest AI</title>
+        <meta name="description" content="Stay ahead with expert insights on AI trends, implementation strategies, and industry analysis. Read our latest articles on enterprise AI solutions." />
+        <link rel="canonical" href="https://www.honestai.us/blogs" />
+        <meta property="og:title" content="AI Insights & Expert Articles | Industry Blog | Honest AI" />
+        <meta property="og:description" content="Expert insights on AI trends, implementation strategies, and industry analysis from the Honest AI team." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/blogs" />
-        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png" />
-        
+        <meta property="og:image" content="https://www.honestai.us/assets/og-blog.jpg" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Strategy & Industry Insights Blog | Honest AI" />
-        <meta name="twitter:description" content="Follow the Honest AI blog for expert content on AI implementation, smart agents, and cross-industry adoption." />
-        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/d3008e44-294f-4d61-b2ae-b84867831ed8.png" />
-        
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="Honest AI" />
+        <meta name="twitter:title" content="AI Insights & Expert Articles | Industry Blog | Honest AI" />
+        <meta name="twitter:description" content="Expert insights on AI trends, implementation strategies, and industry analysis from the Honest AI team." />
+        <meta name="twitter:image" content="https://www.honestai.us/assets/og-blog.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="canonical" href="https://www.honestai.us/blogs" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -44,23 +43,17 @@ const ContactUs = () => {
   return (
     <>
       <Helmet>
-        <title>Let's Talk AI | Contact Honest AI for Custom Solutions</title>
-        <meta name="description" content="Have a question or want to explore AI agents for your business? Contact Honest AI to discuss custom solutions tailored to your industry." />
-        <meta name="keywords" content="contact AI experts, AI consultation, AI project inquiry, enterprise AI contact, AI solutions consultation, get in touch" />
-        
-        <meta property="og:title" content="Let's Talk AI | Contact Honest AI for Custom Solutions" />
-        <meta property="og:description" content="Reach out to Honest AI to start a conversation about domain-specific AI agents, automation, and operational efficiency." />
+        <title>Contact Us | Get Started with AI Solutions | Honest AI</title>
+        <meta name="description" content="Ready to transform your business with AI? Contact Honest AI for custom agent development, consultations, and enterprise solutions." />
+        <link rel="canonical" href="https://www.honestai.us/contact" />
+        <meta property="og:title" content="Contact Us | Get Started with AI Solutions | Honest AI" />
+        <meta property="og:description" content="Connect with Honest AI experts to discuss your AI project requirements and discover custom solutions for your business." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/contact" />
-        
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Let's Talk AI | Contact Honest AI for Custom Solutions" />
-        <meta name="twitter:description" content="Have a project or idea? Get in touch with Honest AI to explore tailored AI solutions for your business." />
-        
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="Honest AI" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Contact Us | Get Started with AI Solutions | Honest AI" />
+        <meta name="twitter:description" content="Connect with Honest AI experts to discuss your AI project requirements and discover custom solutions for your business." />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="canonical" href="https://www.honestai.us/contact" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
