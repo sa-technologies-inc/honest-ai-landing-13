@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -74,24 +73,22 @@ const Index = () => {
     <>
       <Helmet>
         <title>Honest AI | Custom AI agents delivered in weeks</title>
-        <meta name="description" content="Transform your business with custom AI agents delivered in weeks, not months. Honest AI specializes in enterprise AI solutions with guaranteed delivery for Fortune 500 companies." />
-        <meta name="keywords" content="enterprise AI, custom AI agents, AI development, business automation, AI transformation, Fortune 500 AI solutions" />
-        
+        <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        <link rel="canonical" href="https://www.honestai.us/" />
         <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta property="og:description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven enterprise AI solutions for Fortune 500 companies with guaranteed delivery timelines." />
+        <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
-        
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta name="twitter:description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven enterprise AI solutions with guaranteed delivery." />
+        <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
+        <meta name="keywords" content="enterprise AI, custom AI agents, AI development, business automation, AI transformation, Fortune 500 AI solutions" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="canonical" href="https://www.honestai.us/" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
