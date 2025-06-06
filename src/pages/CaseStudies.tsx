@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -47,24 +46,22 @@ const CaseStudies = () => {
   return (
     <>
       <Helmet>
-        <title>AI Case Studies | Real-World AI Implementation Success Stories | Honest AI</title>
-        <meta name="description" content="Explore real-world examples of successful AI implementations across industries including insurance, banking, manufacturing, and retail. See measurable results and ROI from AI projects." />
-        <meta name="keywords" content="AI case studies, AI implementation, AI success stories, enterprise AI examples, AI ROI, AI transformation, industry AI solutions" />
+        <title>AI Agent Case Studies & Real Results | Honest AI</title>
+        <meta name="description" content="See how Honest AI delivers measurable business outcomes through custom AI agents. Explore case studies across legal, finance, retail, and more." />
+        <link rel="canonical" href="https://www.honestai.us/case-studies" />
         
-        <meta property="og:title" content="AI Case Studies | Real-World AI Implementation Success Stories | Honest AI" />
-        <meta property="og:description" content="Explore real-world examples of successful AI implementations across industries with measurable results and ROI." />
+        <meta property="og:title" content="Real AI Agent Case Studies | Honest AI Solutions in Action" />
+        <meta property="og:description" content="Explore how domain-specific AI agents built by Honest AI are solving real business challenges. Detailed case studies across industries." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/case-studies" />
-        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:url" content="https://www.honestai.us/case-studies" />
         
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="AI Case Studies | Honest AI" />
-        <meta name="twitter:description" content="Explore real-world examples of successful AI implementations across industries." />
-        <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content="Real AI Agent Case Studies | Honest AI Solutions in Action" />
+        <meta name="twitter:description" content="Discover how businesses across sectors achieved automation, accuracy, and scale with Honest AI's custom-built agents." />
         
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/case-studies" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
