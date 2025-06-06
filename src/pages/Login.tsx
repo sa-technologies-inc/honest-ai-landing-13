@@ -94,7 +94,6 @@ const Login = () => {
       <Helmet>
         <title>Login to Your Honest AI Account</title>
         <meta name="description" content="Access your Honest AI dashboard to manage custom agents, monitor usage, and explore solutions tailored to your business needs." />
-        <link rel="canonical" href="https://www.honestai.us/login" />
         <meta name="robots" content="noindex, nofollow" />
         
         <meta property="og:title" content="Login | Honest AI Client Portal" />
@@ -107,6 +106,7 @@ const Login = () => {
         <meta name="twitter:description" content="Secure login to your Honest AI dashboard and tools." />
         
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="canonical" href="https://www.honestai.us/login" />
       </Helmet>
 
       <div className="flex flex-col min-h-screen" id="login-hero">

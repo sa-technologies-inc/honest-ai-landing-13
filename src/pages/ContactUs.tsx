@@ -1,3 +1,4 @@
+
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -45,7 +46,7 @@ const ContactUs = () => {
       <Helmet>
         <title>Let's Talk AI | Contact Honest AI for Custom Solutions</title>
         <meta name="description" content="Have a question or want to explore AI agents for your business? Contact Honest AI to discuss custom solutions tailored to your industry." />
-        <link rel="canonical" href="https://www.honestai.us/contact" />
+        <meta name="keywords" content="contact AI experts, AI consultation, AI project inquiry, enterprise AI contact, AI solutions consultation, get in touch" />
         
         <meta property="og:title" content="Let's Talk AI | Contact Honest AI for Custom Solutions" />
         <meta property="og:description" content="Reach out to Honest AI to start a conversation about domain-specific AI agents, automation, and operational efficiency." />
@@ -56,9 +57,10 @@ const ContactUs = () => {
         <meta name="twitter:title" content="Let's Talk AI | Contact Honest AI for Custom Solutions" />
         <meta name="twitter:description" content="Have a project or idea? Get in touch with Honest AI to explore tailored AI solutions for your business." />
         
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="canonical" href="https://www.honestai.us/contact" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
