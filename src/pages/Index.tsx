@@ -14,7 +14,6 @@ import BlogInsights from '@/components/BlogInsights';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Features from '@/components/Features';
-import { Helmet } from 'react-helmet-async';
 
 const Index = () => {
   const location = useLocation();
@@ -38,27 +37,8 @@ const Index = () => {
     }
   }, [location]);
 
-  // Dynamic canonical URL
-  const canonicalUrl = `https://www.honestai.us${location.pathname}${location.search}`;
-
   return (
     <>
-      <Helmet>
-        <title>Honest AI | Custom AI agents delivered in weeks</title>
-        <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={canonicalUrl} />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      </Helmet>
-
       <main className="min-h-screen" id="index-hero">
         <div className="bg-[#051836] w-full">
           <Navbar />
