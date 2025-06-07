@@ -44,18 +44,20 @@ const Partnerships = () => {
   return (
     <>
       <Helmet>
-        <title>Earn 10% Commission | AI Affiliate Partner Program | Honest AI</title>
-        <meta name="description" content="Join our lucrative affiliate program and earn 10% commission for 3 months on every referral. Partner with Honest AI to offer enterprise AI solutions to your network and clients." />
+        <title>Strategic AI Partnerships for Client-Serving Businesses | Honest AI</title>
+        <meta name="description" content="Serve your clients with powerful AI solutions without building in-house expertise. Partner with Honest AI to co-deliver custom AI agents across industries." />
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
-        <meta property="og:title" content="Earn 10% Commission | AI Affiliate Partner Program | Honest AI" />
-        <meta property="og:description" content="Lucrative affiliate program with 10% commission for 3 months. Partner with leading enterprise AI company and earn from every successful referral." />
+        <meta property="og:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
+        <meta property="og:description" content="You serve the clients. We build the AI. Partner with Honest AI to offer tailored AI agent solutions without needing internal AI development teams." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/partnerships" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-partnerships.jpg" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Earn 10% Commission | AI Affiliate Partner Program | Honest AI" />
-        <meta name="twitter:description" content="Lucrative affiliate program with 10% commission. Partner with leading enterprise AI company." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-partnerships.jpg" />
+        <meta name="twitter:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
+        <meta name="twitter:description" content="Expand your service offering with AI. Honest AI enables you to deliver advanced, custom agents to your clients—without needing AI capabilities in-house." />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Honest AI" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <script type="application/ld+json">
