@@ -41,38 +41,6 @@ const Index = () => {
   // Dynamic canonical URL
   const canonicalUrl = `https://www.honestai.us${location.pathname}${location.search}`;
 
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Honest AI",
-    "url": "https://www.honestai.us",
-    "description": "Enterprise AI development company specializing in custom AI agents with guaranteed delivery timelines",
-    "serviceType": "AI Development",
-    "areaServed": "Global",
-    "hasOfferCatalog": {
-      "@type": "OfferCatalog",
-      "name": "AI Services",
-      "itemListElement": [
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Custom AI Agents",
-            "description": "Tailored AI solutions for specific business needs"
-          }
-        },
-        {
-          "@type": "Offer",
-          "itemOffered": {
-            "@type": "Service",
-            "name": "Enterprise AI Implementation",
-            "description": "Full-scale AI transformation for enterprises"
-          }
-        }
-      ]
-    }
-  };
-
   return (
     <>
       <Helmet>
@@ -89,14 +57,6 @@ const Index = () => {
         <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
         <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        
-        <meta name="keywords" content="enterprise AI, custom AI agents, AI development, business automation, AI transformation, Fortune 500 AI solutions" />
-        <meta name="robots" content="index, follow" />
-        <meta name="author" content="Honest AI" />
-        
-        <script type="application/ld+json">
-          {JSON.stringify(structuredData)}
-        </script>
       </Helmet>
 
       <main className="min-h-screen" id="index-hero">
