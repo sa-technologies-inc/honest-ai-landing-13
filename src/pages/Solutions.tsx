@@ -1,6 +1,7 @@
 
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
 import { Link } from 'react-router-dom';
 import { Home } from 'lucide-react';
@@ -36,6 +37,21 @@ const Solutions = () => {
 
   return (
     <>
+      <Helmet>
+        <title>Custom AI Agents for Real-World Business Needs | Honest AI</title>
+        <meta name="description" content="Explore Honest AI's custom-built AI agents designed for legal, finance, manufacturing, customer ops, and more—powered by real-world examples and screenshots." />
+        <link rel="canonical" href="https://www.honestai.us/solutions" />
+        <meta property="og:title" content="Explore Our AI Agent Portfolio | Honest AI Solutions" />
+        <meta property="og:description" content="See how Honest AI delivers powerful, domain-specific agents—from research and retrieval bots to automation and anomaly detection. With real screenshots." />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://www.honestai.us/solutions" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Explore Our AI Agent Portfolio | Honest AI Solutions" />
+        <meta name="twitter:description" content="Discover real AI agents we've built for legal, retail, finance, and government workflows. Visual examples included." />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+      </Helmet>
+      
       <main className="min-h-screen" id="solutions-hero">
         <div className="bg-[#051836] w-full">
           <Navbar />
