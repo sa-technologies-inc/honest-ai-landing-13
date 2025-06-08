@@ -80,13 +80,32 @@ const pageMetaMap: Record<string, PageMetaData> = {
 export const usePageMeta = () => {
   const location = useLocation();
 
+  const cleanupMetaTags = () => {
+    // Remove any meta tags that might be incorrectly placed in style or script sections
+    const styleSections = document.querySelectorAll('style');
+    const scriptSections = document.querySelectorAll('script');
+    
+    styleSections.forEach(styleEl => {
+      const metaTags = styleEl.querySelectorAll('meta');
+      metaTags.forEach(meta => meta.remove());
+    });
+    
+    scriptSections.forEach(scriptEl => {
+      const metaTags = scriptEl.querySelectorAll('meta');
+      metaTags.forEach(meta => meta.remove());
+    });
+  };
+
   const updateMetaTags = (meta: PageMetaData) => {
+    // First clean up any incorrectly placed meta tags
+    cleanupMetaTags();
+    
     // Update title
     document.title = meta.title;
 
-    // Helper function to update or create meta tag
+    // Helper function to update or create meta tag ONLY in head
     const updateMetaTag = (property: string, content: string, isProperty = false) => {
-      const selector = isProperty ? `meta[property="${property}"]` : `meta[name="${property}"]`;
+      const selector = isProperty ? `head meta[property="${property}"]` : `head meta[name="${property}"]`;
       let metaTag = document.querySelector(selector) as HTMLMetaElement;
       
       if (!metaTag) {
@@ -96,6 +115,7 @@ export const usePageMeta = () => {
         } else {
           metaTag.setAttribute('name', property);
         }
+        // Ensure it's only added to head
         document.head.appendChild(metaTag);
       }
       metaTag.setAttribute('content', content);
@@ -103,7 +123,7 @@ export const usePageMeta = () => {
 
     // Update canonical link
     const updateCanonical = (url: string) => {
-      let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
+      let canonicalTag = document.querySelector('head link[rel="canonical"]') as HTMLLinkElement;
       if (!canonicalTag) {
         canonicalTag = document.createElement('link');
         canonicalTag.setAttribute('rel', 'canonical');
