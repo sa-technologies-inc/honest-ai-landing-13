@@ -99,7 +99,7 @@ const Retail = () => {
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
+      "url": "https://honestai.us"
     },
     "serviceType": "AI Development",
     "areaServed": "Global",
@@ -137,7 +137,7 @@ const Retail = () => {
         <meta property="og:title" content="AI Solutions for Retail | E-commerce Optimization & Customer Experience | Honest AI" />
         <meta property="og:description" content="Transform retail operations with intelligent AI agents that optimize inventory and personalize customer experiences." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/retail" />
+        <meta property="og:url" content="https://honestai.us/industries/retail" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
@@ -147,7 +147,7 @@ const Retail = () => {
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/retail" />
+        <link rel="canonical" href="https://honestai.us/industries/retail" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

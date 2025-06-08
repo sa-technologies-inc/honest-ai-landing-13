@@ -72,21 +72,19 @@ const Manufacturing = () => {
   ];
 
   const achievements = [
-    { metric: "30%", description: "reduction in unplanned downtime" },
-    { metric: "25%", description: "increase in overall equipment effectiveness" },
-    { metric: "40%", description: "improvement in quality control accuracy" },
-    { metric: "20%", description: "reduction in production costs" }
+    { metric: "35%", description: "reduction in unplanned downtime" },
+    { metric: "28%", description: "improvement in quality scores" }
   ];
 
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "AI Solutions for Manufacturing",
-    "description": "Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization",
+    "description": "Enhance manufacturing operations with AI-powered quality control, predictive maintenance, and supply chain optimization",
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
+      "url": "https://honestai.us"
     },
     "serviceType": "AI Development",
     "areaServed": "Global"
@@ -96,23 +94,23 @@ const Manufacturing = () => {
     <>
       <Helmet>
         <title>AI Solutions for Manufacturing | Predictive Maintenance & Quality Control | Honest AI</title>
-        <meta name="description" content="Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization. 30% reduction in downtime, 25% increase in OEE." />
-        <meta name="keywords" content="manufacturing AI, predictive maintenance, quality control AI, production optimization, Industry 4.0, smart manufacturing, automation AI, supply chain AI" />
+        <meta name="description" content="Enhance manufacturing operations with AI-powered quality control, predictive maintenance, and supply chain optimization. 35% reduction in downtime, 28% improvement in quality scores." />
+        <meta name="keywords" content="manufacturing AI, predictive maintenance, quality control AI, supply chain optimization, industrial AI, manufacturing automation, smart factory, Industry 4.0" />
         
         <meta property="og:title" content="AI Solutions for Manufacturing | Predictive Maintenance & Quality Control | Honest AI" />
-        <meta property="og:description" content="Optimize manufacturing operations with AI-powered predictive maintenance, quality control, and production optimization." />
+        <meta property="og:description" content="Enhance manufacturing operations with AI-powered quality control and predictive maintenance." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/manufacturing" />
+        <meta property="og:url" content="https://honestai.us/industries/manufacturing" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Solutions for Manufacturing | Honest AI" />
-        <meta name="twitter:description" content="Optimize manufacturing operations with AI-powered predictive maintenance and quality control." />
+        <meta name="twitter:description" content="Enhance manufacturing operations with AI-powered quality control and predictive maintenance." />
         <meta name="twitter:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/manufacturing" />
+        <link rel="canonical" href="https://honestai.us/industries/manufacturing" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

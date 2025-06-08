@@ -102,8 +102,8 @@ const Pharmaceuticals = () => {
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app",
-      "logo": "https://honestai.lovable.app/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"
+      "url": "https://honestai.us",
+      "logo": "https://honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png"
     },
     "serviceType": "AI Development",
     "areaServed": "Global",
@@ -124,7 +124,7 @@ const Pharmaceuticals = () => {
         <meta property="og:title" content="AI Solutions for Pharmaceuticals | Drug Discovery & Clinical Trials AI | Honest AI" />
         <meta property="og:description" content="Accelerate pharmaceutical research with AI-powered drug discovery, clinical trials optimization, and regulatory compliance automation." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/pharmaceuticals" />
+        <meta property="og:url" content="https://honestai.us/industries/pharmaceuticals" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
@@ -134,7 +134,7 @@ const Pharmaceuticals = () => {
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/pharmaceuticals" />
+        <link rel="canonical" href="https://honestai.us/industries/pharmaceuticals" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
