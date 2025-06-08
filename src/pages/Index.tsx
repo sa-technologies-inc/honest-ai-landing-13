@@ -21,6 +21,9 @@ const Index = () => {
   const initialRender = useRef(true);
 
   useEffect(() => {
+    // Debug: Log when meta tags should be updated
+    console.log('Index page mounted, React Helmet should update meta tags now');
+    
     if (location.state && location.state.scrollToId) {
       const sectionId = location.state.scrollToId;
       const element = document.getElementById(sectionId);
@@ -37,6 +40,16 @@ const Index = () => {
       initialRender.current = false;
     }
   }, [location]);
+
+  // Debug: Log current meta tags
+  useEffect(() => {
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      console.log('Current page title:', title);
+      console.log('Current meta description:', description);
+    }, 100);
+  }, []);
 
   return (
     <>
