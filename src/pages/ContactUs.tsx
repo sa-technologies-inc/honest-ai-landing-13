@@ -51,11 +51,11 @@ const ContactUs = () => {
         <meta property="og:description" content="Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your custom agent requirements and transform your business." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/contact" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-contact.jpg" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Contact Our AI Experts | Free Consultation | Honest AI" />
         <meta name="twitter:description" content="Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your requirements." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-contact.jpg" />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <script type="application/ld+json">
