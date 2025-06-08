@@ -23,11 +23,11 @@ const defaultMeta: PageMetaData = {
   keywords: "AI agents, custom AI development, enterprise AI solutions, artificial intelligence",
   ogTitle: "Honest AI | Custom AI agents delivered in weeks",
   ogDescription: "Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.",
-  ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+  ogImage: "https://www.honestai.us/assets/og-home.jpg",
   ogUrl: "https://www.honestai.us/",
   twitterTitle: "Honest AI | Custom AI agents delivered in weeks",
   twitterDescription: "Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.",
-  twitterImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+  twitterImage: "https://www.honestai.us/assets/og-home.jpg",
   canonical: "https://www.honestai.us/",
   robots: "index, follow"
 };
@@ -50,7 +50,7 @@ const pageMetaMap: Record<string, PageMetaData> = {
     keywords: "AI case studies, AI implementation success, AI ROI, enterprise AI results",
     ogTitle: "Proven AI Success Stories | Real Implementation Case Studies | Honest AI",
     ogDescription: "Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom AI agents across multiple industries.",
-    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+    ogImage: "https://www.honestai.us/assets/og-case-studies.jpg",
     ogUrl: "https://www.honestai.us/case-studies",
     canonical: "https://www.honestai.us/case-studies"
   },
@@ -60,7 +60,7 @@ const pageMetaMap: Record<string, PageMetaData> = {
     keywords: "AI consultation, contact AI experts, AI development consultation, enterprise AI consultation",
     ogTitle: "Contact Our AI Experts | Free Consultation | Honest AI",
     ogDescription: "Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your custom agent requirements and transform your business.",
-    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+    ogImage: "https://www.honestai.us/assets/og-contact.jpg",
     ogUrl: "https://www.honestai.us/contact",
     canonical: "https://www.honestai.us/contact"
   },
@@ -70,7 +70,7 @@ const pageMetaMap: Record<string, PageMetaData> = {
     keywords: "client login, AI dashboard, project management, secure portal",
     ogTitle: "Client Login | Access Your AI Dashboard | Honest AI",
     ogDescription: "Secure client portal for AI project management. Access your dashboard to track development progress, view timelines, and manage your custom AI implementations.",
-    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+    ogImage: "https://www.honestai.us/assets/og-login.jpg",
     ogUrl: "https://www.honestai.us/login",
     canonical: "https://www.honestai.us/login",
     robots: "noindex, nofollow"
@@ -80,58 +80,13 @@ const pageMetaMap: Record<string, PageMetaData> = {
 export const usePageMeta = () => {
   const location = useLocation();
 
-  const cleanupDuplicateMetaTags = () => {
-    // Remove meta tags from style sections
-    const styleSections = document.querySelectorAll('style');
-    styleSections.forEach(styleEl => {
-      const metaTags = styleEl.querySelectorAll('meta');
-      metaTags.forEach(meta => {
-        console.log('Removing meta tag from style section:', meta);
-        meta.remove();
-      });
-    });
-    
-    // Remove meta tags from script sections
-    const scriptSections = document.querySelectorAll('script');
-    scriptSections.forEach(scriptEl => {
-      const metaTags = scriptEl.querySelectorAll('meta');
-      metaTags.forEach(meta => {
-        console.log('Removing meta tag from script section:', meta);
-        meta.remove();
-      });
-    });
-
-    // Remove meta tags from body (they should only be in head)
-    const bodyMetaTags = document.body?.querySelectorAll('meta');
-    bodyMetaTags?.forEach(meta => {
-      console.log('Removing meta tag from body:', meta);
-      meta.remove();
-    });
-
-    // Clean up any duplicate meta tags in head
-    const headMetaTags = document.head.querySelectorAll('meta[name], meta[property]');
-    const seen = new Set();
-    headMetaTags.forEach(meta => {
-      const key = meta.getAttribute('name') || meta.getAttribute('property');
-      if (seen.has(key)) {
-        console.log('Removing duplicate meta tag from head:', meta);
-        meta.remove();
-      } else {
-        seen.add(key);
-      }
-    });
-  };
-
   const updateMetaTags = (meta: PageMetaData) => {
-    // First clean up any incorrectly placed or duplicate meta tags
-    cleanupDuplicateMetaTags();
-    
     // Update title
     document.title = meta.title;
 
-    // Helper function to update or create meta tag ONLY in head
+    // Helper function to update or create meta tag
     const updateMetaTag = (property: string, content: string, isProperty = false) => {
-      const selector = isProperty ? `head meta[property="${property}"]` : `head meta[name="${property}"]`;
+      const selector = isProperty ? `meta[property="${property}"]` : `meta[name="${property}"]`;
       let metaTag = document.querySelector(selector) as HTMLMetaElement;
       
       if (!metaTag) {
@@ -141,7 +96,6 @@ export const usePageMeta = () => {
         } else {
           metaTag.setAttribute('name', property);
         }
-        // Ensure it's only added to head
         document.head.appendChild(metaTag);
       }
       metaTag.setAttribute('content', content);
@@ -149,7 +103,7 @@ export const usePageMeta = () => {
 
     // Update canonical link
     const updateCanonical = (url: string) => {
-      let canonicalTag = document.querySelector('head link[rel="canonical"]') as HTMLLinkElement;
+      let canonicalTag = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
       if (!canonicalTag) {
         canonicalTag = document.createElement('link');
         canonicalTag.setAttribute('rel', 'canonical');
@@ -178,9 +132,6 @@ export const usePageMeta = () => {
 
     // Update canonical
     if (meta.canonical) updateCanonical(meta.canonical);
-
-    // Final cleanup after updates
-    setTimeout(() => cleanupDuplicateMetaTags(), 100);
   };
 
   useEffect(() => {

@@ -61,11 +61,11 @@ const Login = () => {
         <meta property="og:description" content="Secure client portal for AI project management. Access your dashboard to track development progress, view timelines, and manage your custom AI implementations." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/login" />
-        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image" content="https://www.honestai.us/assets/og-login.jpg" />
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content="Client Login | Access Your AI Dashboard | Honest AI" />
         <meta name="twitter:description" content="Secure client portal for AI project management. Access your dashboard to track development progress and manage implementations." />
-        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:image" content="https://www.honestai.us/assets/og-login.jpg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
