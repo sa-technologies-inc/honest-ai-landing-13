@@ -41,29 +41,87 @@ const Index = () => {
     }
   }, [location]);
 
-  // Enhanced debugging to check DOM structure
+  // Aggressive meta tag cleanup and proper placement
   useEffect(() => {
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      const headChildren = Array.from(document.head.children);
-      const metaTags = headChildren.filter(child => child.tagName === 'META');
-      const styleTags = headChildren.filter(child => child.tagName === 'STYLE');
+    const fixMetaTags = () => {
+      console.log('Starting meta tag cleanup and proper placement...');
       
-      console.log('Current page title:', title);
-      console.log('Current meta description:', description);
-      console.log('Total meta tags in head:', metaTags.length);
-      console.log('Total style tags in head:', styleTags.length);
-      console.log('Head structure:', headChildren.map(child => child.tagName));
-      
-      // Check if any meta tags are incorrectly nested
-      styleTags.forEach((styleTag, index) => {
-        console.log(`Style tag ${index} content preview:`, styleTag.textContent?.substring(0, 100));
-        if (styleTag.textContent?.includes('meta')) {
-          console.error('FOUND META TAGS INSIDE STYLE TAG!', styleTag);
+      // First, let's clean up any meta tags that might be in style elements
+      const allElements = document.querySelectorAll('*');
+      allElements.forEach((element) => {
+        if (element.innerHTML && element.innerHTML.includes('<meta')) {
+          console.warn('Found meta tags in element:', element.tagName, element);
+          if (element.tagName === 'STYLE') {
+            console.error('CRITICAL: Meta tags found in STYLE element, removing...');
+            element.innerHTML = element.innerHTML.replace(/<meta[^>]*>/g, '');
+          }
         }
       });
-    }, 500);
+
+      // Ensure our meta tags are properly set in the head
+      const head = document.head;
+      
+      // Remove any existing meta tags we're going to replace
+      const existingMetas = head.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]');
+      existingMetas.forEach(meta => {
+        console.log('Removing existing meta tag:', meta.outerHTML);
+        meta.remove();
+      });
+
+      // Manually create and append meta tags to ensure they're in the right place
+      const metaTags = [
+        { name: 'description', content: 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.' },
+        { property: 'og:title', content: 'Honest AI | Custom AI agents delivered in weeks' },
+        { property: 'og:description', content: 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.' },
+        { property: 'og:type', content: 'website' },
+        { property: 'og:url', content: 'https://www.honestai.us/' },
+        { property: 'og:image', content: 'https://www.honestai.us/assets/og-home.jpg' },
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:title', content: 'Honest AI | Custom AI agents delivered in weeks' },
+        { name: 'twitter:description', content: 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.' },
+        { name: 'twitter:image', content: 'https://www.honestai.us/assets/og-home.jpg' }
+      ];
+
+      metaTags.forEach(({ name, property, content }) => {
+        const metaElement = document.createElement('meta');
+        if (name) metaElement.setAttribute('name', name);
+        if (property) metaElement.setAttribute('property', property);
+        metaElement.setAttribute('content', content);
+        head.appendChild(metaElement);
+        console.log('Added meta tag to head:', metaElement.outerHTML);
+      });
+
+      // Update title
+      document.title = 'Honest AI | Custom AI agents delivered in weeks';
+      console.log('Updated page title:', document.title);
+
+      // Final verification
+      setTimeout(() => {
+        const headChildren = Array.from(document.head.children);
+        const metaTags = headChildren.filter(child => child.tagName === 'META');
+        const styleTags = headChildren.filter(child => child.tagName === 'STYLE');
+        
+        console.log('Final verification:');
+        console.log('Total meta tags in head:', metaTags.length);
+        console.log('Total style tags in head:', styleTags.length);
+        console.log('Head structure:', headChildren.map(child => child.tagName));
+        
+        // Check if any style tags still contain meta content
+        styleTags.forEach((styleTag, index) => {
+          if (styleTag.textContent?.includes('meta')) {
+            console.error('STILL FOUND META CONTENT IN STYLE TAG!', styleTag);
+          }
+        });
+        
+        console.log('Meta tags now in head:', metaTags.map(tag => tag.outerHTML));
+      }, 100);
+    };
+
+    // Run immediately and also with a slight delay to catch any late renders
+    fixMetaTags();
+    const timeoutId = setTimeout(fixMetaTags, 500);
+    
+    return () => clearTimeout(timeoutId);
   }, []);
 
   return (
