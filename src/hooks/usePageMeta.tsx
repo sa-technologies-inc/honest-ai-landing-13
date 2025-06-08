@@ -23,11 +23,11 @@ const defaultMeta: PageMetaData = {
   keywords: "AI agents, custom AI development, enterprise AI solutions, artificial intelligence",
   ogTitle: "Honest AI | Custom AI agents delivered in weeks",
   ogDescription: "Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.",
-  ogImage: "https://www.honestai.us/assets/og-home.jpg",
+  ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
   ogUrl: "https://www.honestai.us/",
   twitterTitle: "Honest AI | Custom AI agents delivered in weeks",
   twitterDescription: "Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.",
-  twitterImage: "https://www.honestai.us/assets/og-home.jpg",
+  twitterImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
   canonical: "https://www.honestai.us/",
   robots: "index, follow"
 };
@@ -50,7 +50,7 @@ const pageMetaMap: Record<string, PageMetaData> = {
     keywords: "AI case studies, AI implementation success, AI ROI, enterprise AI results",
     ogTitle: "Proven AI Success Stories | Real Implementation Case Studies | Honest AI",
     ogDescription: "Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom AI agents across multiple industries.",
-    ogImage: "https://www.honestai.us/assets/og-case-studies.jpg",
+    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
     ogUrl: "https://www.honestai.us/case-studies",
     canonical: "https://www.honestai.us/case-studies"
   },
@@ -60,7 +60,7 @@ const pageMetaMap: Record<string, PageMetaData> = {
     keywords: "AI consultation, contact AI experts, AI development consultation, enterprise AI consultation",
     ogTitle: "Contact Our AI Experts | Free Consultation | Honest AI",
     ogDescription: "Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your custom agent requirements and transform your business.",
-    ogImage: "https://www.honestai.us/assets/og-contact.jpg",
+    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
     ogUrl: "https://www.honestai.us/contact",
     canonical: "https://www.honestai.us/contact"
   },
@@ -70,7 +70,7 @@ const pageMetaMap: Record<string, PageMetaData> = {
     keywords: "client login, AI dashboard, project management, secure portal",
     ogTitle: "Client Login | Access Your AI Dashboard | Honest AI",
     ogDescription: "Secure client portal for AI project management. Access your dashboard to track development progress, view timelines, and manage your custom AI implementations.",
-    ogImage: "https://www.honestai.us/assets/og-login.jpg",
+    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
     ogUrl: "https://www.honestai.us/login",
     canonical: "https://www.honestai.us/login",
     robots: "noindex, nofollow"
