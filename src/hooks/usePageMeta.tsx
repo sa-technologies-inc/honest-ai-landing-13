@@ -80,25 +80,51 @@ const pageMetaMap: Record<string, PageMetaData> = {
 export const usePageMeta = () => {
   const location = useLocation();
 
-  const cleanupMetaTags = () => {
-    // Remove any meta tags that might be incorrectly placed in style or script sections
+  const cleanupDuplicateMetaTags = () => {
+    // Remove meta tags from style sections
     const styleSections = document.querySelectorAll('style');
-    const scriptSections = document.querySelectorAll('script');
-    
     styleSections.forEach(styleEl => {
       const metaTags = styleEl.querySelectorAll('meta');
-      metaTags.forEach(meta => meta.remove());
+      metaTags.forEach(meta => {
+        console.log('Removing meta tag from style section:', meta);
+        meta.remove();
+      });
     });
     
+    // Remove meta tags from script sections
+    const scriptSections = document.querySelectorAll('script');
     scriptSections.forEach(scriptEl => {
       const metaTags = scriptEl.querySelectorAll('meta');
-      metaTags.forEach(meta => meta.remove());
+      metaTags.forEach(meta => {
+        console.log('Removing meta tag from script section:', meta);
+        meta.remove();
+      });
+    });
+
+    // Remove meta tags from body (they should only be in head)
+    const bodyMetaTags = document.body?.querySelectorAll('meta');
+    bodyMetaTags?.forEach(meta => {
+      console.log('Removing meta tag from body:', meta);
+      meta.remove();
+    });
+
+    // Clean up any duplicate meta tags in head
+    const headMetaTags = document.head.querySelectorAll('meta[name], meta[property]');
+    const seen = new Set();
+    headMetaTags.forEach(meta => {
+      const key = meta.getAttribute('name') || meta.getAttribute('property');
+      if (seen.has(key)) {
+        console.log('Removing duplicate meta tag from head:', meta);
+        meta.remove();
+      } else {
+        seen.add(key);
+      }
     });
   };
 
   const updateMetaTags = (meta: PageMetaData) => {
-    // First clean up any incorrectly placed meta tags
-    cleanupMetaTags();
+    // First clean up any incorrectly placed or duplicate meta tags
+    cleanupDuplicateMetaTags();
     
     // Update title
     document.title = meta.title;
@@ -152,6 +178,9 @@ export const usePageMeta = () => {
 
     // Update canonical
     if (meta.canonical) updateCanonical(meta.canonical);
+
+    // Final cleanup after updates
+    setTimeout(() => cleanupDuplicateMetaTags(), 100);
   };
 
   useEffect(() => {
