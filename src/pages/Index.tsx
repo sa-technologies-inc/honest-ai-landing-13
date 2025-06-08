@@ -85,17 +85,22 @@ const Index = () => {
 
     cleanupMetaTags();
 
-    // Set all meta tags
+    // Set all meta tags including proper Twitter Cards
     setMetaTag('description', 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.');
     setMetaTag('', 'Honest AI | Custom AI agents delivered in weeks', 'og:title');
     setMetaTag('', 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.', 'og:description');
     setMetaTag('', 'website', 'og:type');
     setMetaTag('', 'https://www.honestai.us/', 'og:url');
     setMetaTag('', 'https://www.honestai.us/assets/og-home.jpg', 'og:image');
+    
+    // Twitter Card meta tags - ensure they're properly set
     setMetaTag('twitter:card', 'summary_large_image');
+    setMetaTag('twitter:site', '@honestai_us');
+    setMetaTag('twitter:creator', '@honestai_us');
     setMetaTag('twitter:title', 'Honest AI | Custom AI agents delivered in weeks');
     setMetaTag('twitter:description', 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.');
     setMetaTag('twitter:image', 'https://www.honestai.us/assets/og-home.jpg');
+    setMetaTag('twitter:image:alt', 'Honest AI - Custom AI agents delivered in weeks');
 
     // Set canonical link
     let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
@@ -127,6 +132,13 @@ const Index = () => {
       console.log('Meta tags in head:', headMetas.length);
       headMetas.forEach(meta => {
         console.log('Meta in head:', meta.outerHTML);
+      });
+      
+      // Specifically check Twitter Card tags
+      const twitterMetas = document.head.querySelectorAll('meta[name^="twitter:"]');
+      console.log('Twitter Card meta tags:', twitterMetas.length);
+      twitterMetas.forEach(meta => {
+        console.log('Twitter meta:', meta.outerHTML);
       });
       
       const bodyMetas = document.body.querySelectorAll('meta');
