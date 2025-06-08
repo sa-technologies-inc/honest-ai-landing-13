@@ -41,14 +41,29 @@ const Index = () => {
     }
   }, [location]);
 
-  // Debug: Log current meta tags
+  // Enhanced debugging to check DOM structure
   useEffect(() => {
     setTimeout(() => {
       const title = document.title;
       const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const headChildren = Array.from(document.head.children);
+      const metaTags = headChildren.filter(child => child.tagName === 'META');
+      const styleTags = headChildren.filter(child => child.tagName === 'STYLE');
+      
       console.log('Current page title:', title);
       console.log('Current meta description:', description);
-    }, 100);
+      console.log('Total meta tags in head:', metaTags.length);
+      console.log('Total style tags in head:', styleTags.length);
+      console.log('Head structure:', headChildren.map(child => child.tagName));
+      
+      // Check if any meta tags are incorrectly nested
+      styleTags.forEach((styleTag, index) => {
+        console.log(`Style tag ${index} content preview:`, styleTag.textContent?.substring(0, 100));
+        if (styleTag.textContent?.includes('meta')) {
+          console.error('FOUND META TAGS INSIDE STYLE TAG!', styleTag);
+        }
+      });
+    }, 500);
   }, []);
 
   return (
@@ -57,11 +72,15 @@ const Index = () => {
         <title>Honest AI | Custom AI agents delivered in weeks</title>
         <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
         <link rel="canonical" href="https://www.honestai.us/" />
+        
+        {/* Open Graph meta tags */}
         <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
         <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/" />
         <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
+        
+        {/* Twitter meta tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
         <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />

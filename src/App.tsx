@@ -12,8 +12,18 @@ const queryClient = new QueryClient();
 
 const App = () => {
   useEffect(() => {
-    // Debug: Check if HelmetProvider is working
+    // Debug: Check if HelmetProvider is working and force meta tag cleanup
     console.log('App component mounted with HelmetProvider');
+    
+    // Remove any incorrectly placed meta tags from style sections
+    const styleTags = document.querySelectorAll('style');
+    styleTags.forEach((styleTag) => {
+      if (styleTag.textContent && styleTag.textContent.includes('<meta')) {
+        console.warn('Found meta tags in style section, attempting cleanup');
+        // Clear the style tag if it contains meta tags (this shouldn't happen but just in case)
+        styleTag.textContent = styleTag.textContent.replace(/<meta[^>]*>/g, '');
+      }
+    });
   }, []);
 
   return (
