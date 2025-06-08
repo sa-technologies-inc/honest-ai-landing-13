@@ -1,7 +1,6 @@
 
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import ProvenTrackRecord from '@/components/ProvenTrackRecord';
@@ -21,9 +20,6 @@ const Index = () => {
   const initialRender = useRef(true);
 
   useEffect(() => {
-    // Debug: Log when meta tags should be updated
-    console.log('Index page mounted, React Helmet should update meta tags now');
-    
     if (location.state && location.state.scrollToId) {
       const sectionId = location.state.scrollToId;
       const element = document.getElementById(sectionId);
@@ -41,128 +37,133 @@ const Index = () => {
     }
   }, [location]);
 
-  // Aggressive meta tag cleanup and proper placement
+  // Direct DOM manipulation to set meta tags properly
   useEffect(() => {
-    const fixMetaTags = () => {
-      console.log('Starting meta tag cleanup and proper placement...');
+    console.log('Index page: Setting meta tags via direct DOM manipulation');
+    
+    // Set title
+    document.title = 'Honest AI | Custom AI agents delivered in weeks';
+    
+    // Function to create or update meta tag
+    const setMetaTag = (name: string, content: string, property?: string) => {
+      const selector = property ? `meta[property="${property}"]` : `meta[name="${name}"]`;
+      let meta = document.querySelector(selector) as HTMLMetaElement;
       
-      // First, let's clean up any meta tags that might be in style elements
-      const allElements = document.querySelectorAll('*');
-      allElements.forEach((element) => {
-        if (element.innerHTML && element.innerHTML.includes('<meta')) {
-          console.warn('Found meta tags in element:', element.tagName, element);
-          if (element.tagName === 'STYLE') {
-            console.error('CRITICAL: Meta tags found in STYLE element, removing...');
-            element.innerHTML = element.innerHTML.replace(/<meta[^>]*>/g, '');
-          }
+      if (!meta) {
+        meta = document.createElement('meta');
+        if (property) {
+          meta.setAttribute('property', property);
+        } else {
+          meta.setAttribute('name', name);
         }
-      });
-
-      // Ensure our meta tags are properly set in the head
-      const head = document.head;
+        document.head.appendChild(meta);
+        console.log(`Created new meta tag: ${property || name}`);
+      }
       
-      // Remove any existing meta tags we're going to replace
-      const existingMetas = head.querySelectorAll('meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]');
-      existingMetas.forEach(meta => {
-        console.log('Removing existing meta tag:', meta.outerHTML);
+      meta.setAttribute('content', content);
+      console.log(`Set meta ${property || name}: ${content}`);
+    };
+
+    // Remove any existing problematic meta tags first
+    const cleanupMetaTags = () => {
+      // Remove meta tags from anywhere that's not head
+      const bodyMetas = document.body.querySelectorAll('meta');
+      bodyMetas.forEach(meta => {
+        console.log('Removing meta from body:', meta.outerHTML);
         meta.remove();
       });
 
-      // Manually create and append meta tags to ensure they're in the right place
-      const metaTags = [
-        { name: 'description', content: 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.' },
-        { property: 'og:title', content: 'Honest AI | Custom AI agents delivered in weeks' },
-        { property: 'og:description', content: 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.' },
-        { property: 'og:type', content: 'website' },
-        { property: 'og:url', content: 'https://www.honestai.us/' },
-        { property: 'og:image', content: 'https://www.honestai.us/assets/og-home.jpg' },
-        { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:title', content: 'Honest AI | Custom AI agents delivered in weeks' },
-        { name: 'twitter:description', content: 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.' },
-        { name: 'twitter:image', content: 'https://www.honestai.us/assets/og-home.jpg' }
-      ];
-
-      metaTags.forEach(({ name, property, content }) => {
-        const metaElement = document.createElement('meta');
-        if (name) metaElement.setAttribute('name', name);
-        if (property) metaElement.setAttribute('property', property);
-        metaElement.setAttribute('content', content);
-        head.appendChild(metaElement);
-        console.log('Added meta tag to head:', metaElement.outerHTML);
+      // Check for meta tags in style elements and remove them
+      const styleElements = document.querySelectorAll('style');
+      styleElements.forEach(style => {
+        if (style.innerHTML.includes('<meta')) {
+          console.log('Found meta tags in style element, cleaning...');
+          style.innerHTML = style.innerHTML.replace(/<meta[^>]*>/g, '');
+        }
       });
-
-      // Update title
-      document.title = 'Honest AI | Custom AI agents delivered in weeks';
-      console.log('Updated page title:', document.title);
-
-      // Final verification
-      setTimeout(() => {
-        const headChildren = Array.from(document.head.children);
-        const metaTags = headChildren.filter(child => child.tagName === 'META');
-        const styleTags = headChildren.filter(child => child.tagName === 'STYLE');
-        
-        console.log('Final verification:');
-        console.log('Total meta tags in head:', metaTags.length);
-        console.log('Total style tags in head:', styleTags.length);
-        console.log('Head structure:', headChildren.map(child => child.tagName));
-        
-        // Check if any style tags still contain meta content
-        styleTags.forEach((styleTag, index) => {
-          if (styleTag.textContent?.includes('meta')) {
-            console.error('STILL FOUND META CONTENT IN STYLE TAG!', styleTag);
-          }
-        });
-        
-        console.log('Meta tags now in head:', metaTags.map(tag => tag.outerHTML));
-      }, 100);
     };
 
-    // Run immediately and also with a slight delay to catch any late renders
-    fixMetaTags();
-    const timeoutId = setTimeout(fixMetaTags, 500);
-    
-    return () => clearTimeout(timeoutId);
+    cleanupMetaTags();
+
+    // Set all meta tags
+    setMetaTag('description', 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.');
+    setMetaTag('', 'Honest AI | Custom AI agents delivered in weeks', 'og:title');
+    setMetaTag('', 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.', 'og:description');
+    setMetaTag('', 'website', 'og:type');
+    setMetaTag('', 'https://www.honestai.us/', 'og:url');
+    setMetaTag('', 'https://www.honestai.us/assets/og-home.jpg', 'og:image');
+    setMetaTag('twitter:card', 'summary_large_image');
+    setMetaTag('twitter:title', 'Honest AI | Custom AI agents delivered in weeks');
+    setMetaTag('twitter:description', 'Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.');
+    setMetaTag('twitter:image', 'https://www.honestai.us/assets/og-home.jpg');
+
+    // Set canonical link
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', 'https://www.honestai.us/');
+
+    // Continuous cleanup to prevent meta tags from being misplaced
+    const interval = setInterval(() => {
+      cleanupMetaTags();
+      
+      // Verify all meta tags are in head
+      const allMetas = document.querySelectorAll('meta');
+      allMetas.forEach(meta => {
+        if (meta.parentElement !== document.head) {
+          console.log('Moving misplaced meta to head:', meta.outerHTML);
+          document.head.appendChild(meta);
+        }
+      });
+    }, 1000);
+
+    // Final verification
+    setTimeout(() => {
+      console.log('=== META TAG VERIFICATION ===');
+      const headMetas = document.head.querySelectorAll('meta');
+      console.log('Meta tags in head:', headMetas.length);
+      headMetas.forEach(meta => {
+        console.log('Meta in head:', meta.outerHTML);
+      });
+      
+      const bodyMetas = document.body.querySelectorAll('meta');
+      if (bodyMetas.length > 0) {
+        console.error('ERROR: Meta tags still in body:', bodyMetas.length);
+      }
+      
+      const styleMetas = Array.from(document.querySelectorAll('style')).filter(style => 
+        style.innerHTML.includes('<meta')
+      );
+      if (styleMetas.length > 0) {
+        console.error('ERROR: Meta tags still in style elements:', styleMetas.length);
+      }
+      console.log('=== END VERIFICATION ===');
+    }, 2000);
+
+    return () => clearInterval(interval);
   }, []);
 
   return (
-    <>
-      <Helmet>
-        <title>Honest AI | Custom AI agents delivered in weeks</title>
-        <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <link rel="canonical" href="https://www.honestai.us/" />
-        
-        {/* Open Graph meta tags */}
-        <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://www.honestai.us/" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
-        
-        {/* Twitter meta tags */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
-      </Helmet>
-
-      <main className="min-h-screen" id="index-hero">
-        <div className="bg-[#051836] w-full">
-          <Navbar />
-        </div>
-        <Hero />
-        <ProvenTrackRecord />
-        <Features />
-        <Industries />
-        <Services />
-        <Process />
-        <EnterpriseAgents />
-        <CEOCorner />
-        <Testimonials />
-        <BlogInsights />
-        <Contact />
-        <Footer />
-      </main>
-    </>
+    <main className="min-h-screen" id="index-hero">
+      <div className="bg-[#051836] w-full">
+        <Navbar />
+      </div>
+      <Hero />
+      <ProvenTrackRecord />
+      <Features />
+      <Industries />
+      <Services />
+      <Process />
+      <EnterpriseAgents />
+      <CEOCorner />
+      <Testimonials />
+      <BlogInsights />
+      <Contact />
+      <Footer />
+    </main>
   );
 };
 
