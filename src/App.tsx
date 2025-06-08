@@ -6,34 +6,33 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from 'react-helmet-async';
 import { navItems } from "./nav-items";
-import { usePageMeta } from "./hooks/usePageMeta";
+import { useEffect } from "react";
 
 const queryClient = new QueryClient();
 
-const AppContent = () => {
-  usePageMeta();
-  
+const App = () => {
+  useEffect(() => {
+    // Debug: Check if HelmetProvider is working
+    console.log('App component mounted with HelmetProvider');
+  }, []);
+
   return (
-    <Routes>
-      {navItems.map(({ to, page }, index) => (
-        <Route key={index} path={to} element={page} />
-      ))}
-    </Routes>
+    <QueryClientProvider client={queryClient}>
+      <HelmetProvider>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <Routes>
+              {navItems.map(({ to, page }, index) => (
+                <Route key={index} path={to} element={page} />
+              ))}
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </HelmetProvider>
+    </QueryClientProvider>
   );
 };
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <HelmetProvider>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <AppContent />
-        </BrowserRouter>
-      </TooltipProvider>
-    </HelmetProvider>
-  </QueryClientProvider>
-);
 
 export default App;
