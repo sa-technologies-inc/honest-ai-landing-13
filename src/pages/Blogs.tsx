@@ -122,6 +122,17 @@ const Blogs = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const location = useLocation();
   
+  // Debug meta tag application
+  useEffect(() => {
+    console.log('Blogs page mounted, checking meta tags...');
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      console.log('Blogs page - Title:', title);
+      console.log('Blogs page - Description:', description);
+    }, 100);
+  }, []);
+  
   // Handle scroll to section when navigating from other pages
   useEffect(() => {
     if (location.state && location.state.scrollToId) {
@@ -169,20 +180,26 @@ const Blogs = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI</title>
         <meta name="description" content="Stay ahead with expert insights on enterprise AI trends, implementation strategies, real-world case analyses, and cutting-edge AI development techniques from seasoned industry practitioners and thought leaders." />
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Honest AI" />
+        
         <link rel="canonical" href="https://www.honestai.us/blogs" />
+        
         <meta property="og:title" content="AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI" />
         <meta property="og:description" content="Expert insights on enterprise AI trends, implementation strategies, and real-world case analyses from seasoned AI practitioners and industry leaders. Stay informed on the latest AI developments." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/blogs" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-blog.jpg" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:site_name" content="Honest AI" />
+        
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI" />
         <meta name="twitter:description" content="Expert insights on enterprise AI trends and implementation strategies from industry practitioners. Latest AI development techniques and case analyses." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-blog.jpg" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:site" content="@honestai" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
