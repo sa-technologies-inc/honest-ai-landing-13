@@ -102,7 +102,7 @@ const Banking = () => {
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
+      "url": "https://honestai.us"
     },
     "serviceType": "AI Development",
     "areaServed": "Global"
@@ -116,9 +116,9 @@ const Banking = () => {
         <meta name="keywords" content="banking AI, digital banking, fraud detection AI, credit scoring AI, regulatory compliance, banking automation, fintech AI, customer service AI" />
         
         <meta property="og:title" content="AI Solutions for Banking | Digital Banking & Fraud Detection | Honest AI" />
-        <meta property="og:description" content="Enhance banking operations with AI-powered credit assessment, fraud detection, and customer service automation." />
+        <meta property="og:description" content="Enhance banking operations with AI-powered credit assessment and fraud detection." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/banking" />
+        <meta property="og:url" content="https://honestai.us/industries/banking" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
@@ -128,7 +128,7 @@ const Banking = () => {
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/banking" />
+        <link rel="canonical" href="https://honestai.us/industries/banking" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

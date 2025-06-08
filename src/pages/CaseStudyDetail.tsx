@@ -35,7 +35,7 @@ const CaseStudyDetailPage = () => {
         <meta property="og:title" content={`${id?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())} Case Study | Honest AI`} />
         <meta property="og:description" content="Explore detailed case study of successful AI implementation with measurable results and ROI analysis." />
         <meta property="og:type" content="article" />
-        <meta property="og:url" content={`https://honestai.lovable.app/case-studies/${id}`} />
+        <meta property="og:url" content={`https://honestai.us/case-studies/${id}`} />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
@@ -45,7 +45,7 @@ const CaseStudyDetailPage = () => {
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href={`https://honestai.lovable.app/case-studies/${id}`} />
+        <link rel="canonical" href={`https://honestai.us/case-studies/${id}`} />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

@@ -102,7 +102,7 @@ const Insurance = () => {
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
+      "url": "https://honestai.us"
     },
     "serviceType": "AI Development",
     "areaServed": "Global"
@@ -116,9 +116,9 @@ const Insurance = () => {
         <meta name="keywords" content="insurance AI, claims automation, risk assessment AI, fraud detection, underwriting AI, insurance technology, insurtech, claims processing" />
         
         <meta property="og:title" content="AI Solutions for Insurance | Claims Automation & Risk Assessment | Honest AI" />
-        <meta property="og:description" content="Streamline insurance operations with AI-powered claims processing, risk assessment, and fraud detection." />
+        <meta property="og:description" content="Streamline insurance operations with AI-powered claims processing and risk assessment." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/insurance" />
+        <meta property="og:url" content="https://honestai.us/industries/insurance" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
@@ -128,7 +128,7 @@ const Insurance = () => {
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/insurance" />
+        <link rel="canonical" href="https://honestai.us/industries/insurance" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

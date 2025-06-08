@@ -102,7 +102,7 @@ const Government = () => {
     "provider": {
       "@type": "Organization",
       "name": "Honest AI",
-      "url": "https://honestai.lovable.app"
+      "url": "https://honestai.us"
     },
     "serviceType": "AI Development",
     "areaServed": "Global"
@@ -116,9 +116,9 @@ const Government = () => {
         <meta name="keywords" content="government AI, digital transformation, citizen services AI, compliance monitoring, government automation, public sector AI, policy analysis AI, document processing" />
         
         <meta property="og:title" content="AI Solutions for Government | Digital Transformation & Citizen Services | Honest AI" />
-        <meta property="og:description" content="Enhance government operations with AI-powered document processing, citizen services, and compliance monitoring." />
+        <meta property="og:description" content="Enhance government operations with AI-powered document processing and citizen services." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/industries/government" />
+        <meta property="og:url" content="https://honestai.us/industries/government" />
         <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         
         <meta name="twitter:card" content="summary_large_image" />
@@ -128,7 +128,7 @@ const Government = () => {
         
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
-        <link rel="canonical" href="https://honestai.lovable.app/industries/government" />
+        <link rel="canonical" href="https://honestai.us/industries/government" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
