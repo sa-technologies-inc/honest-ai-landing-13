@@ -73,7 +73,9 @@ const Manufacturing = () => {
 
   const achievements = [
     { metric: "35%", description: "reduction in unplanned downtime" },
-    { metric: "28%", description: "improvement in quality scores" }
+    { metric: "28%", description: "improvement in quality scores" },
+    { metric: "42%", description: "increase in overall equipment effectiveness" },
+    { metric: "50%", description: "faster defect detection and resolution" }
   ];
 
   const structuredData = {
