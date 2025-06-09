@@ -45,7 +45,7 @@ const ShareAndEarn = () => {
                     Connect Clients with Trusted AI Solutions
                   </h3>
                   <p className="text-muted-foreground text-base md:text-lg">
-                    The HonestAI Partner Program helps you connect your clients with trusted AI Agent solutions 
+                    The Honest AI Partner Program helps you connect your clients with trusted AI Agent solutions 
                     that boost efficiency and support growth. You play a key role in making sure your clients succeed.
                   </p>
                 </div>

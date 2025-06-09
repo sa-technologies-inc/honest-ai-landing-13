@@ -76,38 +76,6 @@ const Partnerships = () => {
         {/* We're Here to Help & Why Partner With Us */}
         <AffiliateSteps />
         
-        {/* Application CTA */}
-        <section className="py-16 md:py-24 bg-primary/5 text-center">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
-              <div className="w-full md:w-1/2 text-left">
-                <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
-                  Apply to our <span className="text-primary">Partner Program</span>
-                </h2>
-                <p className="text-base md:text-lg text-muted-foreground mb-6">
-                  Join our program today and start helping your clients achieve real results with 
-                  trusted AI automation solutions.
-                </p>
-                <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="rounded-full px-8">
-                    Get Started
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Button>
-                </a>
-              </div>
-              
-              <div className="w-full md:w-1/2">
-                <div className="relative">
-                  <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/20 rounded-2xl blur opacity-70"></div>
-                  <div className="relative bg-white p-2 rounded-2xl">
-                    <img src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" alt="People collaborating on AI solutions" className="w-full h-auto rounded-xl object-cover" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        
         {/* FAQ Section - Keep existing FAQ content */}
         <section id="faq-section" className="py-16 md:py-24 bg-background scroll-mt-20">
           <div className="container mx-auto px-4 md:px-6">
@@ -191,9 +159,6 @@ const Partnerships = () => {
         <section id="apply-form" className="py-16 bg-primary/5 text-center scroll-mt-20">
           <div className="container mx-auto px-4 md:px-6">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-                Ready to Partner with Us?
-              </h2>
               <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="rounded-full px-8">
                   Apply Now

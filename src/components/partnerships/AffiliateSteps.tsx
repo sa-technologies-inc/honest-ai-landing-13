@@ -1,5 +1,5 @@
 
-import { CheckCircle, Users, Shield, Clock, Lightbulb, MessageCircle } from 'lucide-react';
+import { CheckCircle, Users, Shield, Clock, Lightbulb, MessageCircle, Star, Zap, Award, Target } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
 
 const AffiliateSteps = () => {
@@ -38,81 +38,108 @@ const AffiliateSteps = () => {
 
   const whyPartner = [
     {
+      icon: <Star className="h-10 w-10 text-primary" />,
       title: "No Fluff",
-      description: "Straight talk. No BS."
+      description: "Straight talk. No BS.",
+      gradient: "from-blue-50 to-blue-100"
     },
     {
+      icon: <Award className="h-10 w-10 text-primary" />,
       title: "We Deliver",
-      description: "Clients get what they were promised - or better."
+      description: "Clients get what they were promised - or better.",
+      gradient: "from-green-50 to-green-100"
     },
     {
+      icon: <Zap className="h-10 w-10 text-primary" />,
       title: "Fast Turnaround",
-      description: "Go from idea to live AI Agent in under a month."
+      description: "Go from idea to live AI Agent in under a month.",
+      gradient: "from-yellow-50 to-yellow-100"
     },
     {
+      icon: <Target className="h-10 w-10 text-primary" />,
       title: "Secure & Compliant",
-      description: "Built for businesses that take security seriously."
+      description: "Built for businesses that take security seriously.",
+      gradient: "from-purple-50 to-purple-100"
     }
   ];
 
   return (
-    <section className="py-16 md:py-24 bg-primary/5">
-      <div className="container mx-auto px-4 md:px-6">
-        {/* We're Here to Help Section */}
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
-            We're Here to Help You Create <span className="text-primary">Real Client Impact</span>
-          </h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-24">
-          {benefits.map((benefit, index) => (
-            <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 border-primary/10">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex flex-col items-center text-center space-y-4">
-                  <div className="bg-primary/10 p-4 rounded-full group-hover:bg-primary/20 transition-colors duration-300">
-                    {benefit.icon}
+    <div>
+      {/* We're Here to Help Section with hero background color */}
+      <section className="py-16 md:py-24 bg-[#051836]">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6 text-white">
+              We're Here to Help You Create <span className="text-primary">Real Client Impact</span>
+            </h2>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-24">
+            {benefits.map((benefit, index) => (
+              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-primary/20 bg-white/95 backdrop-blur-sm">
+                <CardContent className="p-6 md:p-8">
+                  <div className="flex flex-col items-center text-center space-y-4">
+                    <div className="bg-primary/10 p-4 rounded-full group-hover:bg-primary/20 transition-colors duration-300 group-hover:scale-110">
+                      {benefit.icon}
+                    </div>
+                    <h3 className="text-lg md:text-xl font-bold text-gray-800">{benefit.title}</h3>
+                    <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                      {benefit.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg md:text-xl font-bold">{benefit.title}</h3>
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                    {benefit.description}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
+                </CardContent>
+              </Card>
+            ))}
+          </div>
         </div>
+      </section>
 
-        {/* Why Partner With Us Section */}
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
-            Why <span className="text-primary">Partner With Us</span>
-          </h2>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
-          {whyPartner.map((reason, index) => (
-            <Card key={index} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-2 border-primary/10">
-              <CardContent className="p-6 md:p-8">
-                <div className="text-center space-y-3">
-                  <h3 className="text-lg md:text-xl font-bold text-primary">{reason.title}</h3>
-                  <p className="text-sm md:text-base text-muted-foreground">
-                    {reason.description}
-                  </p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
+      {/* Why Partner With Us Section - Enhanced Visual Appeal */}
+      <section className="py-16 md:py-24 bg-gradient-to-br from-primary/5 via-background to-primary/5">
+        <div className="container mx-auto px-4 md:px-6">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
+              Why <span className="text-primary">Partner With Us</span>
+            </h2>
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+              Join forces with a team that's committed to your success and your clients' growth
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
+            {whyPartner.map((reason, index) => (
+              <Card key={index} className={`group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 bg-gradient-to-br ${reason.gradient} hover:scale-105`}>
+                <CardContent className="p-6 md:p-8 relative overflow-hidden">
+                  {/* Background decoration */}
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-500"></div>
+                  
+                  <div className="text-center space-y-4 relative z-10">
+                    <div className="flex justify-center">
+                      <div className="bg-white p-4 rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:rotate-6">
+                        {reason.icon}
+                      </div>
+                    </div>
+                    <h3 className="text-lg md:text-xl font-bold text-gray-800 group-hover:text-primary transition-colors duration-300">
+                      {reason.title}
+                    </h3>
+                    <p className="text-sm md:text-base text-gray-700 font-medium">
+                      {reason.description}
+                    </p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
 
-        {/* Final CTA */}
-        <div className="text-center">
-          <h3 className="text-2xl md:text-3xl font-bold mb-8">
-            Let's make AI profitable - for your clients and for you.
-          </h3>
+          {/* Final CTA */}
+          <div className="text-center">
+            <h3 className="text-2xl md:text-3xl font-bold mb-8 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+              Let's make AI profitable - for your clients and for you.
+            </h3>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 };
 
