@@ -9,32 +9,32 @@ const AffiliateSteps = () => {
   
   const benefits = [
     {
-      icon: <Lightbulb className="h-8 w-8 text-blue-600" />,
+      icon: <Lightbulb className="h-8 w-8 text-primary" />,
       title: "Enable smarter scaling",
       description: "Refer clients to our AI Agent solutions, designed to help them automate processes and achieve faster, smarter growth."
     },
     {
-      icon: <CheckCircle className="h-8 w-8 text-blue-600" />,
+      icon: <CheckCircle className="h-8 w-8 text-primary" />,
       title: "Solve client challenges",
       description: "Support your clients by connecting them to affordable, powerful AI automation that transforms how they work."
     },
     {
-      icon: <Users className="h-8 w-8 text-blue-600" />,
+      icon: <Users className="h-8 w-8 text-primary" />,
       title: "Strengthen your relationships",
       description: "Reinforce your role as a trusted advisor by offering clients proven AI solutions that deliver measurable results."
     },
     {
-      icon: <Shield className="h-8 w-8 text-blue-600" />,
+      icon: <Shield className="h-8 w-8 text-primary" />,
       title: "Gain knowledge and confidence",
       description: "Access comprehensive training and practical resources to understand AI and confidently share it with your clients."
     },
     {
-      icon: <Clock className="h-8 w-8 text-blue-600" />,
+      icon: <Clock className="h-8 w-8 text-primary" />,
       title: "Collaborate for success",
       description: "Work closely with us through co-marketing, demos, and real-time support to create a seamless experience for your clients."
     },
     {
-      icon: <MessageCircle className="h-8 w-8 text-blue-600" />,
+      icon: <MessageCircle className="h-8 w-8 text-primary" />,
       title: "Stay connected",
       description: "Enjoy dedicated communication channels and 24/7 access to resources and tools that help you unlock new opportunities."
     }
@@ -65,35 +65,35 @@ const AffiliateSteps = () => {
 
   return (
     <div>
-      {/* We're Here to Help Section with Manufacturing page style */}
-      <section className="py-16 md:py-20 bg-gradient-to-br from-blue-50/20 via-background to-blue-50/20">
+      {/* We're Here to Help Section with dark background like hero section */}
+      <section className="py-16 md:py-20 bg-[#051836]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">
+            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 text-white">
               We're Here to Help You Create <span className="text-primary">Real Client Impact</span>
             </h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-20">
             {benefits.map((benefit, index) => (
-              <div key={index} className="bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 relative overflow-hidden group">
+              <div key={index} className="bg-[#1e304b] rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-600 relative overflow-hidden group">
                 {/* Gradient background effect */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                 
                 <div className="relative z-10 text-center space-y-4">
-                  <div className="bg-primary/10 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-300">
+                  <div className="bg-primary/20 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors duration-300">
                     {benefit.icon}
                   </div>
-                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-4">
                     {benefit.title}
                   </h3>
-                  <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                  <p className="text-gray-300 text-sm md:text-base leading-relaxed">
                     {benefit.description}
                   </p>
                 </div>
                 
                 {/* Decorative corner element */}
-                <div className="absolute top-0 right-0 w-12 h-12 bg-primary/10 rounded-full -translate-y-6 translate-x-6 group-hover:scale-150 transition-transform duration-500"></div>
+                <div className="absolute top-0 right-0 w-12 h-12 bg-primary/20 rounded-full -translate-y-6 translate-x-6 group-hover:scale-150 transition-transform duration-500"></div>
               </div>
             ))}
           </div>
@@ -150,9 +150,9 @@ const AffiliateSteps = () => {
               </h3>
               <div className="flex justify-center lg:justify-start">
                 <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="rounded-full px-8 md:px-16 py-6 md:py-8 text-lg md:text-xl font-semibold h-auto w-full max-w-xs md:max-w-none md:w-auto">
+                  <Button size="lg" className={`rounded-full px-6 md:px-8 py-4 md:py-6 text-base md:text-lg font-semibold h-auto ${isMobile ? 'w-full max-w-xs' : 'md:w-auto'}`}>
                     Apply to our Partner Program
-                    <ArrowRight className="ml-3 md:ml-4 h-6 w-6 md:h-7 md:w-7" />
+                    <ArrowRight className="ml-2 md:ml-3 h-5 w-5 md:h-6 md:w-6" />
                   </Button>
                 </a>
               </div>
@@ -163,7 +163,7 @@ const AffiliateSteps = () => {
               <div className="relative w-full max-w-md lg:max-w-lg">
                 <div className="bg-gradient-to-tr from-primary/20 to-transparent p-3 md:p-4 rounded-2xl">
                   <img 
-                    src="/lovable-uploads/f3d7f1d3-5ac0-472d-aedd-94a195a88fb5.png" 
+                    src="/lovable-uploads/67f7dcdb-97f5-4666-918f-c379d44c1545.png" 
                     alt="Business partnership and collaboration in AI technology" 
                     className="rounded-xl w-full h-[200px] sm:h-[250px] md:h-[300px] object-cover shadow-xl transform hover:scale-[1.02] transition-all duration-500"
                   />
