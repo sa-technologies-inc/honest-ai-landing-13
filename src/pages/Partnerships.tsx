@@ -1,14 +1,9 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from '@/components/ui/breadcrumb';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { ChevronRight, Link as LinkIcon, BarChart3, Users, Check, ArrowRight } from 'lucide-react';
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { useIsMobile } from '@/hooks/use-mobile';
-import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 
 // Import components
@@ -17,9 +12,6 @@ import ShareAndEarn from '@/components/partnerships/ShareAndEarn';
 import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
 
 const Partnerships = () => {
-  // For form validation
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const isMobile = useIsMobile();
   const location = useLocation();
   
   useEffect(() => {
@@ -76,11 +68,11 @@ const Partnerships = () => {
         {/* We're Here to Help & Why Partner With Us */}
         <AffiliateSteps />
         
-        {/* FAQ Section - Keep existing FAQ content */}
+        {/* FAQ Section */}
         <section id="faq-section" className="py-16 md:py-24 bg-background scroll-mt-20">
           <div className="container mx-auto px-4 md:px-6">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-center mb-10 md:mb-16">
+              <h2 className="text-3xl md:text-4xl font-display font-bold text-center mb-10 md:mb-16">
                 Frequently asked <span className="text-primary">questions</span>
               </h2>
               
@@ -151,20 +143,6 @@ const Partnerships = () => {
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
-            </div>
-          </div>
-        </section>
-        
-        {/* Contact - Final CTA */}
-        <section id="apply-form" className="py-16 bg-primary/5 text-center scroll-mt-20">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl mx-auto">
-              <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="rounded-full px-8">
-                  Apply Now
-                  <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </a>
             </div>
           </div>
         </section>

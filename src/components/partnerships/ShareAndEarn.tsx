@@ -9,7 +9,7 @@ const ShareAndEarn = () => {
   return (
     <section className="py-16 md:py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
-        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-center mb-16 md:mb-24">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-center mb-16 md:mb-24">
           What is the <span className="text-primary">Honest AI</span> Partner Program?
         </h2>
         

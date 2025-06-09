@@ -1,9 +1,13 @@
+
 import { Link as LinkIcon } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from '@/hooks/use-mobile';
+
 const PartnershipHero = () => {
   const isMobile = useIsMobile();
-  return <section className="relative py-20 md:py-32 overflow-hidden bg-[#051836]">
+  
+  return (
+    <section className="relative py-16 md:py-24 overflow-hidden bg-[#051836]">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
           <div className="w-full md:w-[65%] space-y-6 md:space-y-8 animate-fade-in text-white">
@@ -12,12 +16,12 @@ const PartnershipHero = () => {
               And Get Paid to Lead It
             </h1>
             
-            <p className="text-lg md:text-xl text-gray-300 mb-12 md:mb-16 max-w-lg">
+            <p className="text-lg md:text-xl text-gray-300 mb-8 md:mb-12 max-w-lg">
               Looking to bring AI automation to your clients? Partner with us and make it happen!
             </p>
             
             <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
-              <Button className="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-5 rounded-md text-base md:text-lg h-auto md:py-[24px] my-[40px]">
+              <Button className="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-5 rounded-md text-base md:text-lg h-auto md:py-[24px]">
                 Join our Partner Program
               </Button>
             </a>
@@ -38,6 +42,8 @@ const PartnershipHero = () => {
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default PartnershipHero;
