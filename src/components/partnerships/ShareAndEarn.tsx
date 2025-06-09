@@ -1,5 +1,5 @@
 
-import { Link as LinkIcon, CheckCircle, Star, TrendingUp, ArrowRight } from 'lucide-react';
+import { Link as LinkIcon, CheckCircle, TrendingUp, ArrowRight } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from '@/hooks/use-mobile';
 

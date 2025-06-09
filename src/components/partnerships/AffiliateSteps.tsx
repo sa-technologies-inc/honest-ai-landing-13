@@ -1,6 +1,8 @@
 
 import { CheckCircle, Users, Shield, Clock, Lightbulb, MessageCircle, Star, Zap, Award, Target } from 'lucide-react';
 import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from 'lucide-react';
 
 const AffiliateSteps = () => {
   const benefits = [
@@ -40,26 +42,22 @@ const AffiliateSteps = () => {
     {
       icon: <Star className="h-10 w-10 text-primary" />,
       title: "No Fluff",
-      description: "Straight talk. No BS.",
-      gradient: "from-blue-50 to-blue-100"
+      description: "Straight talk. No BS."
     },
     {
       icon: <Award className="h-10 w-10 text-primary" />,
       title: "We Deliver",
-      description: "Clients get what they were promised - or better.",
-      gradient: "from-green-50 to-green-100"
+      description: "Clients get what they were promised - or better."
     },
     {
       icon: <Zap className="h-10 w-10 text-primary" />,
       title: "Fast Turnaround",
-      description: "Go from idea to live AI Agent in under a month.",
-      gradient: "from-yellow-50 to-yellow-100"
+      description: "Go from idea to live AI Agent in under a month."
     },
     {
       icon: <Target className="h-10 w-10 text-primary" />,
       title: "Secure & Compliant",
-      description: "Built for businesses that take security seriously.",
-      gradient: "from-purple-50 to-purple-100"
+      description: "Built for businesses that take security seriously."
     }
   ];
 
@@ -76,14 +74,14 @@ const AffiliateSteps = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-24">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-primary/20 bg-white/95 backdrop-blur-sm">
+              <Card key={index} className="group hover:shadow-xl transition-all duration-300 hover:-translate-y-2 border-primary/20 bg-blue-100/90 backdrop-blur-sm">
                 <CardContent className="p-6 md:p-8">
                   <div className="flex flex-col items-center text-center space-y-4">
                     <div className="bg-primary/10 p-4 rounded-full group-hover:bg-primary/20 transition-colors duration-300 group-hover:scale-110">
                       {benefit.icon}
                     </div>
                     <h3 className="text-lg md:text-xl font-bold text-gray-800">{benefit.title}</h3>
-                    <p className="text-sm md:text-base text-gray-600 leading-relaxed">
+                    <p className="text-sm md:text-base text-gray-700 leading-relaxed">
                       {benefit.description}
                     </p>
                   </div>
@@ -101,14 +99,14 @@ const AffiliateSteps = () => {
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
               Why <span className="text-primary">Partner With Us</span>
             </h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-muted-foreground max-w-4xl mx-auto">
               Join forces with a team that's committed to your success and your clients' growth
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
             {whyPartner.map((reason, index) => (
-              <Card key={index} className={`group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 bg-gradient-to-br ${reason.gradient} hover:scale-105`}>
+              <Card key={index} className={`group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 bg-gradient-to-br from-blue-50 to-blue-100 hover:scale-105`}>
                 <CardContent className="p-6 md:p-8 relative overflow-hidden">
                   {/* Background decoration */}
                   <div className="absolute top-0 right-0 w-20 h-20 bg-primary/5 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-500"></div>
@@ -130,12 +128,22 @@ const AffiliateSteps = () => {
               </Card>
             ))}
           </div>
+        </div>
+      </section>
 
-          {/* Final CTA */}
+      {/* Final CTA Section */}
+      <section className="py-16 md:py-24 bg-gradient-to-r from-primary/10 to-primary/5">
+        <div className="container mx-auto px-4 md:px-6">
           <div className="text-center">
             <h3 className="text-2xl md:text-3xl font-bold mb-8 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
               Let's make AI profitable - for your clients and for you.
             </h3>
+            <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
+              <Button size="lg" className="rounded-full px-8">
+                Apply to our Partner Program
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </a>
           </div>
         </div>
       </section>

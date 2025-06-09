@@ -10,13 +10,13 @@ const PartnershipHero = () => {
     <section className="relative py-20 md:py-32 overflow-hidden bg-[#051836]">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
-          <div className="w-full md:w-1/2 space-y-6 md:space-y-8 animate-fade-in text-white">
+          <div className="w-full md:w-[65%] space-y-6 md:space-y-8 animate-fade-in text-white">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight">
               Be Part of the <span className="text-primary">AI Revolution,</span><br />
-              Earn While You Do It
+              And Get Paid to Lead It
             </h1>
             
-            <p className="text-lg md:text-xl text-gray-300 mb-8 md:mb-12 max-w-lg">
+            <p className="text-lg md:text-xl text-gray-300 mb-12 md:mb-16 max-w-lg">
               Looking to bring AI automation to your clients? Partner with us and make it happen!
             </p>
             
@@ -29,7 +29,7 @@ const PartnershipHero = () => {
             </a>
           </div>
           
-          <div className="w-full md:w-1/2 flex justify-center mt-8 md:mt-0">
+          <div className="w-full md:w-[35%] flex justify-center mt-8 md:mt-0">
             <div className="relative w-full max-w-md md:max-w-xl">
               <div className="bg-gradient-to-tr from-primary/30 to-transparent p-4 md:p-5 rounded-2xl">
                 <img 
