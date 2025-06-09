@@ -52,23 +52,23 @@ const ShareAndEarn = () => {
               </div>
             </div>
             
-            <div className="bg-white p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="bg-primary/10 w-14 h-14 rounded-full flex items-center justify-center mr-4 flex-shrink-0">
-                  <TrendingUp className="text-primary h-7 w-7" />
+            <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300">
+              <div className="flex flex-col sm:flex-row items-start gap-4">
+                <div className="bg-primary/10 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center mr-0 sm:mr-4 flex-shrink-0 mb-4 sm:mb-0">
+                  <TrendingUp className="text-primary h-6 w-6 md:h-7 md:w-7" />
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold mb-4 text-gray-800">
+                  <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
                     Real Results, Real Impact
                   </h3>
-                  <p className="text-muted-foreground text-lg">
+                  <p className="text-muted-foreground text-base md:text-lg">
                     By referring our AI-powered automation services, you help clients scale smarter and achieve real results. 
                     Together, we bring intelligent solutions that create measurable impact - quickly and affordably.
                   </p>
                 </div>
               </div>
               
-              <div className="mt-4 pl-[4.5rem]">
+              <div className="mt-4 pl-0 sm:pl-[4.5rem]">
                 <div className="grid grid-cols-5 gap-1 items-center">
                   <div className="h-2 bg-primary/20 rounded"></div>
                   <div className="h-3 bg-primary/30 rounded"></div>

@@ -76,27 +76,25 @@ const AffiliateSteps = () => {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-20">
             {benefits.map((benefit, index) => (
-              <Card key={index} className="group relative overflow-hidden bg-white hover:shadow-lg transition-all duration-300 border border-gray-200">
-                <CardContent className="p-6 md:p-8">
-                  {/* Background gradient effect */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-                  
-                  <div className="relative z-10 flex flex-col items-start text-left space-y-4">
-                    <div className="bg-blue-100 p-3 rounded-lg group-hover:bg-blue-200 group-hover:scale-110 transition-all duration-300">
-                      {benefit.icon}
-                    </div>
-                    <h3 className="text-lg md:text-xl font-bold text-gray-900 group-hover:text-blue-700 transition-colors duration-300">
-                      {benefit.title}
-                    </h3>
-                    <p className="text-sm md:text-base text-gray-600 leading-relaxed">
-                      {benefit.description}
-                    </p>
+              <div key={index} className="bg-white rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-100 relative overflow-hidden group">
+                {/* Gradient background effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10 text-center space-y-4">
+                  <div className="bg-primary/10 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-300">
+                    {benefit.icon}
                   </div>
-                  
-                  {/* Decorative element */}
-                  <div className="absolute top-0 right-0 w-20 h-20 bg-blue-100/30 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-500 opacity-50"></div>
-                </CardContent>
-              </Card>
+                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-gray-600 text-sm md:text-base leading-relaxed">
+                    {benefit.description}
+                  </p>
+                </div>
+                
+                {/* Decorative corner element */}
+                <div className="absolute top-0 right-0 w-12 h-12 bg-primary/10 rounded-full -translate-y-6 translate-x-6 group-hover:scale-150 transition-transform duration-500"></div>
+              </div>
             ))}
           </div>
         </div>
@@ -142,7 +140,7 @@ const AffiliateSteps = () => {
       </section>
 
       {/* Final CTA Section with reduced height and relevant image */}
-      <section className="py-12 md:py-16 bg-gradient-to-r from-blue-50/40 to-blue-100/40">
+      <section className="py-10 md:py-16 bg-gradient-to-r from-blue-50/40 to-blue-100/40">
         <div className="container mx-auto px-4 md:px-6">
           <div className="flex flex-col lg:flex-row gap-8 md:gap-12 items-center">
             {/* Content section - left side */}
@@ -150,12 +148,14 @@ const AffiliateSteps = () => {
               <h3 className="text-2xl md:text-3xl font-bold mb-8 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
                 Let's make AI profitable - for your clients and for you.
               </h3>
-              <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="rounded-full px-16 py-8 text-xl font-semibold h-auto">
-                  Apply to our Partner Program
-                  <ArrowRight className="ml-4 h-7 w-7" />
-                </Button>
-              </a>
+              <div className="flex justify-center lg:justify-start">
+                <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className="rounded-full px-8 md:px-16 py-6 md:py-8 text-lg md:text-xl font-semibold h-auto w-full max-w-xs md:max-w-none md:w-auto">
+                    Apply to our Partner Program
+                    <ArrowRight className="ml-3 md:ml-4 h-6 w-6 md:h-7 md:w-7" />
+                  </Button>
+                </a>
+              </div>
             </div>
             
             {/* Image section - right side with AI/partnership-related image */}
@@ -163,9 +163,9 @@ const AffiliateSteps = () => {
               <div className="relative w-full max-w-md lg:max-w-lg">
                 <div className="bg-gradient-to-tr from-primary/20 to-transparent p-3 md:p-4 rounded-2xl">
                   <img 
-                    src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" 
-                    alt="AI partnership and collaboration opportunities" 
-                    className="rounded-xl w-full h-[250px] sm:h-[300px] md:h-[350px] object-cover shadow-xl transform hover:scale-[1.02] transition-all duration-500"
+                    src="/lovable-uploads/f3d7f1d3-5ac0-472d-aedd-94a195a88fb5.png" 
+                    alt="Business partnership and collaboration in AI technology" 
+                    className="rounded-xl w-full h-[200px] sm:h-[250px] md:h-[300px] object-cover shadow-xl transform hover:scale-[1.02] transition-all duration-500"
                   />
                 </div>
                 

@@ -1,12 +1,16 @@
+
 import { Link as LinkIcon } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { useIsMobile } from '@/hooks/use-mobile';
+
 const PartnershipHero = () => {
   const isMobile = useIsMobile();
-  return <section className="relative py-16 md:py-24 overflow-hidden bg-[#051836]">
+  
+  return (
+    <section className="relative py-16 md:py-24 overflow-hidden bg-[#051836]">
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
-          <div className="w-full md:w-[65%] space-y-6 md:space-y-8 animate-fade-in text-white">
+          <div className="w-full md:w-[65%] space-y-6 md:space-y-8 animate-fade-in text-white mt-8 md:mt-0">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight">
               Be Part of the <span className="text-primary">AI Revolution,</span><br />
               And Get Paid to Lead It
@@ -26,7 +30,11 @@ const PartnershipHero = () => {
           <div className="w-full md:w-[35%] flex justify-center mt-8 md:mt-0">
             <div className="relative w-full max-w-md md:max-w-xl">
               <div className="bg-gradient-to-tr from-primary/30 to-transparent p-4 md:p-5 rounded-2xl">
-                <img src="/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" alt="Professional man smiling while using smartphone, representing affiliate partnership opportunities" className="rounded-xl w-full h-[300px] sm:h-[400px] md:h-[600px] object-cover shadow-xl" />
+                <img 
+                  src="/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" 
+                  alt="Professional man smiling while using smartphone, representing affiliate partnership opportunities" 
+                  className="rounded-xl w-full h-[300px] sm:h-[400px] md:h-[600px] object-cover shadow-xl" 
+                />
               </div>
               
               {/* Responsive badge positioning */}
@@ -38,6 +46,8 @@ const PartnershipHero = () => {
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default PartnershipHero;
