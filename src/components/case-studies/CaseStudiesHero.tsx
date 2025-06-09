@@ -44,8 +44,7 @@ const CaseStudiesHero = () => {
               <div className="text-white text-sm">Successful Projects</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105">
-              <div className="text-3xl font-bold text-blue-400 mb-1">Delivery in</div>
-              <div className="text-2xl font-bold text-blue-400 mb-2">Weeks</div>
+              <div className="text-xl font-bold text-blue-400 mb-2">Delivery in Weeks</div>
               <div className="text-white text-sm">Not Months</div>
             </div>
             <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105">
