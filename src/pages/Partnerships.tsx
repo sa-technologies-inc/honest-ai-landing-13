@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -32,7 +31,7 @@ const Partnerships = () => {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Strategic AI Partnerships | Honest AI",
-    "description": "Serve your clients with powerful AI solutions without building in-house expertise. Partner with Honest AI to co-deliver custom AI agents across industries.",
+    "description": "Partner with Honest AI to bring AI automation to your clients. Join our Partner Program and help clients achieve real results with trusted AI Agent solutions.",
     "mainEntity": {
       "@type": "Organization",
       "name": "Honest AI",
@@ -44,17 +43,17 @@ const Partnerships = () => {
   return (
     <>
       <Helmet>
-        <title>Strategic AI Partnerships for Client-Serving Businesses | Honest AI</title>
-        <meta name="description" content="Serve your clients with powerful AI solutions without building in-house expertise. Partner with Honest AI to co-deliver custom AI agents across industries." />
+        <title>AI Partner Program - Help Clients Scale with AI | Honest AI</title>
+        <meta name="description" content="Partner with Honest AI to bring AI automation to your clients. Join our Partner Program and help clients achieve real results with trusted AI Agent solutions." />
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
-        <meta property="og:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
-        <meta property="og:description" content="You serve the clients. We build the AI. Partner with Honest AI to offer tailored AI agent solutions without needing internal AI development teams." />
+        <meta property="og:title" content="AI Partner Program - Help Clients Scale with AI | Honest AI" />
+        <meta property="og:description" content="Looking to bring AI automation to your clients? Partner with us and make it happen! Join the AI revolution while earning." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/partnerships" />
         <meta property="og:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Bring AI to Your Clients | Honest AI Strategic Partnerships" />
-        <meta name="twitter:description" content="Expand your service offering with AI. Honest AI enables you to deliver advanced, custom agents to your clients—without needing AI capabilities in-house." />
+        <meta name="twitter:title" content="AI Partner Program - Help Clients Scale with AI | Honest AI" />
+        <meta name="twitter:description" content="Partner with Honest AI to deliver AI automation solutions to your clients. Earn while helping them achieve real results." />
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         <meta name="robots" content="index, follow" />
         <meta name="author" content="Honest AI" />
@@ -71,10 +70,10 @@ const Partnerships = () => {
         {/* Hero Section */}
         <PartnershipHero />
         
-        {/* Share and Earn */}
+        {/* What is the Honest AI Partner Program */}
         <ShareAndEarn />
         
-        {/* How to become an Affiliate Partner */}
+        {/* We're Here to Help & Why Partner With Us */}
         <AffiliateSteps />
         
         {/* Application CTA */}
@@ -83,15 +82,15 @@ const Partnerships = () => {
             <div className="flex flex-col md:flex-row items-center justify-between gap-8 max-w-5xl mx-auto">
               <div className="w-full md:w-1/2 text-left">
                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold mb-6">
-                  Become an <span className="text-primary">Affiliate Partner</span>
+                  Apply to our <span className="text-primary">Partner Program</span>
                 </h2>
                 <p className="text-base md:text-lg text-muted-foreground mb-6">
-                  Join our program today and start earning commissions by promoting Honest AI's 
-                  products and services to your audience.
+                  Join our program today and start helping your clients achieve real results with 
+                  trusted AI automation solutions.
                 </p>
-                <a href="https://honestai.tolt.io" target="_blank" rel="noopener noreferrer">
+                <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="rounded-full px-8">
-                    Get in Touch
+                    Get Started
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </a>
@@ -101,7 +100,7 @@ const Partnerships = () => {
                 <div className="relative">
                   <div className="absolute -inset-0.5 bg-gradient-to-r from-primary/30 to-primary/20 rounded-2xl blur opacity-70"></div>
                   <div className="relative bg-white p-2 rounded-2xl">
-                    <img src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" alt="People using social media" className="w-full h-auto rounded-xl object-cover" />
+                    <img src="/lovable-uploads/a5115079-df85-43a1-aa1c-5baa193a287b.png" alt="People collaborating on AI solutions" className="w-full h-auto rounded-xl object-cover" />
                   </div>
                 </div>
               </div>
@@ -109,7 +108,7 @@ const Partnerships = () => {
           </div>
         </section>
         
-        {/* FAQ Section - Above the contact form */}
+        {/* FAQ Section - Keep existing FAQ content */}
         <section id="faq-section" className="py-16 md:py-24 bg-background scroll-mt-20">
           <div className="container mx-auto px-4 md:px-6">
             <div className="max-w-3xl mx-auto">
@@ -120,68 +119,67 @@ const Partnerships = () => {
               <Accordion type="single" collapsible className="w-full">
                 <AccordionItem value="item-1" className="border-b border-muted">
                   <AccordionTrigger className="text-base md:text-lg font-medium py-4 md:py-6 hover:no-underline">
-                    What is Affiliate Marketing?
+                    What is the Honest AI Partner Program?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-4 md:pb-6 text-sm md:text-base">
-                    Affiliate marketing is a way for you to earn money by promoting another service. With Honest AI, 
-                    if you're accepted to the Affiliate Marketing Program, you'll receive a unique share link that 
-                    you can post across various places, like on your blog, social media, or website, and if people 
-                    click through and make a purchase you get a commission. You'll earn a reward for every new user 
-                    who signs up through your link.
+                    The Honest AI Partner Program helps you connect your clients with trusted AI Agent solutions 
+                    that boost efficiency and support growth. As a partner, you play a key role in helping your 
+                    clients succeed by referring our AI-powered automation services that create measurable impact.
                   </AccordionContent>
                 </AccordionItem>
                 
                 <AccordionItem value="item-2" className="border-b border-muted">
                   <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
-                    How can I apply to the Honest AI Affiliate Program?
+                    How can I apply to the Partner Program?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-6">
-                    To apply to the Honest AI Affiliate Program, please go to the form to fill out your application 
-                    with your basic information. We'll be in touch if we think you'd be a good fit. Once accepted, 
-                    you'll get your affiliate link that you can use to start promoting and earning.
+                    To apply to the Partner Program, please visit our application form and fill out your information. 
+                    We'll review your application and be in touch if we think you'd be a good fit. Once accepted, 
+                    you'll get access to resources and support to help your clients with AI automation.
                   </AccordionContent>
                 </AccordionItem>
                 
                 <AccordionItem value="item-3" className="border-b border-muted">
                   <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
-                    Who can apply to the Honest AI Affiliate Program?
+                    Who can apply to the Partner Program?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-6">
-                    Absolutely anyone is welcome to apply to the Affiliate Program! Whether you're a seasoned affiliate 
-                    marketer or just getting started, we encourage you to submit your application here. Once your 
-                    application is reviewed and approved, you'll receive a unique affiliate link that you can 
-                    immediately start using to promote our product and earn commission.
+                    Anyone who works with clients and wants to help them leverage AI automation can apply! 
+                    Whether you're a consultant, agency, or service provider, we encourage you to submit your 
+                    application. We're looking for partners who can help clients achieve real results with AI.
                   </AccordionContent>
                 </AccordionItem>
                 
                 <AccordionItem value="item-4" className="border-b border-muted">
                   <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
-                    What is your referral window for someone I refer?
+                    What support do partners receive?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-6">
-                    Our referral window is 30 days. If a user purchase makes a purchase 30 days after the first 
-                    referred visit, the conversion will no longer be tracked.
+                    Partners receive comprehensive training, practical resources, co-marketing opportunities, 
+                    demo support, real-time assistance, and dedicated communication channels with 24/7 access 
+                    to tools that help unlock new opportunities for their clients.
                   </AccordionContent>
                 </AccordionItem>
                 
                 <AccordionItem value="item-5" className="border-b border-muted">
                   <AccordionTrigger className="font-medium py-6 hover:no-underline text-left text-base">
-                    What are the terms and conditions of the Honest AI Affiliate Program?
+                    What are the benefits of partnering with Honest AI?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-6">
-                    Full affiliate terms are provided upon signing up through our application link, which you can access here. 
-                    The terms outline the rules and expectations for participating in our Affiliate Program, 
-                    including important information about payouts, promotional guidelines, and more. Should you 
-                    have any questions or concerns regarding these terms, our team is always available to assist.
+                    Partners benefit from our straight-talk approach, proven delivery record, fast turnaround 
+                    (idea to live AI Agent in under a month), and secure & compliant solutions built for 
+                    businesses that take security seriously. You'll strengthen client relationships by offering 
+                    proven AI solutions that deliver measurable results.
                   </AccordionContent>
                 </AccordionItem>
                 
                 <AccordionItem value="item-6" className="border-b border-muted">
                   <AccordionTrigger className="font-medium py-6 hover:no-underline text-base">
-                    What is the commission?
+                    How quickly can clients see results?
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground pb-6">
-                    We offer 10% commission for the first three months a new customer you refer subscribes to Honest AI.
+                    We pride ourselves on fast turnaround times. Clients can go from idea to live AI Agent 
+                    in under a month, helping them achieve faster, smarter growth through AI automation.
                   </AccordionContent>
                 </AccordionItem>
               </Accordion>
@@ -189,16 +187,16 @@ const Partnerships = () => {
           </div>
         </section>
         
-        {/* Contact - Replace with CTA to the contact page */}
+        {/* Contact - Final CTA */}
         <section id="apply-form" className="py-16 bg-primary/5 text-center scroll-mt-20">
           <div className="container mx-auto px-4 md:px-6">
             <div className="max-w-3xl mx-auto">
               <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">
-                Become Honest AI partner today!
+                Ready to Partner with Us?
               </h2>
-              <a href="https://honestai.tolt.io" target="_blank" rel="noopener noreferrer">
+              <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
                 <Button size="lg" className="rounded-full px-8">
-                  Get in Touch
+                  Apply Now
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </a>

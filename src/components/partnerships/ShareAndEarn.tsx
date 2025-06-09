@@ -10,11 +10,11 @@ const ShareAndEarn = () => {
     <section className="py-16 md:py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold text-center mb-16 md:mb-24">
-          <span className="text-primary">Share</span> and <span className="text-primary">earn</span>
+          What is the <span className="text-primary">Honest AI</span> Partner Program?
         </h2>
         
         <div className="flex flex-col lg:flex-row gap-12 md:gap-16 items-center">
-          {/* Image section - now on the left with improved styling */}
+          {/* Image section - on the left with improved styling */}
           <div className="w-full lg:w-1/2 relative">
             <div className="relative w-full rounded-lg overflow-hidden">
               <div className="bg-gradient-to-tr from-primary/30 to-primary/5 p-4 md:p-6 rounded-2xl">
@@ -25,10 +25,10 @@ const ShareAndEarn = () => {
                 />
               </div>
               
-              {/* Share link badge - responsive positioning */}
+              {/* Partner link badge - responsive positioning */}
               <div className={`absolute ${isMobile ? 'top-1/3 right-0 transform translate-x-[40%]' : 'top-1/3 right-0 transform translate-x-[60%]'} bg-white py-2 md:py-3 px-4 md:px-6 rounded-full shadow-lg flex items-center gap-2 md:gap-3 animate-float`}>
                 <LinkIcon className="h-4 w-4 md:h-5 md:w-5 text-primary" />
-                <span className="text-primary text-sm md:text-base font-medium">Share link</span>
+                <span className="text-primary text-sm md:text-base font-medium">Partner link</span>
               </div>
             </div>
           </div>
@@ -42,19 +42,11 @@ const ShareAndEarn = () => {
                 </div>
                 <div>
                   <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
-                    Earn on your own time
+                    Connect Clients with Trusted AI Solutions
                   </h3>
                   <p className="text-muted-foreground text-base md:text-lg">
-                    Promote whenever it's convenient for you. Just share your unique link when you post 
-                    and earn on every new customer you bring to Honest AI. Your schedule, your profits.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="mt-4 pl-0 sm:pl-[4.5rem]">
-                <div className="bg-primary/5 rounded-lg p-3 border-l-4 border-primary">
-                  <p className="text-xs sm:text-sm font-medium">
-                    <span className="text-primary font-bold">Pro tip:</span> Share during peak hours for maximum visibility!
+                    The HonestAI Partner Program helps you connect your clients with trusted AI Agent solutions 
+                    that boost efficiency and support growth. You play a key role in making sure your clients succeed.
                   </p>
                 </div>
               </div>
@@ -67,11 +59,11 @@ const ShareAndEarn = () => {
                 </div>
                 <div>
                   <h3 className="text-2xl font-bold mb-4 text-gray-800">
-                    Share more, earn more
+                    Real Results, Real Impact
                   </h3>
                   <p className="text-muted-foreground text-lg">
-                    Turn your love of Honest AI into easy earnings. With your affiliate link, 
-                    the more you share, the more you grow. Watch the rewards roll in.
+                    By referring our AI-powered automation services, you help clients scale smarter and achieve real results. 
+                    Together, we bring intelligent solutions that create measurable impact - quickly and affordably.
                   </p>
                 </div>
               </div>
@@ -84,37 +76,7 @@ const ShareAndEarn = () => {
                   <div className="h-5 bg-primary/70 rounded"></div>
                   <div className="h-6 bg-primary rounded"></div>
                 </div>
-                <p className="text-xs mt-2 text-center text-muted-foreground">Your earnings potential grows with each share!</p>
-              </div>
-            </div>
-            
-            <div className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300">
-              <div className="flex items-start gap-4">
-                <div className="bg-primary/10 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center mr-0 md:mr-4 flex-shrink-0">
-                  <Star className="text-primary h-6 w-6 md:h-7 md:w-7" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
-                    Track your growth
-                  </h3>
-                  <p className="text-muted-foreground text-base md:text-lg">
-                    Know exactly how much you're earning in real time. See insights into what's 
-                    driving your success so you can maximize your growth.
-                  </p>
-                </div>
-              </div>
-              
-              <div className="mt-4 pl-0 md:pl-[4.5rem]">
-                <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
-                  <div className="flex-1 bg-gray-100 h-12 rounded-md p-3 flex items-center justify-between min-w-0">
-                    <span className="text-sm font-medium">Total clicks</span>
-                    <span className="font-bold text-primary">1,428</span>
-                  </div>
-                  <div className="flex-1 bg-gray-100 h-12 rounded-md p-3 flex items-center justify-between min-w-0">
-                    <span className="text-sm font-medium">Conversions</span>
-                    <span className="font-bold text-primary">152</span>
-                  </div>
-                </div>
+                <p className="text-xs mt-2 text-center text-muted-foreground">Measurable impact through intelligent automation!</p>
               </div>
             </div>
             

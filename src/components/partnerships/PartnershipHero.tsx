@@ -12,19 +12,19 @@ const PartnershipHero = () => {
         <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
           <div className="w-full md:w-1/2 space-y-6 md:space-y-8 animate-fade-in text-white">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold">
-              Join the <span className="text-primary">Honest AI</span> Affiliate Program
+              Be Part of the <span className="text-primary">AI Revolution,</span><br />
+              Earn While You Do It
             </h1>
             
             <p className="text-lg md:text-xl text-gray-300 mb-6 md:mb-10 max-w-lg">
-              Be a part of our Affiliate Marketing Program and earn a commission on every 
-              new customer that uses your referral link.
+              Looking to bring AI automation to your clients? Partner with us and make it happen!
             </p>
             
-            <a href="https://honestai.tolt.io" target="_blank" rel="noopener noreferrer">
+            <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
               <Button 
                 className="bg-primary hover:bg-primary/90 text-white px-6 md:px-8 py-5 md:py-6 rounded-md text-base md:text-lg h-auto"
               >
-                Apply now
+                Join our Partner Program
               </Button>
             </a>
           </div>
@@ -42,7 +42,7 @@ const PartnershipHero = () => {
               {/* Responsive badge positioning */}
               <div className={`absolute ${isMobile ? 'top-1/3 right-0 transform translate-x-[60%]' : 'top-1/4 right-0 transform translate-x-[80%]'} bg-white py-2 md:py-3 px-4 md:px-6 rounded-full shadow-lg flex items-center gap-2 md:gap-3 animate-float`}>
                 <LinkIcon className="h-5 w-5 md:h-6 md:w-6 text-primary" />
-                <span className="text-primary text-sm md:text-base font-medium">Referral link</span>
+                <span className="text-primary text-sm md:text-base font-medium">Partner link</span>
               </div>
             </div>
           </div>
