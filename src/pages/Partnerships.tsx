@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -11,15 +10,12 @@ import { ChevronDown, HelpCircle, MessageSquare, Users, Shield } from 'lucide-re
 import PartnershipHero from '@/components/partnerships/PartnershipHero';
 import ShareAndEarn from '@/components/partnerships/ShareAndEarn';
 import AffiliateSteps from '@/components/partnerships/AffiliateSteps';
-
 const Partnerships = () => {
   const location = useLocation();
-  
   useEffect(() => {
     // Always scroll to top when the partnerships page is loaded
     window.scrollTo(0, 0);
   }, [location]);
-  
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -32,42 +28,32 @@ const Partnerships = () => {
       "description": "AI consulting and development company offering partnership opportunities"
     }
   };
-
-  const faqItems = [
-    {
-      question: "What is the Honest AI Partner Program?",
-      answer: "The Honest AI Partner Program helps you connect your clients with trusted AI Agent solutions that boost efficiency and support growth. As a partner, you play a key role in helping your clients succeed by referring our AI-powered automation services that create measurable impact.",
-      icon: <HelpCircle className="h-5 w-5 text-primary" />
-    },
-    {
-      question: "How can I apply to the Partner Program?",
-      answer: "To apply to the Partner Program, please visit our application form and fill out your information. We'll review your application and be in touch if we think you'd be a good fit. Once accepted, you'll get access to resources and support to help your clients with AI automation.",
-      icon: <MessageSquare className="h-5 w-5 text-primary" />
-    },
-    {
-      question: "Who can apply to the Partner Program?",
-      answer: "Anyone who works with clients and wants to help them leverage AI automation can apply! Whether you're a consultant, agency, or service provider, we encourage you to submit your application. We're looking for partners who can help clients achieve real results with AI.",
-      icon: <Users className="h-5 w-5 text-primary" />
-    },
-    {
-      question: "What support do partners receive?",
-      answer: "Partners receive comprehensive training, practical resources, co-marketing opportunities, demo support, real-time assistance, and dedicated communication channels with 24/7 access to tools that help unlock new opportunities for their clients.",
-      icon: <Shield className="h-5 w-5 text-primary" />
-    },
-    {
-      question: "What are the benefits of partnering with Honest AI?",
-      answer: "Partners benefit from our straight-talk approach, proven delivery record, fast turnaround (idea to live AI Agent in under a month), and secure & compliant solutions built for businesses that take security seriously. You'll strengthen client relationships by offering proven AI solutions that deliver measurable results.",
-      icon: <HelpCircle className="h-5 w-5 text-primary" />
-    },
-    {
-      question: "How quickly can clients see results?",
-      answer: "We pride ourselves on fast turnaround times. Clients can go from idea to live AI Agent in under a month, helping them achieve faster, smarter growth through AI automation.",
-      icon: <MessageSquare className="h-5 w-5 text-primary" />
-    }
-  ];
-
-  return (
-    <>
+  const faqItems = [{
+    question: "What is the Honest AI Partner Program?",
+    answer: "The Honest AI Partner Program helps you connect your clients with trusted AI Agent solutions that boost efficiency and support growth. As a partner, you play a key role in helping your clients succeed by referring our AI-powered automation services that create measurable impact.",
+    icon: <HelpCircle className="h-5 w-5 text-primary" />
+  }, {
+    question: "How can I apply to the Partner Program?",
+    answer: "To apply to the Partner Program, please visit our application form and fill out your information. We'll review your application and be in touch if we think you'd be a good fit. Once accepted, you'll get access to resources and support to help your clients with AI automation.",
+    icon: <MessageSquare className="h-5 w-5 text-primary" />
+  }, {
+    question: "Who can apply to the Partner Program?",
+    answer: "Anyone who works with clients and wants to help them leverage AI automation can apply! Whether you're a consultant, agency, or service provider, we encourage you to submit your application. We're looking for partners who can help clients achieve real results with AI.",
+    icon: <Users className="h-5 w-5 text-primary" />
+  }, {
+    question: "What support do partners receive?",
+    answer: "Partners receive comprehensive training, practical resources, co-marketing opportunities, demo support, real-time assistance, and dedicated communication channels with 24/7 access to tools that help unlock new opportunities for their clients.",
+    icon: <Shield className="h-5 w-5 text-primary" />
+  }, {
+    question: "What are the benefits of partnering with Honest AI?",
+    answer: "Partners benefit from our straight-talk approach, proven delivery record, fast turnaround (idea to live AI Agent in under a month), and secure & compliant solutions built for businesses that take security seriously. You'll strengthen client relationships by offering proven AI solutions that deliver measurable results.",
+    icon: <HelpCircle className="h-5 w-5 text-primary" />
+  }, {
+    question: "How quickly can clients see results?",
+    answer: "We pride ourselves on fast turnaround times. Clients can go from idea to live AI Agent in under a month, helping them achieve faster, smarter growth through AI automation.",
+    icon: <MessageSquare className="h-5 w-5 text-primary" />
+  }];
+  return <>
       <Helmet>
         <title>AI Partner Program - Help Clients Scale with AI | Honest AI</title>
         <meta name="description" content="Partner with Honest AI to bring AI automation to your clients. Join our Partner Program and help clients achieve real results with trusted AI Agent solutions." />
@@ -108,7 +94,7 @@ const Partnerships = () => {
             <div className="max-w-4xl mx-auto">
               <div className="text-center mb-12 md:mb-16">
                 <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">
-                  Frequently asked <span className="text-primary">questions</span>
+                  Frequently asked <span className="text-primary">Questions</span>
                 </h2>
                 <p className="text-base md:text-lg text-muted-foreground">
                   Everything you need to know about our Partner Program
@@ -117,8 +103,7 @@ const Partnerships = () => {
               
               <div className="bg-white rounded-2xl shadow-lg border border-blue-100/50 overflow-hidden">
                 <Accordion type="single" collapsible className="w-full">
-                  {faqItems.map((item, index) => (
-                    <AccordionItem key={`item-${index + 1}`} value={`item-${index + 1}`} className="border-b border-blue-100/50 last:border-b-0">
+                  {faqItems.map((item, index) => <AccordionItem key={`item-${index + 1}`} value={`item-${index + 1}`} className="border-b border-blue-100/50 last:border-b-0">
                       <AccordionTrigger className="text-base md:text-lg font-medium py-6 px-6 md:px-8 hover:no-underline hover:bg-blue-50/30 transition-colors duration-200 group">
                         <div className="flex items-center gap-3 text-left">
                           <div className="bg-blue-100 p-2 rounded-lg group-hover:bg-blue-200 transition-colors duration-200">
@@ -132,8 +117,7 @@ const Partnerships = () => {
                           {item.answer}
                         </div>
                       </AccordionContent>
-                    </AccordionItem>
-                  ))}
+                    </AccordionItem>)}
                 </Accordion>
               </div>
             </div>
@@ -142,8 +126,6 @@ const Partnerships = () => {
         
         <Footer />
       </div>
-    </>
-  );
+    </>;
 };
-
 export default Partnerships;
