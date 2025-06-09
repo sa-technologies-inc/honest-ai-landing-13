@@ -54,7 +54,7 @@ const SolutionsHero = () => {
               <div className="bg-gradient-to-tr from-primary/30 to-transparent p-4 md:p-5 rounded-2xl">
                 <img 
                   src="/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" 
-                  alt="AI solutions and automation technology" 
+                  alt="AI solutions and automation technology - modern interface showing intelligent systems and data processing workflows" 
                   className="rounded-xl w-full h-[300px] sm:h-[400px] md:h-[600px] object-cover shadow-xl" 
                 />
               </div>

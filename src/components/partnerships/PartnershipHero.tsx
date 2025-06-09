@@ -34,7 +34,7 @@ const PartnershipHero = () => {
               <div className="bg-gradient-to-tr from-primary/30 to-transparent p-4 md:p-5 rounded-2xl">
                 <img 
                   src="/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" 
-                  alt="Man smiling while using a phone" 
+                  alt="Professional man smiling while using smartphone, representing affiliate partnership opportunities" 
                   className="rounded-xl w-full h-[300px] sm:h-[400px] md:h-[600px] object-cover shadow-xl"
                 />
               </div>

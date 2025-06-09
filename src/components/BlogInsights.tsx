@@ -50,7 +50,7 @@ const BlogInsights = () => {
                   <div className="relative w-full h-48 bg-gray-100">
                     <img 
                       src={post.image} 
-                      alt={post.title}
+                      alt={`Blog post cover image: ${post.title} - ${post.description}`}
                       className="w-full h-full object-cover"
                       onLoad={() => console.log(`Image loaded for ${post.slug}: ${post.image}`)}
                       onError={(e) => {

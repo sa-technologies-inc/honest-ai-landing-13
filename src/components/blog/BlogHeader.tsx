@@ -93,7 +93,7 @@ export const BlogHeader = ({ title, category, date, readTime, image }: BlogHeade
         <img 
           key={`${slug}-${retryCount}`}
           src={imageUrl} 
-          alt={title} 
+          alt={`Featured image for blog post: ${title}`}
           className={`w-full h-64 md:h-96 object-cover transition-opacity duration-300 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => {
             console.log(`Header image loaded successfully for ${slug}: ${imageUrl}`);

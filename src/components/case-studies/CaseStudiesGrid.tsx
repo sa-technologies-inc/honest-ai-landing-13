@@ -140,7 +140,7 @@ const caseStudies = [
                 <div className="w-full h-52 overflow-hidden">
                   <img
                     src={study.image}
-                    alt={study.title}
+                    alt={`Case study image: ${study.title} - ${study.excerpt}`}
                     className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
                     loading="lazy"
                   />
