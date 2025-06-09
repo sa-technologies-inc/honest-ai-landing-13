@@ -39,16 +39,16 @@ const CaseStudiesHero = () => {
           
           {/* Stats Preview */}
           <div className={`grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.3s' }}>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105">
-              <div className="text-3xl font-bold text-blue-400 mb-2">50+</div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105 flex flex-col justify-between h-24">
+              <div className="text-xl font-bold text-blue-400 mb-2">50+</div>
               <div className="text-white text-sm">Successful Projects</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105">
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105 flex flex-col justify-between h-24">
               <div className="text-xl font-bold text-blue-400 mb-2">Delivery in Weeks</div>
               <div className="text-white text-sm">Not Months</div>
             </div>
-            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105">
-              <div className="text-3xl font-bold text-blue-400 mb-2">98%</div>
+            <div className="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl p-6 transform transition-all duration-500 hover:bg-white/15 hover:scale-105 flex flex-col justify-between h-24">
+              <div className="text-xl font-bold text-blue-400 mb-2">98%</div>
               <div className="text-white text-sm">Client Satisfaction</div>
             </div>
           </div>
