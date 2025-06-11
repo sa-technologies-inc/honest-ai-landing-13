@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -49,32 +48,28 @@
     <meta name="msapplication-TileColor" content="#051836" />
     <meta name="msapplication-TileImage" content="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" />
     
-    <!-- Zoho SalesIQ Script with debugging -->
+    <!-- Zoho SalesIQ Script - Updated Implementation -->
     <script>
       window.$zoho = window.$zoho || {};
       window.$zoho.salesiq = window.$zoho.salesiq || {
         ready: function() {
           console.log('Zoho SalesIQ widget is ready and loaded successfully');
+          // Force widget to show if it's hidden
+          setTimeout(function() {
+            if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.chat) {
+              console.log('Attempting to show Zoho widget');
+              try {
+                window.$zoho.salesiq.chat.start();
+              } catch (e) {
+                console.log('Widget start method not available, widget should auto-show');
+              }
+            }
+          }, 2000);
         }
       };
-      
-      // Add debugging for script loading
-      window.addEventListener('load', function() {
-        console.log('Page loaded, checking for Zoho SalesIQ...');
-        if (window.$zoho && window.$zoho.salesiq) {
-          console.log('Zoho SalesIQ object found');
-        } else {
-          console.error('Zoho SalesIQ object not found');
-        }
-      });
     </script>
-    <script 
-      id="zsiqscript" 
-      src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4" 
-      defer
-      onload="console.log('Zoho SalesIQ script loaded successfully')"
-      onerror="console.error('Failed to load Zoho SalesIQ script')"
-    ></script>
+    <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
+    <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4" defer></script>
   </head>
 
   <body>
