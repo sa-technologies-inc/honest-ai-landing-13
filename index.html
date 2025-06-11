@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -48,34 +49,142 @@
     <meta name="msapplication-TileColor" content="#051836" />
     <meta name="msapplication-TileImage" content="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" />
     
-    <!-- Zoho SalesIQ Script - Updated Implementation -->
+    <!-- CSS to ensure Zoho widget is not hidden -->
+    <style>
+      /* Ensure Zoho SalesIQ widget is always visible */
+      #zsiqwidget, 
+      iframe[src*="salesiq"], 
+      div[id*="zsiq"], 
+      div[class*="zsiq"] {
+        visibility: visible !important;
+        display: block !important;
+        opacity: 1 !important;
+        z-index: 9999999 !important;
+        pointer-events: auto !important;
+      }
+      
+      /* Prevent any potential CSS conflicts */
+      #zsiqwidget * {
+        box-sizing: border-box !important;
+      }
+    </style>
+    
+    <!-- Zoho SalesIQ Pre-initialization -->
     <script>
+      // Pre-initialize Zoho object before any other scripts
       window.$zoho = window.$zoho || {};
       window.$zoho.salesiq = window.$zoho.salesiq || {
         ready: function() {
-          console.log('Zoho SalesIQ widget is ready and loaded successfully');
-          // Force widget to show if it's hidden
-          setTimeout(function() {
-            if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.chat) {
-              console.log('Attempting to show Zoho widget');
-              try {
-                window.$zoho.salesiq.chat.start();
-              } catch (e) {
-                console.log('Widget start method not available, widget should auto-show');
-              }
-            }
-          }, 2000);
+          console.log('✅ Zoho SalesIQ widget is ready and initialized');
         }
       };
+      
+      // Debug function to check widget status
+      function checkZohoWidget() {
+        console.log('🔍 Checking Zoho widget status...');
+        
+        // Check if Zoho object exists
+        if (window.$zoho && window.$zoho.salesiq) {
+          console.log('✅ Zoho SalesIQ object found');
+          
+          // Try to find widget elements
+          const widgetElements = document.querySelectorAll('#zsiqwidget, iframe[src*="salesiq"], div[id*="zsiq"], div[class*="zsiq"]');
+          console.log('🔍 Found widget elements:', widgetElements.length);
+          
+          if (widgetElements.length > 0) {
+            widgetElements.forEach((el, index) => {
+              console.log(`📍 Widget element ${index + 1}:`, {
+                tagName: el.tagName,
+                id: el.id,
+                className: el.className,
+                display: getComputedStyle(el).display,
+                visibility: getComputedStyle(el).visibility,
+                opacity: getComputedStyle(el).opacity,
+                zIndex: getComputedStyle(el).zIndex
+              });
+            });
+          } else {
+            console.warn('⚠️ No widget elements found in DOM');
+          }
+          
+          // Try to show the widget if available
+          if (window.$zoho.salesiq.chat) {
+            try {
+              console.log('🚀 Attempting to start/show widget...');
+              if (typeof window.$zoho.salesiq.chat.start === 'function') {
+                window.$zoho.salesiq.chat.start();
+                console.log('✅ Widget start() called successfully');
+              }
+              if (typeof window.$zoho.salesiq.chat.show === 'function') {
+                window.$zoho.salesiq.chat.show();
+                console.log('✅ Widget show() called successfully');
+              }
+            } catch (e) {
+              console.warn('⚠️ Widget control methods not available:', e.message);
+            }
+          }
+        } else {
+          console.error('❌ Zoho SalesIQ object not found');
+        }
+      }
+      
+      // Set up periodic checks
+      let checkCount = 0;
+      const maxChecks = 10;
+      
+      function periodicCheck() {
+        checkCount++;
+        console.log(`🔄 Periodic check #${checkCount}`);
+        checkZohoWidget();
+        
+        if (checkCount < maxChecks) {
+          setTimeout(periodicCheck, 2000);
+        } else {
+          console.log('🛑 Stopped periodic checks after', maxChecks, 'attempts');
+        }
+      }
+      
+      // Start checking after DOM is ready
+      document.addEventListener('DOMContentLoaded', function() {
+        console.log('📄 DOM Content Loaded - starting Zoho widget checks');
+        setTimeout(periodicCheck, 1000);
+      });
+      
+      // Also check when window loads
+      window.addEventListener('load', function() {
+        console.log('🌐 Window fully loaded - performing Zoho check');
+        setTimeout(checkZohoWidget, 2000);
+      });
     </script>
-    <script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
-    <script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4" defer></script>
   </head>
 
   <body>
     <div id="root"></div>
+    
+    <!-- Zoho SalesIQ Scripts - Proper loading order -->
+    <script>
+      // Ensure Zoho object is ready
+      window.$zoho = window.$zoho || {};
+      window.$zoho.salesiq = window.$zoho.salesiq || {
+        ready: function() {
+          console.log('🎯 Zoho SalesIQ ready callback triggered');
+        }
+      };
+    </script>
+    
+    <!-- Main Zoho SalesIQ Script -->
+    <script 
+      id="zsiqscript" 
+      src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4" 
+      onload="console.log('📦 Zoho SalesIQ script loaded successfully')" 
+      onerror="console.error('❌ Failed to load Zoho SalesIQ script')"
+      async>
+    </script>
+    
+    <!-- React App - Load after Zoho setup -->
+    <script type="module" src="/src/main.tsx"></script>
+    
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
-    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
