@@ -29,7 +29,7 @@ export const blogPosts = {
       },
       {
         type: "paragraph",
-        text: "When consultants avoid committing to specific timelines or use language like "it depends" without providing clear parameters, this often signals potential delays ahead. Reputable AI consulting firms should be able to provide detailed project roadmaps with specific milestones and deliverables."
+        text: "When consultants avoid committing to specific timelines or use language like \"it depends\" without providing clear parameters, this often signals potential delays ahead. Reputable AI consulting firms should be able to provide detailed project roadmaps with specific milestones and deliverables."
       },
       {
         type: "subheading",
@@ -92,7 +92,7 @@ export const blogPosts = {
       },
       {
         type: "paragraph",
-        text: "Some consulting firms push proprietary platforms or "black box" solutions that lock you into their ecosystem. While these may offer quick initial results, they often create long-term dependencies and limit your ability to adapt as your needs evolve."
+        text: "Some consulting firms push proprietary platforms or \"black box\" solutions that lock you into their ecosystem. While these may offer quick initial results, they often create long-term dependencies and limit your ability to adapt as your needs evolve."
       },
       {
         type: "subheading",
