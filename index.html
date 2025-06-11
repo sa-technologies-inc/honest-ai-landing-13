@@ -16,6 +16,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
+    <!-- CSP meta tag to allow Zoho SalesIQ -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https: wss:; frame-src 'self' https://*.zohopublic.in https://*.salesiq.com https://*.zoho.com; connect-src 'self' https://*.zohopublic.in https://*.salesiq.com https://*.zoho.com wss://*.salesiq.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: data:;">
+    
     <!-- Site-wide meta tags -->
     <meta name="author" content="honestAI" />
     <meta name="theme-color" content="#051836" />
@@ -49,139 +52,186 @@
     <meta name="msapplication-TileColor" content="#051836" />
     <meta name="msapplication-TileImage" content="/lovable-uploads/b741d74f-00ba-4800-b075-04e5f1b00324.png" />
     
-    <!-- CSS to ensure Zoho widget is not hidden -->
+    <!-- CSS to ensure Zoho widget is visible and override any conflicts -->
     <style>
-      /* Ensure Zoho SalesIQ widget is always visible */
+      /* Reset and force visibility for Zoho SalesIQ widget */
       #zsiqwidget, 
       iframe[src*="salesiq"], 
+      iframe[src*="zoho"],
       div[id*="zsiq"], 
-      div[class*="zsiq"] {
+      div[class*="zsiq"],
+      [data-zsiq="true"],
+      .zsiq-floatmain,
+      .zsiq-float {
         visibility: visible !important;
         display: block !important;
         opacity: 1 !important;
-        z-index: 9999999 !important;
+        z-index: 2147483647 !important;
         pointer-events: auto !important;
+        position: fixed !important;
+        bottom: 20px !important;
+        right: 20px !important;
+        width: auto !important;
+        height: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        min-width: 0 !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        transform: none !important;
+        clip: none !important;
+        clip-path: none !important;
+        overflow: visible !important;
       }
       
-      /* Prevent any potential CSS conflicts */
+      /* Ensure no parent containers hide the widget */
+      body, html, #root {
+        overflow: visible !important;
+      }
+      
+      /* Override any CSS that might hide iframes */
+      iframe {
+        display: block !important;
+      }
+      
+      /* Force all Zoho elements to be visible */
+      [id*="zsiq"] *,
+      [class*="zsiq"] *,
       #zsiqwidget * {
-        box-sizing: border-box !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        display: block !important;
       }
     </style>
-    
-    <!-- Zoho SalesIQ Pre-initialization -->
-    <script>
-      // Pre-initialize Zoho object before any other scripts
-      window.$zoho = window.$zoho || {};
-      window.$zoho.salesiq = window.$zoho.salesiq || {
-        ready: function() {
-          console.log('✅ Zoho SalesIQ widget is ready and initialized');
-        }
-      };
-      
-      // Debug function to check widget status
-      function checkZohoWidget() {
-        console.log('🔍 Checking Zoho widget status...');
-        
-        // Check if Zoho object exists
-        if (window.$zoho && window.$zoho.salesiq) {
-          console.log('✅ Zoho SalesIQ object found');
-          
-          // Try to find widget elements
-          const widgetElements = document.querySelectorAll('#zsiqwidget, iframe[src*="salesiq"], div[id*="zsiq"], div[class*="zsiq"]');
-          console.log('🔍 Found widget elements:', widgetElements.length);
-          
-          if (widgetElements.length > 0) {
-            widgetElements.forEach((el, index) => {
-              console.log(`📍 Widget element ${index + 1}:`, {
-                tagName: el.tagName,
-                id: el.id,
-                className: el.className,
-                display: getComputedStyle(el).display,
-                visibility: getComputedStyle(el).visibility,
-                opacity: getComputedStyle(el).opacity,
-                zIndex: getComputedStyle(el).zIndex
-              });
-            });
-          } else {
-            console.warn('⚠️ No widget elements found in DOM');
-          }
-          
-          // Try to show the widget if available
-          if (window.$zoho.salesiq.chat) {
-            try {
-              console.log('🚀 Attempting to start/show widget...');
-              if (typeof window.$zoho.salesiq.chat.start === 'function') {
-                window.$zoho.salesiq.chat.start();
-                console.log('✅ Widget start() called successfully');
-              }
-              if (typeof window.$zoho.salesiq.chat.show === 'function') {
-                window.$zoho.salesiq.chat.show();
-                console.log('✅ Widget show() called successfully');
-              }
-            } catch (e) {
-              console.warn('⚠️ Widget control methods not available:', e.message);
-            }
-          }
-        } else {
-          console.error('❌ Zoho SalesIQ object not found');
-        }
-      }
-      
-      // Set up periodic checks
-      let checkCount = 0;
-      const maxChecks = 10;
-      
-      function periodicCheck() {
-        checkCount++;
-        console.log(`🔄 Periodic check #${checkCount}`);
-        checkZohoWidget();
-        
-        if (checkCount < maxChecks) {
-          setTimeout(periodicCheck, 2000);
-        } else {
-          console.log('🛑 Stopped periodic checks after', maxChecks, 'attempts');
-        }
-      }
-      
-      // Start checking after DOM is ready
-      document.addEventListener('DOMContentLoaded', function() {
-        console.log('📄 DOM Content Loaded - starting Zoho widget checks');
-        setTimeout(periodicCheck, 1000);
-      });
-      
-      // Also check when window loads
-      window.addEventListener('load', function() {
-        console.log('🌐 Window fully loaded - performing Zoho check');
-        setTimeout(checkZohoWidget, 2000);
-      });
-    </script>
   </head>
 
   <body>
     <div id="root"></div>
     
-    <!-- Zoho SalesIQ Scripts - Proper loading order -->
-    <script>
-      // Ensure Zoho object is ready
+    <!-- Zoho SalesIQ Widget Script - Direct Implementation -->
+    <script type="text/javascript">
+      // Initialize Zoho object immediately
       window.$zoho = window.$zoho || {};
       window.$zoho.salesiq = window.$zoho.salesiq || {
+        widgetcode: "siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4",
+        values: {},
         ready: function() {
-          console.log('🎯 Zoho SalesIQ ready callback triggered');
+          console.log("✅ Zoho SalesIQ ready callback triggered");
+          
+          // Force widget visibility after initialization
+          setTimeout(() => {
+            const widgets = document.querySelectorAll('#zsiqwidget, iframe[src*="salesiq"], div[id*="zsiq"], div[class*="zsiq"], .zsiq-floatmain, .zsiq-float');
+            console.log("🔍 Found widget elements after ready:", widgets.length);
+            
+            widgets.forEach((widget, index) => {
+              console.log(`📍 Forcing visibility for widget ${index + 1}:`, widget);
+              widget.style.cssText += `
+                visibility: visible !important;
+                display: block !important;
+                opacity: 1 !important;
+                z-index: 2147483647 !important;
+                position: fixed !important;
+                bottom: 20px !important;
+                right: 20px !important;
+              `;
+            });
+            
+            // Try to show the widget programmatically
+            if (window.$zoho && window.$zoho.salesiq && window.$zoho.salesiq.chat) {
+              try {
+                if (typeof window.$zoho.salesiq.chat.start === 'function') {
+                  window.$zoho.salesiq.chat.start();
+                  console.log("✅ Widget start() called");
+                }
+                if (typeof window.$zoho.salesiq.chat.show === 'function') {
+                  window.$zoho.salesiq.chat.show();
+                  console.log("✅ Widget show() called");
+                }
+              } catch (e) {
+                console.warn("⚠️ Error calling widget methods:", e);
+              }
+            }
+          }, 500);
         }
       };
+      
+      // Load the widget script
+      var d = document;
+      var s = d.createElement("script");
+      s.type = "text/javascript";
+      s.id = "zsiqscript";
+      s.defer = true;
+      s.src = "https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4";
+      s.onload = function() {
+        console.log("📦 Zoho SalesIQ script loaded successfully");
+        
+        // Additional check for widget elements
+        setTimeout(() => {
+          const allElements = document.querySelectorAll('*');
+          const zohoElements = Array.from(allElements).filter(el => 
+            el.id && (el.id.includes('zsiq') || el.id.includes('zoho')) ||
+            el.className && (el.className.includes('zsiq') || el.className.includes('zoho')) ||
+            el.tagName === 'IFRAME' && el.src && el.src.includes('salesiq')
+          );
+          
+          console.log("🔍 All Zoho-related elements found:", zohoElements.length);
+          zohoElements.forEach((el, i) => {
+            console.log(`Element ${i + 1}:`, {
+              tag: el.tagName,
+              id: el.id,
+              class: el.className,
+              src: el.src || 'N/A',
+              display: getComputedStyle(el).display,
+              visibility: getComputedStyle(el).visibility,
+              opacity: getComputedStyle(el).opacity
+            });
+          });
+        }, 2000);
+      };
+      s.onerror = function() {
+        console.error("❌ Failed to load Zoho SalesIQ script");
+      };
+      
+      var t = d.getElementsByTagName("script")[0];
+      t.parentNode.insertBefore(s, t);
+      
+      // Mutation observer to catch dynamically added elements
+      const observer = new MutationObserver((mutations) => {
+        mutations.forEach((mutation) => {
+          mutation.addedNodes.forEach((node) => {
+            if (node.nodeType === 1) { // Element node
+              if (node.id && node.id.includes('zsiq') || 
+                  node.className && node.className.includes('zsiq') ||
+                  (node.tagName === 'IFRAME' && node.src && node.src.includes('salesiq'))) {
+                console.log("🎯 Zoho widget element detected via mutation observer:", node);
+                
+                // Force visibility
+                node.style.cssText += `
+                  visibility: visible !important;
+                  display: block !important;
+                  opacity: 1 !important;
+                  z-index: 2147483647 !important;
+                  position: fixed !important;
+                  bottom: 20px !important;
+                  right: 20px !important;
+                `;
+              }
+            }
+          });
+        });
+      });
+      
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true
+      });
     </script>
     
-    <!-- Main Zoho SalesIQ Script -->
-    <script 
-      id="zsiqscript" 
-      src="https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4" 
-      onload="console.log('📦 Zoho SalesIQ script loaded successfully')" 
-      onerror="console.error('❌ Failed to load Zoho SalesIQ script')"
-      async>
-    </script>
-    
-    <!-- React App - Load after Zoho setup -->
+    <!-- React App -->
     <script type="module" src="/src/main.tsx"></script>
     
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
