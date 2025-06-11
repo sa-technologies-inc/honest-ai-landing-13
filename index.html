@@ -52,16 +52,53 @@
   <body>
     <div id="root"></div>
     
-    <!-- Zoho SalesIQ Widget Script -->
+    <!-- React App -->
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
+    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+    
+    <!-- Debug logging script -->
+    <script>
+      console.log("=== ZOHO SALESIQ DEBUG START ===");
+      console.log("1. Document ready state:", document.readyState);
+      console.log("2. Window location:", window.location.href);
+      
+      // Check if Zoho is already loaded
+      if (window.$zoho && window.$zoho.salesiq) {
+        console.log("3. Zoho already exists:", window.$zoho.salesiq);
+      } else {
+        console.log("3. Zoho not found, initializing...");
+      }
+    </script>
+    
+    <!-- Zoho SalesIQ Widget Script - EXACT copy from Zoho dashboard -->
     <script type="text/javascript">
       var $zoho = $zoho || {};
       $zoho.salesiq = $zoho.salesiq || {
         widgetcode: "siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4",
         values: {},
         ready: function() {
-          console.log("Zoho SalesIQ widget is ready");
+          console.log("=== ZOHO READY CALLBACK EXECUTED ===");
+          console.log("Zoho SalesIQ is now ready and should be visible");
+          
+          // Check if widget elements exist in DOM
+          setTimeout(() => {
+            const iframes = document.querySelectorAll('iframe[src*="salesiq"]');
+            const divs = document.querySelectorAll('div[id*="zsiq"], div[class*="zsiq"]');
+            console.log("Found Zoho iframes:", iframes.length);
+            console.log("Found Zoho divs:", divs.length);
+            
+            if (iframes.length === 0 && divs.length === 0) {
+              console.error("ERROR: Zoho widget elements not found in DOM!");
+            } else {
+              console.log("SUCCESS: Zoho widget elements found in DOM");
+            }
+          }, 2000);
         }
       };
+      
+      console.log("4. Zoho config created:", $zoho.salesiq);
       
       var d = document;
       var s = d.createElement("script");
@@ -69,14 +106,49 @@
       s.id = "zsiqscript";
       s.defer = true;
       s.src = "https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4";
+      
+      // Add load and error handlers to the script
+      s.onload = function() {
+        console.log("5. Zoho script loaded successfully");
+      };
+      
+      s.onerror = function() {
+        console.error("5. ERROR: Failed to load Zoho script");
+      };
+      
       var t = d.getElementsByTagName("script")[0];
       t.parentNode.insertBefore(s, t);
+      
+      console.log("6. Zoho script element created and inserted");
+      console.log("=== ZOHO SALESIQ DEBUG END ===");
     </script>
     
-    <!-- React App -->
-    <script type="module" src="/src/main.tsx"></script>
-    
-    <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
-    <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
+    <!-- Additional debugging to monitor DOM changes -->
+    <script>
+      // Monitor for when Zoho elements are added to DOM
+      if ('MutationObserver' in window) {
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1) { // Element node
+                if (node.tagName === 'IFRAME' && node.src && node.src.includes('salesiq')) {
+                  console.log("DETECTED: Zoho iframe added to DOM:", node);
+                }
+                if (node.id && (node.id.includes('zsiq') || node.id.includes('salesiq'))) {
+                  console.log("DETECTED: Zoho div added to DOM:", node);
+                }
+              }
+            });
+          });
+        });
+        
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+        
+        console.log("DOM mutation observer started for Zoho elements");
+      }
+    </script>
   </body>
 </html>
