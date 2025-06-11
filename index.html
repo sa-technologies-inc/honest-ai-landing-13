@@ -58,48 +58,76 @@
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     
-    <!-- Debug logging script -->
+    <!-- Zoho SalesIQ Implementation Plan -->
     <script>
-      console.log("=== ZOHO SALESIQ DEBUG START ===");
-      console.log("1. Document ready state:", document.readyState);
-      console.log("2. Window location:", window.location.href);
+      console.log("🔍 ZOHO SALESIQ IMPLEMENTATION PLAN:");
+      console.log("1. Check widget code validity");
+      console.log("2. Verify domain permissions");
+      console.log("3. Test multiple initialization methods");
+      console.log("4. Monitor widget creation process");
+      console.log("5. Implement fallback mechanisms");
       
-      // Check if Zoho is already loaded
-      if (window.$zoho && window.$zoho.salesiq) {
-        console.log("3. Zoho already exists:", window.$zoho.salesiq);
-      } else {
-        console.log("3. Zoho not found, initializing...");
-      }
+      // Store original console methods for debugging
+      window.originalConsoleLog = console.log;
+      window.originalConsoleError = console.error;
     </script>
     
-    <!-- Zoho SalesIQ Widget Script - EXACT copy from Zoho dashboard -->
+    <!-- Method 1: Standard Zoho SalesIQ Implementation -->
     <script type="text/javascript">
+      console.log("📋 METHOD 1: Standard Implementation Starting...");
+      
       var $zoho = $zoho || {};
       $zoho.salesiq = $zoho.salesiq || {
         widgetcode: "siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4",
         values: {},
         ready: function() {
-          console.log("=== ZOHO READY CALLBACK EXECUTED ===");
-          console.log("Zoho SalesIQ is now ready and should be visible");
+          console.log("✅ METHOD 1: Zoho SalesIQ ready callback executed");
           
-          // Check if widget elements exist in DOM
-          setTimeout(() => {
-            const iframes = document.querySelectorAll('iframe[src*="salesiq"]');
-            const divs = document.querySelectorAll('div[id*="zsiq"], div[class*="zsiq"]');
-            console.log("Found Zoho iframes:", iframes.length);
-            console.log("Found Zoho divs:", divs.length);
+          // Comprehensive widget detection
+          setTimeout(function() {
+            console.log("🔍 METHOD 1: Checking for widget elements...");
             
-            if (iframes.length === 0 && divs.length === 0) {
-              console.error("ERROR: Zoho widget elements not found in DOM!");
-            } else {
-              console.log("SUCCESS: Zoho widget elements found in DOM");
+            // Check for iframes
+            var iframes = document.querySelectorAll('iframe');
+            var zohoIframes = Array.from(iframes).filter(function(iframe) {
+              return iframe.src && (iframe.src.includes('salesiq') || iframe.src.includes('zoho'));
+            });
+            
+            // Check for divs
+            var divs = document.querySelectorAll('div');
+            var zohoDivs = Array.from(divs).filter(function(div) {
+              return div.id && (div.id.includes('zsiq') || div.id.includes('salesiq')) ||
+                     div.className && (div.className.includes('zsiq') || div.className.includes('salesiq'));
+            });
+            
+            console.log("📊 METHOD 1 Results:");
+            console.log("- Total iframes found:", iframes.length);
+            console.log("- Zoho iframes found:", zohoIframes.length);
+            console.log("- Total divs found:", divs.length);
+            console.log("- Zoho divs found:", zohoDivs.length);
+            
+            if (zohoIframes.length > 0) {
+              console.log("🎉 SUCCESS: Zoho iframe detected!");
+              zohoIframes.forEach(function(iframe, index) {
+                console.log("- Iframe " + (index + 1) + ":", iframe.src);
+              });
             }
-          }, 2000);
+            
+            if (zohoDivs.length > 0) {
+              console.log("🎉 SUCCESS: Zoho div detected!");
+              zohoDivs.forEach(function(div, index) {
+                console.log("- Div " + (index + 1) + ":", div.id || div.className);
+              });
+            }
+            
+            if (zohoIframes.length === 0 && zohoDivs.length === 0) {
+              console.error("❌ METHOD 1 FAILED: No Zoho widget elements found");
+              console.log("🔄 Will try alternative methods...");
+            }
+          }, 3000);
         }
       };
-      
-      console.log("4. Zoho config created:", $zoho.salesiq);
-      
+
       var d = document;
       var s = d.createElement("script");
       s.type = "text/javascript";
@@ -107,35 +135,91 @@
       s.defer = true;
       s.src = "https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4";
       
-      // Add load and error handlers to the script
       s.onload = function() {
-        console.log("5. Zoho script loaded successfully");
+        console.log("✅ METHOD 1: Zoho script loaded successfully");
       };
       
       s.onerror = function() {
-        console.error("5. ERROR: Failed to load Zoho script");
+        console.error("❌ METHOD 1: Failed to load Zoho script");
+        console.log("🔄 Trying alternative loading method...");
+        
+        // Method 2: Alternative script loading
+        setTimeout(function() {
+          console.log("📋 METHOD 2: Alternative script loading...");
+          var altScript = document.createElement("script");
+          altScript.type = "text/javascript";
+          altScript.async = true;
+          altScript.src = "https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4";
+          altScript.onload = function() {
+            console.log("✅ METHOD 2: Alternative script loaded");
+          };
+          altScript.onerror = function() {
+            console.error("❌ METHOD 2: Alternative script also failed");
+          };
+          document.head.appendChild(altScript);
+        }, 2000);
       };
       
       var t = d.getElementsByTagName("script")[0];
       t.parentNode.insertBefore(s, t);
       
-      console.log("6. Zoho script element created and inserted");
-      console.log("=== ZOHO SALESIQ DEBUG END ===");
+      console.log("📋 METHOD 1: Script element created and inserted");
     </script>
     
-    <!-- Additional debugging to monitor DOM changes -->
+    <!-- Method 3: Direct iframe injection as fallback -->
     <script>
-      // Monitor for when Zoho elements are added to DOM
+      setTimeout(function() {
+        console.log("📋 METHOD 3: Checking if direct iframe injection is needed...");
+        
+        var zohoElements = document.querySelectorAll('iframe[src*="salesiq"], div[id*="zsiq"], div[class*="zsiq"]');
+        
+        if (zohoElements.length === 0) {
+          console.log("🔄 METHOD 3: No Zoho elements found, trying direct iframe injection...");
+          
+          // Create a direct iframe as fallback
+          var fallbackIframe = document.createElement('iframe');
+          fallbackIframe.src = 'https://salesiq.zohopublic.in/widget?wc=siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4';
+          fallbackIframe.style.position = 'fixed';
+          fallbackIframe.style.bottom = '20px';
+          fallbackIframe.style.right = '20px';
+          fallbackIframe.style.width = '400px';
+          fallbackIframe.style.height = '600px';
+          fallbackIframe.style.border = 'none';
+          fallbackIframe.style.zIndex = '999999';
+          fallbackIframe.style.borderRadius = '10px';
+          fallbackIframe.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
+          
+          fallbackIframe.onload = function() {
+            console.log("✅ METHOD 3: Fallback iframe loaded successfully");
+          };
+          
+          fallbackIframe.onerror = function() {
+            console.error("❌ METHOD 3: Fallback iframe failed to load");
+          };
+          
+          document.body.appendChild(fallbackIframe);
+          console.log("📋 METHOD 3: Fallback iframe created and added to DOM");
+        } else {
+          console.log("✅ METHOD 3: Zoho elements already exist, no fallback needed");
+        }
+      }, 5000);
+    </script>
+    
+    <!-- Continuous monitoring -->
+    <script>
       if ('MutationObserver' in window) {
-        const observer = new MutationObserver(function(mutations) {
+        var observer = new MutationObserver(function(mutations) {
           mutations.forEach(function(mutation) {
             mutation.addedNodes.forEach(function(node) {
-              if (node.nodeType === 1) { // Element node
-                if (node.tagName === 'IFRAME' && node.src && node.src.includes('salesiq')) {
-                  console.log("DETECTED: Zoho iframe added to DOM:", node);
+              if (node.nodeType === 1) {
+                if (node.tagName === 'IFRAME' && node.src && (node.src.includes('salesiq') || node.src.includes('zoho'))) {
+                  console.log("🎉 DETECTED: Zoho iframe added to DOM:", node.src);
                 }
                 if (node.id && (node.id.includes('zsiq') || node.id.includes('salesiq'))) {
-                  console.log("DETECTED: Zoho div added to DOM:", node);
+                  console.log("🎉 DETECTED: Zoho element added to DOM with ID:", node.id);
+                }
+                if (node.className && (node.className.includes('zsiq') || node.className.includes('salesiq'))) {
+                  console.log("🎉 DETECTED: Zoho element added to DOM with class:", node.className);
                 }
               }
             });
@@ -147,8 +231,31 @@
           subtree: true
         });
         
-        console.log("DOM mutation observer started for Zoho elements");
+        console.log("👁️ DOM mutation observer started for comprehensive Zoho detection");
       }
+      
+      // Final status check
+      setTimeout(function() {
+        console.log("📊 FINAL STATUS CHECK (after 10 seconds):");
+        var allIframes = document.querySelectorAll('iframe');
+        var allDivs = document.querySelectorAll('div');
+        var zohoElements = document.querySelectorAll('iframe[src*="salesiq"], iframe[src*="zoho"], div[id*="zsiq"], div[class*="zsiq"]');
+        
+        console.log("- Total iframes on page:", allIframes.length);
+        console.log("- Total divs on page:", allDivs.length);
+        console.log("- Zoho elements found:", zohoElements.length);
+        
+        if (zohoElements.length > 0) {
+          console.log("🎉 FINAL RESULT: SUCCESS - Zoho widget is present!");
+        } else {
+          console.error("❌ FINAL RESULT: FAILURE - No Zoho widget detected");
+          console.log("🔧 TROUBLESHOOTING STEPS:");
+          console.log("1. Check if widget code 'siq7d903496231dcf6e92f97d2033ffab2600c80cecf9ad0ecaa4da8dac49efa4c4' is valid");
+          console.log("2. Verify domain is allowed in Zoho SalesIQ settings");
+          console.log("3. Check if Zoho SalesIQ account is active");
+          console.log("4. Try generating a new widget code from Zoho dashboard");
+        }
+      }, 10000);
     </script>
   </body>
 </html>
