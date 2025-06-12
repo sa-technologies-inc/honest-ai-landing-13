@@ -35,6 +35,48 @@ const CaseStudies = () => {
   }, [location]);
 
   useEffect(() => {
+    // Force update document head
+    document.title = "Proven AI Success Stories | Real Implementation Case Studies | Honest AI";
+    
+    // Update meta description
+    let metaDescription = document.querySelector('meta[name="description"]');
+    if (metaDescription) {
+      metaDescription.setAttribute('content', 'See real results from our AI implementations. Detailed case studies showing ROI, performance metrics, and transformation outcomes across insurance, manufacturing, retail, and banking sectors with measurable business impact.');
+    }
+    
+    // Update OG tags
+    let ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', 'Proven AI Success Stories | Real Implementation Case Studies | Honest AI');
+    }
+    
+    let ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription) {
+      ogDescription.setAttribute('content', 'Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom AI agents across multiple industries.');
+    }
+    
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (ogUrl) {
+      ogUrl.setAttribute('content', 'https://www.honestai.us/case-studies');
+    }
+    
+    // Update Twitter tags
+    let twitterTitle = document.querySelector('meta[name="twitter:title"]');
+    if (twitterTitle) {
+      twitterTitle.setAttribute('content', 'Proven AI Success Stories | Real Implementation Case Studies | Honest AI');
+    }
+    
+    let twitterDescription = document.querySelector('meta[name="twitter:description"]');
+    if (twitterDescription) {
+      twitterDescription.setAttribute('content', 'Real AI implementation results with measurable ROI. See transformation outcomes across industries with detailed performance metrics.');
+    }
+    
+    // Update canonical URL
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', 'https://www.honestai.us/case-studies');
+    }
+
     setTimeout(() => {
       const title = document.title;
       const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
