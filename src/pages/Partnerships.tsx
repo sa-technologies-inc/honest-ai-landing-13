@@ -18,19 +18,6 @@ const Partnerships = () => {
     console.log('Partnerships page mounted, React Helmet should update meta tags now');
     window.scrollTo(0, 0);
   }, [location]);
-
-  useEffect(() => {
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
-      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-      console.log('Partnerships page - Current title:', title);
-      console.log('Partnerships page - Current meta description:', description);
-      console.log('Partnerships page - Current OG title:', ogTitle);
-      console.log('Partnerships page - Current OG image:', ogImage);
-    }, 100);
-  }, []);
   
   const structuredData = {
     "@context": "https://schema.org",
@@ -80,7 +67,8 @@ const Partnerships = () => {
   
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
+        <html lang="en" />
         <title>AI Partner Program | Help Clients Scale with AI Automation | Honest AI</title>
         <meta name="description" content="Join the Honest AI Partner Program and help your clients achieve real results with AI automation. Earn while delivering trusted AI solutions that create measurable business impact in weeks, not months." />
         <meta name="keywords" content="AI partner program, AI reseller program, AI automation partners, business consulting partners, AI referral program, technology partnerships" />

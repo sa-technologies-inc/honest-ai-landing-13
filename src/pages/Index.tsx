@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -40,19 +39,6 @@ const Index = () => {
     }
   }, [location]);
 
-  useEffect(() => {
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
-      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-      console.log('Current page title:', title);
-      console.log('Current meta description:', description);
-      console.log('Current OG title:', ogTitle);
-      console.log('Current OG image:', ogImage);
-    }, 100);
-  }, []);
-
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Organization",
@@ -68,7 +54,7 @@ const Index = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
         <html lang="en" />
         <title>Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results</title>
         <meta name="description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one with our enterprise AI solutions." />
@@ -76,7 +62,6 @@ const Index = () => {
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/" />
         

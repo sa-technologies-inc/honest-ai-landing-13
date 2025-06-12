@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -48,7 +47,7 @@ const CaseStudies = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
         <html lang="en" />
         <title>Proven AI Success Stories | Real Implementation Case Studies | Honest AI</title>
         <meta name="description" content="See real results from our AI implementations. Detailed case studies showing ROI, performance metrics, and transformation outcomes across insurance, manufacturing, retail, and banking sectors with measurable business impact." />
@@ -56,7 +55,6 @@ const CaseStudies = () => {
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/case-studies" />
         

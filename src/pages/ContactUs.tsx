@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -45,7 +44,7 @@ const ContactUs = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
         <html lang="en" />
         <title>Contact Our AI Experts | Free Consultation | Honest AI</title>
         <meta name="description" content="Ready to transform your business with AI? Contact Honest AI for a free consultation on custom AI agent development, enterprise solutions, and implementation planning." />
@@ -53,7 +52,6 @@ const ContactUs = () => {
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/contact" />
         

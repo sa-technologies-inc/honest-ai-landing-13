@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from "@/components/ui/button";
@@ -20,17 +19,6 @@ const Login = () => {
 
   useEffect(() => {
     console.log('Login page mounted, React Helmet should update meta tags now');
-    
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
-      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-      console.log('Login page - Current title:', title);
-      console.log('Login page - Current meta description:', description);
-      console.log('Login page - Current OG title:', ogTitle);
-      console.log('Login page - Current OG image:', ogImage);
-    }, 100);
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {

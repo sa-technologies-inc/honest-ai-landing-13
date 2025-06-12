@@ -36,7 +36,6 @@ const CaseStudyDetailPage = () => {
         
         <link rel="canonical" href={`https://www.honestai.us/case-studies/${id}`} />
         
-        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content={`${id?.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase())} Case Study | AI Implementation Success | Honest AI`} />
         <meta property="og:description" content="Detailed case study of successful AI implementation with measurable results and ROI analysis from real-world deployment." />
@@ -50,7 +49,6 @@ const CaseStudyDetailPage = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />
@@ -59,7 +57,6 @@ const CaseStudyDetailPage = () => {
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         <meta name="twitter:image:alt" content={`${id?.replace(/-/g, ' ')} Case Study`} />
         
-        {/* Additional meta tags */}
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="author" content="Honest AI" />
         <meta name="googlebot" content="index, follow" />

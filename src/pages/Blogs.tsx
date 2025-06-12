@@ -123,12 +123,6 @@ const Blogs = () => {
   
   useEffect(() => {
     console.log('Blogs page mounted, checking meta tags...');
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      console.log('Blogs page - Title:', title);
-      console.log('Blogs page - Description:', description);
-    }, 100);
   }, []);
   
   useEffect(() => {
@@ -175,7 +169,8 @@ const Blogs = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
+        <html lang="en" />
         <title>AI Industry Insights & Expert Analysis | Enterprise AI Blog | Honest AI</title>
         <meta name="description" content="Stay ahead with expert insights on enterprise AI trends, implementation strategies, real-world case analyses, and cutting-edge AI development techniques from seasoned industry practitioners and thought leaders." />
         <meta name="robots" content="index, follow" />
