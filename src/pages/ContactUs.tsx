@@ -1,4 +1,3 @@
-
 import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbSeparator, BreadcrumbPage } from "@/components/ui/breadcrumb";
@@ -30,61 +29,6 @@ const ContactUs = () => {
       window.scrollTo(0, 0);
     }
   }, [location]);
-
-  useEffect(() => {
-    // Force update document head
-    document.title = "Contact Our AI Experts | Free Consultation | Honest AI";
-    
-    // Update meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Ready to transform your business with AI? Contact Honest AI for a free consultation on custom AI agent development, enterprise solutions, and implementation planning.');
-    }
-    
-    // Update OG tags
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', 'Contact Our AI Experts | Free Consultation | Honest AI');
-    }
-    
-    let ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', 'Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your custom agent requirements and transform your business.');
-    }
-    
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', 'https://www.honestai.us/contact');
-    }
-    
-    // Update Twitter tags
-    let twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) {
-      twitterTitle.setAttribute('content', 'Contact Our AI Experts | Free Consultation | Honest AI');
-    }
-    
-    let twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) {
-      twitterDescription.setAttribute('content', 'Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your requirements.');
-    }
-    
-    // Update canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', 'https://www.honestai.us/contact');
-    }
-
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
-      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-      console.log('ContactUs page - Current title:', title);
-      console.log('ContactUs page - Current meta description:', description);
-      console.log('ContactUs page - Current OG title:', ogTitle);
-      console.log('ContactUs page - Current OG image:', ogImage);
-    }, 100);
-  }, []);
 
   const structuredData = {
     "@context": "https://schema.org",

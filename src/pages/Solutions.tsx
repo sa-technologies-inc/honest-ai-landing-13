@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -36,71 +35,6 @@ const Solutions = () => {
       initialRender.current = false;
     }
   }, [location]);
-
-  useEffect(() => {
-    // Force update document head
-    document.title = "AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI";
-    
-    // Update meta description
-    let metaDescription = document.querySelector('meta[name="description"]');
-    if (metaDescription) {
-      metaDescription.setAttribute('content', 'Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks.');
-    }
-    
-    // Update OG tags
-    let ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute('content', 'AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI');
-    }
-    
-    let ogDescription = document.querySelector('meta[property="og:description"]');
-    if (ogDescription) {
-      ogDescription.setAttribute('content', 'Explore proven AI agents built for legal, finance, manufacturing, and customer operations. Real screenshots and measurable results from enterprise implementations.');
-    }
-    
-    let ogUrl = document.querySelector('meta[property="og:url"]');
-    if (ogUrl) {
-      ogUrl.setAttribute('content', 'https://www.honestai.us/solutions');
-    }
-    
-    let ogImage = document.querySelector('meta[property="og:image"]');
-    if (ogImage) {
-      ogImage.setAttribute('content', 'https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png');
-    }
-    
-    // Update Twitter tags
-    let twitterTitle = document.querySelector('meta[name="twitter:title"]');
-    if (twitterTitle) {
-      twitterTitle.setAttribute('content', 'AI Agent Portfolio | Custom Solutions for Every Industry');
-    }
-    
-    let twitterDescription = document.querySelector('meta[name="twitter:description"]');
-    if (twitterDescription) {
-      twitterDescription.setAttribute('content', 'Proven AI agents for legal, finance, manufacturing, and customer ops. See real implementations and results.');
-    }
-    
-    let twitterImage = document.querySelector('meta[name="twitter:image"]');
-    if (twitterImage) {
-      twitterImage.setAttribute('content', 'https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png');
-    }
-    
-    // Update canonical URL
-    let canonical = document.querySelector('link[rel="canonical"]');
-    if (canonical) {
-      canonical.setAttribute('href', 'https://www.honestai.us/solutions');
-    }
-
-    setTimeout(() => {
-      const title = document.title;
-      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
-      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-      console.log('Solutions page - Current title:', title);
-      console.log('Solutions page - Current meta description:', description);
-      console.log('Solutions page - Current OG title:', ogTitle);
-      console.log('Solutions page - Current OG image:', ogImage);
-    }, 100);
-  }, []);
 
   const structuredData = {
     "@context": "https://schema.org",
