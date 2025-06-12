@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -74,26 +75,34 @@ const Partnerships = () => {
         
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
         
+        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="AI Partner Program | Help Clients Scale with AI Automation | Honest AI" />
         <meta property="og:description" content="Join our Partner Program and help clients achieve real results with AI automation. Earn while delivering trusted solutions that create measurable business impact." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/partnerships" />
         <meta property="og:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
+        <meta property="og:image:secure_url" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Honest AI Partner Program - Help clients scale with AI automation" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:locale" content="en_US" />
         
+        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:creator" content="@honestai" />
         <meta name="twitter:title" content="AI Partner Program | Help Clients Scale with AI Automation" />
         <meta name="twitter:description" content="Join our Partner Program and help clients achieve real results with AI automation. Earn while delivering trusted solutions." />
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/2a9f6a9d-c4f2-46a3-ad86-fa5cfecf1bd2.png" />
         <meta name="twitter:image:alt" content="Honest AI Partner Program" />
         
-        <meta name="robots" content="index, follow" />
+        {/* Additional meta tags */}
+        <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="author" content="Honest AI" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="googlebot" content="index, follow" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

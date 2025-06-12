@@ -57,22 +57,32 @@ const Solutions = () => {
         
         <link rel="canonical" href="https://www.honestai.us/solutions" />
         
+        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI" />
         <meta property="og:description" content="Explore proven AI agents built for legal, finance, manufacturing, and customer operations. Real screenshots and measurable results from enterprise implementations." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/solutions" />
         <meta property="og:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+        <meta property="og:image:secure_url" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content="Honest AI Solutions - Custom AI agents for every industry" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:locale" content="en_US" />
         
+        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:creator" content="@honestai" />
         <meta name="twitter:title" content="AI Agent Portfolio | Custom Solutions for Every Industry" />
         <meta name="twitter:description" content="Proven AI agents for legal, finance, manufacturing, and customer ops. See real implementations and results." />
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
         <meta name="twitter:image:alt" content="Honest AI Solutions - Custom AI agents portfolio" />
+        
+        {/* Additional meta tags */}
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
