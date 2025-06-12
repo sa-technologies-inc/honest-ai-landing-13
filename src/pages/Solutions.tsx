@@ -35,21 +35,48 @@ const Solutions = () => {
     }
   }, [location]);
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Custom AI Agent Solutions",
+    "provider": {
+      "@type": "Organization",
+      "name": "Honest AI",
+      "url": "https://www.honestai.us"
+    },
+    "description": "Custom-built AI agents for legal, finance, manufacturing, customer ops, and more",
+    "serviceType": "AI Development"
+  };
+
   return (
     <>
       <Helmet>
-        <title>Custom AI Agents for Real-World Business Needs | Honest AI</title>
-        <meta name="description" content="Explore Honest AI's custom-built AI agents designed for legal, finance, manufacturing, customer ops, and more—powered by real-world examples and screenshots." />
+        <title>AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI</title>
+        <meta name="description" content="Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks." />
+        <meta name="keywords" content="AI agent portfolio, custom AI solutions, enterprise AI agents, industry AI solutions, business automation agents, AI case studies" />
+        
         <link rel="canonical" href="https://www.honestai.us/solutions" />
-        <meta property="og:title" content="Explore Our AI Agent Portfolio | Honest AI Solutions" />
-        <meta property="og:description" content="See how Honest AI delivers powerful, domain-specific agents—from research and retrieval bots to automation and anomaly detection. With real screenshots." />
+        
+        <meta property="og:site_name" content="Honest AI" />
+        <meta property="og:title" content="AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI" />
+        <meta property="og:description" content="Explore proven AI agents built for legal, finance, manufacturing, and customer operations. Real screenshots and measurable results from enterprise implementations." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/solutions" />
         <meta property="og:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Honest AI Solutions - Custom AI agents for every industry" />
+        
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Explore Our AI Agent Portfolio | Honest AI Solutions" />
-        <meta name="twitter:description" content="Discover real AI agents we've built for legal, retail, finance, and government workflows. Visual examples included." />
+        <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:title" content="AI Agent Portfolio | Custom Solutions for Every Industry" />
+        <meta name="twitter:description" content="Proven AI agents for legal, finance, manufacturing, and customer ops. See real implementations and results." />
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
+        <meta name="twitter:image:alt" content="Honest AI Solutions - Custom AI agents portfolio" />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
       
       <main className="min-h-screen" id="solutions-hero">

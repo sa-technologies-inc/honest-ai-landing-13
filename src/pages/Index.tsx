@@ -51,21 +51,48 @@ const Index = () => {
     }, 100);
   }, []);
 
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Honest AI",
+    "url": "https://www.honestai.us/",
+    "logo": "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+    "description": "Custom AI agent development with a guarantee of delivery in weeks. No hype, just results.",
+    "sameAs": [
+      "https://linkedin.com/company/honest-ai",
+      "https://twitter.com/honestai"
+    ]
+  };
+
   return (
     <>
       <Helmet>
-        <title>Honest AI | Custom AI agents delivered in weeks</title>
-        <meta name="description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        <title>Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results</title>
+        <meta name="description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one with our enterprise AI solutions." />
+        <meta name="keywords" content="custom AI agents, AI automation, enterprise AI solutions, AI consulting, business automation, AI implementation, intelligent agents" />
+        
         <link rel="canonical" href="https://www.honestai.us/" />
-        <meta property="og:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta property="og:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
+        
+        <meta property="og:site_name" content="Honest AI" />
+        <meta property="og:title" content="Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results" />
+        <meta property="og:description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-home.jpg" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Honest AI - Custom AI agents delivered in weeks" />
+        
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Honest AI | Custom AI agents delivered in weeks" />
-        <meta name="twitter:description" content="Custom AI agent development with a guarantee of delivery in weeks. No hype, just results." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-home.jpg" />
+        <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:title" content="Honest AI | Custom AI Agents Delivered in Weeks" />
+        <meta name="twitter:description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven enterprise AI solutions with measurable ROI." />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:image:alt" content="Honest AI - Custom AI agents delivered in weeks" />
+        
+        <script type="application/ld+json">
+          {JSON.stringify(structuredData)}
+        </script>
       </Helmet>
 
       <main className="min-h-screen" id="index-hero">
