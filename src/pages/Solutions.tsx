@@ -18,7 +18,6 @@ const Solutions = () => {
   const initialRender = useRef(true);
 
   useEffect(() => {
-    // Debug: Log when meta tags should be updated
     console.log('Solutions page mounted, React Helmet should update meta tags now');
     
     if (location.state && location.state.scrollToId) {
@@ -38,7 +37,6 @@ const Solutions = () => {
     }
   }, [location]);
 
-  // Debug: Log current meta tags
   useEffect(() => {
     setTimeout(() => {
       const title = document.title;
@@ -67,13 +65,15 @@ const Solutions = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
+        <html lang="en" />
         <title>AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI</title>
         <meta name="description" content="Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks." />
         <meta name="keywords" content="AI agent portfolio, custom AI solutions, enterprise AI agents, industry AI solutions, business automation agents, AI case studies" />
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/solutions" />
         

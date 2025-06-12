@@ -21,7 +21,6 @@ const Index = () => {
   const initialRender = useRef(true);
 
   useEffect(() => {
-    // Debug: Log when meta tags should be updated
     console.log('Index page mounted, React Helmet should update meta tags now');
     
     if (location.state && location.state.scrollToId) {
@@ -41,7 +40,6 @@ const Index = () => {
     }
   }, [location]);
 
-  // Debug: Log current meta tags
   useEffect(() => {
     setTimeout(() => {
       const title = document.title;
@@ -71,16 +69,17 @@ const Index = () => {
   return (
     <>
       <Helmet>
+        <html lang="en" />
         <title>Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results</title>
         <meta name="description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one with our enterprise AI solutions." />
         <meta name="keywords" content="custom AI agents, AI automation, enterprise AI solutions, AI consulting, business automation, AI implementation, intelligent agents" />
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/" />
         
-        {/* Open Graph tags - Homepage specific */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results" />
         <meta property="og:description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one." />
@@ -94,7 +93,6 @@ const Index = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags - Homepage specific */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />

@@ -18,7 +18,6 @@ const Login = () => {
   const { toast } = useToast();
   const navigate = useNavigate();
 
-  // Debug: Log when meta tags should be updated
   useEffect(() => {
     console.log('Login page mounted, React Helmet should update meta tags now');
     
@@ -82,13 +81,15 @@ const Login = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
+        <html lang="en" />
         <title>Client Login | Access Your AI Dashboard | Honest AI</title>
         <meta name="description" content="Secure client login portal for Honest AI customers. Access your AI project dashboard, track development progress, view project timelines, and manage your custom AI agent implementations." />
         <meta name="keywords" content="client login, AI dashboard access, secure portal, AI project management, customer portal login" />
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="noindex, nofollow" />
         <meta name="googlebot" content="noindex, nofollow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/login" />
         

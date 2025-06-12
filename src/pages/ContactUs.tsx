@@ -13,7 +13,6 @@ const ContactUs = () => {
   const location = useLocation();
 
   useEffect(() => {
-    // Debug: Log when meta tags should be updated
     console.log('ContactUs page mounted, React Helmet should update meta tags now');
     
     if (location.state && location.state.scrollToId) {
@@ -32,7 +31,6 @@ const ContactUs = () => {
     }
   }, [location]);
 
-  // Debug: Log current meta tags
   useEffect(() => {
     setTimeout(() => {
       const title = document.title;
@@ -60,13 +58,15 @@ const ContactUs = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
+        <html lang="en" />
         <title>Contact Our AI Experts | Free Consultation | Honest AI</title>
         <meta name="description" content="Ready to transform your business with AI? Contact Honest AI for a free consultation on custom AI agent development, enterprise solutions, and implementation planning." />
         <meta name="keywords" content="contact AI experts, AI consultation, AI development contact, enterprise AI consultation, AI implementation planning, custom AI agents contact" />
         <meta name="author" content="Honest AI" />
         <meta name="robots" content="index, follow, max-image-preview:large" />
         <meta name="googlebot" content="index, follow" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         
         <link rel="canonical" href="https://www.honestai.us/contact" />
         
