@@ -15,6 +15,9 @@ const CaseStudies = () => {
   const initialRender = useRef(true);
 
   useEffect(() => {
+    // Debug: Log when meta tags should be updated
+    console.log('CaseStudies page mounted, React Helmet should update meta tags now');
+    
     if (location.state && location.state.scrollToId) {
       const sectionId = location.state.scrollToId;
       const element = document.getElementById(sectionId);
@@ -32,6 +35,20 @@ const CaseStudies = () => {
     }
   }, [location]);
 
+  // Debug: Log current meta tags
+  useEffect(() => {
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
+      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      console.log('CaseStudies page - Current title:', title);
+      console.log('CaseStudies page - Current meta description:', description);
+      console.log('CaseStudies page - Current OG title:', ogTitle);
+      console.log('CaseStudies page - Current OG image:', ogImage);
+    }, 100);
+  }, []);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -46,20 +63,36 @@ const CaseStudies = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>Proven AI Success Stories | Real Implementation Case Studies | Honest AI</title>
         <meta name="description" content="See real results from our AI implementations. Detailed case studies showing ROI, performance metrics, and transformation outcomes across insurance, manufacturing, retail, and banking sectors with measurable business impact." />
+        <meta name="keywords" content="AI case studies, AI implementation success stories, enterprise AI results, AI ROI case studies, business transformation AI, AI project outcomes" />
+        <meta name="author" content="Honest AI" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow" />
+        
         <link rel="canonical" href="https://www.honestai.us/case-studies" />
+        
+        <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="Proven AI Success Stories | Real Implementation Case Studies | Honest AI" />
         <meta property="og:description" content="Real AI implementation results with measurable ROI. See how companies achieved 40% efficiency gains and millions in cost savings with our custom AI agents across multiple industries." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/case-studies" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-case-studies.jpg" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:secure_url" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Honest AI Case Studies - Real implementation success stories" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:locale" content="en_US" />
+        
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:creator" content="@honestai" />
         <meta name="twitter:title" content="Proven AI Success Stories | Real Implementation Case Studies | Honest AI" />
         <meta name="twitter:description" content="Real AI implementation results with measurable ROI. See transformation outcomes across industries with detailed performance metrics." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-case-studies.jpg" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:image:alt" content="Honest AI Case Studies" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

@@ -13,6 +13,9 @@ const ContactUs = () => {
   const location = useLocation();
 
   useEffect(() => {
+    // Debug: Log when meta tags should be updated
+    console.log('ContactUs page mounted, React Helmet should update meta tags now');
+    
     if (location.state && location.state.scrollToId) {
       const sectionId = location.state.scrollToId;
       const element = document.getElementById(sectionId);
@@ -29,6 +32,20 @@ const ContactUs = () => {
     }
   }, [location]);
 
+  // Debug: Log current meta tags
+  useEffect(() => {
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
+      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      console.log('ContactUs page - Current title:', title);
+      console.log('ContactUs page - Current meta description:', description);
+      console.log('ContactUs page - Current OG title:', ogTitle);
+      console.log('ContactUs page - Current OG image:', ogImage);
+    }, 100);
+  }, []);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "ContactPage",
@@ -43,20 +60,36 @@ const ContactUs = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>Contact Our AI Experts | Free Consultation | Honest AI</title>
         <meta name="description" content="Ready to transform your business with AI? Contact Honest AI for a free consultation on custom AI agent development, enterprise solutions, and implementation planning." />
+        <meta name="keywords" content="contact AI experts, AI consultation, AI development contact, enterprise AI consultation, AI implementation planning, custom AI agents contact" />
+        <meta name="author" content="Honest AI" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow" />
+        
         <link rel="canonical" href="https://www.honestai.us/contact" />
+        
+        <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="Contact Our AI Experts | Free Consultation | Honest AI" />
         <meta property="og:description" content="Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your custom agent requirements and transform your business." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://www.honestai.us/contact" />
-        <meta property="og:image" content="https://www.honestai.us/assets/og-contact.jpg" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:secure_url" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Contact Honest AI - Free AI consultation" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:locale" content="en_US" />
+        
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:creator" content="@honestai" />
         <meta name="twitter:title" content="Contact Our AI Experts | Free Consultation | Honest AI" />
         <meta name="twitter:description" content="Get expert guidance on AI implementation. Free consultation with our enterprise AI specialists to discuss your requirements." />
-        <meta name="twitter:image" content="https://www.honestai.us/assets/og-contact.jpg" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:image:alt" content="Contact Honest AI" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

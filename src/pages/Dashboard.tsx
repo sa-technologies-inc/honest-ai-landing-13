@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { SidebarProvider, Sidebar, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton, SidebarHeader, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarGroupContent, SidebarTrigger, SidebarInset } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,22 @@ const Dashboard = () => {
   const [activePanel, setActivePanel] = useState('projects');
   const navigate = useNavigate();
 
+  // Debug: Log when meta tags should be updated
+  useEffect(() => {
+    console.log('Dashboard page mounted, React Helmet should update meta tags now');
+    
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
+      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      console.log('Dashboard page - Current title:', title);
+      console.log('Dashboard page - Current meta description:', description);
+      console.log('Dashboard page - Current OG title:', ogTitle);
+      console.log('Dashboard page - Current OG image:', ogImage);
+    }, 100);
+  }, []);
+
   const handleLogout = async () => {
     await signOut();
   };
@@ -32,19 +48,36 @@ const Dashboard = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>Dashboard | AI Project Management & Analytics | Honest AI</title>
         <meta name="description" content="Access your AI project dashboard to monitor performance, track progress, and manage your AI solutions with comprehensive analytics and insights." />
         <meta name="keywords" content="AI dashboard, project management, AI analytics, performance monitoring, AI insights, project tracking, business intelligence" />
+        <meta name="author" content="Honest AI" />
+        <meta name="robots" content="noindex, nofollow" />
+        <meta name="googlebot" content="noindex, nofollow" />
         
+        <link rel="canonical" href="https://www.honestai.us/dashboard" />
+        
+        <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="Dashboard | AI Project Management & Analytics | Honest AI" />
         <meta property="og:description" content="Access your AI project dashboard to monitor performance and track progress with comprehensive analytics." />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://honestai.lovable.app/dashboard" />
-        <meta property="og:image" content="/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:url" content="https://www.honestai.us/dashboard" />
+        <meta property="og:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:secure_url" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Honest AI Dashboard - AI project management" />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:locale" content="en_US" />
         
-        <meta name="robots" content="noindex, nofollow" />
-        <meta name="author" content="Honest AI" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@honestai" />
+        <meta name="twitter:creator" content="@honestai" />
+        <meta name="twitter:title" content="Dashboard | AI Project Management & Analytics | Honest AI" />
+        <meta name="twitter:description" content="Access your AI project dashboard to monitor performance and track progress with comprehensive analytics." />
+        <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
+        <meta name="twitter:image:alt" content="Honest AI Dashboard" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}

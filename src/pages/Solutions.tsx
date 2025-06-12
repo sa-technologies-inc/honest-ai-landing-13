@@ -18,6 +18,9 @@ const Solutions = () => {
   const initialRender = useRef(true);
 
   useEffect(() => {
+    // Debug: Log when meta tags should be updated
+    console.log('Solutions page mounted, React Helmet should update meta tags now');
+    
     if (location.state && location.state.scrollToId) {
       const sectionId = location.state.scrollToId;
       const element = document.getElementById(sectionId);
@@ -35,6 +38,20 @@ const Solutions = () => {
     }
   }, [location]);
 
+  // Debug: Log current meta tags
+  useEffect(() => {
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
+      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      console.log('Solutions page - Current title:', title);
+      console.log('Solutions page - Current meta description:', description);
+      console.log('Solutions page - Current OG title:', ogTitle);
+      console.log('Solutions page - Current OG image:', ogImage);
+    }, 100);
+  }, []);
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -50,7 +67,7 @@ const Solutions = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI</title>
         <meta name="description" content="Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks." />
         <meta name="keywords" content="AI agent portfolio, custom AI solutions, enterprise AI agents, industry AI solutions, business automation agents, AI case studies" />
@@ -60,7 +77,6 @@ const Solutions = () => {
         
         <link rel="canonical" href="https://www.honestai.us/solutions" />
         
-        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI" />
         <meta property="og:description" content="Explore proven AI agents built for legal, finance, manufacturing, and customer operations. Real screenshots and measurable results from enterprise implementations." />
@@ -74,7 +90,6 @@ const Solutions = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />

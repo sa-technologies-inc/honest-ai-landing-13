@@ -7,9 +7,26 @@ import { useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import TeamsPanel from '@/components/teams/TeamsPanel';
 import { signOut } from '@/auth/clientAuth';
+import { useEffect } from 'react';
 
 const Teams = () => {
   const navigate = useNavigate();
+
+  // Debug: Log when meta tags should be updated
+  useEffect(() => {
+    console.log('Teams page mounted, React Helmet should update meta tags now');
+    
+    setTimeout(() => {
+      const title = document.title;
+      const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
+      const ogTitle = document.querySelector('meta[property="og:title"]')?.getAttribute('content');
+      const ogImage = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
+      console.log('Teams page - Current title:', title);
+      console.log('Teams page - Current meta description:', description);
+      console.log('Teams page - Current OG title:', ogTitle);
+      console.log('Teams page - Current OG image:', ogImage);
+    }, 100);
+  }, []);
 
   const handleLogout = async () => {
     await signOut();
@@ -30,14 +47,16 @@ const Teams = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>Our Team | AI Experts & Industry Leaders | Honest AI</title>
         <meta name="description" content="Meet the expert team behind Honest AI's innovative AI solutions. Experienced professionals delivering cutting-edge AI transformations for enterprises worldwide with proven track record." />
         <meta name="keywords" content="AI team, AI experts, artificial intelligence professionals, AI consultants, technology leaders, AI specialists, enterprise AI team, machine learning experts" />
+        <meta name="author" content="Honest AI" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow" />
         
         <link rel="canonical" href="https://www.honestai.us/teams" />
         
-        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="Our Team | AI Experts & Industry Leaders | Honest AI" />
         <meta property="og:description" content="Meet the expert team behind Honest AI's innovative AI solutions and enterprise transformations. Experienced professionals with proven track record." />
@@ -51,7 +70,6 @@ const Teams = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />
@@ -59,11 +77,6 @@ const Teams = () => {
         <meta name="twitter:description" content="Meet the expert team behind Honest AI's innovative AI solutions and enterprise transformations." />
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png" />
         <meta name="twitter:image:alt" content="Honest AI Team" />
-        
-        {/* Additional meta tags */}
-        <meta name="robots" content="index, follow, max-image-preview:large" />
-        <meta name="author" content="Honest AI" />
-        <meta name="googlebot" content="index, follow" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
