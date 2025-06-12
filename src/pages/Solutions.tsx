@@ -54,10 +54,13 @@ const Solutions = () => {
         <title>AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI</title>
         <meta name="description" content="Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks." />
         <meta name="keywords" content="AI agent portfolio, custom AI solutions, enterprise AI agents, industry AI solutions, business automation agents, AI case studies" />
+        <meta name="author" content="Honest AI" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow" />
         
         <link rel="canonical" href="https://www.honestai.us/solutions" />
         
-        {/* Open Graph tags */}
+        {/* Open Graph tags - Solutions specific */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI" />
         <meta property="og:description" content="Explore proven AI agents built for legal, finance, manufacturing, and customer operations. Real screenshots and measurable results from enterprise implementations." />
@@ -71,7 +74,7 @@ const Solutions = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags */}
+        {/* Twitter Card tags - Solutions specific */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />
@@ -79,10 +82,6 @@ const Solutions = () => {
         <meta name="twitter:description" content="Proven AI agents for legal, finance, manufacturing, and customer ops. See real implementations and results." />
         <meta name="twitter:image" content="https://www.honestai.us/lovable-uploads/87a490f4-b746-465e-b8ae-0ff3a8326f10.png" />
         <meta name="twitter:image:alt" content="Honest AI Solutions - Custom AI agents portfolio" />
-        
-        {/* Additional meta tags */}
-        <meta name="robots" content="index, follow, max-image-preview:large" />
-        <meta name="googlebot" content="index, follow" />
         
         <script type="application/ld+json">
           {JSON.stringify(structuredData)}
