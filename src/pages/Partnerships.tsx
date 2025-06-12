@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -77,7 +78,7 @@ const Partnerships = () => {
         
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
         
-        {/* Open Graph tags - Partnership specific */}
+        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="AI Partner Program | Help Clients Scale with AI Automation | Honest AI" />
         <meta property="og:description" content="Join our Partner Program and help clients achieve real results with AI automation. Earn while delivering trusted solutions that create measurable business impact." />
@@ -91,7 +92,7 @@ const Partnerships = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags - Partnership specific */}
+        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />

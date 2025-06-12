@@ -60,7 +60,7 @@ const Solutions = () => {
         
         <link rel="canonical" href="https://www.honestai.us/solutions" />
         
-        {/* Open Graph tags - Solutions specific */}
+        {/* Open Graph tags */}
         <meta property="og:site_name" content="Honest AI" />
         <meta property="og:title" content="AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI" />
         <meta property="og:description" content="Explore proven AI agents built for legal, finance, manufacturing, and customer operations. Real screenshots and measurable results from enterprise implementations." />
@@ -74,7 +74,7 @@ const Solutions = () => {
         <meta property="og:image:type" content="image/png" />
         <meta property="og:locale" content="en_US" />
         
-        {/* Twitter Card tags - Solutions specific */}
+        {/* Twitter Card tags */}
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="@honestai" />
         <meta name="twitter:creator" content="@honestai" />
