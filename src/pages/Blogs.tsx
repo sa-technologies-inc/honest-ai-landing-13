@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -122,7 +121,6 @@ const Blogs = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const location = useLocation();
   
-  // Debug meta tag application
   useEffect(() => {
     console.log('Blogs page mounted, checking meta tags...');
     setTimeout(() => {
@@ -133,20 +131,17 @@ const Blogs = () => {
     }, 100);
   }, []);
   
-  // Handle scroll to section when navigating from other pages
   useEffect(() => {
     if (location.state && location.state.scrollToId) {
       const sectionId = location.state.scrollToId;
       const element = document.getElementById(sectionId);
       
       if (element) {
-        // Add a small delay to ensure the page is fully loaded
         setTimeout(() => {
           element.scrollIntoView({ behavior: 'smooth' });
         }, 100);
       }
       
-      // Clear the state to prevent scrolling on refresh
       window.history.replaceState({}, document.title);
     }
   }, [location]);

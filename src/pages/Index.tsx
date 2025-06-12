@@ -68,7 +68,7 @@ const Index = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <html lang="en" />
         <title>Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results</title>
         <meta name="description" content="Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one with our enterprise AI solutions." />

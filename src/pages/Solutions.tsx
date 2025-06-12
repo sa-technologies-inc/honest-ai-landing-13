@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -51,7 +52,7 @@ const Solutions = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <html lang="en" />
         <title>AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI</title>
         <meta name="description" content="Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks." />

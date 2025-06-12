@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import Navbar from '@/components/Navbar';
@@ -16,14 +15,10 @@ const Partnerships = () => {
   const location = useLocation();
   
   useEffect(() => {
-    // Debug: Log when meta tags should be updated
     console.log('Partnerships page mounted, React Helmet should update meta tags now');
-    
-    // Always scroll to top when the partnerships page is loaded
     window.scrollTo(0, 0);
   }, [location]);
 
-  // Debug: Log current meta tags
   useEffect(() => {
     setTimeout(() => {
       const title = document.title;
