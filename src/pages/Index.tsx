@@ -1,3 +1,4 @@
+
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -13,7 +14,6 @@ import CEOCorner from '@/components/CEOCorner';
 import BlogInsights from '@/components/BlogInsights';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
-import Features from '@/components/Features';
 
 const Index = () => {
   const location = useLocation();
@@ -97,10 +97,9 @@ const Index = () => {
         </div>
         <Hero />
         <ProvenTrackRecord />
-        <Features />
-        <Industries />
-        <Services />
         <Process />
+        <Services />
+        <Industries />
         <EnterpriseAgents />
         <CEOCorner />
         <Testimonials />

@@ -62,15 +62,6 @@ const ProvenTrackRecord = () => {
   return (
     <section id="proven-track-record" className="py-20 bg-white">
       <div className="container mx-auto px-4 max-w-7xl">
-        <div className="text-center mb-16">
-          <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold text-gray-800 mb-6 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
-            Proven Track Record with Verifiable Results
-          </h2>
-          <p className={`text-lg md:text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-            In a world of AI hype, we deliver verifiable results with transparent communication, guaranteed timelines, and enterprise-grade security on Google Cloud.
-          </p>
-        </div>
-
         {/* Desktop Layout - Single horizontal line with consistent height and alignment */}
         <div className={`hidden lg:grid grid-cols-7 gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.3s' }}>
           {achievements.map((achievement, index) => (
