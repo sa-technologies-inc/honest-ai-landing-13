@@ -8,6 +8,7 @@ import ProvenTrackRecord from '@/components/ProvenTrackRecord';
 import Industries from '@/components/Industries';
 import Services from '@/components/Services';
 import Process from '@/components/Process';
+import ImplementationRoadmap from '@/components/ImplementationRoadmap';
 import EnterpriseAgents from '@/components/EnterpriseAgents';
 import Testimonials from '@/components/Testimonials';
 import CEOCorner from '@/components/CEOCorner';
@@ -100,6 +101,7 @@ const Index = () => {
         <Process />
         <Services />
         <Industries />
+        <ImplementationRoadmap />
         <EnterpriseAgents />
         <CEOCorner />
         <Testimonials />
