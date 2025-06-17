@@ -5,10 +5,10 @@ const WhitePapersHero = () => {
       <div className="container mx-auto px-6">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-6xl font-display font-bold text-gray-800 mb-6 animate-fade-in">
-            AI White Papers
+            White Papers
           </h1>
           <p className="text-xl md:text-2xl text-gray-600 mb-8 animate-fade-in">
-            Comprehensive insights, research, and best practices for implementing AI solutions in your enterprise.
+            Download comprehensive insights, research, and best practices for implementing AI solutions in your enterprise.
           </p>
           <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-8 shadow-lg animate-fade-in">
             <p className="text-lg text-gray-700 leading-relaxed">

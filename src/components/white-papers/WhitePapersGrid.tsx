@@ -3,11 +3,11 @@ import { useEffect, useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FileText, Download, Building2, BrainCircuit, ShoppingBag, Code } from 'lucide-react';
+import { FileText, Download } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -23,7 +23,6 @@ const formSchema = z.object({
 
 const WhitePapersGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeIndustry, setActiveIndustry] = useState('all');
   const [selectedPaper, setSelectedPaper] = useState<any>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
 
@@ -43,77 +42,8 @@ const WhitePapersGrid = () => {
     setIsVisible(true);
   }, []);
 
-  const whitePapers = [
-    {
-      id: "ai-implementation-guide",
-      title: "The Complete Guide to Enterprise AI Implementation",
-      excerpt: "A comprehensive roadmap for successfully implementing AI solutions across your organization.",
-      image: "/lovable-uploads/0df20569-7099-4dc8-bc97-555c268143b9.png",
-      category: "general",
-      pages: "24 pages",
-      tags: ["Implementation", "Strategy", "Enterprise"],
-      fileSize: "2.1 MB"
-    },
-    {
-      id: "financial-ai-transformation",
-      title: "AI Transformation in Financial Services",
-      excerpt: "How financial institutions are leveraging AI to improve customer experience and operational efficiency.",
-      image: "/lovable-uploads/c75d9b5d-7614-422e-b397-052cbd356fa7.png",
-      category: "financial-services",
-      pages: "18 pages",
-      tags: ["Banking", "Insurance", "Automation"],
-      fileSize: "1.8 MB"
-    },
-    {
-      id: "manufacturing-ai-integration",
-      title: "Smart Manufacturing: AI Integration Best Practices",
-      excerpt: "Bridging IT and OT systems with AI-powered solutions for modern manufacturing.",
-      image: "/lovable-uploads/e222eb16-35ff-4f42-bf12-92d1facd20a0.png",
-      category: "manufacturing",
-      pages: "20 pages",
-      tags: ["IoT", "Automation", "Industry 4.0"],
-      fileSize: "2.3 MB"
-    },
-    {
-      id: "retail-ai-personalization",
-      title: "AI-Driven Personalization in Retail",
-      excerpt: "Creating personalized customer experiences through intelligent AI systems.",
-      image: "/lovable-uploads/67f7dcdb-97f5-4666-918f-c379d44c1545.png",
-      category: "retail",
-      pages: "16 pages",
-      tags: ["Personalization", "Customer Experience", "MLOps"],
-      fileSize: "1.6 MB"
-    },
-    {
-      id: "ai-security-compliance",
-      title: "AI Security and Compliance Framework",
-      excerpt: "Ensuring security, privacy, and regulatory compliance in AI deployments.",
-      image: "/lovable-uploads/10caf835-3557-42b4-ad3f-f4a415a8b748.png",
-      category: "general",
-      pages: "22 pages",
-      tags: ["Security", "Compliance", "Governance"],
-      fileSize: "2.0 MB"
-    }
-  ];
-
-  const industries = [
-    { id: 'all', name: 'All Industries', icon: BrainCircuit },
-    { id: 'general', name: 'General', icon: FileText },
-    { id: 'financial-services', name: 'Financial Services', icon: Building2 },
-    { id: 'manufacturing', name: 'Manufacturing', icon: Code },
-    { id: 'retail', name: 'Retail', icon: ShoppingBag }
-  ];
-
-  const categoryIcons: { [key: string]: any } = {
-    "general": FileText,
-    "financial-services": Building2,
-    "manufacturing": Code,
-    "retail": ShoppingBag,
-  };
-
-  const filteredWhitePapers = activeIndustry === 'all' 
-    ? whitePapers 
-    : whitePapers.filter(paper => paper.category === activeIndustry);
+  // Empty array for white papers - will be populated by user
+  const whitePapers: any[] = [];
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
     console.log('Form submitted:', values);
@@ -133,7 +63,7 @@ const WhitePapersGrid = () => {
       <div className="container mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            Explore Our White Papers
+            Our White Papers
           </h2>
           <p className="text-gray-600 text-lg">
             Download comprehensive guides and insights on AI implementation 
@@ -141,95 +71,68 @@ const WhitePapersGrid = () => {
           </p>
         </div>
 
-        {/* Industry Filter Bar */}
-        <div className="flex justify-center mb-12">
-          <div className="bg-gray-100 rounded-lg p-2 flex flex-wrap gap-2 max-w-4xl w-full md:w-auto overflow-x-auto">
-            {industries.map((industry) => {
-              const IconComponent = industry.icon;
-              const isActive = activeIndustry === industry.id;
-              return (
-                <Button
-                  key={industry.id}
-                  onClick={() => setActiveIndustry(industry.id)}
-                  variant={isActive ? "default" : "ghost"}
-                  className={`flex items-center gap-1 md:gap-2 px-2 md:px-4 py-2 rounded-md transition-all duration-200 text-xs md:text-sm flex-shrink-0 ${
-                    isActive 
-                      ? 'bg-blue-600 text-white shadow-md' 
-                      : 'bg-transparent text-gray-600 hover:bg-white hover:text-blue-600'
-                  }`}
-                >
-                  <IconComponent className="h-3 w-3 md:h-4 md:w-4" />
-                  <span className="font-medium whitespace-nowrap">{industry.name}</span>
-                </Button>
-              );
-            })}
-          </div>
-        </div>
-
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredWhitePapers.map((paper) => {
-            const IconComponent = categoryIcons[paper.category] || BrainCircuit;
-            return (
-              <Card
-                key={paper.id}
-                className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 flex flex-col h-full ${
-                  isVisible ? "animate-fade-in" : "opacity-0"
-                }`}
-              >
-                <div className="w-full h-52 overflow-hidden">
-                  <img
-                    src={paper.image}
-                    alt={`White paper cover: ${paper.title}`}
-                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-                    loading="lazy"
-                  />
+          {whitePapers.map((paper) => (
+            <Card
+              key={paper.id}
+              className={`bg-white shadow-md rounded-lg overflow-hidden transition-transform duration-300 hover:scale-105 flex flex-col h-full ${
+                isVisible ? "animate-fade-in" : "opacity-0"
+              }`}
+            >
+              <div className="w-full h-52 overflow-hidden">
+                <img
+                  src={paper.image}
+                  alt={`White paper cover: ${paper.title}`}
+                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                  loading="lazy"
+                />
+              </div>
+              <CardContent className="p-6 flex flex-col flex-grow">
+                <div className="flex items-center justify-between mb-3">
+                  <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
+                    <FileText className="h-4 w-4 mr-1" />
+                    White Paper
+                  </Badge>
+                  <span className="text-gray-500 text-sm">{paper.pages}</span>
                 </div>
-                <CardContent className="p-6 flex flex-col flex-grow">
-                  <div className="flex items-center justify-between mb-3">
-                    <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
-                      <IconComponent className="h-4 w-4 mr-1" />
-                      {paper.category.replace('-', ' ')}
-                    </Badge>
-                    <span className="text-gray-500 text-sm">{paper.pages}</span>
-                  </div>
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">
-                    {paper.title}
-                  </h3>
-                  <p className="text-gray-600 mb-4 flex-grow">{paper.excerpt}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {paper.tags.map((tag) => (
-                      <Badge
-                        key={tag}
-                        className="bg-gray-100 text-gray-700 border-0 rounded-full px-2 py-0.5 text-xs font-medium"
-                      >
-                        {tag}
-                      </Badge>
-                    ))}
-                  </div>
-                  <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                    <span>{paper.fileSize}</span>
-                    <span>PDF Format</span>
-                  </div>
-                  <div className="mt-auto">
-                    <Button 
-                      onClick={() => handleDownload(paper)}
-                      className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                <h3 className="text-xl font-semibold text-gray-800 mb-2">
+                  {paper.title}
+                </h3>
+                <p className="text-gray-600 mb-4 flex-grow">{paper.excerpt}</p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {paper.tags?.map((tag: string) => (
+                    <Badge
+                      key={tag}
+                      className="bg-gray-100 text-gray-700 border-0 rounded-full px-2 py-0.5 text-xs font-medium"
                     >
-                      <Download className="h-4 w-4 mr-2" />
-                      Download
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+                <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+                  <span>{paper.fileSize}</span>
+                  <span>PDF Format</span>
+                </div>
+                <div className="mt-auto">
+                  <Button 
+                    onClick={() => handleDownload(paper)}
+                    className="w-full bg-blue-600 hover:bg-blue-700 text-white"
+                  >
+                    <Download className="h-4 w-4 mr-2" />
+                    Download
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ))}
         </div>
 
-        {/* Show message when no white papers match the filter */}
-        {filteredWhitePapers.length === 0 && (
+        {/* Show message when no white papers are available */}
+        {whitePapers.length === 0 && (
           <div className="text-center py-12">
+            <FileText className="h-16 w-16 text-gray-300 mx-auto mb-4" />
             <p className="text-gray-500 text-lg">
-              No white papers found for the selected industry.
+              White papers will be available soon. Check back later for comprehensive AI insights and guides.
             </p>
           </div>
         )}

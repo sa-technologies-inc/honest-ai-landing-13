@@ -1,3 +1,4 @@
+
 import { Mail, Instagram, Linkedin, ArrowUp } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
@@ -174,6 +175,7 @@ const Footer = () => {
               <ul className="space-y-2">
                 <li><a href="/blogs" onClick={e => handlePageHeroLink(e, "/blogs", "blogs-hero")} className="text-gray-300 hover:text-primary transition-colors hover-underline">Blogs</a></li>
                 <li><Link to="/case-studies" className="text-gray-300 hover:text-primary transition-colors hover-underline">Case Studies</Link></li>
+                <li><Link to="/white-papers" className="text-gray-300 hover:text-primary transition-colors hover-underline">White Papers</Link></li>
               </ul>
               
               {/* Partner Program as a separate heading */}
