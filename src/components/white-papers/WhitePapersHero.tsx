@@ -1,5 +1,15 @@
+
 const WhitePapersHero = () => {
-  return <section className="bg-[#051836] text-white py-20 relative overflow-hidden">
+  return (
+    <section className="bg-[#051836] text-white py-20 relative overflow-hidden">
+      {/* Background image */}
+      <div 
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-20"
+        style={{
+          backgroundImage: "url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80')"
+        }}
+      />
+      
       {/* Background pattern/texture overlay */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent"></div>
@@ -26,7 +36,7 @@ const WhitePapersHero = () => {
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
-              <div className="text-3xl md:text-5xl font-bold text-blue-400 mb-2">Industry-Specific</div>
+              <div className="text-2xl md:text-3xl font-bold text-blue-400 mb-2">Industry-Specific</div>
               <div className="text-gray-300 text-lg">Implementation Strategies</div>
             </div>
             
@@ -54,6 +64,8 @@ const WhitePapersHero = () => {
           </div>
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default WhitePapersHero;

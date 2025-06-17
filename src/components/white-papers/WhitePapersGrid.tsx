@@ -224,28 +224,10 @@ const WhitePapersGrid = () => {
           </div>
           
           {iframeCode ? (
-            <div className="space-y-4">
-              <div 
-                className="w-full h-96 overflow-auto border rounded-lg"
-                dangerouslySetInnerHTML={{ __html: iframeCode }}
-              />
-              <div className="flex gap-3 pt-4">
-                <Button 
-                  type="button" 
-                  variant="outline" 
-                  onClick={() => setIsDialogOpen(false)}
-                  className="flex-1"
-                >
-                  Cancel
-                </Button>
-                <Button 
-                  onClick={handleDirectDownload}
-                  className="flex-1 bg-blue-600 hover:bg-blue-700"
-                >
-                  Skip Form & Download
-                </Button>
-              </div>
-            </div>
+            <div 
+              className="w-full h-96 overflow-auto border rounded-lg"
+              dangerouslySetInnerHTML={{ __html: iframeCode }}
+            />
           ) : (
             <div className="text-center py-8">
               <p className="text-gray-500 mb-4">No form configured for this white paper.</p>
