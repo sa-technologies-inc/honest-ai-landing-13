@@ -1,4 +1,5 @@
 
+
 const WhitePapersHero = () => {
   return (
     <section className="bg-[#051836] text-white py-20 relative overflow-hidden">
@@ -24,7 +25,7 @@ const WhitePapersHero = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
               <div className="text-4xl md:text-5xl font-bold text-blue-400 mb-2">20+</div>
-              <div className="text-gray-300 text-lg">Comprehensive Guides</div>
+              <div className="text-gray-300 text-lg">Years of Experience</div>
             </div>
             
             <div className="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
@@ -62,3 +63,4 @@ const WhitePapersHero = () => {
 };
 
 export default WhitePapersHero;
+
