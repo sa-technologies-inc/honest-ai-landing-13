@@ -116,7 +116,7 @@ const Pharmaceuticals = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <title>AI Solutions for Pharmaceuticals | Drug Discovery & Clinical Trials AI | Honest AI</title>
         <meta name="description" content="Accelerate pharmaceutical research with AI-powered drug discovery, clinical trials optimization, and regulatory compliance automation. Transform R&D with cutting-edge AI solutions." />
         <meta name="keywords" content="pharmaceutical AI, drug discovery AI, clinical trials automation, regulatory compliance AI, pharma technology, AI research, drug development AI, pharmaceutical innovation" />

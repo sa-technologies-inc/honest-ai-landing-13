@@ -69,7 +69,7 @@ const Login = () => {
 
   return (
     <>
-      <Helmet>
+      <Helmet prioritizeSeoTags>
         <html lang="en" />
         <title>Client Login | Access Your AI Dashboard | Honest AI</title>
         <meta name="description" content="Secure client login portal for Honest AI customers. Access your AI project dashboard, track development progress, view project timelines, and manage your custom AI agent implementations." />
