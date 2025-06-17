@@ -53,7 +53,7 @@ const Solutions = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
         <html lang="en" />
         <title>AI Agent Portfolio | Custom Solutions for Every Industry | Honest AI</title>
         <meta name="description" content="Explore our proven AI agent portfolio built for legal, finance, manufacturing, and customer operations. See real screenshots and case studies of enterprise AI solutions delivered in weeks." />

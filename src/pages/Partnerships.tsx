@@ -24,29 +24,11 @@ const Partnerships = () => {
     "@type": "WebPage",
     "name": "AI Partner Program | Honest AI",
     "description": "Partner with Honest AI to bring AI automation to your clients. Join our Partner Program and help clients achieve real results with trusted AI Agent solutions.",
-    "url": "https://www.honestai.us/partnerships",
     "mainEntity": {
       "@type": "Organization",
       "name": "Honest AI",
       "url": "https://www.honestai.us",
       "description": "AI consulting and development company offering partnership opportunities"
-    },
-    "breadcrumb": {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.honestai.us/"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Partnerships",
-          "item": "https://www.honestai.us/partnerships"
-        }
-      ]
     }
   };
   
@@ -85,14 +67,14 @@ const Partnerships = () => {
   
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
         <html lang="en" />
         <title>AI Partner Program | Help Clients Scale with AI Automation | Honest AI</title>
         <meta name="description" content="Join the Honest AI Partner Program and help your clients achieve real results with AI automation. Earn while delivering trusted AI solutions that create measurable business impact in weeks, not months." />
-        <meta name="keywords" content="AI partner program, AI reseller program, AI automation partners, business consulting partners, AI referral program, technology partnerships, affiliate program" />
+        <meta name="keywords" content="AI partner program, AI reseller program, AI automation partners, business consulting partners, AI referral program, technology partnerships" />
         <meta name="author" content="Honest AI" />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta name="googlebot" content="index, follow" />
         
         <link rel="canonical" href="https://www.honestai.us/partnerships" />
         

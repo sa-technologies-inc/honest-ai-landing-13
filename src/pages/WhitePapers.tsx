@@ -48,7 +48,7 @@ const WhitePapers = () => {
 
   return (
     <>
-      <Helmet prioritizeSeoTags>
+      <Helmet>
         <html lang="en" />
         <title>AI White Papers | Expert Insights & Best Practices | Honest AI</title>
         <meta name="description" content="Access comprehensive white papers on AI implementation, enterprise transformation strategies, and industry best practices. Download expert insights on custom AI agents, automation, and digital transformation." />
