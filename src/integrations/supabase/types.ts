@@ -9,7 +9,106 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      form_submissions: {
+        Row: {
+          form_data: Json
+          id: string
+          submitted_at: string
+          white_paper_id: string
+        }
+        Insert: {
+          form_data: Json
+          id?: string
+          submitted_at?: string
+          white_paper_id: string
+        }
+        Update: {
+          form_data?: Json
+          id?: string
+          submitted_at?: string
+          white_paper_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "form_submissions_white_paper_id_fkey"
+            columns: ["white_paper_id"]
+            isOneToOne: false
+            referencedRelation: "white_papers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      white_paper_forms: {
+        Row: {
+          created_at: string
+          form_fields: Json
+          id: string
+          updated_at: string
+          white_paper_id: string
+        }
+        Insert: {
+          created_at?: string
+          form_fields: Json
+          id?: string
+          updated_at?: string
+          white_paper_id: string
+        }
+        Update: {
+          created_at?: string
+          form_fields?: Json
+          id?: string
+          updated_at?: string
+          white_paper_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "white_paper_forms_white_paper_id_fkey"
+            columns: ["white_paper_id"]
+            isOneToOne: false
+            referencedRelation: "white_papers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      white_papers: {
+        Row: {
+          created_at: string
+          description: string | null
+          file_size: string | null
+          file_url: string
+          id: string
+          image_url: string | null
+          pages: string | null
+          tags: string[] | null
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          file_size?: string | null
+          file_url: string
+          id?: string
+          image_url?: string | null
+          pages?: string | null
+          tags?: string[] | null
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          file_size?: string | null
+          file_url?: string
+          id?: string
+          image_url?: string | null
+          pages?: string | null
+          tags?: string[] | null
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

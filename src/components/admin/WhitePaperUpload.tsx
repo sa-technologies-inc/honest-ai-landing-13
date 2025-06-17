@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -145,6 +144,12 @@ const WhitePaperUpload = () => {
 
       if (wpError) {
         setMessage({ type: 'error', text: 'Failed to save white paper: ' + wpError.message });
+        setIsLoading(false);
+        return;
+      }
+
+      if (!whitePaper) {
+        setMessage({ type: 'error', text: 'Failed to create white paper' });
         setIsLoading(false);
         return;
       }

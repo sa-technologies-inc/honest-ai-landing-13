@@ -109,7 +109,7 @@ const WhitePapersGrid = () => {
         return;
       }
 
-      setFormFields(data.form_fields || []);
+      setFormFields((data?.form_fields as FormField[]) || []);
     } catch (error) {
       console.error('Form fields fetch error:', error);
     }
