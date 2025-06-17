@@ -7,15 +7,6 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { FileText, Download } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
-const formSchema = {
-  firstName: '',
-  lastName: '',
-  email: '',
-  company: '',
-  jobTitle: '',
-  industry: '',
-};
-
 interface WhitePaper {
   id: string;
   title: string;
@@ -89,19 +80,7 @@ const WhitePapersGrid = () => {
   const handleDownload = async (paper: WhitePaper) => {
     setSelectedPaper(paper);
     await fetchIframeCode(paper.id);
-    
-    // If no iframe code is found, directly download the file
-    if (!iframeCode || iframeCode.trim() === '') {
-      const link = document.createElement('a');
-      link.href = paper.file_url;
-      link.download = `${paper.title}.pdf`;
-      link.target = '_blank';
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    } else {
-      setIsDialogOpen(true);
-    }
+    setIsDialogOpen(true);
   };
 
   const handleDirectDownload = () => {
@@ -115,6 +94,18 @@ const WhitePapersGrid = () => {
       document.body.removeChild(link);
     }
     setIsDialogOpen(false);
+  };
+
+  const truncateDescription = (text: string) => {
+    const lines = text.split('\n');
+    if (lines.length > 5) {
+      return lines.slice(0, 5).join('\n') + '...';
+    }
+    // If less than 5 lines, check character length for visual consistency
+    if (text.length > 250) {
+      return text.substring(0, 250) + '...';
+    }
+    return text;
   };
 
   if (isLoading) {
@@ -166,8 +157,8 @@ const WhitePapersGrid = () => {
               </div>
               <CardContent className="p-6 flex flex-col flex-grow">
                 <div className="flex items-center justify-between mb-3">
-                  <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-sm font-medium">
-                    <FileText className="h-4 w-4 mr-1" />
+                  <Badge className="bg-blue-50 text-blue-500 border-0 rounded-full px-3 py-1 text-xs font-medium">
+                    <FileText className="h-3 w-3 mr-1" />
                     White Paper
                   </Badge>
                   {paper.pages && <span className="text-gray-500 text-sm">{paper.pages}</span>}
@@ -175,7 +166,9 @@ const WhitePapersGrid = () => {
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">
                   {paper.title}
                 </h3>
-                <p className="text-gray-600 mb-4 flex-grow">{paper.description}</p>
+                <p className="text-gray-600 mb-4 flex-grow text-sm leading-relaxed">
+                  {truncateDescription(paper.description)}
+                </p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {paper.tags?.map((tag: string) => (
                     <Badge
