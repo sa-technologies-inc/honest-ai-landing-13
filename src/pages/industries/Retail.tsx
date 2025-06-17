@@ -131,7 +131,7 @@ const Retail = () => {
     <>
       <Helmet>
         <title>AI Solutions for Retail | E-commerce Optimization & Customer Experience | Honest AI</title>
-        <meta name="description" content="Transform retail operations with intelligent AI agents that optimize inventory, personalize customer experiences, and drive growth. 35% increase in inventory turnover, 60% reduction in stockouts." />
+        <meta name="description" content="Transform retail operations with intelligent AI agents that optimize inventory, personalize experiences, and drive growth. 35% increase in inventory turnover, 60% reduction in stockouts." />
         <meta name="keywords" content="retail AI, e-commerce AI, inventory optimization, customer experience AI, price optimization, retail automation, personalization AI, retail technology" />
         
         <meta property="og:title" content="AI Solutions for Retail | E-commerce Optimization & Customer Experience | Honest AI" />
@@ -463,7 +463,7 @@ const Retail = () => {
                 </div>
                 
                 <div className="text-center">
-                  <Link to="/retail-mlops-detail" className="inline-block group">
+                  <Link to="/case-studies/retail-mlops-platform" className="inline-block group">
                     <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
                       Read Full Case Study
                       <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
