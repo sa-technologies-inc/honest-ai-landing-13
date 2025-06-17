@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +40,39 @@ interface FormField {
   required: boolean;
   options?: string[];
 }
+
+// Type guard function to safely convert JSON to FormField array
+const isValidFormField = (field: any): field is FormField => {
+  return (
+    field &&
+    typeof field === 'object' &&
+    typeof field.id === 'string' &&
+    typeof field.label === 'string' &&
+    ['text', 'email', 'select'].includes(field.type) &&
+    typeof field.required === 'boolean' &&
+    (!field.options || Array.isArray(field.options))
+  );
+};
+
+const convertJsonToFormFields = (jsonData: any): FormField[] => {
+  const defaultFields: FormField[] = [
+    { id: '1', label: 'First Name', type: 'text', required: true },
+    { id: '2', label: 'Last Name', type: 'text', required: true },
+    { id: '3', label: 'Email', type: 'email', required: true },
+    { id: '4', label: 'Company', type: 'text', required: true },
+    { id: '5', label: 'Job Title', type: 'text', required: true },
+    { id: '6', label: 'Industry', type: 'select', required: true, options: [
+      'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
+    ]}
+  ];
+
+  if (!jsonData || !Array.isArray(jsonData)) {
+    return defaultFields;
+  }
+
+  const validFields = jsonData.filter(isValidFormField);
+  return validFields.length > 0 ? validFields : defaultFields;
+};
 
 const WhitePapersGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -95,38 +129,15 @@ const WhitePapersGrid = () => {
 
       if (error) {
         console.error('Error fetching form fields:', error);
-        // Use default form fields if not found
-        setFormFields([
-          { id: '1', label: 'First Name', type: 'text', required: true },
-          { id: '2', label: 'Last Name', type: 'text', required: true },
-          { id: '3', label: 'Email', type: 'email', required: true },
-          { id: '4', label: 'Company', type: 'text', required: true },
-          { id: '5', label: 'Job Title', type: 'text', required: true },
-          { id: '6', label: 'Industry', type: 'select', required: true, options: [
-            'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
-          ]}
-        ]);
+        setFormFields(convertJsonToFormFields(null));
         return;
       }
 
-      // Safely cast Json to FormField[] with proper type checking
-      if (data?.form_fields && Array.isArray(data.form_fields)) {
-        setFormFields(data.form_fields as FormField[]);
-      } else {
-        // Fallback to default form fields
-        setFormFields([
-          { id: '1', label: 'First Name', type: 'text', required: true },
-          { id: '2', label: 'Last Name', type: 'text', required: true },
-          { id: '3', label: 'Email', type: 'email', required: true },
-          { id: '4', label: 'Company', type: 'text', required: true },
-          { id: '5', label: 'Job Title', type: 'text', required: true },
-          { id: '6', label: 'Industry', type: 'select', required: true, options: [
-            'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
-          ]}
-        ]);
-      }
+      // Use the type-safe conversion function
+      setFormFields(convertJsonToFormFields(data?.form_fields));
     } catch (error) {
       console.error('Form fields fetch error:', error);
+      setFormFields(convertJsonToFormFields(null));
     }
   };
 
@@ -137,12 +148,16 @@ const WhitePapersGrid = () => {
     if (selectedPaper) {
       // Save form submission
       try {
-        await supabase
+        const { error } = await supabase
           .from('form_submissions')
           .insert({
             white_paper_id: selectedPaper.id,
             form_data: values as any // Cast to Json type
           });
+
+        if (error) {
+          console.error('Error saving form submission:', error);
+        }
       } catch (error) {
         console.error('Error saving form submission:', error);
       }
