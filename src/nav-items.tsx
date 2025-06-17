@@ -1,4 +1,3 @@
-
 import { HomeIcon, BookOpen, Users, Phone, FileText, Building2, Lightbulb } from "lucide-react";
 import Index from "./pages/Index";
 import CaseStudies from "./pages/CaseStudies";
@@ -16,6 +15,7 @@ import VirtualAssistantDetail from "./pages/VirtualAssistantDetail";
 import ManufacturingDataDetail from "./pages/ManufacturingDataDetail";
 import RetailMLOpsDetail from "./pages/RetailMLOpsDetail";
 import WhitePapers from "./pages/WhitePapers";
+import Admin from "./pages/Admin";
 import Retail from "./pages/industries/Retail";
 import Banking from "./pages/industries/Banking";
 import Insurance from "./pages/industries/Insurance";
@@ -89,6 +89,11 @@ export const navItems = [
     to: "/login",
     icon: <HomeIcon className="h-4 w-4" />,
     page: <Login />,
+  },
+  {
+    title: "Admin",
+    to: "/admin",
+    page: <Admin />,
   },
   {
     title: "Blog Post",

@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -11,6 +10,7 @@ import { FileText, Download } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { supabase } from '@/integrations/supabase/client';
 
 const formSchema = z.object({
   firstName: z.string().min(2, 'First name must be at least 2 characters'),
@@ -21,10 +21,32 @@ const formSchema = z.object({
   industry: z.string().min(1, 'Please select an industry'),
 });
 
+interface WhitePaper {
+  id: string;
+  title: string;
+  description: string;
+  image_url: string;
+  file_url: string;
+  file_size: string;
+  pages: string;
+  tags: string[];
+}
+
+interface FormField {
+  id: string;
+  label: string;
+  type: 'text' | 'email' | 'select';
+  required: boolean;
+  options?: string[];
+}
+
 const WhitePapersGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [selectedPaper, setSelectedPaper] = useState<any>(null);
+  const [selectedPaper, setSelectedPaper] = useState<WhitePaper | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const [whitePapers, setWhitePapers] = useState<WhitePaper[]>([]);
+  const [formFields, setFormFields] = useState<FormField[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -40,23 +62,107 @@ const WhitePapersGrid = () => {
 
   useEffect(() => {
     setIsVisible(true);
+    fetchWhitePapers();
   }, []);
 
-  // Empty array for white papers - will be populated by user
-  const whitePapers: any[] = [];
+  const fetchWhitePapers = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('white_papers')
+        .select('*')
+        .order('created_at', { ascending: false });
 
-  const onSubmit = (values: z.infer<typeof formSchema>) => {
+      if (error) {
+        console.error('Error fetching white papers:', error);
+        return;
+      }
+
+      setWhitePapers(data || []);
+    } catch (error) {
+      console.error('Fetch error:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const fetchFormFields = async (whitePaperId: string) => {
+    try {
+      const { data, error } = await supabase
+        .from('white_paper_forms')
+        .select('form_fields')
+        .eq('white_paper_id', whitePaperId)
+        .single();
+
+      if (error) {
+        console.error('Error fetching form fields:', error);
+        // Use default form fields if not found
+        setFormFields([
+          { id: '1', label: 'First Name', type: 'text', required: true },
+          { id: '2', label: 'Last Name', type: 'text', required: true },
+          { id: '3', label: 'Email', type: 'email', required: true },
+          { id: '4', label: 'Company', type: 'text', required: true },
+          { id: '5', label: 'Job Title', type: 'text', required: true },
+          { id: '6', label: 'Industry', type: 'select', required: true, options: [
+            'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
+          ]}
+        ]);
+        return;
+      }
+
+      setFormFields(data.form_fields || []);
+    } catch (error) {
+      console.error('Form fields fetch error:', error);
+    }
+  };
+
+  const onSubmit = async (values: z.infer<typeof formSchema>) => {
     console.log('Form submitted:', values);
     console.log('Downloading:', selectedPaper?.title);
-    // Here you would handle the download logic
+    
+    if (selectedPaper) {
+      // Save form submission
+      try {
+        await supabase
+          .from('form_submissions')
+          .insert({
+            white_paper_id: selectedPaper.id,
+            form_data: values
+          });
+      } catch (error) {
+        console.error('Error saving form submission:', error);
+      }
+
+      // Trigger download
+      const link = document.createElement('a');
+      link.href = selectedPaper.file_url;
+      link.download = `${selectedPaper.title}.pdf`;
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+    
     setIsDialogOpen(false);
     form.reset();
   };
 
-  const handleDownload = (paper: any) => {
+  const handleDownload = async (paper: WhitePaper) => {
     setSelectedPaper(paper);
+    await fetchFormFields(paper.id);
     setIsDialogOpen(true);
   };
+
+  if (isLoading) {
+    return (
+      <section id="white-papers-grid" className="py-20 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center">
+            <div className="text-lg">Loading white papers...</div>
+          </div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section id="white-papers-grid" className="py-20 bg-white">
@@ -66,7 +172,7 @@ const WhitePapersGrid = () => {
             Our White Papers
           </h2>
           <p className="text-gray-600 text-lg">
-            Download comprehensive guides and insights on AI implementation 
+            Download years of experience and insights on AI implementation 
             across various industries and use cases.
           </p>
         </div>
@@ -80,12 +186,18 @@ const WhitePapersGrid = () => {
               }`}
             >
               <div className="w-full h-52 overflow-hidden">
-                <img
-                  src={paper.image}
-                  alt={`White paper cover: ${paper.title}`}
-                  className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
-                  loading="lazy"
-                />
+                {paper.image_url ? (
+                  <img
+                    src={paper.image_url}
+                    alt={`White paper cover: ${paper.title}`}
+                    className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div className="w-full h-full bg-gray-100 flex items-center justify-center">
+                    <FileText className="h-16 w-16 text-gray-400" />
+                  </div>
+                )}
               </div>
               <CardContent className="p-6 flex flex-col flex-grow">
                 <div className="flex items-center justify-between mb-3">
@@ -93,12 +205,12 @@ const WhitePapersGrid = () => {
                     <FileText className="h-4 w-4 mr-1" />
                     White Paper
                   </Badge>
-                  <span className="text-gray-500 text-sm">{paper.pages}</span>
+                  {paper.pages && <span className="text-gray-500 text-sm">{paper.pages}</span>}
                 </div>
                 <h3 className="text-xl font-semibold text-gray-800 mb-2">
                   {paper.title}
                 </h3>
-                <p className="text-gray-600 mb-4 flex-grow">{paper.excerpt}</p>
+                <p className="text-gray-600 mb-4 flex-grow">{paper.description}</p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {paper.tags?.map((tag: string) => (
                     <Badge
@@ -110,7 +222,7 @@ const WhitePapersGrid = () => {
                   ))}
                 </div>
                 <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
-                  <span>{paper.fileSize}</span>
+                  {paper.file_size && <span>{paper.file_size}</span>}
                   <span>PDF Format</span>
                 </div>
                 <div className="mt-auto">
