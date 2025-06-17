@@ -23,6 +23,7 @@ const WhitePapersList = () => {
   const [whitePapers, setWhitePapers] = useState<WhitePaper[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [message, setMessage] = useState({ type: '', text: '' });
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   useEffect(() => {
     fetchWhitePapers();
@@ -49,12 +50,34 @@ const WhitePapersList = () => {
     }
   };
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Are you sure you want to delete this white paper?')) {
+  const handleDelete = async (id: string, title: string) => {
+    if (!confirm(`Are you sure you want to delete "${title}"? This action cannot be undone.`)) {
       return;
     }
 
+    setDeletingId(id);
     try {
+      // First, delete any associated form data
+      const { error: formError } = await supabase
+        .from('white_paper_forms')
+        .delete()
+        .eq('white_paper_id', id);
+
+      if (formError) {
+        console.error('Error deleting form data:', formError);
+      }
+
+      // Delete any form submissions
+      const { error: submissionError } = await supabase
+        .from('form_submissions')
+        .delete()
+        .eq('white_paper_id', id);
+
+      if (submissionError) {
+        console.error('Error deleting form submissions:', submissionError);
+      }
+
+      // Finally, delete the white paper
       const { error } = await supabase
         .from('white_papers')
         .delete()
@@ -70,6 +93,8 @@ const WhitePapersList = () => {
     } catch (error) {
       console.error('Delete error:', error);
       setMessage({ type: 'error', text: 'An error occurred while deleting' });
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -131,16 +156,23 @@ const WhitePapersList = () => {
                           onClick={() => handleDownload(paper.file_url, paper.title)}
                           variant="outline"
                           size="sm"
+                          title="Download PDF"
                         >
                           <Download className="h-4 w-4" />
                         </Button>
                         <Button
-                          onClick={() => handleDelete(paper.id)}
+                          onClick={() => handleDelete(paper.id, paper.title)}
                           variant="outline"
                           size="sm"
-                          className="text-red-600 hover:text-red-700"
+                          className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                          disabled={deletingId === paper.id}
+                          title="Delete white paper"
                         >
-                          <Trash2 className="h-4 w-4" />
+                          {deletingId === paper.id ? (
+                            <div className="h-4 w-4 animate-spin rounded-full border-2 border-red-600 border-t-transparent" />
+                          ) : (
+                            <Trash2 className="h-4 w-4" />
+                          )}
                         </Button>
                       </div>
                     </div>

@@ -4,23 +4,17 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Input } from "@/components/ui/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FileText, Download } from 'lucide-react';
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 
-const formSchema = z.object({
-  firstName: z.string().min(2, 'First name must be at least 2 characters'),
-  lastName: z.string().min(2, 'Last name must be at least 2 characters'),
-  email: z.string().email('Please enter a valid email address'),
-  company: z.string().min(2, 'Company name must be at least 2 characters'),
-  jobTitle: z.string().min(2, 'Job title must be at least 2 characters'),
-  industry: z.string().min(1, 'Please select an industry'),
-});
+const formSchema = {
+  firstName: '',
+  lastName: '',
+  email: '',
+  company: '',
+  jobTitle: '',
+  industry: '',
+};
 
 interface WhitePaper {
   id: string;
@@ -33,66 +27,13 @@ interface WhitePaper {
   tags: string[];
 }
 
-interface FormField {
-  id: string;
-  label: string;
-  type: 'text' | 'email' | 'select';
-  required: boolean;
-  options?: string[];
-}
-
-// Type guard function to safely convert JSON to FormField array
-const isValidFormField = (field: any): field is FormField => {
-  return (
-    field &&
-    typeof field === 'object' &&
-    typeof field.id === 'string' &&
-    typeof field.label === 'string' &&
-    ['text', 'email', 'select'].includes(field.type) &&
-    typeof field.required === 'boolean' &&
-    (!field.options || Array.isArray(field.options))
-  );
-};
-
-const convertJsonToFormFields = (jsonData: any): FormField[] => {
-  const defaultFields: FormField[] = [
-    { id: '1', label: 'First Name', type: 'text', required: true },
-    { id: '2', label: 'Last Name', type: 'text', required: true },
-    { id: '3', label: 'Email', type: 'email', required: true },
-    { id: '4', label: 'Company', type: 'text', required: true },
-    { id: '5', label: 'Job Title', type: 'text', required: true },
-    { id: '6', label: 'Industry', type: 'select', required: true, options: [
-      'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
-    ]}
-  ];
-
-  if (!jsonData || !Array.isArray(jsonData)) {
-    return defaultFields;
-  }
-
-  const validFields = jsonData.filter(isValidFormField);
-  return validFields.length > 0 ? validFields : defaultFields;
-};
-
 const WhitePapersGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [selectedPaper, setSelectedPaper] = useState<WhitePaper | null>(null);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [whitePapers, setWhitePapers] = useState<WhitePaper[]>([]);
-  const [formFields, setFormFields] = useState<FormField[]>([]);
+  const [iframeCode, setIframeCode] = useState<string>('');
   const [isLoading, setIsLoading] = useState(true);
-
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
-    defaultValues: {
-      firstName: '',
-      lastName: '',
-      email: '',
-      company: '',
-      jobTitle: '',
-      industry: '',
-    },
-  });
 
   useEffect(() => {
     setIsVisible(true);
@@ -119,7 +60,7 @@ const WhitePapersGrid = () => {
     }
   };
 
-  const fetchFormFields = async (whitePaperId: string) => {
+  const fetchIframeCode = async (whitePaperId: string) => {
     try {
       const { data, error } = await supabase
         .from('white_paper_forms')
@@ -128,41 +69,43 @@ const WhitePapersGrid = () => {
         .single();
 
       if (error) {
-        console.error('Error fetching form fields:', error);
-        setFormFields(convertJsonToFormFields(null));
+        console.error('Error fetching iframe code:', error);
+        setIframeCode('');
         return;
       }
 
-      // Use the type-safe conversion function
-      setFormFields(convertJsonToFormFields(data?.form_fields));
+      // Extract iframe code from form_fields
+      if (data?.form_fields && typeof data.form_fields === 'object' && 'iframe_code' in data.form_fields) {
+        setIframeCode(data.form_fields.iframe_code as string || '');
+      } else {
+        setIframeCode('');
+      }
     } catch (error) {
-      console.error('Form fields fetch error:', error);
-      setFormFields(convertJsonToFormFields(null));
+      console.error('Iframe code fetch error:', error);
+      setIframeCode('');
     }
   };
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
-    console.log('Form submitted:', values);
-    console.log('Downloading:', selectedPaper?.title);
+  const handleDownload = async (paper: WhitePaper) => {
+    setSelectedPaper(paper);
+    await fetchIframeCode(paper.id);
     
+    // If no iframe code is found, directly download the file
+    if (!iframeCode || iframeCode.trim() === '') {
+      const link = document.createElement('a');
+      link.href = paper.file_url;
+      link.download = `${paper.title}.pdf`;
+      link.target = '_blank';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    } else {
+      setIsDialogOpen(true);
+    }
+  };
+
+  const handleDirectDownload = () => {
     if (selectedPaper) {
-      // Save form submission
-      try {
-        const { error } = await supabase
-          .from('form_submissions')
-          .insert({
-            white_paper_id: selectedPaper.id,
-            form_data: values as any // Cast to Json type
-          });
-
-        if (error) {
-          console.error('Error saving form submission:', error);
-        }
-      } catch (error) {
-        console.error('Error saving form submission:', error);
-      }
-
-      // Trigger download
       const link = document.createElement('a');
       link.href = selectedPaper.file_url;
       link.download = `${selectedPaper.title}.pdf`;
@@ -171,15 +114,7 @@ const WhitePapersGrid = () => {
       link.click();
       document.body.removeChild(link);
     }
-    
     setIsDialogOpen(false);
-    form.reset();
-  };
-
-  const handleDownload = async (paper: WhitePaper) => {
-    setSelectedPaper(paper);
-    await fetchFormFields(paper.id);
-    setIsDialogOpen(true);
   };
 
   if (isLoading) {
@@ -280,9 +215,9 @@ const WhitePapersGrid = () => {
         )}
       </div>
 
-      {/* Download Form Dialog */}
+      {/* Zoho Form Dialog */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-md">
+        <DialogContent className="sm:max-w-4xl max-h-[80vh]">
           <DialogHeader>
             <DialogTitle className="text-xl font-semibold text-gray-800">
               Download White Paper
@@ -294,100 +229,12 @@ const WhitePapersGrid = () => {
               <span className="font-medium"> {selectedPaper?.title}</span>
             </p>
           </div>
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
-                <FormField
-                  control={form.control}
-                  name="firstName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>First Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="John" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-                <FormField
-                  control={form.control}
-                  name="lastName"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Last Name</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Doe" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Email</FormLabel>
-                    <FormControl>
-                      <Input placeholder="john.doe@company.com" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="company"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Company</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Company Name" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="jobTitle"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Job Title</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Your Job Title" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="industry"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Industry</FormLabel>
-                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                      <FormControl>
-                        <SelectTrigger>
-                          <SelectValue placeholder="Select your industry" />
-                        </SelectTrigger>
-                      </FormControl>
-                      <SelectContent>
-                        <SelectItem value="financial-services">Financial Services</SelectItem>
-                        <SelectItem value="manufacturing">Manufacturing</SelectItem>
-                        <SelectItem value="retail">Retail</SelectItem>
-                        <SelectItem value="healthcare">Healthcare</SelectItem>
-                        <SelectItem value="technology">Technology</SelectItem>
-                        <SelectItem value="government">Government</SelectItem>
-                        <SelectItem value="other">Other</SelectItem>
-                      </SelectContent>
-                    </Select>
-                    <FormMessage />
-                  </FormItem>
-                )}
+          
+          {iframeCode ? (
+            <div className="space-y-4">
+              <div 
+                className="w-full h-96 overflow-auto border rounded-lg"
+                dangerouslySetInnerHTML={{ __html: iframeCode }}
               />
               <div className="flex gap-3 pt-4">
                 <Button 
@@ -398,12 +245,25 @@ const WhitePapersGrid = () => {
                 >
                   Cancel
                 </Button>
-                <Button type="submit" className="flex-1 bg-blue-600 hover:bg-blue-700">
-                  Download Now
+                <Button 
+                  onClick={handleDirectDownload}
+                  className="flex-1 bg-blue-600 hover:bg-blue-700"
+                >
+                  Skip Form & Download
                 </Button>
               </div>
-            </form>
-          </Form>
+            </div>
+          ) : (
+            <div className="text-center py-8">
+              <p className="text-gray-500 mb-4">No form configured for this white paper.</p>
+              <Button 
+                onClick={handleDirectDownload}
+                className="bg-blue-600 hover:bg-blue-700"
+              >
+                Download Now
+              </Button>
+            </div>
+          )}
         </DialogContent>
       </Dialog>
     </section>

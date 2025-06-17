@@ -1,20 +1,12 @@
+
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Card, CardContent } from '@/components/ui/card';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Upload, X, Plus } from 'lucide-react';
+import { Upload } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-
-interface FormField {
-  id: string;
-  label: string;
-  type: 'text' | 'email' | 'select';
-  required: boolean;
-  options?: string[];
-}
 
 const WhitePaperUpload = () => {
   const [formData, setFormData] = useState({
@@ -22,20 +14,11 @@ const WhitePaperUpload = () => {
     description: '',
     pages: '',
     fileSize: '',
-    tags: ''
+    tags: '',
+    iframeCode: ''
   });
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [pdfFile, setPdfFile] = useState<File | null>(null);
-  const [formFields, setFormFields] = useState<FormField[]>([
-    { id: '1', label: 'First Name', type: 'text', required: true },
-    { id: '2', label: 'Last Name', type: 'text', required: true },
-    { id: '3', label: 'Email', type: 'email', required: true },
-    { id: '4', label: 'Company', type: 'text', required: true },
-    { id: '5', label: 'Job Title', type: 'text', required: true },
-    { id: '6', label: 'Industry', type: 'select', required: true, options: [
-      'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
-    ]}
-  ]);
   const [isLoading, setIsLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
 
@@ -49,28 +32,6 @@ const WhitePaperUpload = () => {
     } else {
       setPdfFile(file);
     }
-  };
-
-  const addFormField = () => {
-    const newField: FormField = {
-      id: Date.now().toString(),
-      label: '',
-      type: 'text',
-      required: false
-    };
-    setFormFields([...formFields, newField]);
-  };
-
-  const updateFormField = (id: string, updates: Partial<FormField>) => {
-    setFormFields(fields => 
-      fields.map(field => 
-        field.id === id ? { ...field, ...updates } : field
-      )
-    );
-  };
-
-  const removeFormField = (id: string) => {
-    setFormFields(fields => fields.filter(field => field.id !== id));
   };
 
   const uploadFile = async (file: File, bucket: string): Promise<string | null> => {
@@ -154,18 +115,20 @@ const WhitePaperUpload = () => {
         return;
       }
 
-      // Save form configuration - convert FormField[] to Json
-      const { error: formError } = await supabase
-        .from('white_paper_forms')
-        .insert({
-          white_paper_id: whitePaper.id,
-          form_fields: formFields as any // Cast to Json type
-        });
+      // Save iframe code if provided
+      if (formData.iframeCode.trim()) {
+        const { error: formError } = await supabase
+          .from('white_paper_forms')
+          .insert({
+            white_paper_id: whitePaper.id,
+            form_fields: { iframe_code: formData.iframeCode } as any
+          });
 
-      if (formError) {
-        setMessage({ type: 'error', text: 'Failed to save form configuration: ' + formError.message });
-        setIsLoading(false);
-        return;
+        if (formError) {
+          setMessage({ type: 'error', text: 'Failed to save iframe code: ' + formError.message });
+          setIsLoading(false);
+          return;
+        }
       }
 
       setMessage({ type: 'success', text: 'White paper uploaded successfully!' });
@@ -176,7 +139,8 @@ const WhitePaperUpload = () => {
         description: '',
         pages: '',
         fileSize: '',
-        tags: ''
+        tags: '',
+        iframeCode: ''
       });
       setImageFile(null);
       setPdfFile(null);
@@ -280,80 +244,21 @@ const WhitePaperUpload = () => {
         </div>
       </div>
 
-      {/* Download Form Configuration */}
-      <Card>
-        <CardContent className="pt-6">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-semibold">Download Form Fields</h3>
-            <Button type="button" onClick={addFormField} variant="outline" size="sm">
-              <Plus className="h-4 w-4 mr-2" />
-              Add Field
-            </Button>
-          </div>
-          
-          <div className="space-y-4">
-            {formFields.map((field) => (
-              <div key={field.id} className="border rounded-lg p-4">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                  <div>
-                    <Label>Field Label</Label>
-                    <Input
-                      value={field.label}
-                      onChange={(e) => updateFormField(field.id, { label: e.target.value })}
-                      placeholder="Enter field label"
-                    />
-                  </div>
-                  <div>
-                    <Label>Field Type</Label>
-                    <select
-                      value={field.type}
-                      onChange={(e) => updateFormField(field.id, { type: e.target.value as FormField['type'] })}
-                      className="w-full px-3 py-2 border rounded-md"
-                    >
-                      <option value="text">Text</option>
-                      <option value="email">Email</option>
-                      <option value="select">Select</option>
-                    </select>
-                  </div>
-                  <div className="flex items-center space-x-2">
-                    <input
-                      type="checkbox"
-                      checked={field.required}
-                      onChange={(e) => updateFormField(field.id, { required: e.target.checked })}
-                      className="h-4 w-4"
-                    />
-                    <Label>Required</Label>
-                  </div>
-                  <div className="flex items-center">
-                    <Button
-                      type="button"
-                      onClick={() => removeFormField(field.id)}
-                      variant="outline"
-                      size="sm"
-                      className="text-red-600 hover:text-red-700"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  </div>
-                </div>
-                
-                {field.type === 'select' && (
-                  <div className="mt-2">
-                    <Label>Options (comma separated)</Label>
-                    <Input
-                      value={field.options?.join(', ') || ''}
-                      onChange={(e) => updateFormField(field.id, { 
-                        options: e.target.value.split(',').map(opt => opt.trim()).filter(opt => opt)
-                      })}
-                      placeholder="Option 1, Option 2, Option 3"
-                    />
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      {/* Zoho Form iframe Code */}
+      <div>
+        <Label htmlFor="iframeCode">Zoho Form iframe Code (Optional)</Label>
+        <Textarea
+          id="iframeCode"
+          value={formData.iframeCode}
+          onChange={(e) => handleInputChange('iframeCode', e.target.value)}
+          rows={4}
+          placeholder="Paste your Zoho form iframe code here..."
+          className="font-mono text-sm"
+        />
+        <p className="text-xs text-gray-500 mt-1">
+          If provided, this iframe will be displayed in a popup when users click the download button.
+        </p>
+      </div>
 
       {message.text && (
         <Alert className={message.type === 'error' ? 'bg-red-50 border-red-200' : 'bg-green-50 border-green-200'}>
