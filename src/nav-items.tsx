@@ -15,6 +15,7 @@ import InsuranceClaimsDetail from "./pages/InsuranceClaimsDetail";
 import VirtualAssistantDetail from "./pages/VirtualAssistantDetail";
 import ManufacturingDataDetail from "./pages/ManufacturingDataDetail";
 import RetailMLOpsDetail from "./pages/RetailMLOpsDetail";
+import WhitePapers from "./pages/WhitePapers";
 import Retail from "./pages/industries/Retail";
 import Banking from "./pages/industries/Banking";
 import Insurance from "./pages/industries/Insurance";
@@ -41,6 +42,12 @@ export const navItems = [
     to: "/case-studies",
     icon: <FileText className="h-4 w-4" />,
     page: <CaseStudies />,
+  },
+  {
+    title: "White Papers",
+    to: "/white-papers",
+    icon: <FileText className="h-4 w-4" />,
+    page: <WhitePapers />,
   },
   {
     title: "Blog",

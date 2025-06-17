@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { Menu, X, ChevronDown } from 'lucide-react';
@@ -151,6 +152,18 @@ const Navbar = () => {
                           </p>
                         </Link>
                       </li>
+                      <li className="row-span-1">
+                        <Link 
+                          to="/white-papers" 
+                          onClick={() => handleNavigation('/white-papers', 'white-papers-hero')}
+                          className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                        >
+                          <div className="text-sm font-medium leading-none">White Papers</div>
+                          <p className="line-clamp-2 text-xs text-muted-foreground">
+                            Download comprehensive AI insights and guides
+                          </p>
+                        </Link>
+                      </li>
                     </ul>
                   </NavigationMenuContent>
                 </NavigationMenuItem>
@@ -238,6 +251,12 @@ const Navbar = () => {
               onClick={() => handleNavigation('/case-studies', 'case-studies-hero')}
             >
               Case Studies
+            </button>
+            <button 
+              className="text-lg font-medium hover:text-primary transition-colors text-white" 
+              onClick={() => handleNavigation('/white-papers', 'white-papers-hero')}
+            >
+              White Papers
             </button>
             
             {/* Client Login Link for Mobile */}
