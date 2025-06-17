@@ -109,7 +109,22 @@ const WhitePapersGrid = () => {
         return;
       }
 
-      setFormFields((data?.form_fields as FormField[]) || []);
+      // Safely cast Json to FormField[] with proper type checking
+      if (data?.form_fields && Array.isArray(data.form_fields)) {
+        setFormFields(data.form_fields as FormField[]);
+      } else {
+        // Fallback to default form fields
+        setFormFields([
+          { id: '1', label: 'First Name', type: 'text', required: true },
+          { id: '2', label: 'Last Name', type: 'text', required: true },
+          { id: '3', label: 'Email', type: 'email', required: true },
+          { id: '4', label: 'Company', type: 'text', required: true },
+          { id: '5', label: 'Job Title', type: 'text', required: true },
+          { id: '6', label: 'Industry', type: 'select', required: true, options: [
+            'Financial Services', 'Manufacturing', 'Retail', 'Healthcare', 'Technology', 'Government', 'Other'
+          ]}
+        ]);
+      }
     } catch (error) {
       console.error('Form fields fetch error:', error);
     }
@@ -126,7 +141,7 @@ const WhitePapersGrid = () => {
           .from('form_submissions')
           .insert({
             white_paper_id: selectedPaper.id,
-            form_data: values
+            form_data: values as any // Cast to Json type
           });
       } catch (error) {
         console.error('Error saving form submission:', error);

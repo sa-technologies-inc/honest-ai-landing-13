@@ -154,12 +154,12 @@ const WhitePaperUpload = () => {
         return;
       }
 
-      // Save form configuration
+      // Save form configuration - convert FormField[] to Json
       const { error: formError } = await supabase
         .from('white_paper_forms')
         .insert({
           white_paper_id: whitePaper.id,
-          form_fields: formFields
+          form_fields: formFields as any // Cast to Json type
         });
 
       if (formError) {
