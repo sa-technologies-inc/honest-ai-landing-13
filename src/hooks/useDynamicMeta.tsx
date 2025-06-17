@@ -23,10 +23,10 @@ export const useDynamicMeta = (metaData: MetaData) => {
     document.title = metaData.title;
 
     // Function to update or create meta tag
-    const updateMetaTag = (selector: string, content: string) => {
+    const updateMetaTag = (selector: string, content: string, attribute = 'content') => {
       let element = document.querySelector(selector) as HTMLMetaElement;
       if (element) {
-        element.content = content;
+        element.setAttribute(attribute, content);
       } else {
         element = document.createElement('meta');
         if (selector.includes('property=')) {
@@ -36,7 +36,7 @@ export const useDynamicMeta = (metaData: MetaData) => {
           const name = selector.match(/name="([^"]+)"/)?.[1];
           if (name) element.setAttribute('name', name);
         }
-        element.content = content;
+        element.setAttribute(attribute, content);
         document.head.appendChild(element);
       }
     };
@@ -55,6 +55,7 @@ export const useDynamicMeta = (metaData: MetaData) => {
     };
 
     // Update basic meta tags
+    updateMetaTag('meta[name="title"]', metaData.title);
     updateMetaTag('meta[name="description"]', metaData.description);
     if (metaData.keywords) {
       updateMetaTag('meta[name="keywords"]', metaData.keywords);
@@ -72,8 +73,14 @@ export const useDynamicMeta = (metaData: MetaData) => {
     }
 
     // Update Twitter Card tags
-    updateMetaTag('meta[name="twitter:title"]', metaData.twitterTitle || metaData.title);
-    updateMetaTag('meta[name="twitter:description"]', metaData.twitterDescription || metaData.description);
+    updateMetaTag('meta[property="twitter:title"]', metaData.twitterTitle || metaData.title);
+    updateMetaTag('meta[property="twitter:description"]', metaData.twitterDescription || metaData.description);
+    if (metaData.ogImage) {
+      updateMetaTag('meta[property="twitter:image"]', metaData.ogImage);
+    }
+    if (metaData.ogUrl) {
+      updateMetaTag('meta[property="twitter:url"]', metaData.ogUrl);
+    }
 
     // Update canonical URL
     if (metaData.canonicalUrl) {
@@ -82,5 +89,7 @@ export const useDynamicMeta = (metaData: MetaData) => {
 
     // Log for debugging
     console.log('Meta tags updated for:', location.pathname, metaData.title);
+    console.log('Current OG image:', document.querySelector('meta[property="og:image"]')?.getAttribute('content'));
+    console.log('Current OG title:', document.querySelector('meta[property="og:title"]')?.getAttribute('content'));
   }, [metaData, location.pathname]);
 };
