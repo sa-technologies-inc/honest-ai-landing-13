@@ -444,7 +444,7 @@ const Insurance = () => {
                 </div>
                 
                 <div className="text-center">
-                  <Link to="/insurance-claims-detail" className="inline-block group">
+                  <Link to="/case-studies/insurance-claims-automation" className="inline-block group">
                     <Button className="bg-blue-600 text-white hover:bg-blue-700 px-6 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-105 hover:shadow-lg">
                       Read Full Case Study
                       <span className="ml-2 group-hover:translate-x-1 transition-transform duration-300">→</span>
