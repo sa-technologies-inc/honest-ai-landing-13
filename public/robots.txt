@@ -1,0 +1,25 @@
+
+User-agent: *
+Allow: /
+
+# Disallow admin and login pages
+Disallow: /admin
+Disallow: /login
+Disallow: /dashboard
+
+# Allow all other pages
+Allow: /
+Allow: /solutions
+Allow: /case-studies
+Allow: /white-papers
+Allow: /contact
+Allow: /partnerships
+Allow: /teams
+Allow: /blogs
+Allow: /industries/
+
+# Sitemap location
+Sitemap: https://www.honestai.us/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1
