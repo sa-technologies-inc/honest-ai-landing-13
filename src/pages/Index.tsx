@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { useDynamicMeta } from '@/hooks/useDynamicMeta';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import ProvenTrackRecord from '@/components/ProvenTrackRecord';
@@ -19,6 +20,18 @@ import Footer from '@/components/Footer';
 const Index = () => {
   const location = useLocation();
   const initialRender = useRef(true);
+
+  // Use custom hook for dynamic meta tags
+  useDynamicMeta({
+    title: "Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results",
+    description: "Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one with our enterprise AI solutions.",
+    keywords: "custom AI agents, AI automation, enterprise AI solutions, AI consulting, business automation, AI implementation, intelligent agents",
+    ogTitle: "Honest AI | Custom AI Agents Delivered in Weeks - No Hype, Just Results",
+    ogDescription: "Transform your business with custom AI agents delivered in weeks, not months. Proven track record across industries. Get measurable ROI from day one.",
+    ogImage: "https://www.honestai.us/lovable-uploads/b7dcc03e-a721-4439-81cc-53ef51d1342f.png",
+    ogUrl: "https://www.honestai.us/",
+    canonicalUrl: "https://www.honestai.us/"
+  });
 
   useEffect(() => {
     console.log('Index page mounted, React Helmet should update meta tags now');
