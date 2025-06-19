@@ -14,15 +14,15 @@ const SEOAnalytics = () => {
   useEffect(() => {
     // Track page views with Google Analytics
     const trackPageView = () => {
-      if (typeof window !== 'undefined' && window.gtag) {
+      if (typeof window !== 'undefined' && typeof gtag !== 'undefined') {
         const pageViewData: PageViewEvent = {
           page_title: document.title,
           page_location: window.location.href,
           page_path: location.pathname
         };
 
-        window.gtag('config', 'G-2Q14HMLM3Q', pageViewData);
-        window.gtag('event', 'page_view', pageViewData);
+        gtag('config', 'G-2Q14HMLM3Q', pageViewData);
+        gtag('event', 'page_view', pageViewData);
       }
     };
 
@@ -43,8 +43,8 @@ const SEOAnalytics = () => {
               const navigationEntry = entry as PerformanceNavigationTiming;
               
               // Track Core Web Vitals
-              if (typeof window !== 'undefined' && window.gtag) {
-                window.gtag('event', 'page_load_time', {
+              if (typeof window !== 'undefined' && typeof gtag !== 'undefined') {
+                gtag('event', 'page_load_time', {
                   event_category: 'Performance',
                   event_label: location.pathname,
                   value: Math.round(navigationEntry.loadEventEnd - navigationEntry.loadEventStart)
@@ -76,8 +76,8 @@ const SEOAnalytics = () => {
       if (currentDepth > scrollDepth && currentDepth % 25 === 0) {
         scrollDepth = currentDepth;
         
-        if (typeof window !== 'undefined' && window.gtag) {
-          window.gtag('event', 'scroll_depth', {
+        if (typeof window !== 'undefined' && typeof gtag !== 'undefined') {
+          gtag('event', 'scroll_depth', {
             event_category: 'Engagement',
             event_label: location.pathname,
             value: scrollDepth
@@ -89,8 +89,8 @@ const SEOAnalytics = () => {
     const handleBeforeUnload = () => {
       const timeSpent = Math.round((Date.now() - timeOnPage) / 1000);
       
-      if (typeof window !== 'undefined' && window.gtag && timeSpent > 5) {
-        window.gtag('event', 'time_on_page', {
+      if (typeof window !== 'undefined' && typeof gtag !== 'undefined' && timeSpent > 5) {
+        gtag('event', 'time_on_page', {
           event_category: 'Engagement',
           event_label: location.pathname,
           value: timeSpent

@@ -109,8 +109,8 @@ export const useSEO = (config: SEOConfig) => {
     }
 
     // Analytics tracking for page views
-    if (typeof window !== 'undefined' && window.gtag) {
-      window.gtag('config', 'G-2Q14HMLM3Q', {
+    if (typeof window !== 'undefined' && typeof gtag !== 'undefined') {
+      gtag('config', 'G-2Q14HMLM3Q', {
         page_title: config.title,
         page_location: window.location.href
       });
