@@ -48,6 +48,38 @@ export const useSEO = (config: SEOConfig) => {
       canonical.setAttribute('href', config.canonical);
     }
 
+    // Update Open Graph URL
+    const currentUrl = config.canonical || `https://www.honestai.us${location.pathname}`;
+    let ogUrl = document.querySelector('meta[property="og:url"]');
+    if (!ogUrl) {
+      ogUrl = document.createElement('meta');
+      ogUrl.setAttribute('property', 'og:url');
+      document.head.appendChild(ogUrl);
+    }
+    ogUrl.setAttribute('content', currentUrl);
+
+    // Update Open Graph title
+    if (config.title) {
+      let ogTitle = document.querySelector('meta[property="og:title"]');
+      if (!ogTitle) {
+        ogTitle = document.createElement('meta');
+        ogTitle.setAttribute('property', 'og:title');
+        document.head.appendChild(ogTitle);
+      }
+      ogTitle.setAttribute('content', config.title);
+    }
+
+    // Update Open Graph description
+    if (config.description) {
+      let ogDescription = document.querySelector('meta[property="og:description"]');
+      if (!ogDescription) {
+        ogDescription = document.createElement('meta');
+        ogDescription.setAttribute('property', 'og:description');
+        document.head.appendChild(ogDescription);
+      }
+      ogDescription.setAttribute('content', config.description);
+    }
+
     // Update Open Graph meta tags
     if (config.ogImage) {
       const ogImage = document.querySelector('meta[property="og:image"]');
