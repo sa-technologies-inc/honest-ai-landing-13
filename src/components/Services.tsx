@@ -1,4 +1,3 @@
-
 import { Bot, Clock, ShieldCheck, Lightbulb, FileText, MessageCircle } from 'lucide-react';
 
 const ServiceCard = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
@@ -16,32 +15,32 @@ const Services = () => {
     {
       icon: <Bot className="h-6 w-6" />,
       title: "Business-First, Always",
-      description: "We focus on AI that solves specific operational challenges—like document automation, decision support, and service augmentation—with measurable business outcomes."
+      description: "We harness GPT-4.1, Claude 4 and Llama 4 to tackle real challenges—automating documents, powering decision-support agents, and boosting service workflows—with outcomes you can measure."
     },
     {
       icon: <Clock className="h-6 w-6" />,
       title: "Rapid Deployment",
-      description: "We move fast—turning approved concepts into production-ready AI agents in record time. No bottlenecks, no bloated cycles—just focused execution that keeps your project moving forward."
+      description: "By building on LangChain and Semantic Kernel and training with TensorFlow and PyTorch, we transform approved concepts into live AI agents in weeks, not months."
     },
     {
       icon: <ShieldCheck className="h-6 w-6" />,
       title: "Seamless System Integration",
-      description: "Our agents are designed to work within your existing infrastructure. That means no rip-and-replace, no proprietary dependencies—just AI that fits."
+      description: "Our Pinecone-backed search layer taps directly into your data, and Dialogflow CX delivers a ready-to-use chat interface—no rip-and-replace, no heavy IT lift."
     },
     {
       icon: <Lightbulb className="h-6 w-6" />,
       title: "Transparent, Collaborative Process",
-      description: "We prioritize clear communication and accountability. You'll always know what's being built, why it matters, and what to expect next."
+      description: "You'll see every step—from prompt iterations to performance metrics in MLflow—so there are no surprises, only shared progress."
     },
     {
       icon: <FileText className="h-6 w-6" />,
       title: "User-Ready by Design",
-      description: "We design for adoption from day one. Interfaces are intuitive, outputs are explainable, and your team is never left guessing."
+      description: "With explainable outputs and an intuitive Dialogflow CX front end, your team can jump in day one without a steep learning curve."
     },
     {
       icon: <MessageCircle className="h-6 w-6" />,
       title: "You Own Everything",
-      description: "From code to documentation, it's all yours. No vendor lock-in, no black-box components—just full control over your AI solutions."
+      description: "All code, trained models, and documentation become yours—no black boxes, no vendor lock-in, just full control over your AI solutions."
     }
   ];
 
