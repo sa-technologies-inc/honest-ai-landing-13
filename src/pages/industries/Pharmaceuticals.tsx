@@ -36,37 +36,37 @@ const Pharmaceuticals = () => {
     {
       icon: FileText,
       title: "Drug Discovery Accelerator",
-      description: "AI-powered platform for identifying novel drug candidates and predicting therapeutic efficacy.",
+      description: "Accelerates identification of novel drug candidates and efficacy prediction with GPT-4.1 and TensorFlow pipelines.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Calculator,
       title: "Clinical Trial Optimizer",
-      description: "AI algorithms to optimize clinical trial design, patient recruitment, and data analysis.",
+      description: "Optimizes study design, patient recruitment, and data analysis using Mistral Small 3.1 and PyTorch workflows.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
       title: "Personalized Medicine Engine",
-      description: "AI-driven insights for personalized treatment plans based on patient genetics and medical history.",
+      description: "Generates tailored treatment plans with Llama 4 and Cohere Command R+ embeddings.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Regulatory Compliance AI",
-      description: "Automated compliance checks and reporting to ensure adherence to FDA and EMA regulations.",
+      description: "Automates FDA/EMA compliance checks and reporting via Claude 4 and Semantic Kernel.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
       title: "Adverse Event Predictor",
-      description: "Predictive models to identify potential adverse drug events and improve patient safety.",
+      description: "Forecasts potential safety issues early with GPT-4.1 risk modeling and Pinecone similarity search.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Users,
       title: "Drug Repurposing AI",
-      description: "AI algorithms to identify new uses for existing drugs and accelerate drug development.",
+      description: "Discovers new uses for existing drugs through Llama 4 inference orchestrated with LangChain.",
       color: "from-blue-500 to-blue-600"
     }
   ];
