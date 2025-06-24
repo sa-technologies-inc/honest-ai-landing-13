@@ -1,9 +1,12 @@
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Cloud, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
 const EnterpriseAgents = () => {
   const [isVisible, setIsVisible] = useState(false);
+
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
@@ -12,45 +15,51 @@ const EnterpriseAgents = () => {
     }, {
       threshold: 0.1
     });
+
     const element = document.getElementById('enterprise-agents');
     if (element) {
       observer.observe(element);
     }
+
     return () => {
       if (element) {
         observer.unobserve(element);
       }
     };
   }, []);
+
   const caseStudies = [{
     title: "Transforming Financial Advisory Workflows",
-    description: "Automating documentation with generative AI to improve efficiency and compliance.",
-    challenge: "Manual documentation processes taking 4+ hours per client",
+    description: "We automated client documentation with GPT-4.1 drafting and TensorFlow data extraction, orchestrated by LangChain.",
+    challenge: "Processes dropped from over 4 hours per client to under 35 minutes",
     result: "85% reduction in documentation time, 99.2% accuracy rate",
     link: "/case-studies/virtual-assistant-banking",
     icon: <Cloud className="h-8 w-8 text-primary" />
   }, {
     title: "AI-Powered Insurance Claims Processing",
-    description: "Transforming claims processing with intelligent automation and fraud detection capabilities.",
+    description: "Our Claude 4-driven platform uses Cohere Command R+ for fraud detection and PyTorch optimization.",
     challenge: "Processing 10,000+ claims monthly with 3-week average turnaround",
     result: "70% faster processing, $2.3M annual savings, 95% fraud detection accuracy",
     link: "/case-studies/insurance-claims-automation",
     icon: <Zap className="h-8 w-8 text-primary" />
   }];
-  return <section id="enterprise-agents" className="py-20 bg-white">
+
+  return (
+    <section id="enterprise-agents" className="py-20 bg-white">
       <div className="container mx-auto px-6">
         <div className={`max-w-4xl mx-auto text-center mb-16 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Enterprise AI agents That Work</h2>
           <p className="text-lg md:text-xl text-muted-foreground">
-            Production-ready AI agents built on Google Cloud infrastructure, deployed with Genkit for efficient testing and debugging, delivered in weeks.
+            Production-ready AI agents on Google Cloud. Orchestrated with Genkit for rapid testing and debugging and powered by GPT-4.1 and Claude 4. Delivered in weeks.
           </p>
         </div>
 
         {/* Desktop Layout */}
         <div className={`hidden md:grid md:grid-cols-2 gap-8 max-w-6xl mx-auto transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
-        animationDelay: '0.3s'
-      }}>
-          {caseStudies.map((study, index) => <div key={index} className="bg-white border-2 border-gray-200 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden">
+          animationDelay: '0.3s'
+        }}>
+          {caseStudies.map((study, index) => (
+            <div key={index} className="bg-white border-2 border-gray-200 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group relative overflow-hidden">
               {/* Gradient background overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               
@@ -91,14 +100,16 @@ const EnterpriseAgents = () => {
               {/* Decorative elements */}
               <div className="absolute top-4 right-4 w-2 h-2 bg-primary rounded-full opacity-50"></div>
               <div className="absolute bottom-4 left-4 w-3 h-3 border-2 border-primary/30 rounded-full"></div>
-            </div>)}
+            </div>
+          ))}
         </div>
 
         {/* Mobile Layout */}
         <div className={`md:hidden space-y-6 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{
-        animationDelay: '0.3s'
-      }}>
-          {caseStudies.map((study, index) => <div key={index} className="bg-white border-2 border-gray-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
+          animationDelay: '0.3s'
+        }}>
+          {caseStudies.map((study, index) => (
+            <div key={index} className="bg-white border-2 border-gray-200 rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 group relative overflow-hidden">
               {/* Gradient background overlay */}
               <div className="absolute inset-0 bg-gradient-to-br from-blue-50/50 via-white to-purple-50/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               
@@ -139,9 +150,12 @@ const EnterpriseAgents = () => {
               {/* Decorative elements */}
               <div className="absolute top-4 right-4 w-2 h-2 bg-primary rounded-full opacity-50"></div>
               <div className="absolute bottom-4 left-4 w-3 h-3 border-2 border-primary/30 rounded-full"></div>
-            </div>)}
+            </div>
+          ))}
         </div>
       </div>
-    </section>;
+    </section>
+  );
 };
+
 export default EnterpriseAgents;
