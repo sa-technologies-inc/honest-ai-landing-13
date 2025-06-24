@@ -1,9 +1,6 @@
-
 import { CalendarCheck, Search, Code, BarChart3 } from 'lucide-react';
-
 const Process = () => {
-  return (
-    <section id="process" className="py-20 bg-muted/50">
+  return <section id="process" className="py-20 bg-muted/50">
       <div className="container mx-auto px-6">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <span className="inline-block py-1 px-3 mb-4 text-xs font-medium tracking-wider text-primary rounded-full bg-primary/10">
@@ -25,9 +22,7 @@ const Process = () => {
             </div>
             <Search className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Discovery & Design</h3>
-            <p className="text-muted-foreground mb-4">
-              Requirements analysis, technical architecture design, and Google Agentic Studio setup
-            </p>
+            <p className="text-muted-foreground mb-4">Requirements analysis, architecture planning, and Google Agentic Studio setup—with GPT-4.1 and Claude 4 model selection, and TensorFlow/PyTorch pipeline configuration.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 1
             </p>
@@ -40,9 +35,7 @@ const Process = () => {
             </div>
             <Code className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Development & Testing</h3>
-            <p className="text-muted-foreground mb-4">
-              Core agent development using Genkit for streamlined testing and prompt optimization
-            </p>
+            <p className="text-muted-foreground mb-4">Core agent build using Llama 4 and Mistral Small 3.1, prompt refinement powered by Cohere Command R+, and rapid iteration through LangChain testing loops.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Weeks 2-3
             </p>
@@ -55,9 +48,7 @@ const Process = () => {
             </div>
             <BarChart3 className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Integration & QA</h3>
-            <p className="text-muted-foreground mb-4">
-              System integration, comprehensive testing, and performance optimization
-            </p>
+            <p className="text-muted-foreground mb-4">Unify models with Pinecone knowledge search and Semantic Kernel orchestration, then run end-to-end tests and optimize for speed and accuracy.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 4
             </p>
@@ -70,17 +61,13 @@ const Process = () => {
             </div>
             <CalendarCheck className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Deployment & Handover</h3>
-            <p className="text-muted-foreground mb-4">
-              Production deployment on Google Cloud with full documentation and training
-            </p>
+            <p className="text-muted-foreground mb-4">Launch on Google Cloud via Dialogflow CX, hand over full docs and training, and enable performance tracking with MLflow—all production-ready in weeks.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> End of Week 4
             </p>
           </div>
         </div>
       </div>
-    </section>
-  );
+    </section>;
 };
-
 export default Process;
