@@ -36,37 +36,37 @@ const Manufacturing = () => {
     {
       icon: Settings,
       title: "Predictive Maintenance AI",
-      description: "Advanced sensor analysis and machine learning to predict equipment failures before they occur.",
+      description: "Powered by GPT-4.1 and TensorFlow sensor analytics to spot equipment issues before they occur.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Production Optimization Engine",
-      description: "Real-time optimization of production schedules, resource allocation, and workflow efficiency.",
+      description: "Leverages Llama 4 models and PyTorch simulations to fine-tune schedules and allocate resources on the fly.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
       title: "Quality Control Intelligence",
-      description: "Computer vision and AI-powered inspection systems for automated quality assurance and defect detection.",
+      description: "Combines Mistral Small 3.1 computer vision with Semantic Kernel workflows for automated defect detection.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Wrench,
       title: "Process Automation Hub",
-      description: "Intelligent automation of repetitive tasks and workflow orchestration across production lines.",
+      description: "Orchestrates and automates repetitive production tasks using LangChain logic.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: BarChart3,
       title: "Performance Analytics Platform",
-      description: "Real-time monitoring and analysis of KPIs, OEE, and production metrics with actionable insights.",
+      description: "Monitors KPIs and production metrics with Pinecone-backed data retrieval and delivers insights via Dialogflow CX dashboards.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Truck,
       title: "Supply Chain Intelligence",
-      description: "AI-driven supply chain optimization, demand forecasting, and vendor performance management.",
+      description: "Forecasts demand and manages vendors end-to-end with Cohere Command R+ embeddings and GPT-4.1 insights.",
       color: "from-blue-500 to-blue-600"
     }
   ];
