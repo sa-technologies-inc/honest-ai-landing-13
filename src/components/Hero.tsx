@@ -78,7 +78,7 @@ const Hero = () => {
             animationDelay: '1.2s'
           }}>
                 <p className="text-lg text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                  Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
+                  Enterprise-grade AI agents on Google Cloud harness GPT-4.1 and Claude 4 for truly human-like conversations. We train and optimize with TensorFlow and PyTorch, orchestrate workflows through LangChain, and serve everything via Dialogflow CX's intuitive chat interface. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
                 </p>
               </div>
             </div>
@@ -154,7 +154,7 @@ const Hero = () => {
                 animationDelay: '0.9s'
               }}>
                     <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">Enterprise-grade AI agents on Google Cloud harness GPT-4.1 and Claude 4 for truly human-like conversations.
-We train and optimize with TensorFlow and PyTorch, orchestrate workflows through LangChain, and serve everything via Dialogflow CX’s intuitive chat interface.
+We train and optimize with TensorFlow and PyTorch, orchestrate workflows through LangChain, and serve everything via Dialogflow CX's intuitive chat interface.
 No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.</p>
                   </div>
                   
@@ -197,7 +197,7 @@ No-BS approach with verifiable results and transparent communication. Production
               animationDelay: '0.9s'
             }}>
                   <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                    Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
+                    Enterprise-grade AI agents on Google Cloud harness GPT-4.1 and Claude 4 for truly human-like conversations. We train and optimize with TensorFlow and PyTorch, orchestrate workflows through LangChain, and serve everything via Dialogflow CX's intuitive chat interface. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
                   </p>
                 </div>
                 
