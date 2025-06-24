@@ -36,37 +36,37 @@ const Retail = () => {
     {
       icon: ShoppingCart,
       title: "Smart Inventory Assistant",
-      description: "Predicts demand patterns and optimizes stock levels across multiple channels using real-time sales data.",
+      description: "Our Smart Inventory Assistant uses GPT-4.1 and TensorFlow to predict demand, while Pinecone keeps stock levels optimized in real time.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Users,
       title: "Customer Experience AI",
-      description: "Personalizes shopping journeys and provides instant, contextual customer support across all touchpoints.",
+      description: "Customer Experience AI combines Claude 4 with Dialogflow CX for smooth, contextual support, enhanced by PyTorch-driven personalization.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Price Optimization Engine",
-      description: "Analyzes market conditions, competitor pricing, and customer behavior to set optimal prices in real-time.",
+      description: "The Price Optimization Engine leverages Cohere Command R+ and Mistral Small 3.1 to analyze market shifts and set optimal prices instantly.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
       title: "Product Recommendation AI",
-      description: "Delivers hyper-personalized product suggestions based on browsing patterns and purchase history.",
+      description: "Product Recommendation AI harnesses Llama 4 and LangChain to deliver spot-on suggestions based on browsing and purchase history.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: BarChart3,
       title: "Supply Chain Intelligence",
-      description: "Monitors supplier performance, predicts disruptions, and automates procurement decisions.",
+      description: "Supply Chain Intelligence applies Llama 4 alongside Semantic Kernel to forecast disruptions and automate procurement decisions.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Zap,
       title: "Marketing Automation Hub",
-      description: "Creates targeted campaigns, optimizes ad spend, and measures ROI across all marketing channels.",
+      description: "Marketing Automation Hub taps GPT-4.1 and Semantic Kernel to craft targeted campaigns, with MLflow tracking performance every step of the way.",
       color: "from-blue-500 to-blue-600"
     }
   ];
