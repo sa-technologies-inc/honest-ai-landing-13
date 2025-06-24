@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useIsMobile } from "@/hooks/use-mobile";
@@ -36,37 +37,37 @@ const Insurance = () => {
     {
       icon: FileText,
       title: "Claims Processing Automation",
-      description: "Intelligent document processing and claim validation that reduces processing time by up to 80%.",
+      description: "Intelligent document intake and validation powered by Claude 4 and TensorFlow pipelines, reducing processing time by up to 80%.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Calculator,
       title: "Risk Assessment Engine",
-      description: "Advanced predictive modeling for accurate risk scoring and premium calculation across all product lines.",
+      description: "Advanced risk scoring and premium calculations driven by GPT-4.1 predictive models and PyTorch training for reliable accuracy.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
       title: "Customer Service AI",
-      description: "24/7 intelligent customer support for policy inquiries, claims status, and coverage questions.",
+      description: "24/7 policy guidance and claims support delivered through Dialogflow CX and Llama 4 for natural, context-aware conversations.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Underwriting Intelligence",
-      description: "Automated underwriting decisions with real-time data analysis and regulatory compliance checks.",
+      description: "Real-time data analysis and compliance checks orchestrated by LangChain alongside Mistral Small 3.1 for fast, reliable underwriting decisions.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
       title: "Fraud Detection System",
-      description: "Advanced pattern recognition to identify and prevent fraudulent claims before they impact your bottom line.",
+      description: "Instant anomaly detection using Cohere Command R+ embeddings and Pinecone similarity search to stop fraudulent claims before they hit your bottom line.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Users,
       title: "Personalized Product Recommendations",
-      description: "AI-driven cross-selling and upselling based on customer life events and changing needs.",
+      description: "Dynamic cross-selling and upselling powered by Semantic Kernel logic and GPT-4.1 personalization to match offers to each customer's unique needs.",
       color: "from-blue-500 to-blue-600"
     }
   ];
