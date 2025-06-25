@@ -36,37 +36,37 @@ const Pharmaceuticals = () => {
     {
       icon: FileText,
       title: "Drug Discovery Accelerator",
-      description: "Accelerates identification of novel drug candidates and efficacy prediction with GPT-4.1 and TensorFlow pipelines.",
+      description: "AI-powered platform for identifying novel drug candidates and predicting therapeutic efficacy.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Calculator,
       title: "Clinical Trial Optimizer",
-      description: "Optimizes study design, patient recruitment, and data analysis using Mistral Small 3.1 and PyTorch workflows.",
+      description: "AI algorithms to optimize clinical trial design, patient recruitment, and data analysis.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
       title: "Personalized Medicine Engine",
-      description: "Generates tailored treatment plans with Llama 4 and Cohere Command R+ embeddings.",
+      description: "AI-driven insights for personalized treatment plans based on patient genetics and medical history.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Regulatory Compliance AI",
-      description: "Automates FDA/EMA compliance checks and reporting via Claude 4 and Semantic Kernel.",
+      description: "Automated compliance checks and reporting to ensure adherence to FDA and EMA regulations.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
       title: "Adverse Event Predictor",
-      description: "Forecasts potential safety issues early with GPT-4.1 risk modeling and Pinecone similarity search.",
+      description: "Predictive models to identify potential adverse drug events and improve patient safety.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Users,
       title: "Drug Repurposing AI",
-      description: "Discovers new uses for existing drugs through Llama 4 inference orchestrated with LangChain.",
+      description: "AI algorithms to identify new uses for existing drugs and accelerate drug development.",
       color: "from-blue-500 to-blue-600"
     }
   ];

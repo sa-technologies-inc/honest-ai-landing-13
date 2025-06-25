@@ -36,37 +36,37 @@ const Government = () => {
     {
       icon: FileText,
       title: "Document Processing Automation",
-      description: "Streamlines government form handling with GPT-4.1 classification, TensorFlow-driven data extraction, and LangChain-powered workflow automation.",
+      description: "Intelligent document classification, data extraction, and workflow automation for government forms and applications.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Users,
       title: "Citizen Service Assistant",
-      description: "Delivers 24/7 support via Dialogflow CX chatbots powered by Llama 4 and fine-tuned with PyTorch, orchestrated by Semantic Kernel.",
+      description: "24/7 AI-powered citizen support for inquiries, applications, and service requests across multiple channels.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
       title: "Compliance Monitoring System",
-      description: "Automates policy adherence checks using Claude 4 and Mistral Small 3.1, enriched with Cohere Command R+ embeddings and LangChain reporting.",
+      description: "Automated monitoring and reporting for regulatory compliance, policy adherence, and audit preparation.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
       title: "Policy Analysis Engine",
-      description: "Generates regulatory insights with GPT-4.1 and Cohere Command R+ embeddings, organized by Semantic Kernel for comprehensive policy evaluation.",
+      description: "AI-driven analysis of policy impacts, public sentiment, and regulatory compliance across departments.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: BarChart3,
       title: "Performance Analytics Hub",
-      description: "Tracks service KPIs in real time via Pinecone-backed data retrieval and MLflow dashboards, delivering clear, actionable metrics.",
+      description: "Real-time monitoring of KPIs, service delivery metrics, and citizen satisfaction across government services.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Building,
       title: "Resource Optimization AI",
-      description: "Optimizes budgets and resource allocation with Llama 4 predictive models and TensorFlow analysis, coordinated by LangChain for maximum efficiency.",
+      description: "Intelligent allocation of resources, budget optimization, and operational efficiency improvements.",
       color: "from-blue-500 to-blue-600"
     }
   ];

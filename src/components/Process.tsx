@@ -1,4 +1,3 @@
-
 import { CalendarCheck, Search, Code, BarChart3 } from 'lucide-react';
 const Process = () => {
   return <section id="process" className="py-20 bg-muted/50">
@@ -22,10 +21,7 @@ const Process = () => {
               1
             </div>
             <Search className="h-10 w-10 text-primary mb-4" />
-            <h3 className="text-xl font-semibold mb-3">
-              <span className="block">Discovery &</span>
-              <span className="block">Design</span>
-            </h3>
+            <h3 className="text-xl font-semibold mb-3">Discovery &amp; Design</h3>
             <p className="text-muted-foreground mb-4">Requirements analysis, architecture planning, and Google Agentic Studio setup—with GPT-4.1 and Claude 4 model selection, and TensorFlow/PyTorch pipeline configuration.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 1
@@ -38,10 +34,8 @@ const Process = () => {
               2
             </div>
             <Code className="h-10 w-10 text-primary mb-4" />
-            <h3 className="text-xl font-semibold mb-3">
-              <span className="block">Development &</span>
-              <span className="block">Testing</span>
-            </h3>
+            <h3 className="text-xl font-semibold mb-3">Development &amp; 
+Testing</h3>
             <p className="text-muted-foreground mb-4">Core agent build using Llama 4 and Mistral Small 3.1, prompt refinement powered by Cohere Command R+, and rapid iteration through LangChain testing loops.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Weeks 2-3

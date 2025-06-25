@@ -36,37 +36,37 @@ const Banking = () => {
     {
       icon: CreditCard,
       title: "Smart Credit Assessment",
-      description: "Accurate credit scoring powered by GPT-4.1 insights and PyTorch-driven behavioral models.",
+      description: "Analyzes alternative data sources and behavioral patterns to provide accurate credit scoring and risk assessment.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Shield,
       title: "Fraud Detection Engine",
-      description: "Real-time anomaly detection using Claude 4 and Pinecone's lightning-fast pattern matching.",
+      description: "Real-time transaction monitoring and anomaly detection to prevent fraudulent activities across all channels.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: MessageSquare,
       title: "Digital Banking Assistant",
-      description: "24/7 natural-language support via Dialogflow CX, backed by Llama 4 for seamless customer interactions.",
+      description: "24/7 customer support with natural language processing for complex banking queries and transactions.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: TrendingUp,
       title: "Investment Advisory AI",
-      description: "Personalized portfolio guidance built on Cohere Command R+ embeddings and orchestrated with Semantic Kernel.",
+      description: "Personalized investment recommendations based on risk tolerance, financial goals, and market conditions.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: FileText,
       title: "Regulatory Compliance Monitor",
-      description: "Automated compliance checks driven by Mistral Small 3.1 and LangChain workflows to keep you audit-ready.",
+      description: "Automated compliance tracking and reporting to ensure adherence to banking regulations and standards.",
       color: "from-blue-500 to-blue-600"
     },
     {
       icon: Users,
       title: "Customer Lifecycle Management",
-      description: "Predictive engagement using GPT-4.1 and Pinecone to deliver the right recommendation at every stage.",
+      description: "Predicts customer needs and automates personalized product recommendations throughout their banking journey.",
       color: "from-blue-500 to-blue-600"
     }
   ];

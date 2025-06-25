@@ -38,37 +38,37 @@ const Industries = () => {
   const industries = [{
     icon: <ShoppingCart className="h-8 w-8 text-primary" />,
     title: "Retail",
-    description: "AI chatbots powered by GPT-4.1 for customer service automation, inventory forecasting with TensorFlow models, and personalized recommendations built on Llama 4.",
+    description: "Customer service automation, inventory optimization, and personalized shopping experiences.",
     solutions: ["AI Chatbots", "Demand Forecasting", "Recommendation Engines"],
     link: "/industries/retail"
   }, {
     icon: <Building2 className="h-8 w-8 text-primary" />,
     title: "Banking",
-    description: "Fraud detection and risk assessment with Claude 4, loan processing automation using PyTorch workflows, and intelligent customer support via Dialogflow CX.",
+    description: "Fraud detection, loan processing automation, and intelligent customer support systems.",
     solutions: ["Risk Assessment", "Document Processing", "Compliance Monitoring"],
     link: "/industries/banking"
   }, {
     icon: <Shield className="h-8 w-8 text-primary" />,
     title: "Insurance",
-    description: "Claims automation driven by Mistral Small 3.1, risk evaluation through Cohere Command R+ embeddings, and automated underwriting orchestrated with Semantic Kernel.",
+    description: "Claims processing, risk evaluation, and automated underwriting solutions.",
     solutions: ["Claims Automation", "Risk Analysis", "Customer Onboarding"],
     link: "/industries/insurance"
   }, {
     icon: <Users className="h-8 w-8 text-primary" />,
     title: "Government",
-    description: "Citizen service bots built on Llama 4, form processing powered by GPT-4.1, and administrative workflows coordinated through LangChain.",
+    description: "Citizen service automation, document processing, and administrative efficiency.",
     solutions: ["Public Service Bots", "Form Processing", "Data Analytics"],
     link: "/industries/government"
   }, {
     icon: <Factory className="h-8 w-8 text-primary" />,
     title: "Manufacturing",
-    description: "Predictive maintenance analytics with TensorFlow models, quality-assurance alerts via Dialogflow CX, and supply-chain optimization using Pinecone search.",
+    description: "Quality control, predictive maintenance, and supply chain optimization.",
     solutions: ["Predictive Analytics", "Quality Assurance", "Process Optimization"],
     link: "/industries/manufacturing"
   }, {
     icon: <Shield className="h-8 w-8 text-primary" />,
     title: "Pharmaceuticals",
-    description: "Clinical-trial acceleration powered by PyTorch, regulatory document processing with GPT-4.1, and pharmacovigilance monitoring via Cohere Command R+.",
+    description: "Drug discovery acceleration, regulatory compliance, and clinical trial optimization.",
     solutions: ["Clinical Trial AI", "Regulatory Document Processing", "Pharmacovigilance"],
     link: "/industries/pharmaceuticals"
   }];
