@@ -1,4 +1,3 @@
-
 import { useEffect, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -9,6 +8,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SolutionsHero from '@/components/solutions/SolutionsHero';
 import WhatWeBuild from '@/components/solutions/WhatWeBuild';
+import TeamSection from '@/components/solutions/TeamSection';
 import WhereWeDeliver from '@/components/solutions/WhereWeDeliver';
 import DigitalOfferings from '@/components/solutions/DigitalOfferings';
 import AIPlatformsShowcase from '@/components/solutions/AIPlatformsShowcase';
@@ -120,6 +120,7 @@ const Solutions = () => {
         
         <SolutionsHero />
         <WhatWeBuild />
+        <TeamSection />
         <WhereWeDeliver />
         <DigitalOfferings />
         <AIPlatformsShowcase />
