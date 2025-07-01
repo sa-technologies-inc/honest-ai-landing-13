@@ -10,7 +10,7 @@ const ShareAndEarn = () => {
     <section className="py-16 md:py-24 bg-background relative overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
         <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold text-center mb-16 md:mb-24">
-          About the <span className="text-primary">SA Technologies</span> Partner Program
+          What is the <span className="text-primary">Honest AI</span> Partner Program?
         </h2>
         
         <div className="flex flex-col lg:flex-row gap-12 md:gap-16 items-center">
@@ -20,7 +20,7 @@ const ShareAndEarn = () => {
               <div className="bg-gradient-to-tr from-primary/30 to-primary/5 p-4 md:p-6 rounded-2xl">
                 <img 
                   src="/lovable-uploads/864c8952-d9e5-47ad-a312-b43171a05398.png" 
-                  alt="Woman smiling while using a phone, representing SA Technologies partnership opportunities" 
+                  alt="Woman smiling while using a phone" 
                   className="w-full h-[300px] sm:h-[400px] md:h-[500px] object-cover rounded-xl shadow-lg transform hover:scale-[1.01] transition-all duration-500"
                 />
               </div>
@@ -42,11 +42,11 @@ const ShareAndEarn = () => {
                 </div>
                 <div>
                   <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
-                    AI-Powered Offshore Excellence
+                    Connect Clients with Trusted AI Solutions
                   </h3>
                   <p className="text-muted-foreground text-base md:text-lg">
-                    SA Technologies' partnership program empowers you with access to AI-powered offshore delivery excellence, 
-                    and deep domain expertise - helping you create greater value for your clients and expand your own service potential.
+                    The Honest AI Partner Program helps you connect your clients with trusted AI Agent solutions 
+                    that boost efficiency and support growth. You play a key role in making sure your clients succeed.
                   </p>
                 </div>
               </div>
@@ -59,11 +59,11 @@ const ShareAndEarn = () => {
                 </div>
                 <div>
                   <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
-                    Scale with Confidence
+                    Real Results, Real Impact
                   </h3>
                   <p className="text-muted-foreground text-base md:text-lg">
-                    Help your clients achieve efficient and cost-effective scaling through our dedicated offshore engineering teams 
-                    and intelligent automation solutions that deliver measurable results.
+                    By referring our AI-powered automation services, you help clients scale smarter and achieve real results. 
+                    Together, we bring intelligent solutions that create measurable impact - quickly and affordably.
                   </p>
                 </div>
               </div>
@@ -76,7 +76,7 @@ const ShareAndEarn = () => {
                   <div className="h-5 bg-primary/70 rounded"></div>
                   <div className="h-6 bg-primary rounded"></div>
                 </div>
-                <p className="text-xs mt-2 text-center text-muted-foreground">Scaling excellence through offshore delivery!</p>
+                <p className="text-xs mt-2 text-center text-muted-foreground">Measurable impact through intelligent automation!</p>
               </div>
             </div>
             

@@ -1,205 +1,180 @@
 
-import { Users, Target, Handshake, Globe2, Lightbulb, Network, MessageSquare, TrendingUp } from 'lucide-react';
+import { CheckCircle, Users, Shield, Clock, Lightbulb, MessageCircle, Star, Zap, Award, Target, ArrowRight } from 'lucide-react';
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const AffiliateSteps = () => {
-  const whyYouItems = [
+  const isMobile = useIsMobile();
+  
+  const benefits = [
     {
-      icon: Users,
-      title: "You're a Trusted Partner",
-      description: "Whether you advise clients on strategy or manage their tech operations, you have deep relationships with decision-makers and a clear understanding of their business challenges - something no platform can replicate."
+      icon: <Lightbulb className="h-8 w-8 text-primary" />,
+      title: "Enable smarter scaling",
+      description: "Refer clients to our AI Agent solutions, designed to help them automate processes and achieve faster, smarter growth."
     },
     {
-      icon: Target,
-      title: "You Drive Real Solutions",
-      description: "Your ability to recommend the right capabilities at the right time makes you the perfect connector between client needs and our GCC solutions."
+      icon: <CheckCircle className="h-8 w-8 text-primary" />,
+      title: "Solve client challenges",
+      description: "Support your clients by connecting them to affordable, powerful AI automation that transforms how they work."
     },
     {
-      icon: Handshake,
-      title: "It's a Mutually Rewarding Partnership",
-      description: "Grow your revenue while helping your clients scale efficiently and cost-effectively."
+      icon: <Users className="h-8 w-8 text-primary" />,
+      title: "Strengthen your relationships",
+      description: "Reinforce your role as a trusted advisor by offering clients proven AI solutions that deliver measurable results."
+    },
+    {
+      icon: <Shield className="h-8 w-8 text-primary" />,
+      title: "Gain knowledge and confidence",
+      description: "Access comprehensive training and practical resources to understand AI and confidently share it with your clients."
+    },
+    {
+      icon: <Clock className="h-8 w-8 text-primary" />,
+      title: "Collaborate for success",
+      description: "Work closely with us through co-marketing, demos, and real-time support to create a seamless experience for your clients."
+    },
+    {
+      icon: <MessageCircle className="h-8 w-8 text-primary" />,
+      title: "Stay connected",
+      description: "Enjoy dedicated communication channels and 24/7 access to resources and tools that help you unlock new opportunities."
     }
   ];
 
-  const whyPartnerItems = [
+  const whyPartner = [
     {
-      icon: Globe2,
-      title: "Extend Your Portfolio",
-      description: "Add AI-powered offshore capabilities to your service offerings."
+      icon: <Star className="h-10 w-10 text-blue-600" />,
+      title: "No Fluff",
+      description: "Straight talk. No BS."
     },
     {
-      icon: Users,
-      title: "Offload Complex Projects",
-      description: "Leverage our dedicated offshore engineering teams for challenging initiatives."
+      icon: <Award className="h-10 w-10 text-blue-600" />,
+      title: "We Deliver",
+      description: "Clients get what they were promised - or better."
     },
     {
-      icon: TrendingUp,
-      title: "Enhance Client Outcomes",
-      description: "Deliver intelligent automation and scalable support solutions."
+      icon: <Zap className="h-10 w-10 text-blue-600" />,
+      title: "Fast Turnaround",
+      description: "Go from idea to live AI Agent in under a month."
     },
     {
-      icon: Network,
-      title: "Expand Geographic Reach",
-      description: "Tap into Global Capability Centers (GCCs) to serve clients worldwide."
-    },
-    {
-      icon: Lightbulb,
-      title: "Offer Integrated Services",
-      description: "Provide AI agents, automation workflows, and round-the-clock support."
-    }
-  ];
-
-  const howYouCanHelpItems = [
-    {
-      icon: Handshake,
-      title: "Warm Introductions",
-      description: "Connect us with clients who could benefit from offshore delivery teams."
-    },
-    {
-      icon: Target,
-      title: "Identify Potential Opportunities",
-      description: "Spot the right opportunities within your network and let us know where we can add value."
-    },
-    {
-      icon: MessageSquare,
-      title: "Share Your Insights",
-      description: "Offer feedback on our offerings so we can tailor them better to your clients' unique needs."
-    },
-    {
-      icon: Network,
-      title: "Promote Our Capabilities",
-      description: "Mention us in relevant conversations or share our solutions in your network to expand our reach."
+      icon: <Target className="h-10 w-10 text-blue-600" />,
+      title: "Secure & Compliant",
+      description: "Built for businesses that take security seriously."
     }
   ];
 
   return (
-    <div className="space-y-16 md:space-y-24">
-      {/* Why You? Section */}
-      <section className="py-16 md:py-24 bg-[#051836]">
+    <div>
+      {/* We're Here to Help Section with dark background like hero section */}
+      <section className="py-16 md:py-20 bg-[#051836]">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-bold mb-6 text-white">
-              Why <span className="text-primary">You?</span>
+            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6 text-white">
+              We're Here to Help You Create <span className="text-primary">Real Client Impact</span>
             </h2>
-            <p className="text-lg md:text-xl text-gray-300 max-w-4xl mx-auto">
-              You bring unique value that technology alone cannot provide
-            </p>
           </div>
           
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
-            {whyYouItems.map((item, index) => (
-              <div 
-                key={item.title}
-                className="bg-white/10 backdrop-blur-sm p-6 md:p-8 rounded-xl shadow-sm border border-white/20 transform hover:translate-y-[-5px] transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="flex flex-col items-start gap-4">
-                  <div className="bg-primary/20 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center flex-shrink-0">
-                    <item.icon className="text-primary h-6 w-6 md:h-7 md:w-7" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-16 md:mb-20">
+            {benefits.map((benefit, index) => (
+              <div key={index} className="bg-[#1e304b] rounded-2xl p-6 md:p-8 shadow-lg hover:shadow-xl transition-all duration-300 border border-gray-600 relative overflow-hidden group">
+                {/* Gradient background effect */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                
+                <div className="relative z-10 text-center space-y-4">
+                  <div className="bg-primary/20 w-16 h-16 mx-auto rounded-2xl flex items-center justify-center mb-4 group-hover:bg-primary/30 transition-colors duration-300">
+                    {benefit.icon}
                   </div>
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-gray-300 text-base md:text-lg">
-                      {item.description}
-                    </p>
-                  </div>
+                  <h3 className="text-xl md:text-2xl font-bold text-white mb-4">
+                    {benefit.title}
+                  </h3>
+                  <p className="text-gray-300 text-sm md:text-base leading-relaxed">
+                    {benefit.description}
+                  </p>
                 </div>
+                
+                {/* Decorative corner element */}
+                <div className="absolute top-0 right-0 w-12 h-12 bg-primary/20 rounded-full -translate-y-6 translate-x-6 group-hover:scale-150 transition-transform duration-500"></div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Why Partner With SA Technologies? Section */}
-      <section className="py-16 md:py-24 bg-background">
+      {/* Why Partner With Us Section - Enhanced Visual Appeal */}
+      <section className="py-16 md:py-20 bg-gradient-to-br from-blue-50/30 via-background to-blue-50/30">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6">
-              Why Partner With <span className="text-primary">SA Technologies?</span>
+            <h2 className="text-2xl md:text-3xl font-display font-bold mb-6">
+              Why <span className="text-primary">Partner With Us</span>
             </h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-4xl mx-auto">
-              Expand your capabilities and deliver exceptional value to your clients
+            <p className="text-base md:text-lg text-muted-foreground max-w-4xl mx-auto">
+              Join forces with a team that's committed to your success and your clients' growth
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-            {whyPartnerItems.map((item, index) => (
-              <div 
-                key={item.title}
-                className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="flex flex-col items-start gap-4">
-                  <div className="bg-primary/10 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center flex-shrink-0">
-                    <item.icon className="text-primary h-6 w-6 md:h-7 md:w-7" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
-                      {item.title}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
+            {whyPartner.map((reason, index) => (
+              <Card key={index} className="group hover:shadow-2xl transition-all duration-500 hover:-translate-y-3 border-0 bg-gradient-to-br from-blue-50 to-blue-100 hover:scale-105">
+                <CardContent className="p-6 md:p-8 relative overflow-hidden">
+                  {/* Background decoration */}
+                  <div className="absolute top-0 right-0 w-20 h-20 bg-blue-200/30 rounded-full -translate-y-10 translate-x-10 group-hover:scale-150 transition-transform duration-500"></div>
+                  
+                  <div className="text-center space-y-4 relative z-10">
+                    <div className="flex justify-center">
+                      <div className="bg-white p-4 rounded-2xl shadow-lg group-hover:shadow-xl transition-all duration-300 group-hover:rotate-6">
+                        {reason.icon}
+                      </div>
+                    </div>
+                    <h3 className="text-lg md:text-xl font-bold text-gray-800 group-hover:text-blue-700 transition-colors duration-300">
+                      {reason.title}
                     </h3>
-                    <p className="text-muted-foreground text-base md:text-lg">
-                      {item.description}
+                    <p className="text-sm md:text-base text-gray-700 font-medium">
+                      {reason.description}
                     </p>
                   </div>
-                </div>
-              </div>
+                </CardContent>
+              </Card>
             ))}
           </div>
         </div>
       </section>
 
-      {/* How Can You Help Us? Section */}
-      <section className="py-16 md:py-24 bg-gradient-to-br from-blue-50/20 via-background to-blue-50/20">
+      {/* Final CTA Section with reduced height and relevant image */}
+      <section className="py-10 md:py-16 bg-gradient-to-r from-blue-50/40 to-blue-100/40">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-display font-bold mb-6">
-              How Can You <span className="text-primary">Help Us?</span>
-            </h2>
-            <p className="text-lg md:text-xl text-muted-foreground max-w-4xl mx-auto">
-              Partner with us to create mutual success and deliver exceptional value
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 max-w-4xl mx-auto">
-            {howYouCanHelpItems.map((item, index) => (
-              <div 
-                key={item.title}
-                className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-primary/10 transform hover:translate-y-[-5px] transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <div className="flex items-start gap-4">
-                  <div className="bg-primary/10 w-12 h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center flex-shrink-0">
-                    <item.icon className="text-primary h-6 w-6 md:h-7 md:w-7" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-gray-800">
-                      {item.title}
-                    </h3>
-                    <p className="text-muted-foreground text-base md:text-lg">
-                      {item.description}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* CTA Section */}
-          <div className="text-center mt-12 md:mt-16">
-            <div className="bg-white p-8 md:p-12 rounded-2xl shadow-lg border border-primary/10 max-w-2xl mx-auto">
-              <h3 className="text-2xl md:text-3xl font-bold mb-4 text-gray-800">
-                Ready to Partner with Us?
+          <div className="flex flex-col lg:flex-row gap-8 md:gap-12 items-center">
+            {/* Content section - left side */}
+            <div className="w-full lg:w-1/2 text-center lg:text-left">
+              <h3 className="text-2xl md:text-3xl font-bold mb-8 bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent">
+                Let's make AI profitable - for your clients and for you.
               </h3>
-              <p className="text-muted-foreground text-lg mb-6">
-                Join SA Technologies' Partner Program and start delivering AI-powered offshore excellence to your clients today.
-              </p>
-              <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
-                <Button size="lg" className="rounded-full px-8 py-3">
-                  Get Started Now
-                </Button>
-              </a>
+              <div className="flex justify-center lg:justify-start">
+                <a href="https://honestai.tolt.io/login" target="_blank" rel="noopener noreferrer">
+                  <Button size="lg" className={`rounded-full px-6 md:px-8 py-4 md:py-6 text-base md:text-lg font-semibold h-auto ${isMobile ? 'w-full max-w-xs' : 'md:w-auto'}`}>
+                    Apply to our Partner Program
+                    <ArrowRight className="ml-2 md:ml-3 h-5 w-5 md:h-6 md:w-6" />
+                  </Button>
+                </a>
+              </div>
+            </div>
+            
+            {/* Image section - right side with AI/partnership-related image */}
+            <div className="w-full lg:w-1/2 flex justify-center mt-6 lg:mt-0">
+              <div className="relative w-full max-w-md lg:max-w-lg">
+                <div className="bg-gradient-to-tr from-primary/20 to-transparent p-3 md:p-4 rounded-2xl">
+                  <img 
+                    src="/lovable-uploads/67f7dcdb-97f5-4666-918f-c379d44c1545.png" 
+                    alt="Business partnership and collaboration in AI technology" 
+                    className="rounded-xl w-full h-[200px] sm:h-[250px] md:h-[300px] object-cover shadow-xl transform hover:scale-[1.02] transition-all duration-500"
+                  />
+                </div>
+                
+                {/* Partnership badge */}
+                <div className={`absolute ${isMobile ? 'top-1/4 right-0 transform translate-x-[40%]' : 'top-1/4 right-0 transform translate-x-[50%]'} bg-white py-2 md:py-3 px-4 md:px-6 rounded-full shadow-lg flex items-center gap-2 md:gap-3 animate-float`}>
+                  <Star className="h-4 w-4 md:h-5 md:w-5 text-primary" />
+                  <span className="text-primary text-sm md:text-base font-medium">Partnership</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
