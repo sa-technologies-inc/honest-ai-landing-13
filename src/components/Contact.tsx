@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Instagram, Linkedin } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
-
 const Contact = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -26,9 +25,7 @@ const Contact = () => {
               Contact Us
             </span>
             <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Ready to Build Your AI Solution in Weeks?</h2>
-            <p className="text-lg text-muted-foreground mb-8">
-              Get started today with a free consultation to discuss your project requirements and see how our honest approach to AI development can help your organization.
-            </p>
+            <p className="text-lg text-muted-foreground mb-8">Book a free consultation to explore how we can help—on Google, Microsoft, or OpenAI stacks.</p>
             <Button size="lg" className="rounded-full px-8" onClick={handleGetInTouch}>
               Get in Touch
               <ArrowRight className="ml-2 h-5 w-5" />
@@ -54,12 +51,7 @@ const Contact = () => {
           
           {/* Zoho Form iframe */}
           <div className="mb-8">
-            <iframe 
-              aria-label='HonestAI' 
-              frameBorder="0" 
-              className="w-full border-none h-[500px] md:h-[650px]"
-              src='https://forms.zohopublic.in/satechsoftwareipvtltd/form/HonestAI/formperma/_7RGf2K9KRDNdUguBH0jxSwkA3TQqCTxSZXhoT23MAQ' 
-            />
+            <iframe aria-label='HonestAI' frameBorder="0" className="w-full border-none h-[500px] md:h-[650px]" src='https://forms.zohopublic.in/satechsoftwareipvtltd/form/HonestAI/formperma/_7RGf2K9KRDNdUguBH0jxSwkA3TQqCTxSZXhoT23MAQ' />
           </div>
           
           {/* Social Media Links - Below the form for better visibility */}
@@ -84,5 +76,4 @@ const Contact = () => {
       </div>
     </section>;
 };
-
 export default Contact;
