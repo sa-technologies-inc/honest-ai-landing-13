@@ -5,19 +5,19 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 const testimonials = [
   {
-    quote: "Working with this team was a game-changer for our business. They delivered exactly what they promised—a fully functional AI agent that automated our customer support within 4 weeks. Our response times improved by 75% and customer satisfaction scores increased significantly. No false promises, just results.",
-    author: "Sarah Johnson",
-    title: "VP of Operations"
+    quote: "The AI-enabled care management system built by Honest AI completely transformed our operations. We went from manually reviewing hundreds of patient cases a day to having automated triage and decision support within weeks. Our team now focuses on complex cases instead of administrative work—and we've seen both efficiency and care quality go up.",
+    author: "Chief Operations Officer",
+    title: "National Healthcare Network"
   },
   {
-    quote: "I was skeptical about the 4-week timeline, but they actually delivered ahead of schedule. The AI solution they built for our manufacturing processes has saved us over $50,000 per month in operational costs. Their no-nonsense approach and transparent communication made the entire process smooth and stress-free.",
-    author: "Michael Chen",
-    title: "Manufacturing Director"
+    quote: "We integrated Honest AI's vehicle image scanning agent into our claims process, and the results have been phenomenal. The system accurately detects damage from uploaded photos, estimates costs in real-time, and integrates with our repair vendor network. Turnaround time on initial estimates dropped from 48 hours to under 15 minutes.",
+    author: "VP, Auto Insurance & Claims",
+    title: ""
   },
   {
-    quote: "After being burned by other AI vendors who overpromised and underdelivered, this team's honest approach was refreshing. They told us exactly what was possible, stayed within budget, and delivered a solution that our team actually uses daily. The ROI was evident within the first month of deployment.",
-    author: "David Rodriguez",
-    title: "CTO"
+    quote: "Our operations team was drowning in repetitive manual workflows—from report generation to vendor follow-ups and internal ticket resolution. Honest AI built us a custom operations agent that automated over 70% of these tasks. What used to take hours now runs quietly in the background. We didn't just gain productivity—we reclaimed our team's strategic focus.",
+    author: "Head of Business Operations",
+    title: "Enterprise Services Company"
   },
 ];
 

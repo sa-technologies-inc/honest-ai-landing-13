@@ -28,7 +28,7 @@ const CEOCorner = () => {
           <div className="bg-card border border-border rounded-2xl p-8 flex-1 shadow-sm">
             <blockquote className="text-lg leading-relaxed">
               <p className="mb-6">
-                "Our mission at Honest AI isn't just to develop technology—it's to build trust. In an industry filled with hype and exaggeration, we choose to take a different path: delivering practical AI solutions that actually work, with transparent timelines and honest communication. We believe that's the foundation for any successful partnership."
+                "Our mission at Honest AI isn't just to develop technology—it's to build trust. We deliver practical AI solutions that actually work, using the best tools from Google, Microsoft, and OpenAI. With honest timelines, transparent execution, and verifiable outcomes, we aim to be your most dependable tech partner."
               </p>
             </blockquote>
           </div>

@@ -54,8 +54,8 @@ const ProvenTrackRecord = () => {
       description: "Information security management certified"
     },
     {
-      highlight: "Google Cloud",
-      description: "Certified partner in AI and ML solutions"
+      highlight: "Platform expertise",
+      description: "in Google, Microsoft, and OpenAI ecosystems"
     }
   ];
 

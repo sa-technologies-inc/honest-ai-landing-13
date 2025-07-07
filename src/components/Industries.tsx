@@ -80,7 +80,7 @@ const Industries = () => {
           </span>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Industries We Serve</h2>
           <p className="text-lg text-muted-foreground">
-            Trusted by organizations across critical sectors to deliver production-ready AI solutions.
+            Trusted by organizations across critical sectors to deliver production-ready AI solutions on Google, Microsoft, and OpenAI platforms.
           </p>
         </div>
 

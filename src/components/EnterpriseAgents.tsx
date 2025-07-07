@@ -42,7 +42,7 @@ const EnterpriseAgents = () => {
         <div className={`max-w-4xl mx-auto text-center mb-16 transition-all duration-700 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
           <h2 className="text-3xl md:text-4xl font-display font-bold mb-6">Enterprise AI agents That Work</h2>
           <p className="text-lg md:text-xl text-muted-foreground">
-            Production-ready AI agents built on Google Cloud infrastructure, deployed with Genkit for efficient testing and debugging, delivered in weeks.
+            AI agents built using technologies from Google, Microsoft, and OpenAI. Deployed with Genkit, Power Automate, or custom pipelines—production-ready in weeks.
           </p>
         </div>
 

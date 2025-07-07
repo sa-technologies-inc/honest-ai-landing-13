@@ -16,32 +16,32 @@ const Services = () => {
     {
       icon: <Bot className="h-6 w-6" />,
       title: "Business-First, Always",
-      description: "We focus on AI that solves specific operational challenges—like document automation, decision support, and service augmentation—with measurable business outcomes."
+      description: "We solve specific operational problems—document automation, decision support, service augmentation—with measurable business impact."
     },
     {
       icon: <Clock className="h-6 w-6" />,
       title: "Rapid Deployment",
-      description: "We move fast—turning approved concepts into production-ready AI agents in record time. No bottlenecks, no bloated cycles—just focused execution that keeps your project moving forward."
+      description: "We move fast. No bottlenecks, no fluff - just focused execution to get your AI agent live in weeks."
     },
     {
       icon: <ShieldCheck className="h-6 w-6" />,
-      title: "Seamless System Integration",
-      description: "Our agents are designed to work within your existing infrastructure. That means no rip-and-replace, no proprietary dependencies—just AI that fits."
+      title: "Seamless Flexible Tech Stack",
+      description: "Our agents integrate with Google Workspace, Microsoft 365, and custom APIs. No vendor lock-in. No rip-and-replace."
     },
     {
       icon: <Lightbulb className="h-6 w-6" />,
       title: "Transparent, Collaborative Process",
-      description: "We prioritize clear communication and accountability. You'll always know what's being built, why it matters, and what to expect next."
+      description: "We keep you informed every step of the way. You'll always know what's being built, why, and what to expect next."
     },
     {
       icon: <FileText className="h-6 w-6" />,
       title: "User-Ready by Design",
-      description: "We design for adoption from day one. Interfaces are intuitive, outputs are explainable, and your team is never left guessing."
+      description: "We design for usability from Day One. Interfaces are intuitive, outputs are explainable, and your team stays in control."
     },
     {
       icon: <MessageCircle className="h-6 w-6" />,
       title: "You Own Everything",
-      description: "From code to documentation, it's all yours. No vendor lock-in, no black-box components—just full control over your AI solutions."
+      description: "From code to documentation, it's all yours. No black-box components. Just full control over your solution."
     }
   ];
 

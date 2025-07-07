@@ -78,7 +78,7 @@ const Hero = () => {
             animationDelay: '1.2s'
           }}>
                 <p className="text-lg text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                  Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
+                  Enterprise-grade AI agents built with Google, Microsoft, and OpenAI technologies. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
                 </p>
               </div>
             </div>
@@ -153,8 +153,7 @@ const Hero = () => {
                   <div className="space-y-5 animate-fade-in" style={{
                 animationDelay: '0.9s'
               }}>
-                    <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">Enterprise-grade AI agents built with Google, Microsoft, and OpenAI technologies.
-No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks—not months.</p>
+                    <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">Enterprise-grade AI agents built with Google, Microsoft, and OpenAI technologies. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.</p>
                   </div>
                   
                   {/* CTAs - iPad portrait */}
@@ -196,7 +195,7 @@ No-BS approach with verifiable results and transparent communication. Production
               animationDelay: '0.9s'
             }}>
                   <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
-                    Enterprise-grade AI agents built on Google Cloud infrastructure. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
+                    Enterprise-grade AI agents built with Google, Microsoft, and OpenAI technologies. No-BS approach with verifiable results and transparent communication. Production-ready solutions in weeks.
                   </p>
                 </div>
                 
