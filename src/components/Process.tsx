@@ -22,7 +22,7 @@ const Process = () => {
             </div>
             <Search className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Discovery &amp; Design</h3>
-            <p className="text-muted-foreground mb-4">Requirements analysis, architecture planning, and Google Agentic Studio setup—with GPT-4.1 and Claude 4 model selection, and TensorFlow/PyTorch pipeline configuration.</p>
+            <p className="text-muted-foreground mb-4">Requirements analysis, architecture planning, and platform selection—leveraging Google Agentic Studio, Microsoft Copilot stack, and OpenAI APIs with GPT-4.1 and Claude 4 model options.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 1
             </p>
@@ -50,7 +50,7 @@ Testing</h3>
             <BarChart3 className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Integration &amp; 
 Quality Assurance</h3>
-            <p className="text-muted-foreground mb-4">Unify models with Pinecone knowledge search and Semantic Kernel orchestration, then run end-to-end tests and optimize for speed and accuracy.</p>
+            <p className="text-muted-foreground mb-4">Unify models with Pinecone knowledge search, Semantic Kernel orchestration, and Microsoft Graph APIs as needed. Run end-to-end testing and optimize for speed, compliance, and accuracy.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> Week 4
             </p>
@@ -63,7 +63,7 @@ Quality Assurance</h3>
             </div>
             <CalendarCheck className="h-10 w-10 text-primary mb-4" />
             <h3 className="text-xl font-semibold mb-3">Deployment & Handover</h3>
-            <p className="text-muted-foreground mb-4">Launch on Google Cloud via Dialogflow CX, hand over full docs and training, and enable performance tracking with MLflow—all production-ready in weeks.</p>
+            <p className="text-muted-foreground mb-4">Deploy on your preferred cloud—Google, Microsoft, or hybrid—via Dialogflow CX, Power Platform, or custom integrations. Final handoff includes documentation, training, and monitoring tools like MLflow.</p>
             <p className="text-sm text-muted-foreground font-medium">
               <span className="text-foreground">Duration:</span> End of Week 4
             </p>
