@@ -101,11 +101,6 @@ export const navItems = [
     page: <BlogPost />,
   },
   {
-    title: "Case Study Detail",
-    to: "/case-studies/:id",
-    page: <CaseStudyDetail />,
-  },
-  {
     title: "Insurance Claims Detail",
     to: "/case-studies/insurance-claims-automation",
     page: <InsuranceClaimsDetail />,
@@ -138,6 +133,11 @@ export const navItems = [
   {
     title: "Drug Discovery Automation Detail",
     to: "/case-studies/drug-discovery-automation", 
+    page: <CaseStudyDetail />,
+  },
+  {
+    title: "Case Study Detail",
+    to: "/case-studies/:id",
     page: <CaseStudyDetail />,
   },
   {

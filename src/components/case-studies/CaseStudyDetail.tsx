@@ -24,6 +24,8 @@ const CaseStudyDetail = ({
   if (caseStudyId === 'drug-discovery-automation') {
     return <DrugDiscoveryAutomationDetail caseStudyId={caseStudyId} />;
   }
+  
+  // Default case study content (fallback)
   const [isVisible, setIsVisible] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [readingProgress, setReadingProgress] = useState(0);
