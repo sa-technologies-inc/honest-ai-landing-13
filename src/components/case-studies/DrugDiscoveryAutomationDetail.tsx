@@ -281,8 +281,7 @@ const DrugDiscoveryAutomationDetail = ({ caseStudyId }: DrugDiscoveryAutomationD
             <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
               <div className="space-y-4">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-5xl">
-                  <span className="block">Accelerating Drug Discovery with AI Agents</span>
-                  <span className="block text-blue-400">for Design-Make-Test-Learn Automation</span>
+                  Accelerating Drug Discovery with AI Agents <span className="text-blue-400">for Design-Make-Test-Learn Automation</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-3xl leading-relaxed">
                   {caseStudy.subtitle}

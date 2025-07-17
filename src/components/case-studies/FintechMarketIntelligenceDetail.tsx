@@ -281,8 +281,7 @@ const FintechMarketIntelligenceDetail = ({ caseStudyId }: FintechMarketIntellige
             <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
               <div className="space-y-4">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-5xl">
-                  <span className="block">Enabling Real-Time Market Intelligence</span>
-                  <span className="block text-blue-400">with Custom AI Agents</span>
+                  Enabling Real-Time Market Intelligence <span className="text-blue-400">with Custom AI Agents</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-3xl leading-relaxed">
                   {caseStudy.subtitle}
