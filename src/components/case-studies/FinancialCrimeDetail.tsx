@@ -98,79 +98,6 @@ const FinancialCrimeDetail = ({ caseStudyId }: FinancialCrimeDetailProps) => {
     }
   ];
 
-  const challenges = [
-    {
-      icon: <AlertTriangle className="w-6 h-6 text-red-500" />,
-      title: "High False Positive Rates",
-      description: "Static rules leading to alert fatigue among compliance teams"
-    },
-    {
-      icon: <Eye className="w-6 h-6 text-red-500" />,
-      title: "Novel Threat Detection",
-      description: "Inconsistent detection of new and evolving threat patterns"
-    },
-    {
-      icon: <Globe className="w-6 h-6 text-red-500" />,
-      title: "Data Partitioning Complexity",
-      description: "Difficulty securing customer data by geography to meet compliance requirements"
-    },
-    {
-      icon: <Cog className="w-6 h-6 text-red-500" />,
-      title: "Limited Adaptability",
-      description: "Models unable to quickly adapt to regulatory or behavioral changes"
-    }
-  ];
-
-  const solutions = [
-    {
-      icon: <Eye className="w-6 h-6 text-primary" />,
-      title: "Anomaly Detection Agents",
-      description: "Using generative models to spot previously unseen transaction patterns across multiple data streams"
-    },
-    {
-      icon: <Search className="w-6 h-6 text-primary" />,
-      title: "Entity Resolution Agents",
-      description: "Capable of consolidating and deduplicating identity signals across jurisdictions and institutions"
-    },
-    {
-      icon: <Bot className="w-6 h-6 text-primary" />,
-      title: "Contextual Alerting Agents",
-      description: "Reduce noise by evaluating patterns in context of customer behavior, geography, and regulatory thresholds"
-    },
-    {
-      icon: <Lock className="w-6 h-6 text-primary" />,
-      title: "Data Governance Agents",
-      description: "Ensuring compliance policies and access controls are enforced per jurisdiction"
-    }
-  ];
-
-  const benefits = [
-    {
-      icon: <TrendingUp className="w-8 h-8 text-green-500" />,
-      title: "Enhanced Detection Accuracy",
-      description: "Significant improvement in identifying high-risk transactions while reducing false positives",
-      impact: "48% increase in detection accuracy"
-    },
-    {
-      icon: <Users className="w-8 h-8 text-blue-500" />,
-      title: "Improved Analyst Efficiency",
-      description: "Streamlined alert resolution processes reducing analyst workload and response times",
-      impact: "37% improvement in efficiency"
-    },
-    {
-      icon: <Shield className="w-8 h-8 text-indigo-500" />,
-      title: "Global Compliance Readiness",
-      description: "Enhanced ability to meet compliance requirements across different jurisdictions",
-      impact: "69% improvement in data partitioning"
-    },
-    {
-      icon: <Zap className="w-8 h-8 text-purple-500" />,
-      title: "Rapid Rule Deployment",
-      description: "Faster onboarding of new client compliance rules and regulatory changes",
-      impact: "55% faster rule deployment"
-    }
-  ];
-
   const handleShare = (platform: string) => {
     const url = window.location.href;
     const title = caseStudy.title;
@@ -366,7 +293,28 @@ const FinancialCrimeDetail = ({ caseStudyId }: FinancialCrimeDetailProps) => {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {challenges.map((challenge, index) => (
+              {[
+                {
+                  icon: <AlertTriangle className="w-6 h-6 text-red-500" />,
+                  title: "High False Positive Rates",
+                  description: "Static rules leading to alert fatigue among compliance teams"
+                },
+                {
+                  icon: <Eye className="w-6 h-6 text-red-500" />,
+                  title: "Novel Threat Detection",
+                  description: "Inconsistent detection of new and evolving threat patterns"
+                },
+                {
+                  icon: <Globe className="w-6 h-6 text-red-500" />,
+                  title: "Data Partitioning Complexity",
+                  description: "Difficulty securing customer data by geography to meet compliance requirements"
+                },
+                {
+                  icon: <Cog className="w-6 h-6 text-red-500" />,
+                  title: "Limited Adaptability",
+                  description: "Models unable to quickly adapt to regulatory or behavioral changes"
+                }
+              ].map((challenge, index) => (
                 <Card key={index} className="p-6">
                   <CardContent className="p-0">
                     <div className="flex items-start gap-4">
@@ -396,7 +344,28 @@ const FinancialCrimeDetail = ({ caseStudyId }: FinancialCrimeDetailProps) => {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {solutions.map((solution, index) => (
+              {[
+                {
+                  icon: <Eye className="w-6 h-6 text-primary" />,
+                  title: "Anomaly Detection Agents",
+                  description: "Using generative models to spot previously unseen transaction patterns across multiple data streams"
+                },
+                {
+                  icon: <Search className="w-6 h-6 text-primary" />,
+                  title: "Entity Resolution Agents",
+                  description: "Capable of consolidating and deduplicating identity signals across jurisdictions and institutions"
+                },
+                {
+                  icon: <Bot className="w-6 h-6 text-primary" />,
+                  title: "Contextual Alerting Agents",
+                  description: "Reduce noise by evaluating patterns in context of customer behavior, geography, and regulatory thresholds"
+                },
+                {
+                  icon: <Lock className="w-6 h-6 text-primary" />,
+                  title: "Data Governance Agents",
+                  description: "Ensuring compliance policies and access controls are enforced per jurisdiction"
+                }
+              ].map((solution, index) => (
                 <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                   <CardContent className="p-0">
                     <div className="flex items-start gap-4">
@@ -416,58 +385,102 @@ const FinancialCrimeDetail = ({ caseStudyId }: FinancialCrimeDetailProps) => {
         </div>
       </section>
 
-      {/* Process Steps */}
-      <section className="py-16 bg-muted/30">
+      {/* Interactive Process Steps */}
+      <section className="py-20 bg-gradient-to-br from-primary/5 to-secondary/5">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
+          <div className="text-center mb-16">
             <h2 className="text-3xl font-bold mb-4">Financial Crime AI Implementation Process</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              A comprehensive approach to deploying AI agents for financial crime detection and compliance
+              Our systematic approach to deploying AI agents for financial crime detection and compliance
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {processSteps.map((step, index) => (
-              <Card 
-                key={index} 
-                className={`p-6 transition-all duration-300 hover:shadow-lg ${
-                  activeStep === index ? 'ring-2 ring-primary shadow-lg' : ''
-                }`}
-              >
-                <CardContent className="p-0">
-                  <div className={`w-16 h-16 rounded-full ${step.bgColor} flex items-center justify-center mb-4`}>
-                    {step.icon}
+          <div className="relative max-w-6xl mx-auto">
+            {/* Timeline Line */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary to-secondary hidden lg:block" />
+
+            <div className="space-y-12">
+              {processSteps.map((step, index) => (
+                <div 
+                  key={index} 
+                  className={`flex items-center lg:items-start gap-8 ${
+                    index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                  } ${activeStep === index ? 'scale-105' : ''} transition-all duration-500`}
+                >
+                  <div className={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
+                    <Card className={`p-6 ${step.bgColor} border-primary/20 hover:shadow-xl transition-all duration-300`}>
+                      <CardContent className="p-0">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-shrink-0">
+                            {step.icon}
+                          </div>
+                          <div>
+                            <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                            <p className="text-muted-foreground">{step.description}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
-                  <h3 className="font-semibold mb-2">{step.title}</h3>
-                  <p className="text-muted-foreground text-sm">{step.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+
+                  {/* Timeline Dot */}
+                  <div className={`hidden lg:flex w-6 h-6 rounded-full border-4 border-background z-10 ${
+                    activeStep === index ? 'bg-primary animate-pulse' : 'bg-primary/50'
+                  } transition-all duration-300`} />
+
+                  <div className="flex-1 lg:block hidden" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Results Section */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12 text-center">Key Benefits</h2>
-            
-            <div className="grid md:grid-cols-2 gap-8">
-              {benefits.map((benefit, index) => (
+            <h2 className="text-3xl font-bold mb-8">Results</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground mb-12">
+              These advancements not only improved the quality and speed of financial crime detection, but also enabled global customers to meet compliance requirements more effectively—with confidence in the system's adaptability and control.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  icon: <TrendingUp className="w-8 h-8 text-green-500" />,
+                  title: "Enhanced Detection Accuracy",
+                  description: "Significant improvement in identifying high-risk transactions while reducing false positives",
+                  impact: "48% increase in detection accuracy"
+                },
+                {
+                  icon: <Users className="w-8 h-8 text-blue-500" />,
+                  title: "Improved Analyst Efficiency",
+                  description: "Streamlined alert resolution processes reducing analyst workload and response times",
+                  impact: "37% improvement in efficiency"
+                },
+                {
+                  icon: <Shield className="w-8 h-8 text-indigo-500" />,
+                  title: "Global Compliance Readiness",
+                  description: "Enhanced ability to meet compliance requirements across different jurisdictions",
+                  impact: "69% improvement in data partitioning"
+                },
+                {
+                  icon: <Zap className="w-8 h-8 text-purple-500" />,
+                  title: "Rapid Rule Deployment",
+                  description: "Faster onboarding of new client compliance rules and regulatory changes",
+                  impact: "55% faster rule deployment"
+                }
+              ].map((benefit, index) => (
                 <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                   <CardContent className="p-0">
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0">
+                    <div className="text-center">
+                      <div className="mb-4 flex justify-center">
                         {benefit.icon}
                       </div>
-                      <div>
-                        <h3 className="font-semibold mb-2">{benefit.title}</h3>
-                        <p className="text-muted-foreground text-sm mb-3">{benefit.description}</p>
-                        <Badge variant="secondary" className="text-xs">
-                          {benefit.impact}
-                        </Badge>
-                      </div>
+                      <h3 className="text-xl font-semibold mb-3">{benefit.title}</h3>
+                      <p className="text-muted-foreground mb-4">{benefit.description}</p>
+                      <div className="text-lg font-bold text-primary">{benefit.impact}</div>
                     </div>
                   </CardContent>
                 </Card>
@@ -477,36 +490,24 @@ const FinancialCrimeDetail = ({ caseStudyId }: FinancialCrimeDetailProps) => {
         </div>
       </section>
 
-      {/* Results Section */}
-      <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8">Results</h2>
-            <div className="prose prose-lg max-w-none">
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                These advancements not only improved the quality and speed of financial crime detection, but also enabled global customers to meet compliance requirements more effectively—with confidence in the system's adaptability and control.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+      <section className="py-20 bg-gradient-to-r from-primary to-secondary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Combat Financial Crime with AI?</h2>
-          <p className="text-xl mb-8 opacity-90">
-            Discover how AI agents can enhance financial crime detection and compliance capabilities.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" variant="secondary" className="gap-2">
-              <MessageCircle className="w-5 h-5" />
-              Schedule Consultation
-            </Button>
-            <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white text-white hover:bg-white hover:text-primary">
-              <Download className="w-5 h-5" />
-              Download Case Study
-            </Button>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
+              Ready to Transform Your Asset Discovery?
+            </h2>
+            <p className="text-xl text-white/90 mb-8 leading-relaxed">
+              Discover how custom AI agents can revolutionize your digital asset management and content discovery workflows.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/contact">
+                <Button size="lg" variant="secondary" className="hover:scale-105 transition-transform">
+                  <ExternalLink className="w-5 h-5 mr-2" />
+                  Start Your AI Journey
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>

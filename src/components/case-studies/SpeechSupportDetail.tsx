@@ -98,79 +98,6 @@ const SpeechSupportDetail = ({ caseStudyId }: SpeechSupportDetailProps) => {
     }
   ];
 
-  const challenges = [
-    {
-      icon: <Clock className="w-6 h-6 text-red-500" />,
-      title: "Development Time Constraints",
-      description: "Traditional assistive technologies required years of development, delaying patient benefits"
-    },
-    {
-      icon: <Target className="w-6 h-6 text-red-500" />,
-      title: "Limited Personalization",
-      description: "Existing solutions lacked contextual personalization for diverse daily scenarios"
-    },
-    {
-      icon: <Users className="w-6 h-6 text-red-500" />,
-      title: "Word Finding Difficulties",
-      description: "Patients with aphasia struggle with communication breakdowns that restrict verbal interaction"
-    },
-    {
-      icon: <Heart className="w-6 h-6 text-red-500" />,
-      title: "Social Isolation",
-      description: "Communication difficulties leading to reduced confidence and social interaction"
-    }
-  ];
-
-  const solutions = [
-    {
-      icon: <Brain className="w-6 h-6 text-primary" />,
-      title: "Environmental Context Agents",
-      description: "Dynamically suggest words based on real-time cues and situational awareness"
-    },
-    {
-      icon: <Volume2 className="w-6 h-6 text-primary" />,
-      title: "Personalized Language Models",
-      description: "Trained on user-specific vocabulary and therapy progress, adapting over time for relevance and accuracy"
-    },
-    {
-      icon: <Bot className="w-6 h-6 text-primary" />,
-      title: "Speech Pathologist Augmentation",
-      description: "Support clinical staff with session planning, performance tracking, and conversational modeling"
-    },
-    {
-      icon: <Smartphone className="w-6 h-6 text-primary" />,
-      title: "Mobile-Friendly Prototype",
-      description: "Integrated into mobile platform for use during live patient sessions and daily interactions"
-    }
-  ];
-
-  const benefits = [
-    {
-      icon: <TrendingUp className="w-8 h-8 text-green-500" />,
-      title: "Enhanced Word Retrieval",
-      description: "Significant increase in successful word retrieval during therapy sessions",
-      impact: "63% success rate improvement"
-    },
-    {
-      icon: <Heart className="w-8 h-8 text-red-500" />,
-      title: "Improved Confidence",
-      description: "Notable improvement in self-reported speech confidence and communication willingness",
-      impact: "58% confidence improvement"
-    },
-    {
-      icon: <Users className="w-8 h-8 text-blue-500" />,
-      title: "Reduced Dependency",
-      description: "Decreased reliance on caregivers during basic communication interactions",
-      impact: "49% reduction in caregiver reliance"
-    },
-    {
-      icon: <Zap className="w-8 h-8 text-purple-500" />,
-      title: "Rapid Development",
-      description: "Accelerated development time for usable assistive technology prototypes",
-      impact: "72% faster development"
-    }
-  ];
-
   const handleShare = (platform: string) => {
     const url = window.location.href;
     const title = caseStudy.title;
@@ -366,7 +293,28 @@ const SpeechSupportDetail = ({ caseStudyId }: SpeechSupportDetailProps) => {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {challenges.map((challenge, index) => (
+              {[
+                {
+                  icon: <Clock className="w-6 h-6 text-red-500" />,
+                  title: "Development Time Constraints",
+                  description: "Traditional assistive technologies required years of development, delaying patient benefits"
+                },
+                {
+                  icon: <Target className="w-6 h-6 text-red-500" />,
+                  title: "Limited Personalization",
+                  description: "Existing solutions lacked contextual personalization for diverse daily scenarios"
+                },
+                {
+                  icon: <Users className="w-6 h-6 text-red-500" />,
+                  title: "Word Finding Difficulties",
+                  description: "Patients with aphasia struggle with communication breakdowns that restrict verbal interaction"
+                },
+                {
+                  icon: <Heart className="w-6 h-6 text-red-500" />,
+                  title: "Social Isolation",
+                  description: "Communication difficulties leading to reduced confidence and social interaction"
+                }
+              ].map((challenge, index) => (
                 <Card key={index} className="p-6">
                   <CardContent className="p-0">
                     <div className="flex items-start gap-4">
@@ -396,7 +344,28 @@ const SpeechSupportDetail = ({ caseStudyId }: SpeechSupportDetailProps) => {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              {solutions.map((solution, index) => (
+              {[
+                {
+                  icon: <Brain className="w-6 h-6 text-primary" />,
+                  title: "Environmental Context Agents",
+                  description: "Dynamically suggest words based on real-time cues and situational awareness"
+                },
+                {
+                  icon: <Volume2 className="w-6 h-6 text-primary" />,
+                  title: "Personalized Language Models",
+                  description: "Trained on user-specific vocabulary and therapy progress, adapting over time for relevance and accuracy"
+                },
+                {
+                  icon: <Bot className="w-6 h-6 text-primary" />,
+                  title: "Speech Pathologist Augmentation",
+                  description: "Support clinical staff with session planning, performance tracking, and conversational modeling"
+                },
+                {
+                  icon: <Smartphone className="w-6 h-6 text-primary" />,
+                  title: "Mobile-Friendly Prototype",
+                  description: "Integrated into mobile platform for use during live patient sessions and daily interactions"
+                }
+              ].map((solution, index) => (
                 <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                   <CardContent className="p-0">
                     <div className="flex items-start gap-4">
@@ -416,58 +385,102 @@ const SpeechSupportDetail = ({ caseStudyId }: SpeechSupportDetailProps) => {
         </div>
       </section>
 
-      {/* Process Steps */}
-      <section className="py-16 bg-muted/30">
+      {/* Interactive Process Steps */}
+      <section className="py-20 bg-gradient-to-br from-primary/5 to-secondary/5">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold mb-4">AI Speech Support Implementation Process</h2>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold mb-4">Speech Support AI Implementation Process</h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              A comprehensive approach to deploying AI agents for speech therapy and communication support
+              Our systematic approach to deploying AI agents for speech therapy and communication support
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {processSteps.map((step, index) => (
-              <Card 
-                key={index} 
-                className={`p-6 transition-all duration-300 hover:shadow-lg ${
-                  activeStep === index ? 'ring-2 ring-primary shadow-lg' : ''
-                }`}
-              >
-                <CardContent className="p-0">
-                  <div className={`w-16 h-16 rounded-full ${step.bgColor} flex items-center justify-center mb-4`}>
-                    {step.icon}
+          <div className="relative max-w-6xl mx-auto">
+            {/* Timeline Line */}
+            <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-primary to-secondary hidden lg:block" />
+
+            <div className="space-y-12">
+              {processSteps.map((step, index) => (
+                <div 
+                  key={index} 
+                  className={`flex items-center lg:items-start gap-8 ${
+                    index % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'
+                  } ${activeStep === index ? 'scale-105' : ''} transition-all duration-500`}
+                >
+                  <div className={`flex-1 ${index % 2 === 0 ? 'lg:text-right' : 'lg:text-left'}`}>
+                    <Card className={`p-6 ${step.bgColor} border-primary/20 hover:shadow-xl transition-all duration-300`}>
+                      <CardContent className="p-0">
+                        <div className="flex items-start gap-4">
+                          <div className="flex-shrink-0">
+                            {step.icon}
+                          </div>
+                          <div>
+                            <h3 className="text-xl font-semibold mb-3">{step.title}</h3>
+                            <p className="text-muted-foreground">{step.description}</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
-                  <h3 className="font-semibold mb-2">{step.title}</h3>
-                  <p className="text-muted-foreground text-sm">{step.description}</p>
-                </CardContent>
-              </Card>
-            ))}
+
+                  {/* Timeline Dot */}
+                  <div className={`hidden lg:flex w-6 h-6 rounded-full border-4 border-background z-10 ${
+                    activeStep === index ? 'bg-primary animate-pulse' : 'bg-primary/50'
+                  } transition-all duration-300`} />
+
+                  <div className="flex-1 lg:block hidden" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Results Section */}
       <section className="py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-12 text-center">Key Benefits</h2>
-            
-            <div className="grid md:grid-cols-2 gap-8">
-              {benefits.map((benefit, index) => (
+            <h2 className="text-3xl font-bold mb-8">Results</h2>
+            <p className="text-lg leading-relaxed text-muted-foreground mb-12">
+              The success of the AI agent framework demonstrates how generative technology can unlock new levels of independence, dignity, and expression for individuals with speech disorders.
+            </p>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              {[
+                {
+                  icon: <TrendingUp className="w-8 h-8 text-green-500" />,
+                  title: "Enhanced Word Retrieval",
+                  description: "Significant increase in successful word retrieval during therapy sessions",
+                  impact: "63% success rate improvement"
+                },
+                {
+                  icon: <Heart className="w-8 h-8 text-red-500" />,
+                  title: "Improved Confidence",
+                  description: "Notable improvement in self-reported speech confidence and communication willingness",
+                  impact: "58% confidence improvement"
+                },
+                {
+                  icon: <Users className="w-8 h-8 text-blue-500" />,
+                  title: "Reduced Dependency",
+                  description: "Decreased reliance on caregivers during basic communication interactions",
+                  impact: "49% reduction in caregiver reliance"
+                },
+                {
+                  icon: <Zap className="w-8 h-8 text-purple-500" />,
+                  title: "Rapid Development",
+                  description: "Accelerated development time for usable assistive technology prototypes",
+                  impact: "72% faster development"
+                }
+              ].map((benefit, index) => (
                 <Card key={index} className="p-6 hover:shadow-lg transition-shadow">
                   <CardContent className="p-0">
-                    <div className="flex items-start gap-4">
-                      <div className="flex-shrink-0">
+                    <div className="text-center">
+                      <div className="mb-4 flex justify-center">
                         {benefit.icon}
                       </div>
-                      <div>
-                        <h3 className="font-semibold mb-2">{benefit.title}</h3>
-                        <p className="text-muted-foreground text-sm mb-3">{benefit.description}</p>
-                        <Badge variant="secondary" className="text-xs">
-                          {benefit.impact}
-                        </Badge>
-                      </div>
+                      <h3 className="text-xl font-semibold mb-3">{benefit.title}</h3>
+                      <p className="text-muted-foreground mb-4">{benefit.description}</p>
+                      <div className="text-lg font-bold text-primary">{benefit.impact}</div>
                     </div>
                   </CardContent>
                 </Card>
@@ -477,36 +490,24 @@ const SpeechSupportDetail = ({ caseStudyId }: SpeechSupportDetailProps) => {
         </div>
       </section>
 
-      {/* Results Section */}
-      <section className="py-16 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl font-bold mb-8">Results</h2>
-            <div className="prose prose-lg max-w-none">
-              <p className="text-lg leading-relaxed text-muted-foreground">
-                The success of the AI agent framework demonstrates how generative technology can unlock new levels of independence, dignity, and expression for individuals with speech disorders.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-primary to-secondary text-primary-foreground">
+      <section className="py-20 bg-gradient-to-r from-primary to-secondary">
         <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Ready to Enhance Communication Independence?</h2>
-          <p className="text-xl mb-8 opacity-90">
-            Discover how AI agents can transform speech therapy and communication support.
-          </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" variant="secondary" className="gap-2">
-              <MessageCircle className="w-5 h-5" />
-              Schedule Consultation
-            </Button>
-            <Button size="lg" variant="outline" className="gap-2 bg-transparent border-white text-white hover:bg-white hover:text-primary">
-              <Download className="w-5 h-5" />
-              Download Case Study
-            </Button>
+          <div className="max-w-3xl mx-auto">
+            <h2 className="text-3xl lg:text-4xl font-bold text-white mb-6">
+              Ready to Transform Your Asset Discovery?
+            </h2>
+            <p className="text-xl text-white/90 mb-8 leading-relaxed">
+              Discover how custom AI agents can revolutionize your digital asset management and content discovery workflows.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Link to="/contact">
+                <Button size="lg" variant="secondary" className="hover:scale-105 transition-transform">
+                  <ExternalLink className="w-5 h-5 mr-2" />
+                  Start Your AI Journey
+                </Button>
+              </Link>
+            </div>
           </div>
         </div>
       </section>
