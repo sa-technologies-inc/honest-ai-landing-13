@@ -8,6 +8,10 @@ import { useToast } from "@/hooks/use-toast";
 import EnterpriseAssetDiscoveryDetail from './EnterpriseAssetDiscoveryDetail';
 import FintechMarketIntelligenceDetail from './FintechMarketIntelligenceDetail';
 import DrugDiscoveryAutomationDetail from './DrugDiscoveryAutomationDetail';
+import SalesEnablementDetail from './SalesEnablementDetail';
+import DigitalHealthcareDetail from './DigitalHealthcareDetail';
+import SpeechSupportDetail from './SpeechSupportDetail';
+import FinancialCrimeDetail from './FinancialCrimeDetail';
 interface CaseStudyDetailProps {
   caseStudyId?: string;
 }
@@ -23,6 +27,18 @@ const CaseStudyDetail = ({
   }
   if (caseStudyId === 'drug-discovery-automation') {
     return <DrugDiscoveryAutomationDetail caseStudyId={caseStudyId} />;
+  }
+  if (caseStudyId === 'sales-enablement-ai') {
+    return <SalesEnablementDetail caseStudyId={caseStudyId} />;
+  }
+  if (caseStudyId === 'digital-healthcare-ai') {
+    return <DigitalHealthcareDetail caseStudyId={caseStudyId} />;
+  }
+  if (caseStudyId === 'speech-support-ai') {
+    return <SpeechSupportDetail caseStudyId={caseStudyId} />;
+  }
+  if (caseStudyId === 'financial-crime-ai') {
+    return <FinancialCrimeDetail caseStudyId={caseStudyId} />;
   }
   
   // Default case study content (fallback)

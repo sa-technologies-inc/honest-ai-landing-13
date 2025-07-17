@@ -136,6 +136,48 @@ const caseStudies = [
     readTime: "11 min read",
     tags: ["Healthcare", "Knowledge Management", "Engineering"],
     link: "/case-studies/healthcare-knowledge-productivity"
+  },
+
+  // Latest case studies
+  {
+    id: "sales-enablement-ai",
+    title: "Transforming Sales Enablement with Generative AI Agents",
+    excerpt: "Empowering revenue teams with AI-powered sales intelligence for faster deal progression and improved team productivity.",
+    image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=800&q=80",
+    category: "sales",
+    readTime: "12 min read",
+    tags: ["Sales", "AI Agents", "Revenue Enablement"],
+    link: "/case-studies/sales-enablement-ai"
+  },
+  {
+    id: "digital-healthcare-ai",
+    title: "Scaling Smarter Healthcare with Generative AI Agents",
+    excerpt: "Transforming healthcare delivery across India's digital health system with AI-powered clinical support.",
+    image: "https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=800&q=80",
+    category: "healthcare",
+    readTime: "11 min read",
+    tags: ["Healthcare", "Digital Health", "Clinical Support"],
+    link: "/case-studies/digital-healthcare-ai"
+  },
+  {
+    id: "speech-support-ai",
+    title: "Enhancing Communication Independence with Generative AI Agents for Speech Support",
+    excerpt: "Restoring speech confidence for individuals with neurological communication disorders through AI assistance.",
+    image: "https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=800&q=80",
+    category: "healthcare",
+    readTime: "10 min read",
+    tags: ["Healthcare", "Speech Therapy", "Communication"],
+    link: "/case-studies/speech-support-ai"
+  },
+  {
+    id: "financial-crime-ai",
+    title: "Combating Financial Crime with AI Agents for Real-Time Risk Detection",
+    excerpt: "Modernizing financial crime detection with intelligent AI systems for enhanced compliance and security.",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
+    category: "fintech",
+    readTime: "13 min read",
+    tags: ["Fintech", "Financial Crime", "Risk Detection"],
+    link: "/case-studies/financial-crime-ai"
   }
 ];
 
