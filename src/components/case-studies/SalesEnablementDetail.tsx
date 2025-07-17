@@ -473,23 +473,20 @@ const SalesEnablementDetail = ({ caseStudyId }: SalesEnablementDetailProps) => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-600 to-blue-800 text-white">
-        <div className="container mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Transform Your Sales Enablement?
+      <section className="py-16 bg-[#051836]">
+        <div className="container mx-auto px-6 max-w-4xl text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+            Ready to Transform Your Asset Discovery?
           </h2>
-          <p className="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
-            Discover how AI agents can accelerate your sales processes and improve team productivity
+          <p className="text-xl text-blue-200 mb-8 max-w-2xl mx-auto">
+            Discover how custom AI agents can revolutionize your digital asset management and content discovery workflows.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-blue-50">
-              <MessageCircle className="h-5 w-5 mr-2" />
-              Schedule Consultation
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
-              <Download className="h-5 w-5 mr-2" />
-              Download Case Study
-            </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/contact">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg">
+                Start Your AI Journey
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
