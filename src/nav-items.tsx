@@ -23,6 +23,9 @@ import Government from "./pages/industries/Government";
 import Manufacturing from "./pages/industries/Manufacturing";
 import Pharmaceuticals from "./pages/industries/Pharmaceuticals";
 import Sitemap from "./components/Sitemap";
+import EnterpriseAssetDiscoveryDetail from "./components/case-studies/EnterpriseAssetDiscoveryDetail";
+import FintechMarketIntelligenceDetail from "./components/case-studies/FintechMarketIntelligenceDetail";
+import DrugDiscoveryAutomationDetail from "./components/case-studies/DrugDiscoveryAutomationDetail";
 
 export const navItems = [
   {
@@ -123,17 +126,17 @@ export const navItems = [
   {
     title: "Enterprise Asset Discovery Detail",
     to: "/case-studies/enterprise-asset-discovery",
-    page: <CaseStudyDetail />,
+    page: <EnterpriseAssetDiscoveryDetail />,
   },
   {
     title: "Fintech Market Intelligence Detail", 
     to: "/case-studies/fintech-market-intelligence",
-    page: <CaseStudyDetail />,
+    page: <FintechMarketIntelligenceDetail />,
   },
   {
     title: "Drug Discovery Automation Detail",
     to: "/case-studies/drug-discovery-automation", 
-    page: <CaseStudyDetail />,
+    page: <DrugDiscoveryAutomationDetail />,
   },
   {
     title: "Case Study Detail",
