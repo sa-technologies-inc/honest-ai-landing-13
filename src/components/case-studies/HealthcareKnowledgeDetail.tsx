@@ -44,7 +44,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
     subtitle: "Improving operational efficiency for healthcare information networks with AI-powered knowledge access",
     client: "Major Healthcare Information Network",
     industry: "Healthcare Technology",
-    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=1200&q=80",
+    image: "/lovable-uploads/cd6848d1-974e-48f3-a84d-f9da769bb03f.png",
     overview: "One of the largest healthcare information networks in the United States sought to improve operational efficiency across its engineering and support teams. With over 11 billion healthcare transactions processed annually, the company needed faster access to internal documentation and technical knowledge spread across multiple enterprise systems. As part of a broader cloud modernization and AI automation initiative, the organization looked to enhance information retrieval and accelerate developer productivity—without compromising compliance standards or data governance in a highly regulated healthcare environment.",
     keyResults: [
       {

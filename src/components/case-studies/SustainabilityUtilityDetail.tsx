@@ -44,7 +44,7 @@ const SustainabilityUtilityDetail = ({ caseStudyId }: SustainabilityUtilityDetai
     subtitle: "Accelerating sustainability outcomes through intelligent utility data processing and energy analytics",
     client: "Multinational Climate & Energy Solutions Provider",
     industry: "Sustainability & Energy",
-    image: "https://images.unsplash.com/photo-1466611653911-95081537e5b7?w=1200&q=80",
+    image: "/lovable-uploads/bbd2bac7-fe94-43ff-b581-180d4ce3d612.png",
     overview: "A multinational climate and energy solutions provider sought to accelerate sustainability outcomes for its commercial and residential customers. With energy regulations tightening and decarbonization goals becoming central to operations, the company introduced an advanced analytics platform to help customers monitor, interpret, and reduce their carbon footprint. A key capability in this platform was ingesting and interpreting utility data across various countries, formats, and languages—a notoriously fragmented and unstructured data stream that posed significant scaling challenges.",
     keyResults: [
       {

@@ -46,7 +46,7 @@ const EnterpriseAssetDiscoveryDetail = ({ caseStudyId }: EnterpriseAssetDiscover
     subtitle: "Transforming Content Discovery with Multimodal AI",
     client: "Global Marketing Services Provider",
     industry: "Marketing",
-    image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=1200&q=80",
+    image: "/lovable-uploads/fab19b18-46dd-473c-ab81-fb6ee87aa7c1.png",
     overview: "A leading global marketing services provider, managing an extensive digital asset library across multiple business units, was grappling with the complexities of scale. With over 100 million assets—including campaign visuals, product photography, and brand templates—teams often faced bottlenecks in locating the right content at the right time.",
     keyResults: [
       {

@@ -44,7 +44,7 @@ const AutomotivePersonalizationDetail = ({ caseStudyId }: AutomotivePersonalizat
     subtitle: "Modernizing luxury automotive customer experience and manufacturing with AI-powered personalization",
     client: "Iconic Luxury Automotive Manufacturer",
     industry: "Automotive",
-    image: "https://images.unsplash.com/photo-1563720223185-11003d516935?w=1200&q=80",
+    image: "/lovable-uploads/ef7ff59e-cd03-4079-942c-35af4408b6d6.png",
     overview: "An iconic luxury automotive manufacturer sought to extend its legacy of craftsmanship through digital transformation. Known for precision engineering and elite performance, the company set out to modernize both the customer experience and production workflows using generative AI. With increasing demand for hyperpersonalized experiences and greater operational agility, the company aimed to deliver intelligent digital touchpoints—from online car configurators to factory floor quality checks—powered by AI.",
     keyResults: [
       {
