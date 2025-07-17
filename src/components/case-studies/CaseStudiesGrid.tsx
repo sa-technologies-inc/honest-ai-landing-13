@@ -69,6 +69,38 @@ const caseStudies = [
     readTime: "12 min read",
     tags: ["Retail", "MLOps", "Platform", "AI"],
     link: "/case-studies/retail-mlops-platform"
+  },
+
+  // New case studies
+  {
+    id: "enterprise-asset-discovery",
+    title: "Revolutionizing Enterprise Asset Discovery with Custom AI Agents",
+    excerpt: "Transforming content discovery with multimodal AI for a global marketing services provider.",
+    image: "/lovable-uploads/236111dc-9952-4d99-9901-4c6212334e61.png",
+    category: "marketing",
+    readTime: "9 min read",
+    tags: ["Marketing", "AI Agents", "Asset Management"],
+    link: "/case-studies/enterprise-asset-discovery"
+  },
+  {
+    id: "fintech-market-intelligence",
+    title: "Enabling Real-Time Market Intelligence with Custom AI Agents",
+    excerpt: "Delivering accurate, real-time sentiment analysis across the cryptocurrency ecosystem.",
+    image: "/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png",
+    category: "financial-services",
+    readTime: "8 min read",
+    tags: ["Fintech", "AI", "Market Intelligence"],
+    link: "/case-studies/fintech-market-intelligence"
+  },
+  {
+    id: "drug-discovery-automation",
+    title: "Accelerating Drug Discovery with AI Agents for Design-Make-Test-Learn Automation",
+    excerpt: "Transforming traditional drug discovery using AI-powered design-make-test-learn automation.",
+    image: "/lovable-uploads/1764481b-1418-4499-909c-71830836689a.png",
+    category: "pharmaceuticals",
+    readTime: "12 min read",
+    tags: ["Pharmaceuticals", "AI", "Drug Discovery"],
+    link: "/case-studies/drug-discovery-automation"
   }
 ];
 
@@ -76,13 +108,17 @@ const caseStudies = [
     { id: 'all', name: 'All Industries', icon: BrainCircuit },
     { id: 'financial-services', name: 'Financial Services', icon: FileText },
     { id: 'manufacturing', name: 'Manufacturing', icon: Code },
-    { id: 'retail', name: 'Retail', icon: ShoppingBag }
+    { id: 'retail', name: 'Retail', icon: ShoppingBag },
+    { id: 'marketing', name: 'Marketing', icon: BrainCircuit },
+    { id: 'pharmaceuticals', name: 'Pharmaceuticals', icon: FileText }
   ];
 
   const categoryIcons: { [key: string]: any } = {
     "financial-services": FileText,
     manufacturing: Code,
     retail: ShoppingBag,
+    marketing: BrainCircuit,
+    pharmaceuticals: FileText,
   };
 
   const filteredCaseStudies = activeIndustry === 'all' 

@@ -126,6 +126,21 @@ export const navItems = [
     page: <RetailMLOpsDetail />,
   },
   {
+    title: "Enterprise Asset Discovery Detail",
+    to: "/case-studies/enterprise-asset-discovery",
+    page: <CaseStudyDetail />,
+  },
+  {
+    title: "Fintech Market Intelligence Detail",
+    to: "/case-studies/fintech-market-intelligence",
+    page: <CaseStudyDetail />,
+  },
+  {
+    title: "Drug Discovery Automation Detail",
+    to: "/case-studies/drug-discovery-automation",
+    page: <CaseStudyDetail />,
+  },
+  {
     title: "Retail Industry",
     to: "/industries/retail",
     page: <Retail />,

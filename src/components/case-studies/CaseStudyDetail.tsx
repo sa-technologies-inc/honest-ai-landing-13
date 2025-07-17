@@ -5,12 +5,25 @@ import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ExternalLink, Share2, Download, Heart, Lightbulb, Cog, Database, Mail, MessageCircle, Facebook, Twitter, Linkedin, Copy } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useToast } from "@/hooks/use-toast";
+import EnterpriseAssetDiscoveryDetail from './EnterpriseAssetDiscoveryDetail';
+import FintechMarketIntelligenceDetail from './FintechMarketIntelligenceDetail';
+import DrugDiscoveryAutomationDetail from './DrugDiscoveryAutomationDetail';
 interface CaseStudyDetailProps {
   caseStudyId?: string;
 }
 const CaseStudyDetail = ({
   caseStudyId
 }: CaseStudyDetailProps) => {
+  // Route to specific case study components
+  if (caseStudyId === 'enterprise-asset-discovery') {
+    return <EnterpriseAssetDiscoveryDetail caseStudyId={caseStudyId} />;
+  }
+  if (caseStudyId === 'fintech-market-intelligence') {
+    return <FintechMarketIntelligenceDetail caseStudyId={caseStudyId} />;
+  }
+  if (caseStudyId === 'drug-discovery-automation') {
+    return <DrugDiscoveryAutomationDetail caseStudyId={caseStudyId} />;
+  }
   const [isVisible, setIsVisible] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [readingProgress, setReadingProgress] = useState(0);
