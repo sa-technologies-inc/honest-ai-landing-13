@@ -113,7 +113,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
       title: "Contextual Knowledge Search",
       description: "LLM-powered agent indexes unstructured documentation and code repositories to surface relevant answers via conversational prompts.",
       icon: Search,
-      color: "bg-red-500"
+      color: "bg-blue-500"
     },
     {
       step: "02", 
@@ -176,7 +176,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
     <article className="min-h-screen bg-white relative">
       {/* Reading Progress Bar */}
       <div 
-        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-red-500 to-red-600 z-50 transition-all duration-300" 
+        className="fixed top-0 left-0 h-1 bg-gradient-to-r from-blue-500 to-blue-600 z-50 transition-all duration-300" 
         style={{ width: `${readingProgress}%` }} 
       />
 
@@ -187,7 +187,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
             className="absolute inset-0 bg-cover bg-center" 
             style={{ backgroundImage: `url('${caseStudy.image}')` }} 
           />
-          <div className="absolute inset-0 bg-gradient-to-br from-red-950/90 via-red-900/95 to-red-950/90"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-950/90 via-blue-900/95 to-blue-950/90"></div>
         </div>
         
         <div className="relative z-10 container mx-auto px-6 py-12 min-h-[70vh] flex items-center">
@@ -245,7 +245,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
             
             {/* Meta Info */}
             <div className={`flex flex-wrap gap-4 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.2s' }}>
-              <Badge className="bg-red-500/20 text-red-200 border-red-400/30 hover:bg-red-500/30 transition-colors cursor-pointer">
+              <Badge className="bg-blue-500/20 text-blue-200 border-blue-400/30 hover:bg-blue-500/30 transition-colors cursor-pointer">
                 <Building2 className="h-3 w-3 mr-1" />
                 {caseStudy.industry}
               </Badge>
@@ -256,9 +256,9 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
               <div className="space-y-4">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-5xl">
                   <span className="block">Boosting Knowledge Access and Engineering Productivity</span>
-                  <span className="block text-red-400">with AI Agents</span>
+                  <span className="block text-blue-400">with AI Agents</span>
                 </h1>
-                <p className="text-xl md:text-2xl text-red-200 font-medium max-w-3xl leading-relaxed">
+                <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-3xl leading-relaxed">
                   {caseStudy.subtitle}
                 </p>
               </div>
@@ -284,11 +284,11 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
                 <h3 className="text-2xl font-bold text-slate-800">Key Achievements</h3>
                 <div className="grid gap-4">
                   {caseStudy.keyResults.map((result, index) => (
-                    <Card key={index} className="group border border-slate-200 hover:border-red-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02] bg-gradient-to-r from-white to-red-50/30">
+                    <Card key={index} className="group border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-[1.02] bg-gradient-to-r from-white to-blue-50/30">
                       <CardContent className="p-6">
                         <div className="flex items-start gap-4">
-                          <div className="flex-shrink-0 w-12 h-12 bg-red-100 rounded-full flex items-center justify-center group-hover:bg-red-200 transition-colors">
-                            <CheckCircle className="h-6 w-6 text-red-600" />
+                           <div className="flex-shrink-0 w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center group-hover:bg-blue-200 transition-colors">
+                             <CheckCircle className="h-6 w-6 text-blue-600" />
                           </div>
                           <div className="flex-1">
                             <h4 className="text-lg font-semibold text-slate-800 mb-2">{result.text}</h4>
@@ -309,14 +309,14 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
                 {caseStudy.technologies.map((tech, index) => {
                   const IconComponent = tech.icon;
                   return (
-                    <div key={index} className="group p-5 bg-gradient-to-br from-red-50 to-red-100/70 rounded-xl border border-red-200 hover:from-red-100 hover:to-red-200/70 hover:shadow-md transition-all duration-300 cursor-pointer transform hover:scale-[1.02]">
-                      <div className="flex items-start gap-4">
-                        <div className="flex-shrink-0 w-12 h-12 bg-red-500 rounded-lg flex items-center justify-center group-hover:bg-red-600 transition-colors">
+                     <div key={index} className="group p-5 bg-gradient-to-br from-blue-50 to-blue-100/70 rounded-xl border border-blue-200 hover:from-blue-100 hover:to-blue-200/70 hover:shadow-md transition-all duration-300 cursor-pointer transform hover:scale-[1.02]">
+                       <div className="flex items-start gap-4">
+                         <div className="flex-shrink-0 w-12 h-12 bg-blue-500 rounded-lg flex items-center justify-center group-hover:bg-blue-600 transition-colors">
                           <IconComponent className="h-6 w-6 text-white" />
                         </div>
                         <div>
-                          <h4 className="text-lg font-semibold text-red-900 mb-1">{tech.name}</h4>
-                          <p className="text-sm text-red-700">{tech.description}</p>
+                           <h4 className="text-lg font-semibold text-blue-900 mb-1">{tech.name}</h4>
+                           <p className="text-sm text-blue-700">{tech.description}</p>
                         </div>
                       </div>
                     </div>
@@ -334,8 +334,8 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center">
             The Challenge: Dispersed Knowledge and Development Bottlenecks
           </h2>
-          <div className="bg-white/10 border-l-4 border-red-400 p-6 rounded-lg backdrop-blur-sm">
-            <p className="text-lg text-red-100 leading-relaxed">
+           <div className="bg-white/10 border-l-4 border-blue-400 p-6 rounded-lg backdrop-blur-sm">
+             <p className="text-lg text-blue-100 leading-relaxed">
               The company's internal teams faced growing friction due to dispersed documentation across tools, inefficient search requiring manual reading, dependency on institutional knowledge, and bottlenecks in collaborative coding processes—resulting in reduced development velocity and delayed decision-making.
             </p>
           </div>
@@ -359,7 +359,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
             {/* Progress Line */}
             <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-slate-200"></div>
             <div 
-              className="absolute left-8 top-0 w-0.5 bg-gradient-to-b from-red-500 to-red-600 transition-all duration-1000" 
+              className="absolute left-8 top-0 w-0.5 bg-gradient-to-b from-blue-500 to-blue-600 transition-all duration-1000" 
               style={{ height: `${((activeStep + 1) / 3) * 100}%` }}
             ></div>
             
@@ -385,7 +385,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
                     }`}>
                       <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
                         <div className="flex items-center gap-3 mb-3">
-                          <span className="text-sm font-bold text-red-600 bg-red-100 px-3 py-1 rounded-full">
+                          <span className="text-sm font-bold text-blue-600 bg-blue-100 px-3 py-1 rounded-full">
                             {step.step}
                           </span>
                           <h3 className="text-xl font-bold text-slate-800">{step.title}</h3>
@@ -417,10 +417,10 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
             {caseStudy.metrics.map((metric, index) => {
               const IconComponent = metric.icon;
               return (
-                <Card key={index} className="group text-center p-6 bg-white border border-slate-200 hover:border-red-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-105">
-                  <CardContent className="p-0">
-                    <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-red-200 transition-colors">
-                      <IconComponent className="h-8 w-8 text-red-600" />
+                 <Card key={index} className="group text-center p-6 bg-white border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all duration-300 cursor-pointer transform hover:scale-105">
+                   <CardContent className="p-0">
+                     <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-blue-200 transition-colors">
+                       <IconComponent className="h-8 w-8 text-blue-600" />
                     </div>
                     <div className="text-3xl font-bold text-slate-800 mb-2">{metric.value}</div>
                     <div className="text-sm text-slate-600 font-medium">{metric.label}</div>
@@ -438,12 +438,12 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
             Ready to Accelerate Your Team's Productivity?
           </h2>
-          <p className="text-xl text-red-200 mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-blue-200 mb-8 max-w-2xl mx-auto">
             See how custom AI agents can enhance knowledge access and engineering efficiency in your organization.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/contact">
-              <Button size="lg" className="bg-red-600 hover:bg-red-700 text-white px-8 py-4 text-lg">
+              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 text-lg">
                 Transform Your Workflow
               </Button>
             </Link>
