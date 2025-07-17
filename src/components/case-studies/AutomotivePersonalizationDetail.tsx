@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ExternalLink, Share2, Download, Heart, Lightbulb, Cog, Database, Mail, MessageCircle, Facebook, Twitter, Linkedin, Copy, Car, Settings, Cpu, Camera } from 'lucide-react';
+import { ArrowLeft, Clock, Building2, CheckCircle, TrendingUp, Users, Shield, Zap, Star, Award, Target, BarChart3, ExternalLink, Heart, Lightbulb, Cog, Database, MessageCircle, Car, Settings, Cpu, Camera } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useToast } from "@/hooks/use-toast";
 
@@ -14,8 +14,6 @@ const AutomotivePersonalizationDetail = ({ caseStudyId }: AutomotivePersonalizat
   const [isVisible, setIsVisible] = useState(false);
   const [activeStep, setActiveStep] = useState(0);
   const [readingProgress, setReadingProgress] = useState(0);
-  const [showShareMenu, setShowShareMenu] = useState(false);
-  const { toast } = useToast();
 
   useEffect(() => {
     setIsVisible(true);
@@ -143,46 +141,6 @@ const AutomotivePersonalizationDetail = ({ caseStudyId }: AutomotivePersonalizat
     }
   ];
 
-  const handleShare = async (platform: string) => {
-    const url = window.location.href;
-    const title = caseStudy.title;
-    const text = caseStudy.subtitle;
-
-    switch (platform) {
-      case 'email':
-        window.location.href = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${text}\n\n${url}`)}`;
-        break;
-      case 'whatsapp':
-        window.open(`https://wa.me/?text=${encodeURIComponent(`${title}\n${text}\n${url}`)}`, '_blank');
-        break;
-      case 'facebook':
-        window.open(`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`, '_blank');
-        break;
-      case 'twitter':
-        window.open(`https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(`${title} - ${text}`)}`, '_blank');
-        break;
-      case 'linkedin':
-        window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, '_blank');
-        break;
-      case 'copy':
-        try {
-          await navigator.clipboard.writeText(url);
-          toast({
-            title: "Link copied!",
-            description: "The case study link has been copied to your clipboard."
-          });
-        } catch (err) {
-          console.error('Failed to copy link:', err);
-          toast({
-            title: "Copy failed",
-            description: "Unable to copy link to clipboard.",
-            variant: "destructive"
-          });
-        }
-        break;
-    }
-    setShowShareMenu(false);
-  };
 
   return (
     <article className="min-h-screen bg-white relative">
@@ -202,57 +160,17 @@ const AutomotivePersonalizationDetail = ({ caseStudyId }: AutomotivePersonalizat
           <div className="absolute inset-0 bg-gradient-to-br from-blue-950/90 via-blue-900/95 to-blue-950/90"></div>
         </div>
         
-        <div className="relative z-10 container mx-auto px-6 py-12 min-h-[70vh] flex items-center">
+        <div className="relative z-10 container mx-auto px-6 pt-24 pb-12 min-h-[70vh] flex items-center">
           <div className="w-full space-y-8">
             
-            {/* Navigation & Actions */}
-            <div className={`flex justify-between items-center ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
+            {/* Navigation */}
+            <div className={`flex justify-start items-center ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>
               <Link to="/case-studies">
                 <Button variant="outline" className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm">
                   <ArrowLeft className="h-4 w-4 mr-2" />
                   Back to Case Studies
                 </Button>
               </Link>
-              
-              <div className="relative">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  onClick={() => setShowShareMenu(!showShareMenu)}
-                  className="bg-white/10 border-white/30 text-white hover:bg-white/20 backdrop-blur-sm"
-                >
-                  <Share2 className="h-4 w-4" />
-                </Button>
-                
-                {showShareMenu && (
-                  <div className="absolute right-0 top-12 bg-white rounded-lg shadow-lg border border-gray-200 p-2 z-20 min-w-[200px]">
-                    <button onClick={() => handleShare('email')} className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">
-                      <Mail className="h-4 w-4" />
-                      Share via Email
-                    </button>
-                    <button onClick={() => handleShare('whatsapp')} className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded text-left">
-                      <MessageCircle className="h-4 w-4" />
-                      Share on WhatsApp
-                    </button>
-                    <button onClick={() => handleShare('facebook')} className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">
-                      <Facebook className="h-4 w-4" />
-                      Share on Facebook
-                    </button>
-                    <button onClick={() => handleShare('twitter')} className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">
-                      <Twitter className="h-4 w-4" />
-                      Share on Twitter
-                    </button>
-                    <button onClick={() => handleShare('linkedin')} className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">
-                      <Linkedin className="h-4 w-4" />
-                      Share on LinkedIn
-                    </button>
-                    <button onClick={() => handleShare('copy')} className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-100 rounded">
-                      <Copy className="h-4 w-4" />
-                      Copy Link
-                    </button>
-                  </div>
-                )}
-              </div>
             </div>
             
             {/* Meta Info */}
