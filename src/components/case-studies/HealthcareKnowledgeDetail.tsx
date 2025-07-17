@@ -173,8 +173,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
             <div className={`space-y-6 ${isVisible ? 'animate-fade-in' : 'opacity-0'}`} style={{ animationDelay: '0.4s' }}>
               <div className="space-y-4">
                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight max-w-5xl">
-                  <span className="block">Boosting Knowledge Access and Engineering Productivity</span>
-                  <span className="block text-blue-400">with AI Agents</span>
+                  Boosting Knowledge Access and Engineering Productivity <span className="text-blue-400">with AI Agents</span>
                 </h1>
                 <p className="text-xl md:text-2xl text-blue-200 font-medium max-w-3xl leading-relaxed">
                   {caseStudy.subtitle}
@@ -366,7 +365,7 @@ const HealthcareKnowledgeDetail = ({ caseStudyId }: HealthcareKnowledgeDetailPro
               </Button>
             </Link>
             <Link to="/case-studies">
-              <Button variant="outline" size="lg" className="border-white text-white hover:bg-white/10 px-8 py-4 text-lg">
+              <Button variant="outline" size="lg" className="border-white text-blue-600 bg-white hover:bg-blue-50 px-8 py-4 text-lg">
                 View More Case Studies
               </Button>
             </Link>
