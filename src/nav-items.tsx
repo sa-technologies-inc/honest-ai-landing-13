@@ -26,6 +26,9 @@ import Sitemap from "./components/Sitemap";
 import EnterpriseAssetDiscoveryDetailPage from "./pages/EnterpriseAssetDiscoveryDetail";
 import FintechMarketIntelligenceDetailPage from "./pages/FintechMarketIntelligenceDetail";
 import DrugDiscoveryAutomationDetailPage from "./pages/DrugDiscoveryAutomationDetail";
+import AutomotivePersonalizationDetailPage from "./pages/AutomotivePersonalizationDetail";
+import SustainabilityUtilityDetailPage from "./pages/SustainabilityUtilityDetail";
+import HealthcareKnowledgeDetailPage from "./pages/HealthcareKnowledgeDetail";
 
 export const navItems = [
   {
@@ -137,6 +140,21 @@ export const navItems = [
     title: "Drug Discovery Automation Detail",
     to: "/case-studies/drug-discovery-automation", 
     page: <DrugDiscoveryAutomationDetailPage />,
+  },
+  {
+    title: "Automotive Personalization Detail",
+    to: "/case-studies/automotive-personalization-ai",
+    page: <AutomotivePersonalizationDetailPage />,
+  },
+  {
+    title: "Sustainability Utility Intelligence Detail",
+    to: "/case-studies/sustainability-utility-intelligence",
+    page: <SustainabilityUtilityDetailPage />,
+  },
+  {
+    title: "Healthcare Knowledge Productivity Detail",
+    to: "/case-studies/healthcare-knowledge-productivity",
+    page: <HealthcareKnowledgeDetailPage />,
   },
   {
     title: "Case Study Detail",

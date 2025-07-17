@@ -3,12 +3,15 @@ import { useEffect, useState } from 'react';
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@/components/ui/pagination";
 import { BookOpen, FileText, Code, Rocket, BrainCircuit, ShoppingBag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const CaseStudiesGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeIndustry, setActiveIndustry] = useState('all');
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 6;
 
   useEffect(() => {
     setIsVisible(true);
@@ -163,6 +166,17 @@ const caseStudies = [
     ? caseStudies 
     : caseStudies.filter(study => study.category === activeIndustry);
 
+  // Calculate pagination
+  const totalPages = Math.ceil(filteredCaseStudies.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const endIndex = startIndex + itemsPerPage;
+  const currentCaseStudies = filteredCaseStudies.slice(startIndex, endIndex);
+
+  // Reset to page 1 when industry filter changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeIndustry]);
+
   return (
     <section className="py-20 bg-white">
       <div className="container mx-auto px-6">
@@ -202,7 +216,7 @@ const caseStudies = [
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredCaseStudies.map((study) => {
+          {currentCaseStudies.map((study) => {
             const IconComponent = categoryIcons[study.category] || BrainCircuit;
             return (
               <Card
@@ -253,6 +267,53 @@ const caseStudies = [
             );
           })}
         </div>
+
+        {/* Pagination */}
+        {totalPages > 1 && (
+          <div className="flex justify-center mt-12">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious 
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (currentPage > 1) setCurrentPage(currentPage - 1);
+                    }}
+                    className={currentPage <= 1 ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                  />
+                </PaginationItem>
+                
+                {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                  <PaginationItem key={page}>
+                    <PaginationLink
+                      href="#"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setCurrentPage(page);
+                      }}
+                      isActive={currentPage === page}
+                      className="cursor-pointer"
+                    >
+                      {page}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+                
+                <PaginationItem>
+                  <PaginationNext 
+                    href="#"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+                    }}
+                    className={currentPage >= totalPages ? 'pointer-events-none opacity-50' : 'cursor-pointer'}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
 
         {/* Show message when no case studies match the filter */}
         {filteredCaseStudies.length === 0 && (
