@@ -46,7 +46,7 @@ const DrugDiscoveryAutomationDetail = ({ caseStudyId }: DrugDiscoveryAutomationD
     subtitle: "Transforming Traditional Drug Development with AI-Powered DMTL",
     client: "Pioneering Life Sciences Company",
     industry: "Pharmaceuticals",
-    image: "/lovable-uploads/1764481b-1418-4499-909c-71830836689a.png",
+    image: "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=1200&q=80",
     overview: "A pioneering life sciences company sought to transform traditional drug discovery using artificial intelligence. In an industry where R&D cycles can exceed 15 years and cost upwards of $2 billion per drug candidate—with failure rates as high as 96 percent—the need for speed, precision, and cost-efficiency was urgent.",
     keyResults: [
       {

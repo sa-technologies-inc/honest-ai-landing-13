@@ -46,7 +46,7 @@ const FintechMarketIntelligenceDetail = ({ caseStudyId }: FintechMarketIntellige
     subtitle: "Delivering Accurate Sentiment Analysis Across Cryptocurrency Ecosystem",
     client: "Global Fintech Platform",
     industry: "Financial Services",
-    image: "/lovable-uploads/3b52cc21-e812-4aaa-9ed1-f4b68b27f86c.png",
+    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80",
     overview: "A global fintech platform serving over 90 million users sought to strengthen its competitive edge by delivering accurate, real-time sentiment analysis across the cryptocurrency ecosystem. With users accessing news in over 25 languages and trading high-volatility assets around the clock, delivering fast, contextually accurate market insights became a strategic priority.",
     keyResults: [
       {

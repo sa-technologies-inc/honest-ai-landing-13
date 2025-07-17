@@ -131,13 +131,13 @@ export const navItems = [
     page: <CaseStudyDetail />,
   },
   {
-    title: "Fintech Market Intelligence Detail",
+    title: "Fintech Market Intelligence Detail", 
     to: "/case-studies/fintech-market-intelligence",
     page: <CaseStudyDetail />,
   },
   {
     title: "Drug Discovery Automation Detail",
-    to: "/case-studies/drug-discovery-automation",
+    to: "/case-studies/drug-discovery-automation", 
     page: <CaseStudyDetail />,
   },
   {
