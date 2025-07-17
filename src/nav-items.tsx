@@ -29,6 +29,10 @@ import DrugDiscoveryAutomationDetailPage from "./pages/DrugDiscoveryAutomationDe
 import AutomotivePersonalizationDetailPage from "./pages/AutomotivePersonalizationDetail";
 import SustainabilityUtilityDetailPage from "./pages/SustainabilityUtilityDetail";
 import HealthcareKnowledgeDetailPage from "./pages/HealthcareKnowledgeDetail";
+import DigitalHealthcareDetailPage from "./pages/DigitalHealthcareDetail";
+import SpeechSupportDetailPage from "./pages/SpeechSupportDetail";
+import FinancialCrimeDetailPage from "./pages/FinancialCrimeDetail";
+import SalesEnablementDetailPage from "./pages/SalesEnablementDetail";
 
 export const navItems = [
   {
@@ -155,6 +159,26 @@ export const navItems = [
     title: "Healthcare Knowledge Productivity Detail",
     to: "/case-studies/healthcare-knowledge-productivity",
     page: <HealthcareKnowledgeDetailPage />,
+  },
+  {
+    title: "Digital Healthcare AI Detail",
+    to: "/case-studies/digital-healthcare-ai",
+    page: <DigitalHealthcareDetailPage />,
+  },
+  {
+    title: "Speech Support AI Detail",
+    to: "/case-studies/speech-support-ai",
+    page: <SpeechSupportDetailPage />,
+  },
+  {
+    title: "Financial Crime AI Detail",
+    to: "/case-studies/financial-crime-ai",
+    page: <FinancialCrimeDetailPage />,
+  },
+  {
+    title: "Sales Enablement AI Detail",
+    to: "/case-studies/sales-enablement-ai",
+    page: <SalesEnablementDetailPage />,
   },
   {
     title: "Case Study Detail",
