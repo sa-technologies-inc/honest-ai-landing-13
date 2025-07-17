@@ -216,7 +216,7 @@ const EnterpriseAssetDiscoveryDetail = ({ caseStudyId }: EnterpriseAssetDiscover
           <div className="absolute inset-0 bg-gradient-to-br from-blue-950/90 via-blue-900/95 to-blue-950/90"></div>
         </div>
         
-        <div className="relative z-10 container mx-auto px-6 py-12 min-h-[70vh] flex items-center">
+        <div className="relative z-10 container mx-auto px-6 pt-24 pb-12 min-h-[70vh] flex items-center">
           <div className="w-full space-y-8">
             
             {/* Navigation & Actions */}
