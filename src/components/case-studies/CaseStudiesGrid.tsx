@@ -101,6 +101,38 @@ const caseStudies = [
     readTime: "12 min read",
     tags: ["Pharmaceuticals", "AI", "Drug Discovery"],
     link: "/case-studies/drug-discovery-automation"
+  },
+
+  // Additional new case studies
+  {
+    id: "automotive-personalization-ai",
+    title: "Driving Personalization and Production Efficiency with Generative AI Agents",
+    excerpt: "Modernizing luxury automotive customer experience and manufacturing with AI-powered personalization and quality inspection.",
+    image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=800&q=80",
+    category: "automotive",
+    readTime: "10 min read",
+    tags: ["Automotive", "Personalization", "Manufacturing"],
+    link: "/case-studies/automotive-personalization-ai"
+  },
+  {
+    id: "sustainability-utility-intelligence",
+    title: "Empowering Global Sustainability with AI Agents for Utility Data Intelligence",
+    excerpt: "Accelerating sustainability outcomes through intelligent utility data processing and energy analytics.",
+    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=800&q=80",
+    category: "sustainability",
+    readTime: "9 min read",
+    tags: ["Sustainability", "Energy", "Analytics"],
+    link: "/case-studies/sustainability-utility-intelligence"
+  },
+  {
+    id: "healthcare-knowledge-productivity",
+    title: "Boosting Knowledge Access and Engineering Productivity with AI Agents",
+    excerpt: "Improving operational efficiency for one of the largest healthcare information networks with AI-powered knowledge access.",
+    image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80",
+    category: "healthcare",
+    readTime: "11 min read",
+    tags: ["Healthcare", "Knowledge Management", "Engineering"],
+    link: "/case-studies/healthcare-knowledge-productivity"
   }
 ];
 
@@ -110,7 +142,10 @@ const caseStudies = [
     { id: 'manufacturing', name: 'Manufacturing', icon: Code },
     { id: 'retail', name: 'Retail', icon: ShoppingBag },
     { id: 'marketing', name: 'Marketing', icon: BrainCircuit },
-    { id: 'pharmaceuticals', name: 'Pharmaceuticals', icon: FileText }
+    { id: 'pharmaceuticals', name: 'Pharmaceuticals', icon: FileText },
+    { id: 'automotive', name: 'Automotive', icon: Code },
+    { id: 'sustainability', name: 'Sustainability', icon: FileText },
+    { id: 'healthcare', name: 'Healthcare', icon: FileText }
   ];
 
   const categoryIcons: { [key: string]: any } = {
@@ -119,6 +154,9 @@ const caseStudies = [
     retail: ShoppingBag,
     marketing: BrainCircuit,
     pharmaceuticals: FileText,
+    automotive: Code,
+    sustainability: FileText,
+    healthcare: FileText,
   };
 
   const filteredCaseStudies = activeIndustry === 'all' 
