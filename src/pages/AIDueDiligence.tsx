@@ -133,7 +133,7 @@ const AIDueDiligence = () => {
             <div 
               className="absolute inset-0 bg-cover bg-center transition-transform duration-700 hover:scale-105" 
               style={{
-                backgroundImage: `url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80')`
+                backgroundImage: `url('/src/assets/finance-trading-hero.jpg')`
               }} 
             />
             <div className="absolute inset-0 bg-gradient-to-br from-[#051836]/70 via-[#051836]/75 to-[#0a2851]/80"></div>
@@ -306,11 +306,11 @@ const AIDueDiligence = () => {
         </section>
 
         {/* Why Top Funds Choose Section */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-[#051836]">
           <div className="container mx-auto px-6">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
                   Why Top Funds Choose Our AI Agent
                 </h2>
               </div>
@@ -370,11 +370,11 @@ const AIDueDiligence = () => {
         </section>
 
         {/* Testimonials Section */}
-        <section className="py-20 bg-gray-50">
+        <section className="py-20 bg-[#051836]">
           <div className="container mx-auto px-6">
             <div className="max-w-6xl mx-auto">
               <div className="text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
                   What Real Investors Are Saying
                 </h2>
               </div>
