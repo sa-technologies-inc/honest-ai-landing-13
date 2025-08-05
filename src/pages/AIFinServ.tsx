@@ -59,6 +59,23 @@ const AIFinServ = () => {
     }
   ];
 
+  const securityFeatures = [
+    { icon: Shield, title: "End-to-end encryption" },
+    { icon: Award, title: "SOC2 compliance" },
+    { icon: CheckCircle, title: "No black-box decisions" },
+    { icon: Users, title: "Complete customer and AI guardrails" }
+  ];
+
+  const useCases = [
+    "Help! I see unauthorized transactions.",
+    "Can you upgrade me to Platinum?",
+    "I need a new card.",
+    "I can't pay my loan.",
+    "I want to file a complaint.",
+    "Start a fraud investigation.",
+    "Submit an AML report."
+  ];
+
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -128,7 +145,7 @@ const AIFinServ = () => {
           </div>
         </section>
         
-        {/* Hero Section - Following manufacturing pattern */}
+        {/* Hero Section */}
         <section id="finserv-hero" className="relative min-h-[81vh] w-full overflow-hidden pt-20">
           <div className="absolute inset-0 z-0">
             <div 
@@ -243,8 +260,65 @@ const AIFinServ = () => {
             )}
           </div>
         </section>
+        
+        {/* Built for Financial Services Section */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16 animate-fade-in">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                  Built for Financial Services. Trusted by Innovators.
+                </h2>
+                <p className="text-xl text-gray-600 max-w-4xl mx-auto">
+                  Designed specifically for banks, fintechs, and insurers, this AI agent goes beyond basic FAQs. It understands sensitive financial conversations and resolves them with full compliance, exceptional clarity, and customer satisfaction levels up to 98% CSAT.
+                </p>
+              </div>
+              
+              <div className="bg-gray-50 rounded-lg p-8 mb-16">
+                <div className="max-w-md mx-auto bg-white rounded-lg shadow-lg p-6">
+                  <div className="space-y-4">
+                    <div className="bg-blue-500 text-white p-3 rounded-lg max-w-xs">
+                      "There's a $500 transaction I didn't make."
+                    </div>
+                    <div className="bg-gray-100 p-3 rounded-lg max-w-xs ml-auto text-right">
+                      "Confirming a $500 card payment to QuickCash Solutions Ltd at 1:52pm?"
+                    </div>
+                    <div className="bg-blue-500 text-white p-3 rounded-lg max-w-xs">
+                      "Yes."
+                    </div>
+                    <div className="bg-gray-100 p-3 rounded-lg max-w-xs ml-auto text-right">
+                      "Freezing card. Securing account. Launching fraud investigation."
+                    </div>
+                  </div>
+                </div>
+                <p className="text-center mt-6 text-lg font-semibold text-gray-900">
+                  That's deep automation—executed instantly and securely.
+                </p>
+                
+                <div className="grid md:grid-cols-4 gap-6 text-center mt-8">
+                  <div>
+                    <Clock className="h-8 w-8 text-blue-500 mx-auto mb-2" />
+                    <p className="font-semibold text-gray-900">Real-time resolution</p>
+                  </div>
+                  <div>
+                    <Zap className="h-8 w-8 text-blue-500 mx-auto mb-2" />
+                    <p className="font-semibold text-gray-900">No training or configuration needed</p>
+                  </div>
+                  <div>
+                    <CheckCircle className="h-8 w-8 text-blue-500 mx-auto mb-2" />
+                    <p className="font-semibold text-gray-900">Full audit trails and explainability</p>
+                  </div>
+                  <div>
+                    <Shield className="h-8 w-8 text-blue-500 mx-auto mb-2" />
+                    <p className="font-semibold text-gray-900">Enterprise-grade security</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        {/* Features Section */}
+        {/* Why Leading FinServ Teams Choose Section */}
         <section className="py-20 bg-[#051836]">
           <div className="container mx-auto px-6">
             <div className="max-w-6xl mx-auto">
@@ -275,6 +349,86 @@ const AIFinServ = () => {
                   );
                 })}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* This Is Not a Chatbot Section */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                  This Is Not a Chatbot. It's a FinOps Engine.
+                </h2>
+                <p className="text-xl text-gray-600 max-w-4xl mx-auto">
+                  Most AI tools handle 10–25% of support volume. Ours handles the other 75%—card upgrades, blocked accounts, complaints, fraud alerts, AML investigations, and more.
+                </p>
+              </div>
+              
+              <div className="bg-gray-50 rounded-lg p-8">
+                <h3 className="text-2xl font-bold text-gray-900 mb-6 text-center">Examples it handles out-of-the-box:</h3>
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {useCases.map((useCase, index) => (
+                    <div key={index} className="bg-white p-4 rounded-lg shadow-sm border border-blue-100">
+                      <p className="text-gray-700 font-medium">"{useCase}"</p>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-center mt-6 text-lg font-semibold text-gray-900">
+                  All resolved by AI. No handoffs. No compromises.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Security Section */}
+        <section className="py-20 bg-[#051836]">
+          <div className="container mx-auto px-6">
+            <div className="max-w-6xl mx-auto">
+              <div className="text-center mb-16">
+                <h2 className="text-4xl md:text-5xl font-bold mb-6 text-white">
+                  Built with Security at the Core
+                </h2>
+                <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+                  Security and governance aren't an afterthought—they're the foundation.
+                </p>
+              </div>
+              
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                {securityFeatures.map((feature, index) => {
+                  const IconComponent = feature.icon;
+                  return (
+                    <Card key={index} className="bg-white/10 border-white/20 text-center p-6">
+                      <CardContent className="p-4">
+                        <IconComponent className="h-12 w-12 text-blue-400 mx-auto mb-4" />
+                        <h3 className="text-lg font-semibold text-white">{feature.title}</h3>
+                      </CardContent>
+                    </Card>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA Section */}
+        <section className="py-20 bg-white">
+          <div className="container mx-auto px-6">
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gray-900">
+                Smarter Support. Happier Customers. Cleaner Ops.
+              </h2>
+              <p className="text-xl text-gray-600 mb-10">
+                Automate what matters—without sacrificing what matters.
+              </p>
+              
+              <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl transform hover:glow-primary">
+                  <span className="relative z-10">Try the Agent on Your Workflows</span>
+                </Button>
+              </a>
             </div>
           </div>
         </section>
