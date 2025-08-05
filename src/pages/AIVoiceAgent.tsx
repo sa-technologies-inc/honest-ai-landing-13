@@ -176,6 +176,40 @@ const AIVoiceAgent = () => {
               </div>
             ) : (
               <div className={`w-full items-center`}>
+                <div className="hidden md:block xl:hidden">
+                  <div className="w-full space-y-8">
+                    <div className={`text-center space-y-8 ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`} style={{
+                      animationDelay: '0.3s'
+                    }}>
+                      <div className="space-y-3">
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-tight text-white leading-tight transform transition-all duration-700 hover:scale-105 drop-shadow-lg">
+                          AI Voice Assistant <span style={{
+                            animationDelay: '0.6s'
+                          }} className="animate-fade-in glow-text text-blue-400">24/7 Voice Automation That Actually Works</span>
+                        </h1>
+                      </div>
+                      
+                      <div className="space-y-5 animate-fade-in" style={{
+                        animationDelay: '0.9s'
+                      }}>
+                        <p className="text-lg md:text-xl text-gray-200 leading-relaxed font-medium transform transition-all duration-500 hover:text-white hover:scale-[1.02] drop-shadow-sm">
+                          Deploy a custom voice assistant tailored to your business—no coding required, no long onboarding. Go live in 24 hours, reduce support costs by up to 60%, and never miss another customer call again.
+                        </p>
+                      </div>
+                      
+                      <div className="flex flex-col sm:flex-row gap-5 pt-3 animate-fade-in justify-center" style={{
+                        animationDelay: '1.2s'
+                      }}>
+                        <a href="https://outlook.office365.com/book/BookaMeetingwithanExpert@satincorp.com/" target="_blank" rel="noopener noreferrer" className="inline-block group">
+                          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white px-7 py-3 text-base font-semibold rounded-full transition-all duration-300 hover:scale-110 hover:shadow-xl group-hover:bg-blue-500 w-full sm:w-auto transform hover:glow-primary">
+                            <span className="relative z-10">See the Assistant in Action</span>
+                          </Button>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
                 <div className="hidden xl:flex xl:justify-center xl:items-center w-full">
                   <div className={`text-center space-y-10 max-w-4xl ${isVisible ? 'animate-slide-up' : 'opacity-0'} transform transition-all duration-700 hover:scale-[1.02]`}>
                     <div className="space-y-3">
