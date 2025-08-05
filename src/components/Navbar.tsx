@@ -9,6 +9,7 @@ const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileIndustriesOpen, setIsMobileIndustriesOpen] = useState(false);
+  const [isMobileFeaturedAgentsOpen, setIsMobileFeaturedAgentsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const currentPath = location.pathname;
@@ -32,6 +33,7 @@ const Navbar = () => {
   const handleNavigation = (path: string, sectionId: string) => {
     setIsMobileMenuOpen(false);
     setIsMobileIndustriesOpen(false);
+    setIsMobileFeaturedAgentsOpen(false);
     
     if (location.pathname === path) {
       // If we're already on the correct page, just scroll to the section
@@ -44,6 +46,13 @@ const Navbar = () => {
       navigate(path, { state: { scrollToId: sectionId } });
     }
   };
+
+  // Featured AI Agents data
+  const featuredAgents = [
+    { title: "AI Due Diligence", url: "/ai-due-diligence" },
+    { title: "AI FinServ", url: "/ai-finserv" },
+    { title: "AI Voice Agent", url: "/ai-voice-agent" }
+  ];
 
   // Industries data - Updated to include Pharmaceuticals
   const industries = [
@@ -73,7 +82,33 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            {/* Industries Dropdown - First */}
+            {/* Featured AI Agents Dropdown - First */}
+            <NavigationMenu>
+              <NavigationMenuList>
+                <NavigationMenuItem>
+                  <NavigationMenuTrigger className="text-sm font-medium hover:text-primary transition-colors bg-transparent hover:scale-105 transform duration-200 text-white">
+                    Featured AI Agents
+                  </NavigationMenuTrigger>
+                  <NavigationMenuContent>
+                    <ul className="grid gap-3 p-4 w-48">
+                      {featuredAgents.map((agent) => (
+                        <li key={agent.title} className="row-span-1">
+                          <Link 
+                            to={agent.url}
+                            onClick={() => handleNavigation(agent.url, 'hero')}
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">{agent.title}</div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              </NavigationMenuList>
+            </NavigationMenu>
+
+            {/* Industries Dropdown - Second */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -101,7 +136,7 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
-            {/* Our Solutions Link - Second */}
+            {/* Our Solutions Link - Third */}
             <Link 
               to="/solutions" 
               onClick={() => handleNavigation('/solutions', 'solutions-hero')}
@@ -110,7 +145,7 @@ const Navbar = () => {
               Our Solutions
             </Link>
             
-            {/* Partnership Link - Third */}
+            {/* Partnership Link - Fourth */}
             <Link 
               to="/partnerships" 
               onClick={() => handleNavigation('/partnerships', 'partnerships-hero')}
@@ -119,7 +154,7 @@ const Navbar = () => {
               Partner Program
             </Link>
             
-            {/* Resources Dropdown Menu - Fourth */}
+            {/* Resources Dropdown Menu - Fifth */}
             <NavigationMenu>
               <NavigationMenuList>
                 <NavigationMenuItem>
@@ -170,7 +205,7 @@ const Navbar = () => {
               </NavigationMenuList>
             </NavigationMenu>
             
-            {/* Client Login Link - Fifth */}
+            {/* Client Login Link - Sixth */}
             <Link 
               to="/login" 
               onClick={() => handleNavigation('/login', 'login-hero')}
@@ -179,7 +214,7 @@ const Navbar = () => {
               Client Login
             </Link>
             
-            {/* Get Started CTA - Sixth */}
+            {/* Get Started CTA - Seventh */}
             <button
               onClick={() => handleNavigation('/contact', 'contact-hero')}
               className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-300 hover:bg-primary/90 hover:scale-105 hover:shadow-md"
@@ -201,6 +236,30 @@ const Navbar = () => {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 top-16 z-40 bg-[#111827]/95 backdrop-blur-md animate-fade-in-slow">
           <nav className="flex flex-col items-center justify-center h-full space-y-8 p-4">
+            {/* Featured AI Agents Dropdown for Mobile */}
+            <div className="flex flex-col items-center">
+              <button 
+                className="text-lg font-medium text-white flex items-center gap-2"
+                onClick={() => setIsMobileFeaturedAgentsOpen(!isMobileFeaturedAgentsOpen)}
+              >
+                Featured AI Agents
+                <ChevronDown className={`h-4 w-4 transition-transform ${isMobileFeaturedAgentsOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {isMobileFeaturedAgentsOpen && (
+                <div className="flex flex-col items-center space-y-3 mt-4">
+                  {featuredAgents.map((agent) => (
+                    <button 
+                      key={agent.title}
+                      className="text-base font-medium hover:text-primary transition-colors text-white"
+                      onClick={() => handleNavigation(agent.url, 'hero')}
+                    >
+                      {agent.title}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
             {/* Industries Dropdown for Mobile */}
             <div className="flex flex-col items-center">
               <button 

@@ -33,6 +33,9 @@ import DigitalHealthcareDetailPage from "./pages/DigitalHealthcareDetail";
 import SpeechSupportDetailPage from "./pages/SpeechSupportDetail";
 import FinancialCrimeDetailPage from "./pages/FinancialCrimeDetail";
 import SalesEnablementDetailPage from "./pages/SalesEnablementDetail";
+import AIDueDiligence from "./pages/AIDueDiligence";
+import AIFinServ from "./pages/AIFinServ";
+import AIVoiceAgent from "./pages/AIVoiceAgent";
 
 export const navItems = [
   {
@@ -179,6 +182,21 @@ export const navItems = [
     title: "Sales Enablement AI Detail",
     to: "/case-studies/sales-enablement-ai",
     page: <SalesEnablementDetailPage />,
+  },
+  {
+    title: "AI Due Diligence",
+    to: "/ai-due-diligence",
+    page: <AIDueDiligence />,
+  },
+  {
+    title: "AI FinServ",
+    to: "/ai-finserv",
+    page: <AIFinServ />,
+  },
+  {
+    title: "AI Voice Agent",
+    to: "/ai-voice-agent",
+    page: <AIVoiceAgent />,
   },
   {
     title: "Case Study Detail",
